@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "project_name": "EDA 智绘大师",
+  "project_root": ".",
+  "repo_url": "https://github.com/ymm23596-gif/EDA-",
+  "branch": "main",
+  "task_mode": "仓库初始化",
+  "collaboration_mode": null,
+  "rigor_level": "L2",
+  "rigor_scope": "首个硬件工程，用户已确认",
+  "stage": "主控初始化，等待 M01 正文",
+  "active_module": null,
+  "active_special_packs": [],
+  "module_source": "用户在对话中逐个发送",
+  "requirements_baseline": null,
+  "datasheets_read": [],
+  "pending_risks": [
+    "本机 EDA 桥接尚未连接，工程操作前须复查。"
+  ],
+  "project_baseline_commit": null,
+  "changelog": "git log --oneline main",
+  "artifacts": [
+    {
+      "paths": [
+        "AGENTS.md",
+        "GEMINI.md"
+      ],
+      "status": "与当前主控原文一致",
+      "sha256": "638bd19f67287e8a8e3ce6ba8b96ee0a392f6188777a7f0b00825f9b0d14515f"
+    },
+    {
+      "paths": [
+        "modules/"
+      ],
+      "status": "30 个预留位置，待用户提供正文"
+    },
+    {
+      "paths": [
+        "README.md",
+        "docs/验收表.md",
+        "docs/视频脚本.md",
+        "docs/报告/M00-仓库初始化.md",
+        ".eda-master/handoff.md"
+      ],
+      "status": "00 初始化基线"
+    }
+  ],
+  "runtime": {
+    "platform": "windows",
+    "mode": "local_desktop"
+  },
+  "cli_probe": {
+    "client": "JLCEDA Pro",
+    "version": "4.1.126.e878aa07",
+    "command": "lceda-pro doctor",
+    "ok": true,
+    "connected": false,
+    "bridge_version": null,
+    "version_match": null,
+    "capabilities": {
+      "help": "已读取",
+      "doctor": "已执行",
+      "session_write": "未验证",
+      "api_readback": "未验证",
+      "erc": "未验证",
+      "drc": "未验证",
+      "visual_check": "未验证"
+    },
+    "evidence": "docs/报告/M00-仓库初始化.md"
+  },
+  "model_evaluations": {
+    "runs": [],
+    "module_switch_accuracy": null,
+    "tool_call_success_rate": null,
+    "erc_clear_rounds": null,
+    "drc_clear_rounds": null,
+    "elapsed_ms": null,
+    "manual_interventions": null
+  },
+  "updated_at": "2026-12-12T20:57:09.7129929+08:00"
+}
