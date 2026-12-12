@@ -1,0 +1,126 @@
+"""M01 的本地入口。状态读自仓库，个人条目仅保存在本机。"""
+
+import argparse
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+KINDS = ("knowledge", "dna", "blacklist")
+
+
+def knowledge(root, action, kind, item_id=None, content=None):
+    database = root / ".eda-master/local/knowledge.sqlite3"
+    if action == "list" and not database.exists():
+        return []
+    if action in ("add", "edit") and not (content and content.strip()):
+        raise ValueError("条目内容不能为空")
+    database.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(database)) as connection, connection:
+        connection.row_factory = sqlite3.Row
+        connection.execute(
+            "CREATE TABLE IF NOT EXISTS entries "
+            "(id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, content TEXT NOT NULL)"
+        )
+        if action == "list":
+            rows = connection.execute(
+                "SELECT id, content FROM entries WHERE kind=? ORDER BY id", (kind,)
+            )
+            return [dict(row) for row in rows]
+        if action == "add":
+            cursor = connection.execute(
+                "INSERT INTO entries(kind,content) VALUES (?,?)", (kind, content.strip())
+            )
+            return {"id": cursor.lastrowid, "kind": kind}
+        if action == "edit":
+            cursor = connection.execute(
+                "UPDATE entries SET content=? WHERE id=? AND kind=?", (content.strip(), item_id, kind)
+            )
+        elif action == "delete":
+            cursor = connection.execute("DELETE FROM entries WHERE id=? AND kind=?", (item_id, kind))
+        else:
+            raise ValueError("未知的知识库操作")
+        if cursor.rowcount != 1:
+            raise ValueError("指定类别中找不到该编号")
+        return {"id": item_id, "kind": kind}
+
+
+def status(root):
+    state = json.loads((root / ".eda-master/state.json").read_text(encoding="utf-8-sig"))
+    handoff = (root / ".eda-master/handoff.md").read_text(encoding="utf-8-sig")
+    controller = (root / "AGENTS.md").read_text(encoding="utf-8-sig")
+    seed_line = next((s for s in controller.splitlines() if s.startswith("■错误黑名单种子")), None)
+    if not seed_line or not handoff.strip():
+        raise ValueError("交接备忘或主控黑名单缺失")
+    seeds = seed_line.split("：", 1)[1].split("。", 1)[0].split("/")
+    return {
+        "stage": state["stage"],
+        "rigor_level": state["rigor_level"],
+        "collaboration_mode": state["collaboration_mode"],
+        "hardware_case": state.get("hardware_case"),
+        "requirements_baseline": state["requirements_baseline"],
+        "local_counts": {kind: len(knowledge(root, "list", kind)) for kind in KINDS},
+        "blacklist_seeds": seeds,
+        "handoff": handoff.strip(),
+    }
+
+
+def probe(client):
+    def query(*args):
+        proc = subprocess.run([client, *args], capture_output=True, timeout=30,
+                              encoding="utf-8-sig", errors="strict", check=True)
+        reply = json.loads(proc.stdout)
+        if reply.get("ok") is not True:
+            raise ValueError("EDA CLI 调用失败：" + " ".join(args))
+        return reply["value"]
+
+    bridge = query("doctor")
+    sessions = query("session", "list")
+    return {
+        "connected": bridge["connected"],
+        "bridge_version": bridge.get("bridgeVersion"),
+        "version_match": bridge.get("versionMatch"),
+        "sessions": [{"origin": session.get("origin"), "status": session.get("status")}
+                     for session in sessions],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    cmd = parser.add_subparsers(dest="command", required=True)
+    cmd.add_parser("status", help="读取交接、流程设置和任务前置检查")
+    doctor = cmd.add_parser("doctor", help="只读回查 EDA 桥接与会话归属")
+    doctor.add_argument("--client", default="lceda-pro", help="本机客户端名称或路径")
+    records = cmd.add_parser("knowledge", help="管理本机知识、设计偏好和新增黑名单")
+    actions = records.add_subparsers(dest="action", required=True)
+    for action in ("list", "add", "edit", "delete"):
+        sub = actions.add_parser(action)
+        sub.add_argument("kind", choices=KINDS)
+        if action in ("edit", "delete"):
+            sub.add_argument("id", type=int)
+        if action in ("add", "edit"):
+            sub.add_argument("content")
+    args = parser.parse_args()
+    if args.command == "status":
+        result = status(ROOT)
+    elif args.command == "doctor":
+        result = probe(args.client)
+    else:
+        result = knowledge(ROOT, args.action, args.kind, getattr(args, "id", None),
+                           getattr(args, "content", None))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.command == "doctor" and not result["connected"]:
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, sqlite3.Error, subprocess.SubprocessError) as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(1)

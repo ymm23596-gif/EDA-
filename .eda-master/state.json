@@ -4,21 +4,22 @@
   "project_root": ".",
   "repo_url": "https://github.com/ymm23596-gif/EDA-",
   "branch": "main",
-  "task_mode": "仓库初始化",
-  "collaboration_mode": null,
+  "task_mode": "参赛工具开发",
+  "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "主控初始化，等待 M01 正文",
+  "stage": "参赛工具已集成 M01，等待下一份模块正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
   "requirements_baseline": null,
   "datasheets_read": [],
   "pending_risks": [
-    "本机 EDA 桥接尚未连接，工程操作前须复查。"
+    "尚无板卡需求基线。用户决定待工具开发后再启动硬件案例。",
+    "预览方法已查到签名，工程预览输出与几何视觉验收待真实案例验证。"
   ],
   "project_baseline_commit": null,
-  "changelog": "git log --oneline main",
+  "changelog": "docs/变更日志.md",
   "artifacts": [
     {
       "paths": [
@@ -32,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "30 个预留位置，待用户提供正文"
+      "status": "M01 已集成；M02～M17、S1～S13 共 29 个位置待用户发送"
     },
     {
       "paths": [
@@ -43,20 +44,32 @@
         ".eda-master/handoff.md"
       ],
       "status": "00 初始化基线"
+    },
+    {
+      "paths": [
+        "modules/M01.md",
+        "src/m01.py",
+        "tests/case-01-m01-startup/",
+        "docs/变更日志.md",
+        "docs/报告/M01-启动模块集成.md"
+      ],
+      "status": "M01 工具集成基线"
     }
   ],
   "runtime": {
     "platform": "windows",
-    "mode": "local_desktop"
+    "mode": "local_desktop",
+    "channel": "本机 Codex 桌面",
+    "remote_channel": false
   },
   "cli_probe": {
     "client": "JLCEDA Pro",
     "version": "4.1.126.e878aa07",
     "command": "lceda-pro doctor",
     "ok": true,
-    "connected": false,
-    "bridge_version": null,
-    "version_match": null,
+    "connected": true,
+    "bridge_version": "4.1.126.e878aa07",
+    "version_match": true,
     "capabilities": {
       "help": "已读取",
       "doctor": "已执行",
@@ -64,9 +77,18 @@
       "api_readback": "未验证",
       "erc": "未验证",
       "drc": "未验证",
-      "visual_check": "未验证"
+      "visual_check": "本机 PNG 输入已读图；工程画面验收待案例",
+      "session_ownership": "临时会话 origin=cli，关闭后读回 status=closed",
+      "api_catalog_types": 714,
+      "preview_signatures": [
+        "DMT_EditorControl.getCurrentRenderedAreaImage",
+        "SCH_ManufactureData.getPngFile",
+        "PCB_RayTracerEngine.exportImage"
+      ],
+      "preview_export": "已查签名；无板卡样例，未导出"
     },
-    "evidence": "docs/报告/M00-仓库初始化.md"
+    "evidence": "docs/报告/M01-启动模块集成.md",
+    "probe_context": "无工程隐藏会话存续期间"
   },
   "model_evaluations": {
     "runs": [],
@@ -77,5 +99,52 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-12T20:57:09.7129929+08:00"
+  "updated_at": "2026-12-12T21:16:05.957288+08:00",
+  "hardware_case": {
+    "status": "用户暂缓",
+    "route": "A",
+    "subtype": null,
+    "technical_requirements_confirmed": false,
+    "motherboard": null,
+    "image_identification": null
+  },
+  "cost_saving_mode": false,
+  "repository_baseline": {
+    "initial_commit": "b55888c6b347c18ad4df60655d2e64b044995214",
+    "layout": [
+      "README.md",
+      "AGENTS.md",
+      "GEMINI.md",
+      ".gitignore",
+      "modules/",
+      "src/",
+      "tests/",
+      "docs/",
+      "projects/",
+      "exports/",
+      ".eda-master/"
+    ]
+  },
+  "module_delivery": {
+    "module": "M01",
+    "scope": "启动模块集成",
+    "report": "docs/报告/M01-启动模块集成.md",
+    "hardware_run_complete": false
+  },
+  "knowledge_sources": {
+    "personal_store": ".eda-master/local/knowledge.sqlite3",
+    "knowledge_count_at_start": 0,
+    "dna_count_at_start": 0,
+    "personal_blacklist_count_at_start": 0,
+    "seed_source": "AGENTS.md#错误黑名单种子"
+  },
+  "workflow_requirements_baseline": {
+    "scope": "工具开发与首个硬件案例的流程选择",
+    "confirmed_ids": [
+      "REQ-WF-001",
+      "REQ-WF-002",
+      "REQ-WF-003"
+    ],
+    "record": "docs/变更日志.md"
+  }
 }

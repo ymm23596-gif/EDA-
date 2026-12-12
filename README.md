@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已建立第 00 号主控和仓库骨架。用户已为首个硬件工程选择 **L2 常规产品级**。M01～M17 和 S1～S13 的文件位置已预留，用户将逐个提供正文。当前阶段、接力条件与探测记录见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控和 [M01 启动与需求模块](modules/M01.md)。后续按用户提供的正文逐个开发工具模块。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -38,7 +38,21 @@
 | 恢复现场 | 能解析状态文件，与交接备忘中的活动模块和严谨度一致 | 仅 00 主控常驻，L2 已确认，等待 M01 |
 | EDA 桥接 | `doctor` 返回 `ok=true`、`value.connected=true`，并核对桥接版本 | CLI 已响应；首次复查仍为 `connected=false` |
 
-参赛功能测试案例将在立项目标确认后逐个加入 `tests/`，随案例提供输入、运行命令、预期结果和实际输出。上述启动检查单独记录。进度见[目标验收表](docs/验收表.md)。
+## M01 的运行命令
+
+本地工具使用 Python 3.8 或以上版本的标准库。以下命令均在仓库根目录运行。客户端未加入 PATH 时，可在 doctor 命令后用 `--client` 指定其可执行文件。
+
+```powershell
+python -B -X utf8 src/m01.py status
+python -B -X utf8 src/m01.py doctor
+python -B -X utf8 tests/case-01-m01-startup/run.py
+```
+
+status 返回当前阶段、首个案例设置、交接和黑名单。doctor 在桥接连通时返回 0，在成功探测到未连接时返回 2；客户端调用或解析失败时返回 1。M01 实测已与本机桥接连通，诊断会话已关闭。[环境实测记录](docs/报告/M01-启动模块集成.md)
+
+个人知识保存在本仓库的本机忽略目录。用 `python src/m01.py knowledge add knowledge "条目内容"` 新增，`knowledge list knowledge` 列出，`knowledge edit knowledge 编号 "新内容"` 修改，`knowledge delete knowledge 编号` 删除。后三条均接在 `python src/m01.py` 后。分类可选 `knowledge`（知识）、`dna`（设计偏好）、`blacklist`（新增黑名单）。
+
+[案例 01](tests/case-01-m01-startup/输入说明.md) 的预期结果为成功恢复交接、读取主控黑名单、三类条目增删改查通过，跨类别操作和空文本被拒绝。案例在独立数据上运行。[目标验收表](docs/验收表.md)
 
 ## 工程文件
 
