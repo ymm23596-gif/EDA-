@@ -1,0 +1,218 @@
+{
+  "fixture": {
+    "data_kind": "fixture",
+    "proposal_id": "d774157c0e4d85ba125857f6c320c08600094a35bbe409d05852e1e641b9331b",
+    "review_ready": true,
+    "required": [
+      "DEMO-ITEM"
+    ],
+    "completed": 1,
+    "datasheets_read": [
+      {
+        "code": "DEMO-ITEM",
+        "mpn": "DEMO-PRIMARY",
+        "source": "用户PDF",
+        "ref": "模拟手册 p.1",
+        "revision": "模拟版 A",
+        "scope": null
+      }
+    ],
+    "library_checks": {
+      "DEMO-ITEM": {
+        "level": "必读",
+        "editor_ref": "模拟库记录 #1",
+        "ok": true,
+        "pins": [
+          {
+            "number": "1",
+            "datasheet_name": "A",
+            "symbol_name": "A",
+            "datasheet_type": "input",
+            "symbol_type": "input",
+            "pad_count": 1,
+            "ok": true
+          },
+          {
+            "number": "2",
+            "datasheet_name": "B",
+            "symbol_name": "B",
+            "datasheet_type": "output",
+            "symbol_type": "output",
+            "pad_count": 1,
+            "ok": true
+          }
+        ]
+      },
+      "DEMO-Q": {
+        "level": "快速核对",
+        "editor_ref": "模拟库 DEMO-Q",
+        "ok": true,
+        "pins": [
+          {
+            "number": "1",
+            "datasheet_name": "A",
+            "symbol_name": "A",
+            "datasheet_type": "power_in",
+            "symbol_type": "power_in",
+            "pad_count": 1,
+            "ok": true
+          },
+          {
+            "number": "2",
+            "datasheet_name": "B",
+            "symbol_name": "B",
+            "datasheet_type": "power_out",
+            "symbol_type": "power_out",
+            "pad_count": 1,
+            "ok": true
+          }
+        ]
+      },
+      "DEMO-R": {
+        "level": "参数核对",
+        "editor_ref": "模拟库 DEMO-R",
+        "ok": true,
+        "pins": [
+          {
+            "number": "1",
+            "datasheet_name": "A",
+            "symbol_name": "A",
+            "datasheet_type": "passive",
+            "symbol_type": "passive",
+            "pad_count": 1,
+            "ok": true
+          },
+          {
+            "number": "2",
+            "datasheet_name": "B",
+            "symbol_name": "B",
+            "datasheet_type": "passive",
+            "symbol_type": "passive",
+            "pad_count": 1,
+            "ok": true
+          }
+        ]
+      }
+    },
+    "issues": [],
+    "handoff": {
+      "M04": {
+        "DEMO-ITEM": {
+          "mpn": "DEMO-PRIMARY",
+          "summary": "模拟器件按图 A 接入，保留输入侧指定区域。",
+          "notes": {
+            "引脚定义": {
+              "location": "模拟页 1 表 A",
+              "finding": "1 为输入 A，2 为输出 B。"
+            },
+            "电气特性": {
+              "location": "模拟页 2",
+              "finding": "仅适用演示工况 X。"
+            },
+            "官方推荐外围电路": {
+              "location": "模拟页 3 图 A",
+              "finding": "按示例图 A 保留输入支路。"
+            },
+            "去耦与电源完整性": {
+              "location": "模拟页 4",
+              "finding": "保留示例图 A 中标记的回路。"
+            },
+            "布局摆位约束": {
+              "location": "模拟页 5 区域 P",
+              "finding": "演示输入支路限于示例区域 P。"
+            },
+            "未用引脚处理": {
+              "location": "模拟页 1 表 A",
+              "finding": "两脚均使用。"
+            },
+            "工况曲线": {
+              "location": "模拟页 6 图 B",
+              "finding": "仅选取演示工况 X 的区间。"
+            }
+          }
+        }
+      },
+      "M05": [
+        {
+          "code": "DEMO-ITEM",
+          "mandatory": true,
+          "ref": "模拟手册 p.1",
+          "location": "模拟页 5 区域 P",
+          "rule": "演示输入支路限于示例区域 P。"
+        }
+      ]
+    }
+  },
+  "blocked": {
+    "缺少引脚定义": [
+      "DEMO-ITEM 引脚定义 缺少结论或页码、章节定位"
+    ],
+    "缺少电气特性": [
+      "DEMO-ITEM 电气特性 缺少结论或页码、章节定位"
+    ],
+    "缺少官方推荐外围电路": [
+      "DEMO-ITEM 官方推荐外围电路 缺少结论或页码、章节定位"
+    ],
+    "缺少去耦与电源完整性": [
+      "DEMO-ITEM 去耦与电源完整性 缺少结论或页码、章节定位"
+    ],
+    "缺少布局摆位约束": [
+      "DEMO-ITEM 布局摆位约束 缺少结论或页码、章节定位"
+    ],
+    "缺少未用引脚处理": [
+      "DEMO-ITEM 未用引脚处理 缺少结论或页码、章节定位"
+    ],
+    "缺少工况曲线": [
+      "DEMO-ITEM 工况曲线 缺少结论或页码、章节定位"
+    ],
+    "DEMO-ITEM.read_complete": [
+      "DEMO-ITEM 手册未读完"
+    ],
+    "DEMO-ITEM.mpn": [
+      "DEMO-ITEM 缺少记录或型号、封装、库版本与 M02 不符",
+      "DEMO-ITEM 库校验未通过，核对引脚 ，修正入库后重新验证"
+    ],
+    "DEMO-ITEM.symbol_types.1": [
+      "DEMO-ITEM 库校验未通过，核对引脚 1，修正入库后重新验证"
+    ],
+    "DEMO-ITEM.sources": [
+      "DEMO-ITEM 网络资料须声明证明边界"
+    ],
+    "DEMO-Q.quick_checks.电流": [
+      "DEMO-Q 缺少电流核对记录"
+    ],
+    "DEMO-Q.quick_checks.封装": [
+      "DEMO-Q 核对封装与选型不一致"
+    ],
+    "DEMO-R.parameters_ok": [
+      "DEMO-R 参数适用性未确认"
+    ],
+    "DEMO-ITEM": [
+      "DEMO-ITEM 缺少记录或型号、封装、库版本与 M02 不符",
+      "DEMO-ITEM 库校验未通过，核对引脚 1、2，修正入库后重新验证",
+      "DEMO-ITEM 缺少手册来源"
+    ],
+    "用户指定必读": [
+      "DEMO-R 缺少手册来源"
+    ],
+    "缺陪练指引": [
+      "DEMO-ITEM 陪练模式需说明如何定位关键页与典型电路"
+    ],
+    "名称不符": [
+      "DEMO-ITEM 手册、符号与封装逐脚追溯未通过",
+      "M02 方案尚未通过复核或确认",
+      "DEMO-ITEM 库校验未通过，核对引脚 1、2，修正入库后重新验证"
+    ],
+    "焊盘不符": [
+      "DEMO-ITEM 手册、符号与封装逐脚追溯未通过",
+      "M02 方案尚未通过复核或确认",
+      "DEMO-ITEM 库校验未通过，核对引脚 1、2，修正入库后重新验证"
+    ],
+    "L1 未读": [
+      "DEMO-ITEM 手册未读完"
+    ]
+  },
+  "stale_version_rejected": true,
+  "isolated_cache_test": "通过",
+  "teaching_and_L1": "通过"
+}

@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M02，等待下一份模块正文",
+  "stage": "参赛工具已集成 M03，等待下一份模块正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01、M02 已集成；M03～M17 和 S1～S13 共 28 个位置待正文"
+      "status": "M01～M03 已集成；M04～M17 和 S1～S13 共 27 个位置待正文"
     },
     {
       "paths": [
@@ -63,6 +63,15 @@
         "docs/报告/M02-方案与选型模块集成.md"
       ],
       "status": "M02 工具集成基线"
+    },
+    {
+      "paths": [
+        "modules/M03.md",
+        "src/m03.py",
+        "tests/case-03-m03-manuals/",
+        "docs/报告/M03-手册研读模块集成.md"
+      ],
+      "status": "M03 工具集成基线"
     }
   ],
   "runtime": {
@@ -115,7 +124,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-13T08:23:24.5514840+08:00",
+  "updated_at": "2026-12-13T08:30:30.3052907+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -142,9 +151,9 @@
     ]
   },
   "module_delivery": {
-    "module": "M02",
-    "scope": "方案与选型工具集成",
-    "report": "docs/报告/M02-方案与选型模块集成.md",
+    "module": "M03",
+    "scope": "手册研读与库校验工具集成",
+    "report": "docs/报告/M03-手册研读模块集成.md",
     "hardware_run_complete": false
   },
   "knowledge_sources": {
@@ -173,5 +182,12 @@
     "supply_exceptions": [],
     "inventory_verified": false,
     "confirmed_id": null
+  },
+  "library_checks": {},
+  "manual_review": {
+    "status": "等待实际工程 M02 选型确认",
+    "proposal_id": null,
+    "review_ready": false,
+    "handoff": null
   }
 }

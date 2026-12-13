@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求模块](modules/M01.md)和 [M02 方案与选型模块](modules/M02.md)。后续按用户提供的正文逐个开发工具模块。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md) 和 [M03 手册研读](modules/M03.md)。后续按用户提供的正文逐个开发工具模块。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -80,6 +80,23 @@ python -B -X utf8 src/m02.py --library "10k 0402" --session SESSION_ID
 - 使用手册与编辑器逐脚数据，按引脚号记录名称，焊盘用原始编号列表。多个物理焊盘共用编号等特殊封装会进入人工复核。工艺边界使用本项目板厂提供的范围，热账以相同工况下各热点最高温度为判据。
 - 工具用 `proposal_id` 标记方案版本。用户确认后，把该值写入输入的 `confirmed_id` 并用 `confirmation_ref` 记录依据。变更器件、用量、工艺或预算会使原确认失效。特种工艺还要在 `process` 内记录单独确认。
 - 退出码 0 表示输入规则通过，2 表示待确认或证据待补，1 表示数据或接口异常。结果输出到终端，包含方案卡、问题、手册清单和交接数据。项目复核通过后由执行者对照证据更新工程基线。
+
+## M03 手册研读与逐脚追溯
+
+运行[案例 03](tests/case-03-m03-manuals/输入说明.md)可查看三种研读等级。示例预期有 1 颗必读、3 颗完成库核对。回归脚本逐项验证 20 组应拦截的异常，另查旧方案版本、陪练说明和知识复用。
+
+```powershell
+python -B -X utf8 src/m03.py --example tests/case-03-m03-manuals/plan.json tests/case-03-m03-manuals/evidence.json
+python -B -X utf8 tests/case-03-m03-manuals/run.py
+```
+
+### 实际工程的使用顺序
+
+1. M02 方案中用 `category` 标注元件类别，缺省时读取 `role`。关键物料、用户指定的 `user_required`、贵价核心元件 `expensive_core` 和未知类型默认必读。普通 LDO 等进入快速核对。选型确认后，执行者在状态文件的 `selection` 中记录 `confirmed_id` 和 `required_manuals`。
+2. 按用户 PDF、内置库、厂商官网、网络检索的顺序核对来源和版本。安装了可选包 `pypdf` 的环境可执行 `python -B -X utf8 src/m03.py --pdf 手册.pdf --pages 1 3 5`，按物理页码读取文字和文件指纹。电路图、曲线与表格需对照原页判读。
+3. 参照[研读证据结构](tests/case-03-m03-manuals/evidence.json)，两份工程输入都使用 `data_kind=project`。用 M02 方案编号关联研读记录。填写每项结论和页码或章节，核对手册与编辑器的引脚类型、名称、编号和焊盘。类型采用一致的分类名称。库不符时，先修正库并回读，重新确认变更后的选型。
+4. 执行 `python -B -X utf8 src/m03.py 方案.json 研读记录.json`。通过时输出追溯表、M04 绘图要点和 M05 强制布局规则，实际项目的必读要点自动写入本地个人库。运行 `python -B -X utf8 src/m03.py --recall 完整型号` 可调出同型号记录，复用前核对版本、封装及本次工况。
+5. 退出码 2 表示待补证据，1 表示输入或版本错误。通过后执行者将 `datasheets_read` 和 `library_checks` 写入项目状态，并将 `handoff` 内容交给 M04 和 M05。当前检查针对提交的研读和库记录，结论准确性由研读者对照原件确认。
 
 ## 工程文件
 

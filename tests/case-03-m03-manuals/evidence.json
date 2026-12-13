@@ -1,0 +1,45 @@
+{
+  "data_kind": "fixture",
+  "proposal_id": "d774157c0e4d85ba125857f6c320c08600094a35bbe409d05852e1e641b9331b",
+  "records": {
+    "DEMO-ITEM": {
+      "mpn": "DEMO-PRIMARY",
+      "package": "DEMO-2",
+      "editor_ref": "模拟库记录 #1",
+      "datasheet_types": {"1": "input", "2": "output"},
+      "symbol_types": {"1": "input", "2": "output"},
+      "sources": {
+        "用户PDF": {"ref": "模拟手册 p.1", "revision": "模拟版 A"},
+        "内置库": {"ref": "模拟库资料", "revision": "模拟版 B"}
+      },
+      "read_complete": true,
+      "summary": "模拟器件按图 A 接入，保留输入侧指定区域。",
+      "notes": {
+        "引脚定义": {"location": "模拟页 1 表 A", "finding": "1 为输入 A，2 为输出 B。"},
+        "电气特性": {"location": "模拟页 2", "finding": "仅适用演示工况 X。"},
+        "官方推荐外围电路": {"location": "模拟页 3 图 A", "finding": "按示例图 A 保留输入支路。"},
+        "去耦与电源完整性": {"location": "模拟页 4", "finding": "保留示例图 A 中标记的回路。"},
+        "布局摆位约束": {"location": "模拟页 5 区域 P", "finding": "演示输入支路限于示例区域 P。"},
+        "未用引脚处理": {"location": "模拟页 1 表 A", "finding": "两脚均使用。"},
+        "工况曲线": {"location": "模拟页 6 图 B", "finding": "仅选取演示工况 X 的区间。"}
+      }
+    },
+    "DEMO-Q": {
+      "mpn": "DEMO-Q",
+      "package": "DEMO-2",
+      "editor_ref": "模拟库 DEMO-Q",
+      "datasheet_types": {"1": "power_in", "2": "power_out"},
+      "symbol_types": {"1": "power_in", "2": "power_out"},
+      "quick_checks": {"耐压": "模拟范围内", "电流": "模拟范围内", "压差": "满足模拟条件", "封装": "DEMO-2"},
+      "parameters_ok": true
+    },
+    "DEMO-R": {
+      "mpn": "DEMO-R",
+      "package": "DEMO-2",
+      "editor_ref": "模拟库 DEMO-R",
+      "datasheet_types": {"1": "passive", "2": "passive"},
+      "symbol_types": {"1": "passive", "2": "passive"},
+      "parameters_ok": true
+    }
+  }
+}

@@ -112,6 +112,19 @@ def check_pins(part):
             and len(pads) == len(spec) and set(pads) == set(spec))
 
 
+def reading_level(part):
+    """从已确认的选型记录确定研读级别。未识别的分类先按必读处理。"""
+    if part.get("user_required") or part.get("expensive_core") or part.get("critical"):
+        return "必读"
+    category = part.get("category") or part.get("role") or ""
+    category = category.strip().upper()
+    if category in {"二极管", "MOS", "MOSFET", "LDO", "电平转换", "连接器"}:
+        return "快速核对"
+    if category in {"电阻", "电容", "电感", "LED", "排针", "按键", "保险丝"}:
+        return "参数核对"
+    return "必读"
+
+
 def check_supply(part, needed, start, now):
     supply = part.get("supply", {})
     required = ("stock", "moq", "queried_at")
@@ -224,7 +237,8 @@ def review(context, plan, now):
         pins_ok = check_pins(part)
         if not pins_ok:
             issues.append(f"{code} 手册、符号与封装逐脚追溯未通过")
-        manuals.append({"code": code, "datasheet_ref": part.get("datasheet_ref")})
+        if reading_level(part) == "必读":
+            manuals.append({"code": code, "datasheet_ref": part.get("datasheet_ref")})
         if part.get("library") == "extended":
             notes.append(f"{code} 属扩展库，须核对扩展费与备料周期")
         elif part.get("library") not in ("basic", "not_smt"):
