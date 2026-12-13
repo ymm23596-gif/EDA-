@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)和 [M06 布局复核](modules/M06.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)和 [M07 布线复核](modules/M07.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -150,6 +150,21 @@ python -B -X utf8 tests/case-06-m06-layout/run.py
 ```
 
 实际工程的 M05 通过后，将完整检查结果填入状态文件的 `pcb_preflight`。在已确认归属的会话激活关联 PCB，执行 `python -B -X utf8 src/m06.py --session SESSION_ID --snapshot` 读回位置。按[输入说明](tests/case-06-m06-layout/输入说明.md)整理同版记录后用 `python -B -X utf8 src/m06.py layout.json --session SESSION_ID` 复核。可追加 `--dxf board.dxf --layer OUTLINE` 从指定图层读取外框，或追加 `--map` 将标准输出切换为 SVG。工程预览与装配检查步骤见[M06 报告](docs/报告/M06-布局模块集成.md)。
+
+## M07 布线复核
+
+[案例 07](tests/case-07-m07-routing/输入说明.md)按逐脚网表、已登记焊盘、走线、圆弧和过孔还原连接，检查坏线、间距、关键网络及布线指标。预期合成案例 6/6 网络连通、3 个过孔、时钟换层 1 次、差分对内偏差 0 mil。另有 57 组异常阻止交接。[查看量化对标表](tests/case-07-m07-routing/实际输出/布线量化对标表.md)
+
+复用 M06 的几何依赖。进入仓库根目录执行以下命令。
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .local/m06-deps).Path
+python -B -X utf8 src/m07.py --k14
+python -B -X utf8 src/m07.py --example tests/case-07-m07-routing/m06.json tests/case-07-m07-routing/routing.json --table
+python -B -X utf8 tests/case-07-m07-routing/run.py
+```
+
+去掉第二条 Python 命令中的 `--table` 可查看完整 JSON。实际工程读取前须将同版 M05、M06 的工程检查结果分别记入 `pcb_preflight` 和 `layout`。只读快照、证据核对和 M08 交接见 [M07 报告](docs/报告/M07-布线模块集成.md)。
 
 ## 工程文件
 

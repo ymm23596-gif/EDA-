@@ -1,0 +1,487 @@
+{
+  "data_kind": "fixture",
+  "revision": "SIM-07",
+  "pcb_uuid": "MOCK-PCB-07",
+  "layout_digest": "mock-layout-07",
+  "order": [
+    "CLK12M",
+    "D_P",
+    "D_N",
+    "VDD",
+    "GND",
+    "IO"
+  ],
+  "routes": {
+    "CLK12M": {
+      "pads": [
+        {
+          "ref": "U1",
+          "pin": "1",
+          "layer": 1,
+          "xy": [
+            10,
+            20
+          ],
+          "width": 0.30000000000000004
+        },
+        {
+          "ref": "U2",
+          "pin": "1",
+          "layer": 4,
+          "xy": [
+            70,
+            20
+          ],
+          "width": 0.30000000000000004
+        }
+      ],
+      "tracks": [
+        {
+          "a": [
+            10,
+            20
+          ],
+          "b": [
+            40,
+            20
+          ],
+          "width": 0.27,
+          "layer": 1
+        },
+        {
+          "a": [
+            40,
+            20
+          ],
+          "b": [
+            70,
+            20
+          ],
+          "width": 0.27,
+          "layer": 4
+        }
+      ],
+      "vias": [
+        {
+          "kind": "PTH",
+          "drill_mm": 0.3048,
+          "pad_mm": 0.6096,
+          "xy": [
+            40,
+            20
+          ],
+          "span": [
+            1,
+            4
+          ],
+          "stub_mil": 0
+        }
+      ],
+      "automatic": false,
+      "layer_impedance_ref": "模拟 L4 计算",
+      "guard": {
+        "ref": "模拟包地",
+        "pitch_mm": 10,
+        "both_sides": true,
+        "wavelength_mm": 10000,
+        "gap_mm": 1.2
+      },
+      "isolation_ref": "模拟隔离",
+      "length_ref": "模拟最短路径",
+      "plane_ref": "模拟参考平面",
+      "split": false,
+      "ohm": 50,
+      "impedance_ref": "模拟阻抗数据"
+    },
+    "D_P": {
+      "pads": [
+        {
+          "ref": "U1",
+          "pin": "2",
+          "layer": 1,
+          "xy": [
+            10,
+            10
+          ],
+          "width": 0.28
+        },
+        {
+          "ref": "U2",
+          "pin": "2",
+          "layer": 1,
+          "xy": [
+            70,
+            10
+          ],
+          "width": 0.28
+        }
+      ],
+      "tracks": [
+        {
+          "a": [
+            10,
+            10
+          ],
+          "b": [
+            70,
+            10
+          ],
+          "width": 0.25,
+          "layer": 1
+        }
+      ],
+      "vias": [],
+      "automatic": true,
+      "plane_ref": "模拟参考平面",
+      "split": false,
+      "ohm": 90,
+      "impedance_ref": "模拟阻抗数据"
+    },
+    "D_N": {
+      "pads": [
+        {
+          "ref": "U1",
+          "pin": "3",
+          "layer": 1,
+          "xy": [
+            10,
+            10.55
+          ],
+          "width": 0.28
+        },
+        {
+          "ref": "U2",
+          "pin": "3",
+          "layer": 1,
+          "xy": [
+            70,
+            10.55
+          ],
+          "width": 0.28
+        }
+      ],
+      "tracks": [
+        {
+          "a": [
+            10,
+            10.55
+          ],
+          "b": [
+            70,
+            10.55
+          ],
+          "width": 0.25,
+          "layer": 1
+        }
+      ],
+      "vias": [],
+      "automatic": true,
+      "plane_ref": "模拟参考平面",
+      "split": false,
+      "ohm": 90,
+      "impedance_ref": "模拟阻抗数据"
+    },
+    "VDD": {
+      "pads": [
+        {
+          "ref": "U1",
+          "pin": "4",
+          "layer": 1,
+          "xy": [
+            10,
+            30
+          ],
+          "width": 0.5800000000000001
+        },
+        {
+          "ref": "U2",
+          "pin": "4",
+          "layer": 1,
+          "xy": [
+            70,
+            30
+          ],
+          "width": 0.5800000000000001
+        }
+      ],
+      "tracks": [
+        {
+          "a": [
+            10,
+            30
+          ],
+          "b": [
+            70,
+            30
+          ],
+          "width": 0.55,
+          "layer": 1
+        }
+      ],
+      "vias": [],
+      "automatic": false,
+      "load": {
+        "amps": 1,
+        "rise_c": 10,
+        "limit_pct": 3,
+        "drop_pct": 1.5,
+        "ref": "模拟载流核算"
+      }
+    },
+    "GND": {
+      "pads": [
+        {
+          "ref": "U1",
+          "pin": "5",
+          "layer": 1,
+          "xy": [
+            10,
+            21.1
+          ],
+          "width": 0.28
+        },
+        {
+          "ref": "U2",
+          "pin": "5",
+          "layer": 4,
+          "xy": [
+            70,
+            21.1
+          ],
+          "width": 0.28
+        }
+      ],
+      "tracks": [
+        {
+          "a": [
+            10,
+            21.1
+          ],
+          "b": [
+            40,
+            21.1
+          ],
+          "width": 0.25,
+          "layer": 1
+        },
+        {
+          "a": [
+            40,
+            21.1
+          ],
+          "b": [
+            42,
+            21.1
+          ],
+          "width": 0.25,
+          "layer": 1
+        },
+        {
+          "a": [
+            40,
+            21.1
+          ],
+          "b": [
+            42,
+            21.1
+          ],
+          "width": 0.25,
+          "layer": 4
+        },
+        {
+          "a": [
+            42,
+            21.1
+          ],
+          "b": [
+            70,
+            21.1
+          ],
+          "width": 0.25,
+          "layer": 4
+        }
+      ],
+      "vias": [
+        {
+          "kind": "PTH",
+          "drill_mm": 0.3048,
+          "pad_mm": 0.6096,
+          "xy": [
+            40,
+            21.1
+          ],
+          "span": [
+            1,
+            4
+          ],
+          "stub_mil": 0,
+          "bank": "G"
+        },
+        {
+          "kind": "PTH",
+          "drill_mm": 0.3048,
+          "pad_mm": 0.6096,
+          "xy": [
+            42,
+            21.1
+          ],
+          "span": [
+            1,
+            4
+          ],
+          "stub_mil": 0,
+          "bank": "G"
+        }
+      ],
+      "automatic": false,
+      "load": {
+        "amps": 0.2,
+        "rise_c": 10,
+        "limit_pct": 3,
+        "drop_pct": 1.5,
+        "ref": "模拟载流核算",
+        "sharing_ref": "模拟回流孔均流复核"
+      }
+    },
+    "IO": {
+      "pads": [
+        {
+          "ref": "U1",
+          "pin": "6",
+          "layer": 1,
+          "xy": [
+            10,
+            40
+          ],
+          "width": 0.28
+        },
+        {
+          "ref": "U2",
+          "pin": "6",
+          "layer": 1,
+          "xy": [
+            70,
+            40
+          ],
+          "width": 0.28
+        }
+      ],
+      "tracks": [
+        {
+          "a": [
+            10,
+            40
+          ],
+          "b": [
+            20,
+            40
+          ],
+          "width": 0.25,
+          "layer": 1
+        },
+        {
+          "a": [
+            20,
+            40
+          ],
+          "b": [
+            25,
+            45
+          ],
+          "width": 0.25,
+          "layer": 1
+        },
+        {
+          "a": [
+            25,
+            45
+          ],
+          "b": [
+            55,
+            45
+          ],
+          "width": 0.25,
+          "layer": 1
+        },
+        {
+          "a": [
+            55,
+            45
+          ],
+          "b": [
+            60,
+            40
+          ],
+          "width": 0.25,
+          "layer": 1
+        },
+        {
+          "a": [
+            60,
+            40
+          ],
+          "b": [
+            70,
+            40
+          ],
+          "width": 0.25,
+          "layer": 1
+        }
+      ],
+      "vias": [],
+      "automatic": false
+    }
+  },
+  "pours": [
+    "GND",
+    "VDD"
+  ],
+  "silkscreen": [
+    "模拟复查 U1 位号"
+  ],
+  "baseline": {
+    "coverage_pct": 100,
+    "via_count": 4,
+    "layer_changes": {
+      "CLK12M": 2,
+      "D_P": 0,
+      "D_N": 0
+    },
+    "stub_mil": {
+      "CLK12M": 0,
+      "D_P": 0,
+      "D_N": 0
+    },
+    "pair_skew_mil": {
+      "D_N/D_P": 2
+    }
+  },
+  "review": {
+    "ref": "模拟检查记录",
+    "fingerprint": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+    "checks": {
+      "网表与焊盘": true,
+      "优先级与分支": true,
+      "0402对称及密脚出线": true,
+      "参考面与回流": true,
+      "孔壁与环宽": true,
+      "K14适用项": true,
+      "泪滴计划": true,
+      "边缘屏蔽与包地": true,
+      "D_P 自动布线等长、耦合与回流": true,
+      "D_N 自动布线等长、耦合与回流": true
+    }
+  },
+  "visual": {
+    "ref": "模拟预览记录",
+    "available": true,
+    "fingerprint": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+    "checks": {
+      "转角一致性": true,
+      "包地完整性": true,
+      "丝印排列": true,
+      "局部拥挤": true,
+      "泪滴效果": true
+    }
+  }
+}

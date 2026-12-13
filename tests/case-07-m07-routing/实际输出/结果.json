@@ -1,0 +1,210 @@
+{
+  "fixture": {
+    "data_kind": "fixture",
+    "revision": "SIM-07",
+    "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+    "layout_digest": "mock-layout-07",
+    "review_ready": true,
+    "issues": [],
+    "risks": [],
+    "manual_checks": [
+      "D_P 自动布线等长、耦合与回流",
+      "D_N 自动布线等长、耦合与回流"
+    ],
+    "connected": [
+      "CLK12M",
+      "D_P",
+      "D_N",
+      "VDD",
+      "GND",
+      "IO"
+    ],
+    "length_mm": {
+      "CLK12M": 60.0,
+      "D_P": 60.0,
+      "D_N": 60.0,
+      "VDD": 60.0,
+      "GND": 62.0,
+      "IO": 64.142136
+    },
+    "metrics": {
+      "coverage_pct": 100.0,
+      "via_count": 3,
+      "layer_changes": {
+        "CLK12M": 1,
+        "D_P": 0,
+        "D_N": 0
+      },
+      "stub_mil": {
+        "CLK12M": 0,
+        "D_P": 0,
+        "D_N": 0
+      },
+      "pair_skew_mil": {
+        "D_N/D_P": 0.0
+      }
+    },
+    "benchmark": [
+      {
+        "metric": "coverage_pct",
+        "net": "",
+        "previous": 100,
+        "actual": 100.0,
+        "delta": 0.0,
+        "worse": false
+      },
+      {
+        "metric": "via_count",
+        "net": "",
+        "previous": 4,
+        "actual": 3,
+        "delta": -1.0,
+        "worse": false
+      },
+      {
+        "metric": "layer_changes",
+        "net": "CLK12M",
+        "previous": 2,
+        "actual": 1,
+        "delta": -1.0,
+        "worse": false
+      },
+      {
+        "metric": "layer_changes",
+        "net": "D_P",
+        "previous": 0,
+        "actual": 0,
+        "delta": 0.0,
+        "worse": false
+      },
+      {
+        "metric": "layer_changes",
+        "net": "D_N",
+        "previous": 0,
+        "actual": 0,
+        "delta": 0.0,
+        "worse": false
+      },
+      {
+        "metric": "stub_mil",
+        "net": "CLK12M",
+        "previous": 0,
+        "actual": 0,
+        "delta": 0.0,
+        "worse": false
+      },
+      {
+        "metric": "stub_mil",
+        "net": "D_P",
+        "previous": 0,
+        "actual": 0,
+        "delta": 0.0,
+        "worse": false
+      },
+      {
+        "metric": "stub_mil",
+        "net": "D_N",
+        "previous": 0,
+        "actual": 0,
+        "delta": 0.0,
+        "worse": false
+      },
+      {
+        "metric": "pair_skew_mil",
+        "net": "D_N/D_P",
+        "previous": 2,
+        "actual": 0.0,
+        "delta": -2.0,
+        "worse": false
+      }
+    ],
+    "choices": [],
+    "rebuild_copper": true,
+    "handoff": {
+      "M08": {
+        "pcb_uuid": "MOCK-PCB-07",
+        "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+        "pours": [
+          "GND",
+          "VDD"
+        ],
+        "silkscreen": [
+          "模拟复查 U1 位号"
+        ],
+        "rebuild_copper": true,
+        "risks": []
+      }
+    }
+  },
+  "blocked": {
+    "优先级": "布线优先级与 M06 或 K8 不符",
+    "断网": "IO 网表未布通或缺焊盘",
+    "换层无孔": "CLK12M 网表未布通或缺焊盘",
+    "缺焊盘": "D_P 网表未布通或缺焊盘",
+    "偏离布局": "D_P 焊盘偏离 M06",
+    "盘宽不足": "D_P 出线宽于焊盘",
+    "桩线": "IO STUB 桩线",
+    "自环": "IO 自环或重复走线",
+    "悬空走线": "IO 悬空走线",
+    "线宽突变": "IO 线宽突变",
+    "直角": "IO 直角、锐角或高速转角不相切",
+    "任意角": "IO 非 45 度栅格",
+    "小半径": "IO 弧半径不足",
+    "板边": "IO 板边距离不足",
+    "高速板边": "D_P 板边距离不足",
+    "禁布区": "IO 侵入孔边或局部禁布区",
+    "孔边": "VDD 侵入孔边或局部禁布区",
+    "短路": "CLK12M/IO 异网短接或净距不足",
+    "3W": "VDD/IO 平行间距小于 3W",
+    "孔径": "CLK12M 孔径或环宽不合格",
+    "过孔未登记": "CLK12M 未登记过孔",
+    "悬空孔": "CLK12M 悬空过孔",
+    "孔间距": "过孔中心距或孔间通道不足",
+    "换层超次": "CLK12M 高速换层超过两次",
+    "缺回流孔": "CLK12M 换层缺近邻回流孔",
+    "残桩": "CLK12M 高速过孔残桩或背钻不合规",
+    "高速消桩": "CLK12M 高速过孔残桩或背钻不合规",
+    "载流不足": "VDD 载流线宽不足，至少 0.49530 mm",
+    "压降": "VDD 压降超限或缺证据",
+    "过孔均流": "GND 电源过孔不足或未复核均流",
+    "跨分割": "CLK12M 跨分割或桥接不合规",
+    "参考层": "CLK12M 无连续地参考层",
+    "包地间距": "CLK12M 包地间距或双侧地孔不符",
+    "差分偏差": "D_N/D_P 差分偏差超过 5mil",
+    "差分间距": "D_P/D_N 差分方向或等距超限",
+    "差分方向": "D_P/D_N 差分方向或等距超限",
+    "耦合不足": "D_N/D_P 可核实的同向耦合不足 60%",
+    "差分跨分割": "D_P 跨分割或桥接不合规",
+    "阻抗": "D_P 阻抗超限或缺依据",
+    "蛇形": "D_P 蛇形补偿不合规",
+    "金手指": "IO 金手指不合规",
+    "视觉复核": "丝印排列 未复核",
+    "预览盲区": "预览不可用原因缺失",
+    "自动布线人工复核": "D_P 自动布线等长、耦合与回流 未复核",
+    "M08交接": "M08 铺铜或丝印清单无效",
+    "换层阻抗": "CLK12M 换层后缺新层阻抗复核",
+    "晶振约束": "CLK12M 晶振线宽、净空或等长不符",
+    "自动标记": "D_P 需注明是否自动布线",
+    "颈线例外": "IO 扇出颈线缺依据或超限",
+    "缺首版说明": "需工程基线或首版依据",
+    "相邻层非正交": "D_P/IO 相邻层非正交且无隔离记录",
+    "10W": "CLK12M/GND 平行间距小于 10W",
+    "焊盘意外接触": "IO 同层意外相接，须拆分交点或消除自环",
+    "高速不相切": "D_P 直角、锐角或高速转角不相切",
+    "地孔波长边界": "CLK12M 包地间距或双侧地孔不符",
+    "蛇形振幅": "D_P 蛇形补偿不合规",
+    "基线退步": "布线指标劣于工程基线，等待用户选择"
+  },
+  "regression_choices": [
+    "A 重优化 ⭐",
+    "B 接受并记录原因",
+    "C 其它"
+  ],
+  "accepted_risk": [
+    "已确认指标退步：演示增加回流孔"
+  ],
+  "preview_unavailable": [
+    "当前环境无法视觉自检，待核对转角一致性、包地完整性、丝印排列、局部拥挤、泪滴效果。模拟无预览"
+  ],
+  "cli": "模拟快照、坐标换算、元件移动和原生线宽变化均已检验"
+}

@@ -367,6 +367,11 @@ def assess(upstream, layout, board=None, anchors=None):
     handoff = None
     if ready:
         handoff = {"M07": {**routing, "pcb_uuid": source["pcb_uuid"], "layout_digest": digest,
+                           "pin_nets": source["pin_nets"], "networks": source["networks"],
+                           "stack": source["stack"], "timing": source["timing"], "rigor_level": level,
+                           "parts": {r: {k: p[k] for k in ("pads", "role", "size", "bga") if k in p}
+                                     for r, p in parts.items()},
+                           "native_positions": layout.get("native_positions"),
                            "priority": layout["priority"], "guard_nets": guard,
                            "keepouts": constraints, "probes": probes, "risks": review.rows}}
     return {"data_kind": kind, "review_ready": ready, "revision": layout["revision"],

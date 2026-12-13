@@ -771,6 +771,209 @@
         },
         "pcb_uuid": "sample-only",
         "layout_digest": "774a102e2762bd7d9368a04326e2910cd4227aa12ac91c87d05dacde53b4c61f",
+        "pin_nets": {
+          "J1": {
+            "1": "VIN",
+            "2": "GND"
+          },
+          "C2": {
+            "1": "VIN",
+            "2": "GND"
+          },
+          "Q1": {
+            "1": "VIN",
+            "2": "SW",
+            "3": "GND"
+          },
+          "L1": {
+            "1": "SW",
+            "2": "VDD"
+          },
+          "C3": {
+            "1": "VDD",
+            "2": "GND"
+          },
+          "U2": {
+            "1": "VDD",
+            "2": "CLK12M",
+            "3": "GND",
+            "4": "TX"
+          },
+          "C1": {
+            "1": "VDD",
+            "2": "GND"
+          },
+          "Y1": {
+            "1": "CLK12M",
+            "2": "GND"
+          },
+          "U4": {
+            "1": "VDD",
+            "2": "GND"
+          },
+          "U3": {
+            "1": "TX",
+            "2": "BUS",
+            "3": "VDD",
+            "4": "GND"
+          },
+          "J2": {
+            "1": "BUS",
+            "2": "GND"
+          },
+          "ANT1": {
+            "1": "BUS"
+          }
+        },
+        "networks": {
+          "VIN": {
+            "kind": "power",
+            "symbol": "VIN"
+          },
+          "CLK12M": {
+            "kind": "clock",
+            "critical": true,
+            "req": [
+              "DEMO-01"
+            ],
+            "controlled": true
+          },
+          "GND": {
+            "kind": "ground",
+            "symbol": "GND"
+          },
+          "SW": {
+            "kind": "signal"
+          },
+          "VDD": {
+            "kind": "power"
+          },
+          "TX": {
+            "kind": "signal"
+          },
+          "BUS": {
+            "kind": "signal"
+          }
+        },
+        "stack": {
+          "layers": [
+            {
+              "role": "SIG",
+              "copper_mm": 0.035,
+              "reference": 2,
+              "high_speed": true,
+              "dk": 4.3
+            },
+            {
+              "role": "GND",
+              "copper_mm": 0.035,
+              "continuous": true
+            },
+            {
+              "role": "PWR",
+              "copper_mm": 0.035,
+              "continuous": true
+            },
+            {
+              "role": "SIG",
+              "copper_mm": 0.035,
+              "reference": 3
+            }
+          ],
+          "gaps_mm": [
+            0.18,
+            1.1,
+            0.18
+          ],
+          "dk_batch_ref": "模拟介质批次 A"
+        },
+        "timing": {
+          "max_mhz": 12,
+          "rise_ns": 3,
+          "rate_gbps": 0.012
+        },
+        "rigor_level": "L2",
+        "parts": {
+          "J1": {
+            "pads": {
+              "1": [
+                7,
+                15
+              ]
+            },
+            "role": "connector"
+          },
+          "C2": {
+            "pads": {
+              "1": [
+                30,
+                15
+              ]
+            },
+            "role": "ceramic_in"
+          },
+          "Q1": {
+            "pads": {},
+            "role": "mosfet"
+          },
+          "L1": {
+            "pads": {},
+            "role": "inductor"
+          },
+          "C3": {
+            "pads": {},
+            "role": "output_cap"
+          },
+          "U2": {
+            "pads": {
+              "1": [
+                21,
+                43
+              ],
+              "2": [
+                29,
+                43
+              ]
+            },
+            "role": "mcu"
+          },
+          "C1": {
+            "pads": {
+              "1": [
+                19.6,
+                43
+              ]
+            },
+            "role": "decoupling",
+            "size": "0402"
+          },
+          "Y1": {
+            "pads": {
+              "1": [
+                33,
+                43
+              ]
+            },
+            "role": "crystal"
+          },
+          "U4": {
+            "pads": {},
+            "role": "adc"
+          },
+          "U3": {
+            "pads": {},
+            "role": "transceiver"
+          },
+          "J2": {
+            "pads": {},
+            "role": "connector"
+          },
+          "ANT1": {
+            "pads": {},
+            "role": "antenna"
+          }
+        },
+        "native_positions": null,
         "priority": [
           "CLK12M",
           "VIN",
