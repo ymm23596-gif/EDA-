@@ -57,11 +57,18 @@ def status(root):
     if not seed_line or not handoff.strip():
         raise ValueError("交接备忘或主控黑名单缺失")
     seeds = seed_line.split("：", 1)[1].split("。", 1)[0].split("/")
+    release = state.get("release", {})
+    release_status = release.get("status")
+    if release.get("design_digest"):
+        from m11 import lineage
+        if release["design_digest"] != lineage(state):
+            release_status = "设计已变更，旧产物失效"
     return {
         "stage": state["stage"],
         "rigor_level": state["rigor_level"],
         "collaboration_mode": state["collaboration_mode"],
         "hardware_case": state.get("hardware_case"),
+        "release_status": release_status,
         "requirements_baseline": state["requirements_baseline"],
         "local_counts": {kind: len(knowledge(root, "list", kind)) for kind in KINDS},
         "blacklist_seeds": seeds,

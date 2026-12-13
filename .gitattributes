@@ -3,3 +3,7 @@ GEMINI.md -text
 *.step binary
 *.stl binary
 *.3mf binary
+*.pdf binary
+exports/release/** -text
+tests/case-11-m11-release/inputs/** -text
+tests/case-11-m11-release/实际输出/v*/** -text

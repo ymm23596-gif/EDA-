@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)和 [M10 按需外壳](modules/M10.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)和 [M11 交付发布](modules/M11.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -218,12 +218,24 @@ python -B -X utf8 "$p/run.py"
 
 在实际工程完成 M09 后，使用 `python -B -X utf8 src/m10.py request.json --layout layout.json --session SESSION_ID`，将参数替换为同版工程输入及 PCB 会话。成功时文件写入 `exports/enclosure/`。
 
+## M11 交付发布
+
+工具发布标签为 **v0.1-M11**。案例默认勾选 BOM、阻抗控制表、交付报告，共三件产物和一个带哈希的清单。加 `--panel` 可更改勾选。工程版的会话、发布、基线登记及扩展文件说明见 [M11 报告](docs/报告/M11-交付发布模块集成.md)。
+
+```powershell
+python -B -X utf8 src/m11.py --example
+python -B -X utf8 src/m11.py --example --check
+python -B -X utf8 tests/case-11-m11-release/run.py
+```
+
+[案例 11 输入](tests/case-11-m11-release/输入说明.md) · [预期结果](tests/case-11-m11-release/预期结果.md) · [实际回归记录](tests/case-11-m11-release/实际输出/结果.json)
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。
 
 ## 演示视频
 
-[拍摄脚本与素材清单](docs/视频脚本.md)随真实案例完善。发布链接由用户录制并发布后回填。
+[拍摄脚本与素材清单](docs/视频脚本.md)已含六段分镜、素材、命令及预期结果。发布链接由用户录制并发布后回填。
 
 #嘉立创EDA AI生态热身赛

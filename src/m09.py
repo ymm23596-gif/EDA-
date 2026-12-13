@@ -387,6 +387,15 @@ def main():
             teach=teach,
             prior_erc=sch["erc"]["violations"],
         )
+        if out["review_ready"]:
+            from m11_source import sources
+            pages = r["schematic"]["pages"]
+            def revision_sources():
+                return sources(args.client, args.session, args.schematic_session, s["pcb_uuid"], pages)
+            sealed = revision_sources()
+            if native_check(args.client, args.schematic_session, r["schematic"]) or not current() or revision_sources() != sealed:
+                raise ValueError("清零与封存之间工程发生变化")
+            out["handoff"]["M11"] = {"sources": sealed, "pages": [{"uuid": p["uuid"]} for p in pages]}
         if state != read_json(statepath):
             raise ValueError("检查期间工程状态变化，需重读")
         state["drc_review"] = out

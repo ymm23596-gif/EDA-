@@ -1,0 +1,632 @@
+"""M11 按选项发布同一版工程文件。"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+from zipfile import BadZipFile
+
+from m02 import ROOT, read_json
+from m10 import digest, eligible, file_digest
+from m11_exports import METHODS, checked_data, native_file
+
+OPTIONS = {
+    "bom": "BOM表",
+    "gerber": "Gerber（含钻孔）",
+    "position": "坐标文件",
+    "shell": "3D打印文件",
+    "impedance": "阻抗控制表",
+    "report": "交付报告",
+    "assembly": "装配图",
+}
+CASE = ROOT / "tests/case-11-m11-release"
+STATE = ROOT / ".eda-master/state.json"
+TOPIC = "#嘉立创EDA AI生态热身赛"
+
+
+def choose(other):
+    import tkinter as tk
+    from tkinter import ttk
+
+    win = tk.Tk()
+    win.title("📦 请勾选导出文件")
+    selected = {}
+    answer = None
+    for key, title in {**OPTIONS, **other}.items():
+        selected[key] = tk.BooleanVar(value=False)
+        ttk.Checkbutton(win, text=title, variable=selected[key]).pack(
+            anchor="w", padx=16
+        )
+
+    def toggle(value):
+        for var in selected.values():
+            var.set(value)
+        detail.delete(0, tk.END)
+
+    ttk.Label(win, text="其它（填写输入记录 other 中的名称）").pack(anchor="w", padx=16)
+    detail = ttk.Entry(win)
+    detail.pack(fill="x", padx=16)
+
+    def confirm():
+        nonlocal answer
+        from tkinter import messagebox
+
+        extra = detail.get().strip()
+        if extra:
+            key = next((k for k, label in other.items() if extra in (k, label)), None)
+            if key is None:
+                messagebox.showinfo(
+                    "其它交付物", "请先在输入记录 other 中登记该文件、版本及 SHA-256"
+                )
+                return
+            selected[key].set(True)
+        answer = [key for key, var in selected.items() if var.get()]
+        win.destroy()
+
+    for title, action in [
+        ("全选", lambda: toggle(True)),
+        ("都不需要", lambda: toggle(False)),
+        ("确认", confirm),
+    ]:
+        ttk.Button(win, text=title, command=action).pack(fill="x", padx=12, pady=2)
+    win.mainloop()
+    return answer
+
+
+def lineage(s):
+    return digest(
+        {
+            k: s.get(k)
+            for k in (
+                "requirements_baseline",
+                "rigor_level",
+                "selection",
+                "schematic",
+                "pcb_preflight",
+                "layout",
+                "routing",
+                "finishing",
+                "drc_review",
+                "enclosure",
+            )
+        }
+    )
+
+
+def fixture():
+    def result(number):
+        return read_json(
+            next((ROOT / "tests").glob(f"case-{number:02}-*/实际输出/结果.json"))
+        )["fixture"]
+
+    return {
+        "drc_review": result(9),
+        "finishing": result(8),
+        "enclosure": result(10),
+        "rigor_level": "L2",
+    }
+
+
+def gate(state, record, kind):
+    f, r = state["finishing"], state["drc_review"]
+    if not eligible(r) or not f.get("review_ready") or f.get("issues"):
+        raise ValueError("等待 M08、M09 完成并清零")
+    m = f["handoff"]["M09"]
+    if (
+        any(x["data_kind"] != kind for x in (r, f, record))
+        or len(
+            {
+                r["finish_digest"],
+                f["finish_digest"],
+                m["finish_digest"],
+                f["handoff"]["M11"]["finish_digest"],
+                record["finish_digest"],
+            }
+        )
+        != 1
+        or not r["pcb_uuid"] == m["pcb_uuid"] == record["pcb_uuid"]
+        or m["rigor_level"] != state["rigor_level"]
+        or record["revision"] != f["revision"]
+    ):
+        raise ValueError("M08、M09、交付输入版本不一致")
+    if not re.fullmatch(r"v\d+\.\d+", record["version"]):
+        raise ValueError("发布版本须为 vX.Y")
+    return f["handoff"]["M11"]
+
+
+def rows(value, required):
+    return bool(
+        isinstance(value, list)
+        and value
+        and all(
+            isinstance(row, dict)
+            and all(isinstance(row.get(k), str) and row[k].strip() for k in required)
+            for row in value
+        )
+    )
+
+
+def evidence(record, level, production):
+    if not rows(record["trace"], ("req", "device", "pcb", "evidence")) or not rows(
+        record["changes"], ("revision", "change")
+    ):
+        raise ValueError("缺少需求追溯或变更记录")
+    if record["revision"] not in {change["revision"] for change in record["changes"]}:
+        raise ValueError("变更日志未覆盖本次修订")
+    process = record["process"]
+    if process["finish"] not in (
+        "HASL",
+        "OSP",
+        "ENIG",
+        "ImAg",
+        "ImSn",
+        "HardGold",
+    ) or not process.get("special"):
+        raise ValueError("表面处理或特殊工艺未声明")
+    for flag in ("fine_pitch", "export", "lead_free", "microstrip"):
+        if not isinstance(process.get(flag), bool):
+            raise TypeError("工艺条件未确认")
+    if (
+        process["fine_pitch"]
+        and process["finish"] == "HASL"
+        or process["export"]
+        and not process["lead_free"]
+    ):
+        raise ValueError("细间距或出口无铅工艺不符")
+    notes = []
+    if process["microstrip"] and process["finish"] != "ENIG":
+        notes.append("微带阻抗板优先沉金，请复核所选表面处理")
+    if level != "L1":
+        contract = record["firmware_contract"]
+        if not (
+            rows(contract["boot_pins"], ("pin", "level"))
+            and rows(contract["debug"], ("pin", "signal"))
+            and isinstance(contract["version_readout"], str)
+            and contract["version_readout"].strip()
+            and rows(contract["compatibility"], ("hardware", "firmware"))
+            and any(
+                row["hardware"] == record["version"]
+                for row in contract["compatibility"]
+            )
+        ):
+            raise ValueError("硬件固件接口契约不全或版本不匹配")
+        readiness = record.get("factory", {})
+        ready = all(
+            isinstance(readiness.get(k), str) and readiness[k].strip()
+            for k in ("pcb", "assembly")
+        )
+        if level == "L3" and (
+            not ready
+            or not rows(
+                record["icd"], ("connector", "protocol", "mechanical", "revision")
+            )
+        ):
+            raise ValueError("L3 缺少厂方准备度或受控 ICD")
+        if not ready:
+            notes.append("L2 提示：核对板厂与装配厂准备度")
+    return {
+        "process": process,
+        "fabrication": production["fabrication"],
+        "stack": production["stack"],
+        "impedance": production["impedance"],
+        "notes": notes,
+    }
+
+
+def checked_source(root, item):
+    path = (ROOT / item["path"]).resolve()
+    if (
+        not path.is_relative_to(root.resolve())
+        or not path.is_file()
+        or file_digest(path) != item["sha256"]
+    ):
+        raise ValueError("源文件越界、丢失或 SHA-256 已变化")
+    return path.read_bytes()
+
+
+def verify(folder, manifest, state):
+    if manifest["design_digest"] != lineage(state):
+        raise ValueError("设计已变更，旧产物失效，须重导")
+    disk = read_json(folder / "Manifest.json")
+    if disk != manifest or {p.name for p in folder.iterdir()} != {
+        "Manifest.json",
+        *(f["name"] for f in manifest["files"]),
+    }:
+        raise ValueError("发布清单或目录已变化")
+    for item in manifest["files"]:
+        if (
+            Path(item["name"]).name != item["name"]
+            or file_digest(folder / item["name"]) != item["sha256"]
+            or item["version"] != manifest["version"]
+            or item["timestamp"] != manifest["timestamp"]
+        ):
+            raise ValueError("发布文件被改动或混版")
+
+
+def jsonfile(path, value):
+    path.write_text(
+        json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n"
+    )
+
+
+def publish(state, record, parent, kind, fetch, recheck, stamp=None):
+    selection = record["selections"]
+    extras = record.get("other", {})
+    if (
+        not isinstance(selection, list)
+        or not isinstance(extras, dict)
+        or set(extras) & OPTIONS.keys()
+        or len(selection) != len(set(selection))
+        or set(selection) - OPTIONS.keys() - extras.keys()
+    ):
+        raise ValueError("导出选择无效")
+    handoff = gate(state, record, kind)
+    if not selection:
+        return {"status": "未选任何产物", "files": [], "handoff": "M12"}
+    version = record["version"]
+    case_record = Path(record["case_record"])
+    if (
+        not (ROOT / case_record).resolve().is_relative_to((ROOT / "tests").resolve())
+        or not (ROOT / case_record).is_file()
+        or case_record.is_absolute()
+        or ".." in case_record.parts
+    ):
+        raise ValueError("验收案例记录须在仓库 tests 下")
+    level = state["rigor_level"]
+    context = evidence(record, level, handoff["production"])
+    if kind == "project":
+        schematic = state["schematic"]
+        covered = {row["req"] for row in record["trace"]}
+        parts = schematic["handoff"]["packages"]
+        if covered != set(schematic["req_coverage"]) or any(
+            row["device"] not in parts for row in record["trace"]
+        ):
+            raise ValueError("需求追溯与同版原理图的 REQ 或位号不符")
+    recheck()
+    fingerprint = lineage(state)
+    release_id = digest({"record": record, "design": fingerprint, "schema": 1})
+    folder = parent / (version + "-" + release_id[:12])
+    parent.mkdir(parents=True, exist_ok=True)
+    if folder.exists():
+        old = read_json(folder / "Manifest.json")
+        receipt = state.get("release", {})
+        if receipt.get("folder") == folder.relative_to(ROOT).as_posix() and receipt.get(
+            "manifest_sha256"
+        ) != file_digest(folder / "Manifest.json"):
+            raise ValueError("已登记的发布清单发生变化")
+        if old["release_id"] != release_id:
+            raise ValueError("发布记录不一致")
+        verify(folder, old, state)
+        for key in selection:
+            if key in extras:
+                checked_source(
+                    CASE if kind == "fixture" else ROOT / "projects", extras[key]
+                )
+            elif key == "shell":
+                for item in state["enclosure"]["files"]:
+                    checked_source(
+                        CASE.parent / "case-10-m10-enclosure"
+                        if kind == "fixture"
+                        else ROOT / "exports/enclosure",
+                        item,
+                    )
+            elif kind == "fixture" and key in METHODS:
+                fetch(key)
+        recheck()
+        return old
+    timestamp = stamp or datetime.now(UTC).replace(microsecond=0).isoformat()
+    stamp_dt = datetime.fromisoformat(timestamp)
+    prefix = version + "_" + stamp_dt.strftime("%Y%m%dT%H%M%SZ") + "_"
+    with TemporaryDirectory(dir=parent) as tmp:
+        staging = Path(tmp) / "package"
+        staging.mkdir()
+
+        def write(name, data):
+            if (
+                not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.-]*", name)
+                or (staging / (prefix + name)).exists()
+            ):
+                raise ValueError("产物名称重复或含非英文字符")
+            (staging / (prefix + name)).write_bytes(data)
+
+        def document(name, value):
+            write(
+                name, (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+            )
+
+        for key in selection:
+            if key in METHODS:
+                write(METHODS[key][2], checked_data(key, fetch(key)))
+            elif key == "impedance":
+                document("Impedance.json", handoff["production"])
+            elif key == "shell":
+                enc = state["enclosure"]
+                if not (
+                    enc["complete"]
+                    and enc["data_kind"] == kind
+                    and enc["pcb_uuid"] == record["pcb_uuid"]
+                    and enc["finish_digest"] == record["finish_digest"]
+                    and enc["files"]
+                ):
+                    raise ValueError("缺少同版 M10 外壳交付")
+                for item in enc["files"]:
+                    write(
+                        item["name"],
+                        checked_source(
+                            CASE.parent / "case-10-m10-enclosure"
+                            if kind == "fixture"
+                            else ROOT / "exports/enclosure",
+                            item,
+                        ),
+                    )
+            elif key in extras:
+                item = extras[key]
+                if (
+                    item["revision"] != record["revision"]
+                    or item["finish_digest"] != record["finish_digest"]
+                ):
+                    raise ValueError("其它文件版本不符")
+                write(
+                    item["name"],
+                    checked_source(
+                        CASE if kind == "fixture" else ROOT / "projects", item
+                    ),
+                )
+        # 随附件包含在用户确认的发布清单中；此处保留各自的结构化字段。
+        manifest = {
+            "data_kind": kind,
+            "version": version,
+            "tag": version + "-M11",
+            "revision": record["revision"],
+            "timestamp": timestamp,
+            "pcb_uuid": record["pcb_uuid"],
+            "release_id": release_id,
+            "design_digest": fingerprint,
+            "selections": selection,
+            "production": context,
+            "panel": handoff["panel"],
+            "trace": record["trace"],
+            "changes": record["changes"],
+            "factory": record.get("factory"),
+            "video": "docs/视频脚本.md",
+            "case_record": case_record.as_posix(),
+            "folder": folder.relative_to(ROOT).as_posix(),
+            "handoff": "M12",
+        }
+        if level != "L1":
+            manifest["firmware_contract"] = record["firmware_contract"]
+        if level == "L3":
+            manifest["icd"] = record["icd"]
+        if "report" in selection:
+            names = sorted(
+                [p.name for p in staging.iterdir()]
+                + [prefix + "Report.md", "Manifest.json"]
+            )
+            lines = [
+                f"# {version} 交付报告",
+                "",
+                "数据来源：" + kind,
+                "",
+                "文件 | 工程版本 | 统一时间",
+                "--- | --- | ---",
+                *[f"{name} | {version} | {timestamp}" for name in names],
+                "",
+                "## 工艺、追溯、变更与分级附件",
+                "",
+                "```json",
+                json.dumps(manifest, ensure_ascii=False, indent=2),
+                "```",
+            ]
+            write("Report.md", ("\n".join(lines) + "\n").encode())
+        manifest["files"] = [
+            {
+                "name": p.name,
+                "bytes": p.stat().st_size,
+                "sha256": file_digest(p),
+                "timestamp": timestamp,
+                "version": version,
+            }
+            for p in sorted(staging.iterdir())
+        ]
+        jsonfile(staging / "Manifest.json", manifest)
+        recheck()
+        verify(staging, manifest, state)
+        staging.rename(folder)
+    return manifest
+
+
+def save_state(old, new):
+    if old != read_json(STATE):
+        raise ValueError("并发状态变化，请重读工程")
+    with NamedTemporaryFile(
+        "w", encoding="utf8", dir=STATE.parent, delete=False
+    ) as tmp:
+        json.dump(new, tmp, ensure_ascii=False, indent=2)
+        tmp.write("\n")
+    os.replace(tmp.name, STATE)
+
+
+def live(state, session, sch_session):
+    from m08_eda import snapshot
+    from m11_source import sources
+
+    review = state["drc_review"]
+    sealed = (review.get("handoff") or {}).get("M11")
+    if not sealed or not session or not sch_session:
+        raise ValueError("请提供原理图及 PCB 会话，并重新运行 M09 取得当前版文档指纹")
+    snap = snapshot("lceda-pro", session, state["routing"]["handoff"]["M08"])
+    current = sources(
+        "lceda-pro", session, sch_session, review["pcb_uuid"], sealed["pages"]
+    )
+    if (
+        current != sealed["sources"]
+        or snap["data"]["violations"]
+        or snap["sha256"] != state["finishing"]["handoff"]["M09"]["readback_sha256"]
+    ):
+        raise ValueError("原生工程已变化，旧产物失效，需重新清零并导出")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("record", type=Path, nargs="?")
+    p.add_argument("--example", action="store_true")
+    p.add_argument("--panel", action="store_true")
+    p.add_argument("--check", action="store_true")
+    p.add_argument("--publish", action="store_true")
+    p.add_argument("--session")
+    p.add_argument("--schematic-session")
+    args = p.parse_args()
+    state = fixture() if args.example else read_json(STATE)
+    kind = "fixture" if args.example else "project"
+    parent = CASE / "实际输出" if args.example else ROOT / "exports/release"
+    if args.example and args.publish:
+        p.error("案例模式仅生成测试产物")
+
+    def recheck():
+        if not args.example:
+            if lineage(read_json(STATE)) != lineage(state):
+                raise ValueError("设计已变更，旧产物失效")
+            live(state, args.session, args.schematic_session)
+
+    if args.check or args.publish:
+        if args.example:
+            record = read_json(args.record or CASE / "request.json")
+            token = digest({"record": record, "design": lineage(state), "schema": 1})
+            folder = parent / (record["version"] + "-" + token[:12])
+            manifest = read_json(folder / "Manifest.json")
+        else:
+            receipt = state.get("release", {})
+            if receipt.get("status") != "已导出":
+                raise ValueError("当前没有可发布的有效交付包")
+            folder = (ROOT / receipt["folder"]).resolve()
+            if (
+                not folder.is_relative_to(parent.resolve())
+                or file_digest(folder / "Manifest.json") != receipt["manifest_sha256"]
+            ):
+                raise ValueError("清单位置或校验值不符")
+            manifest = read_json(folder / "Manifest.json")
+        try:
+            verify(folder, manifest, state)
+            recheck()
+        except ValueError:
+            if not args.example:
+                save_state(
+                    state, dict(state, release=dict(receipt, status="待重新核验"))
+                )
+            raise
+        if args.publish:
+            from m11_git import deliver
+
+            print(
+                json.dumps(
+                    deliver(state, manifest, save_state, recheck), ensure_ascii=False
+                )
+            )
+        else:
+            print("文件、版本与时间核验通过")
+        return
+    if not args.record and not args.example:
+        review = state["drc_review"]
+        if not eligible(review):
+            print("等待实际工程 M09 清零")
+            return
+        selected = choose({})
+        if selected is not None:
+            choice = {
+                "selections": selected,
+                "finish_digest": review["finish_digest"],
+                "pcb_uuid": review["pcb_uuid"],
+            }
+            updated = dict(state, release_selection=choice)
+            if not selected:
+                updated["release"] = {
+                    "status": "未选任何产物",
+                    "files": [],
+                    "handoff": "M12",
+                }
+            save_state(state, updated)
+            print(json.dumps(choice, ensure_ascii=False))
+        return
+    record = read_json(args.record or CASE / "request.json")
+    gate(state, record, kind)
+    if not args.example and "selections" not in record:
+        saved = state.get("release_selection", {})
+        if (saved.get("finish_digest"), saved.get("pcb_uuid")) == (
+            record["finish_digest"],
+            record["pcb_uuid"],
+        ):
+            record["selections"] = saved["selections"]
+    if args.panel or "selections" not in record:
+        selected = choose(
+            {k: v.get("label", k) for k, v in record.get("other", {}).items()}
+        )
+        if selected is None:
+            print("已取消")
+            return
+        record["selections"] = selected
+
+    def fetch(key):
+        if args.example:
+            item = record["native_files"][key]
+            if (
+                item["revision"] != record["revision"]
+                or item["finish_digest"] != record["finish_digest"]
+            ):
+                raise ValueError("模拟导出来源混版")
+            return checked_source(CASE, item)
+        return native_file(args.session, record["pcb_uuid"], key, record)
+
+    out = publish(
+        state,
+        record,
+        parent,
+        kind,
+        fetch,
+        recheck,
+        record.get("fixture_timestamp") if args.example else None,
+    )
+    if not args.example:
+        if out.get("folder"):
+            receipt = {
+                k: out[k]
+                for k in (
+                    "folder",
+                    "tag",
+                    "timestamp",
+                    "version",
+                    "files",
+                    "design_digest",
+                    "handoff",
+                    "video",
+                )
+            }
+            receipt.update(
+                status="已导出",
+                manifest_sha256=file_digest(ROOT / out["folder"] / "Manifest.json"),
+            )
+        else:
+            receipt = out
+        save_state(state, dict(state, release=receipt))
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (
+        KeyError,
+        IndexError,
+        ValueError,
+        TypeError,
+        OSError,
+        RuntimeError,
+        BadZipFile,
+        subprocess.SubprocessError,
+    ) as exc:
+        print("M11：" + str(exc), file=sys.stderr)
+        sys.exit(1)
