@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)和 [M09 DRC 闭环](modules/M09.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)和 [M10 按需外壳](modules/M10.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -197,6 +197,26 @@ python -B -X utf8 "$p/run.py"
 ```
 
 工程写回、证据格式与回归条件见 [M09 报告](docs/报告/M09-DRC闭环模块集成.md)。
+
+## M10 按需外壳
+
+M09 放行后询问固定方式和导出需求。案例提供卡扣、螺丝柱和滑轨三种结构，支持分件导出 STL、3MF、STEP。[案例预览](tests/case-10-m10-enclosure/实际输出/Preview.png) · [工程输入与验证范围](docs/报告/M10-3D外壳模块集成.md)
+
+在仓库根目录使用 Python 3.12 安装本地建模依赖并运行示例。
+
+```powershell
+New-Item -ItemType Directory -Force .local/tmp | Out-Null
+$env:TEMP = $env:TMP = (Resolve-Path .local/tmp).Path
+python -B -m pip install --no-compile --no-cache-dir --only-binary=:all: --target .local/m10-deps -r src/requirements-m10.txt
+$env:PYTHONPATH = (Resolve-Path .local/m10-deps).Path
+$p = 'tests/case-10-m10-enclosure'
+$u = 'tests/case-09-m09-drc/实际输出/结果.json'
+python -B -X utf8 src/m10.py --example $u
+python -B -X utf8 src/m10.py --example $u "$p/request.json"
+python -B -X utf8 "$p/run.py"
+```
+
+在实际工程完成 M09 后，使用 `python -B -X utf8 src/m10.py request.json --layout layout.json --session SESSION_ID`，将参数替换为同版工程输入及 PCB 会话。成功时文件写入 `exports/enclosure/`。
 
 ## 工程文件
 

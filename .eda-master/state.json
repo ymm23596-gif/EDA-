@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M09，等待下一份模块正文",
+  "stage": "参赛工具已集成 M10，等待下一份模块正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M09 已集成，M10～M17 和 S1～S13 共 21 个位置待正文"
+      "status": "M01～M10 已集成，M11～M17 和 S1～S13 共 20 个位置待正文"
     },
     {
       "paths": [
@@ -139,6 +139,18 @@
         "docs/报告/M09-DRC闭环模块集成.md"
       ],
       "status": "M09 工具集成基线"
+    },
+    {
+      "paths": [
+        "modules/M10.md",
+        "src/m10.py",
+        "src/m10_model.py",
+        "src/m10_export.py",
+        "src/requirements-m10.txt",
+        "tests/case-10-m10-enclosure/",
+        "docs/报告/M10-3D外壳模块集成.md"
+      ],
+      "status": "M10 工具集成基线"
     }
   ],
   "runtime": {
@@ -200,6 +212,11 @@
       "drc_review": {
         "scope": "已核对详细 DRC 和丝印图元 get/modify、x/y 属性。闭环在合成几何与模拟接口验证。",
         "evidence": "docs/报告/M09-DRC闭环模块集成.md"
+      },
+      "enclosure": {
+        "scope": "本机签名 get3DShellFile 支持 STL、STEP、OBJ，openPcb3DPreview 可打开板级预览。本次 doctor 返回 connected=false。",
+        "geometry": "本地 Open CASCADE 7.9.3.1.1 建模，合成样例三种结构及三类格式已读回。",
+        "evidence": "docs/报告/M10-3D外壳模块集成.md"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -214,7 +231,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-13T13:39:28.922971+08:00",
+  "updated_at": "2026-12-13T18:35:25.017611+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -241,9 +258,9 @@
     ]
   },
   "module_delivery": {
-    "module": "M09",
-    "scope": "DRC 闭环与检查清单工具集成",
-    "report": "docs/报告/M09-DRC闭环模块集成.md",
+    "module": "M10",
+    "scope": "按需 3D 外壳设计与导出工具集成",
+    "report": "docs/报告/M10-3D外壳模块集成.md",
     "hardware_run_complete": false
   },
   "knowledge_sources": {
@@ -341,5 +358,12 @@
     "checks": null,
     "confirmation": null,
     "handoff": null
+  },
+  "enclosure": {
+    "status": "等待实际工程 M09 放行",
+    "complete": false,
+    "choice": null,
+    "finish_digest": null,
+    "files": []
   }
 }

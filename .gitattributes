@@ -1,2 +1,5 @@
 AGENTS.md -text
 GEMINI.md -text
+*.step binary
+*.stl binary
+*.3mf binary

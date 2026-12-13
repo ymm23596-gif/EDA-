@@ -1,0 +1,74 @@
+{
+  "data_kind": "fixture",
+  "complete": true,
+  "files": [
+    {
+      "name": "Base.3mf",
+      "path": "tests/case-10-m10-enclosure/实际输出/Case26ee5250e3e55cd3/Base.3mf",
+      "bytes": 18651,
+      "sha256": "7332cbdfb304d08804956b8eb3afd695bd9fc76f6a0b766a2e5398d25d7e942c"
+    },
+    {
+      "name": "Base.step",
+      "path": "tests/case-10-m10-enclosure/实际输出/Case26ee5250e3e55cd3/Base.step",
+      "bytes": 2232697,
+      "sha256": "eabcedbdfce84e27c1ebeb7c687af7c3b9b45b865b3cee7761d41ba9b5c6aa36"
+    },
+    {
+      "name": "Base.stl",
+      "path": "tests/case-10-m10-enclosure/实际输出/Case26ee5250e3e55cd3/Base.stl",
+      "bytes": 107284,
+      "sha256": "ffde8fa28571bd62a06d110212e2b4850a2c47552c119d79ceb621189cb6def2"
+    },
+    {
+      "name": "Lid.3mf",
+      "path": "tests/case-10-m10-enclosure/实际输出/Case26ee5250e3e55cd3/Lid.3mf",
+      "bytes": 5180,
+      "sha256": "ac594e120c5d9122c1cd5655004cf3fbfcb828a57d575f68384a366ec23347f7"
+    },
+    {
+      "name": "Lid.step",
+      "path": "tests/case-10-m10-enclosure/实际输出/Case26ee5250e3e55cd3/Lid.step",
+      "bytes": 489841,
+      "sha256": "3303b7332b8591b2a74e9af6e31b5308570533df037cf057aae22ca73f038e9b"
+    },
+    {
+      "name": "Lid.stl",
+      "path": "tests/case-10-m10-enclosure/实际输出/Case26ee5250e3e55cd3/Lid.stl",
+      "bytes": 25684,
+      "sha256": "d6a524bf180df1bd0d2aa719d7efce3bd3a68a7b810e0d3eb72e53f073658e69"
+    }
+  ],
+  "status": "已导出并读回",
+  "model_digest": "26ee5250e3e55cd326fe4a6bca004fecd9e1e62c41619ca76ea8614d3d5166e0",
+  "finish_digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2",
+  "pcb_uuid": "MOCK-PCB-07",
+  "choice": "卡扣",
+  "model": {
+    "style": "snap",
+    "pcb_bottom_mm": 4.0,
+    "lid_inside_mm": 13.1,
+    "wall_mm": 2.0,
+    "clearance_mm": 0.5,
+    "fit_per_side_mm": 0.2,
+    "openings": [
+      "J1",
+      "D1",
+      "SW1"
+    ],
+    "vents": [
+      {
+        "ref": "U1",
+        "slots": 5
+      }
+    ],
+    "silkscreen_ref": "模拟 PCB 双斜线标记"
+  },
+  "volumes_mm3": {
+    "Base": 11391.985,
+    "Lid": 6518.2209
+  },
+  "handoff": {
+    "next": "M11"
+  }
+}

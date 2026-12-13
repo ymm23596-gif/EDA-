@@ -1,0 +1,206 @@
+{
+  "data_kind": "fixture",
+  "pcb_uuid": "MOCK-PCB-07",
+  "finish_digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2",
+  "choice": "卡扣",
+  "formats": [
+    "stl",
+    "3mf",
+    "step"
+  ],
+  "model": {
+    "outline": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        35
+      ],
+      [
+        56,
+        35
+      ],
+      [
+        56,
+        42
+      ],
+      [
+        0,
+        42
+      ]
+    ],
+    "pcb_mm": 1.6,
+    "parts": {
+      "J1": {
+        "role": "connector",
+        "body": [
+          0,
+          17,
+          6,
+          27
+        ],
+        "height_mm": 5,
+        "side": "top",
+        "hot": false,
+        "opening": {
+          "xy": [
+            0,
+            22
+          ],
+          "face": "edge",
+          "width_mm": 9,
+          "height_mm": 4,
+          "center_z_mm": 4
+        }
+      },
+      "D1": {
+        "role": "led",
+        "body": [
+          12,
+          30,
+          16,
+          34
+        ],
+        "height_mm": 2,
+        "side": "top",
+        "hot": false,
+        "opening": {
+          "xy": [
+            14,
+            32
+          ],
+          "face": "top",
+          "width_mm": 2.8,
+          "height_mm": 2.8,
+          "shape": "round"
+        }
+      },
+      "SW1": {
+        "role": "button",
+        "body": [
+          47,
+          23,
+          53,
+          29
+        ],
+        "height_mm": 7,
+        "side": "top",
+        "hot": false,
+        "opening": {
+          "xy": [
+            50,
+            26
+          ],
+          "face": "top",
+          "width_mm": 4,
+          "height_mm": 4
+        }
+      },
+      "U1": {
+        "role": "controller",
+        "body": [
+          22,
+          12,
+          34,
+          24
+        ],
+        "height_mm": 4,
+        "side": "top",
+        "hot": true
+      },
+      "C1": {
+        "role": "capacitor",
+        "body": [
+          12,
+          7,
+          15,
+          10
+        ],
+        "height_mm": 1.5,
+        "side": "bottom",
+        "hot": false
+      }
+    },
+    "mounts": [
+      {
+        "xy": [
+          5,
+          5
+        ],
+        "diameter_mm": 3.2,
+        "pilot_mm": 2.4
+      },
+      {
+        "xy": [
+          58,
+          5
+        ],
+        "diameter_mm": 3.2,
+        "pilot_mm": 2.4
+      },
+      {
+        "xy": [
+          5,
+          36
+        ],
+        "diameter_mm": 3.2,
+        "pilot_mm": 2.4
+      },
+      {
+        "xy": [
+          51,
+          36
+        ],
+        "diameter_mm": 3.2,
+        "pilot_mm": 2.4
+      }
+    ],
+    "silkscreen": {
+      "ref": "模拟 PCB 双斜线标记",
+      "mark": [
+        [
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            10,
+            16
+          ]
+        ],
+        [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            12,
+            16
+          ]
+        ]
+      ]
+    }
+  }
+}

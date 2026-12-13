@@ -19,6 +19,7 @@ from m04_eda import native_check
 from m06_geometry import polygon, xy
 from m08_eda import snapshot
 from m09_eda import Native, identifier
+from m10 import OPTIONS, QUESTION
 
 # 编号对应模块正文的组内顺序。L1 复核三个组的核心项目。
 CORE = {1: {1, 2, 3, 4, 5, 6, 7, 10}, 3: {1, 2, 3, 4, 6, 9, 10, 11, 13}, 4: {1, 2, 3, 9}}
@@ -268,6 +269,7 @@ def assess(u, r, engine, erc, *, root=ROOT, final_check=None, remember=None, tea
         "teaching": fixes if teach else [],
         "confirmation": "DRC 0错误确认" if ready else None,
         "handoff": {
+            "M10":{"question":QUESTION,"options":OPTIONS},
             "M12": {"risks": risks, "finish_digest": s["finish_digest"]},
             "next": ["M10", "M11"],
             "optional_review": "S10" if s["rigor_level"] != "L1" else None,
@@ -306,6 +308,9 @@ def report(out):
         lines.append(f"- {sym}　{hint}")
     for issue in out["issues"]:
         lines.append("- 待处理　" + issue)
+    if out["review_ready"]:
+        offer=out["handoff"]["M10"]
+        lines.extend(["",offer["question"],"、".join(offer["options"])])
     return "\n".join(lines)
 
 
