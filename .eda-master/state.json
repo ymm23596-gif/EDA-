@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M04，等待下一份模块正文",
+  "stage": "参赛工具已集成 M05，等待下一份模块正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M04 已集成；M05～M17 和 S1～S13 共 26 个位置待正文"
+      "status": "M01～M05 已集成；M06～M17 和 S1～S13 共 25 个位置待正文"
     },
     {
       "paths": [
@@ -82,6 +82,16 @@
         "docs/报告/M04-原理图模块集成.md"
       ],
       "status": "M04 工具集成基线"
+    },
+    {
+      "paths": [
+        "modules/M05.md",
+        "src/m05.py",
+        "src/m05_eda.py",
+        "tests/case-05-m05-stackup/",
+        "docs/报告/M05-PCB前置模块集成.md"
+      ],
+      "status": "M05 工具集成基线"
     }
   ],
   "runtime": {
@@ -120,6 +130,11 @@
         "scope": "系统库模糊检索与关联符号、封装回读",
         "session_status": "closed",
         "evidence": "docs/报告/M02-方案与选型模块集成.md"
+      },
+      "pcb_preflight": {
+        "scope": "已查询本机原理图导入、叠层、设计规则及网表签名；CLI 回读仅用模拟响应验证",
+        "realtime_drc": "本机 4.1.126 状态接口未公开签名，待人工核验",
+        "evidence": "docs/报告/M05-PCB前置模块集成.md"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -134,7 +149,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-13T08:40:58.3854263+08:00",
+  "updated_at": "2026-12-13T08:55:51.0615441+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -161,9 +176,9 @@
     ]
   },
   "module_delivery": {
-    "module": "M04",
-    "scope": "原理图检查与交接工具集成",
-    "report": "docs/报告/M04-原理图模块集成.md",
+    "module": "M05",
+    "scope": "PCB 前置复核工具集成",
+    "report": "docs/报告/M05-PCB前置模块集成.md",
     "hardware_run_complete": false
   },
   "knowledge_sources": {
@@ -212,6 +227,17 @@
     "risks": [
       "实际工程原生 ERC 与视觉验收待板卡任务验证"
     ],
+    "handoff": null
+  },
+  "pcb_preflight": {
+    "status": "等待实际工程 M04 及触发时的 M15 放行",
+    "review_ready": false,
+    "fingerprint": null,
+    "stack": null,
+    "rules": null,
+    "impedance": null,
+    "process": null,
+    "factory": null,
     "handoff": null
   }
 }

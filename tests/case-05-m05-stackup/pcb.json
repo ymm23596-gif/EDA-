@@ -1,0 +1,59 @@
+{
+  "data_kind": "fixture",
+  "pcb_uuid": "sample-only",
+  "sync": {
+    "method": "import_from_schematic",
+    "ok": true,
+    "operation_ref": "模拟导入回执",
+    "board": "DEMO-BOARD",
+    "schematic_uuid": "sample-schematic",
+    "fingerprint": "67ba866d31ae02bd0e898c8c255b4e20a200e2b2ac702445b7a2b9b25fa119aa",
+    "proposal_id": "5295d59b659240d7d6d02af9992e4f3e4d1670341a9954c40d0c3bb9d9579162",
+    "packages": {"U1":"DEMO-2", "U2":"DEMO-2", "C1":"DEMO-2", "R1":"DEMO-2"},
+    "pin_nets": {
+      "U1": {"1":"VIN", "2":"CLK12M"},
+      "C1": {"1":"VIN", "2":"GND"},
+      "U2": {"1":"CLK12M", "2":null},
+      "R1": {"1":"CLK12M", "2":"GND"}
+    }
+  },
+  "factory": {
+    "profile": "模拟常规档位",
+    "ref": "模拟边界表",
+    "confirmation_ref": "测试用板厂能力记录",
+    "finished_copper": true,
+    "min": {"trace_mm":0.1524, "space_mm":0.1524, "hole_gap_mm":0.1524, "edge_mm":0.508, "ring_mm":0.1524},
+    "via_types": ["PTH"],
+    "min_drill_mm": {"PTH":0.3},
+    "max_aspect": {"PTH":8}
+  },
+  "outline": {
+    "origin":"bottom_left", "locked":true, "radius_mm":2, "stroke_mm":0.254,
+    "holes":"模拟 H 区", "height":"模拟限高记录", "keepouts":"模拟禁布区域 K", "connectors":"样例无外接接口"
+  },
+  "timing": {"max_mhz":12, "rise_ns":3, "rate_gbps":0.012},
+  "stack": {
+    "layers":[
+      {"role":"SIG", "copper_mm":0.035, "reference":2, "high_speed":true, "dk":4.3},
+      {"role":"GND", "copper_mm":0.035, "continuous":true},
+      {"role":"PWR", "copper_mm":0.035, "continuous":true},
+      {"role":"SIG", "copper_mm":0.035, "reference":3}
+    ],
+    "gaps_mm":[0.18, 1.10, 0.18],
+    "dk_batch_ref":"模拟介质批次 A"
+  },
+  "rules": {
+    "unit":"mm", "grid_mm":0.127,
+    "trace_mm":0.25, "space_mm":0.25, "ring_mm":0.1524, "hole_gap_mm":0.2032, "edge_mm":0.508,
+    "short_check":true, "realtime_drc":true,
+    "realtime_ref":"模拟开关确认记录", "readback_ref":"模拟规则回读",
+    "classes":{"power":["VIN","GND"], "signal":["CLK12M"]},
+    "impedance":{
+      "CLK12M":{
+        "layer":1, "model":"microstrip", "target_ohm":50, "tolerance_pct":6,
+        "width_mm":0.27, "constant_width":true, "mask_ohm":4, "mask_ref":"模拟阻焊修正"
+      }
+    }
+  },
+  "vias":[{"kind":"PTH", "drill_mm":0.3048, "pad_mm":0.6096}]
+}

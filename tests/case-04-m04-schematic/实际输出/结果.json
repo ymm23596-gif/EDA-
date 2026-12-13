@@ -27,6 +27,59 @@
     "handoff": {
       "next_module": "M05",
       "board": "DEMO-BOARD",
+      "schematic_uuid": "sample-schematic",
+      "proposal_id": "f4a31b594e92bf995c067734c960131177a1cf10372baf237d4b2223abf6dd20",
+      "rigor_level": "L2",
+      "process": {
+        "profile": "模拟常规档位",
+        "factory_ref": "模拟边界表",
+        "special": [],
+        "layers": 2,
+        "thickness_mm": 1.6,
+        "trace_mm": 0.25,
+        "space_mm": 0.25,
+        "via_drill_mm": 0.3,
+        "limits": {
+          "layers": [
+            2,
+            2
+          ],
+          "thickness_mm": [
+            1,
+            1.6
+          ],
+          "trace_mm": [
+            0.2,
+            2
+          ],
+          "space_mm": [
+            0.2,
+            10
+          ],
+          "via_drill_mm": [
+            0.25,
+            1
+          ]
+        }
+      },
+      "pin_nets": {
+        "U1": {
+          "1": "VIN",
+          "2": "VOUT"
+        },
+        "C1": {
+          "1": "VIN",
+          "2": "GND"
+        },
+        "U2": {
+          "1": "VOUT",
+          "2": null
+        },
+        "R1": {
+          "1": "VOUT",
+          "2": "GND"
+        }
+      },
       "pages": {
         "POWER": [
           "演示供电"

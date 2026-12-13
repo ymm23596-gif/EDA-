@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)和 [M04 原理图检查](modules/M04.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)和 [M05 PCB 前置检查](modules/M05.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -114,6 +114,24 @@ python -B -X utf8 tests/case-04-m04-schematic/run.py
 3. 激活目标原理图，用本任务的活动 CLI 会话运行 `python -B -X utf8 src/m04.py 方案.json 研读记录.json 原理图记录.json --session SESSION_ID`。必要时追加 `--client` 指定客户端。工具等待文档同步，核对图页身份，读取 `SCH_Drc.check(true, false, true)` 的详细结果。检查范围为当前原理图。
 4. 有预览能力时，先取得导出授权，在 ERC 零错误后导出并逐页复核。用返回的 `fingerprint` 绑定核验记录。填写 `visual.approved` 和 `visual.pages`，按页 UUID 记录 PNG/SVG、`review_ref` 和框线压字、标注遮挡、连线交叉、疏密、超图框、清晰度六项的检查通过标记。能力不可用时记录原因，保留几何检查盲区。M14 的 `auto_nc` 清单须按本版指纹和实际引脚确认。
 5. 退出码 2 表示存在阻断项，1 表示输入、版本或接口异常。只有 `review_ready=true` 时才生成交接。执行者将版本、覆盖表和风险写回状态。原生检查读取图页与电气检查结果，其余几何、网络和预览信息依据所提交的记录，仍需对照工程核实。
+
+## M05 PCB 前置检查
+
+[案例 05](tests/case-05-m05-stackup/输入说明.md)从四层合成输入检查网表同步、板框、叠层、板厂能力、规则、过孔和阻抗。第一条命令预期返回 CLK12M 单端解析估算 49.0078 Ω。第二条回放 42 组异常，另验证两层低速、M15、差分和模拟 CLI 回读。
+
+```powershell
+python -B -X utf8 src/m05.py --example tests/case-05-m05-stackup/m04.json tests/case-05-m05-stackup/pcb.json
+python -B -X utf8 tests/case-05-m05-stackup/run.py
+```
+
+### 工程运行方式
+
+1. 将完整 M04 工程检查结果记入状态文件的 `schematic`。若路由为 M15，须有同一原理图指纹的 `power_review` 放行记录。早期交接缺少逐脚网表时先复跑 M04。
+2. 首次 PCB 通过原理图导入，改图后在同一关联板更新。参照[检查记录](tests/case-05-m05-stackup/pcb.json)填写 `data_kind=project` 和目标 `pcb_uuid`。在 PCB 激活且会话归属确认后，运行 `python -B -X utf8 src/m05.py pcb.json --session SESSION_ID --snapshot` 获取叠层、规则、网络规则、网表和指纹，按需以 `--client` 指定客户端。
+3. 根据原生结果逐项整理记录，保留导入回执、板厂确认及实时 DRC 核验依据，将指纹填入 `readback_sha256`。改动后重新读取。命令 `python -B -X utf8 src/m05.py pcb.json --session SESSION_ID` 复查指纹并校验记录。退出码 0 为复核通过，2 为待处理，1 为输入或接口异常。
+4. 工具将显式的层号按 1 起算，尺寸统一使用 mm。板厂 `max_aspect` 指孔深除以成品孔径的上限。微带 H 取相邻介质厚度，带状线 H 由受控叠层记录提供并注明定义。差分目标、线距与耦合计算依据单独提供。M06 接收叠层和结构约束，M07 继承规则和阻抗记录。
+
+当前工具只读核验。工程导入与规则写入由执行者按模块协议操作；原生数据整理、实时 DRC 开关及板厂证据须对照核实。[记录与人工接力说明](docs/报告/M05-PCB前置模块集成.md)
 
 ## 工程文件
 

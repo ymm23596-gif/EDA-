@@ -1,0 +1,337 @@
+{
+  "fixture": {
+    "data_kind": "fixture",
+    "review_ready": true,
+    "issues": [],
+    "fingerprint": "67ba866d31ae02bd0e898c8c255b4e20a200e2b2ac702445b7a2b9b25fa119aa",
+    "high_speed": true,
+    "impedance": {
+      "CLK12M": {
+        "basis": "K16 解析估算",
+        "ohm": 49.0078,
+        "target_ohm": 50.0,
+        "deviation_pct": -1.9843,
+        "tolerance_pct": 6.0
+      }
+    },
+    "handoff": {
+      "M06": {
+        "board": "DEMO-BOARD",
+        "stack": {
+          "layers": [
+            {
+              "role": "SIG",
+              "copper_mm": 0.035,
+              "reference": 2,
+              "high_speed": true,
+              "dk": 4.3
+            },
+            {
+              "role": "GND",
+              "copper_mm": 0.035,
+              "continuous": true
+            },
+            {
+              "role": "PWR",
+              "copper_mm": 0.035,
+              "continuous": true
+            },
+            {
+              "role": "SIG",
+              "copper_mm": 0.035,
+              "reference": 3
+            }
+          ],
+          "gaps_mm": [
+            0.18,
+            1.1,
+            0.18
+          ],
+          "dk_batch_ref": "模拟介质批次 A"
+        },
+        "outline": {
+          "origin": "bottom_left",
+          "locked": true,
+          "radius_mm": 2,
+          "stroke_mm": 0.254,
+          "holes": "模拟 H 区",
+          "height": "模拟限高记录",
+          "keepouts": "模拟禁布区域 K",
+          "connectors": "样例无外接接口"
+        },
+        "placement_rules": [
+          {
+            "code": "DEMO-ITEM",
+            "mandatory": true,
+            "ref": "模拟手册 p.1",
+            "location": "模拟页 5 区域 P",
+            "rule": "演示输入支路限于示例区域 P。"
+          }
+        ],
+        "packages": {
+          "U1": "DEMO-2",
+          "C1": "DEMO-2",
+          "U2": "DEMO-2",
+          "R1": "DEMO-2"
+        }
+      },
+      "M07": {
+        "rules": {
+          "unit": "mm",
+          "grid_mm": 0.127,
+          "trace_mm": 0.25,
+          "space_mm": 0.25,
+          "ring_mm": 0.1524,
+          "hole_gap_mm": 0.2032,
+          "edge_mm": 0.508,
+          "short_check": true,
+          "realtime_drc": true,
+          "realtime_ref": "模拟开关确认记录",
+          "readback_ref": "模拟规则回读",
+          "classes": {
+            "power": [
+              "VIN",
+              "GND"
+            ],
+            "signal": [
+              "CLK12M"
+            ]
+          },
+          "impedance": {
+            "CLK12M": {
+              "layer": 1,
+              "model": "microstrip",
+              "target_ohm": 50,
+              "tolerance_pct": 6,
+              "width_mm": 0.27,
+              "constant_width": true,
+              "mask_ohm": 4,
+              "mask_ref": "模拟阻焊修正"
+            }
+          }
+        },
+        "vias": [
+          {
+            "kind": "PTH",
+            "drill_mm": 0.3048,
+            "pad_mm": 0.6096
+          }
+        ],
+        "impedance": {
+          "CLK12M": {
+            "basis": "K16 解析估算",
+            "ohm": 49.0078,
+            "target_ohm": 50.0,
+            "deviation_pct": -1.9843,
+            "tolerance_pct": 6.0
+          }
+        },
+        "process": {
+          "profile": "模拟常规档位",
+          "factory_ref": "模拟边界表",
+          "special": [],
+          "layers": 4,
+          "thickness_mm": 1.6,
+          "trace_mm": 0.25,
+          "space_mm": 0.25,
+          "via_drill_mm": 0.3,
+          "limits": {
+            "layers": [
+              4,
+              4
+            ],
+            "thickness_mm": [
+              1,
+              1.6
+            ],
+            "trace_mm": [
+              0.2,
+              2
+            ],
+            "space_mm": [
+              0.2,
+              10
+            ],
+            "via_drill_mm": [
+              0.25,
+              1
+            ]
+          }
+        },
+        "factory": {
+          "profile": "模拟常规档位",
+          "ref": "模拟边界表",
+          "confirmation_ref": "测试用板厂能力记录",
+          "finished_copper": true,
+          "min": {
+            "trace_mm": 0.1524,
+            "space_mm": 0.1524,
+            "hole_gap_mm": 0.1524,
+            "edge_mm": 0.508,
+            "ring_mm": 0.1524
+          },
+          "via_types": [
+            "PTH"
+          ],
+          "min_drill_mm": {
+            "PTH": 0.3
+          },
+          "max_aspect": {
+            "PTH": 8
+          }
+        }
+      }
+    }
+  },
+  "stripline_example_ohm": 48.5278,
+  "blocked": {
+    "ERC 非零": [
+      "等待 M04 放行及本版原理图 ERC 零错误"
+    ],
+    "M15 缺失": [
+      "等待同版 M15 电源审查放行"
+    ],
+    "空白 PCB": [
+      "缺少同一板的原理图导入或更新成功记录"
+    ],
+    "错板": [
+      "缺少同一板的原理图导入或更新成功记录"
+    ],
+    "旧版网表": [
+      "原理图或选型已变化，需更新到 PCB"
+    ],
+    "改版未更新": [
+      "改版后须走更新到 PCB 流程"
+    ],
+    "引脚错接": [
+      "U1.1 导入网表不符"
+    ],
+    "NC 误接": [
+      "U2.2 导入网表不符"
+    ],
+    "封装失配": [
+      "PCB 位号或封装与原理图不符"
+    ],
+    "铜厚不对称": [
+      "铜厚或介质厚度不对称",
+      "标称叠层总厚度与工艺板厚不符",
+      "CLK12M 阻抗超出指定公差"
+    ],
+    "介质不对称": [
+      "铜厚或介质厚度不对称",
+      "标称叠层总厚度与工艺板厚不符",
+      "L1 高速信号参考距离超过 0.2 mm",
+      "CLK12M 阻抗超出指定公差"
+    ],
+    "参考层过远": [
+      "L1 高速信号参考距离超过 0.2 mm",
+      "CLK12M 阻抗超出指定公差"
+    ],
+    "参考面分割": [
+      "L1 缺少相邻完整参考面"
+    ],
+    "缺批次 Dk": [
+      "需核对特定批次 Dk"
+    ],
+    "板厂未确认": [
+      "缺少匹配的板厂能力、工艺档位或成品铜厚确认"
+    ],
+    "特种工艺未确认": [
+      "特种工艺缺少单独确认或交期影响说明"
+    ],
+    "板框未锁": [
+      "板框原点、锁定、圆角或线宽不符"
+    ],
+    "缺禁布区": [
+      "缺少结构预留记录 keepouts"
+    ],
+    "缺实时证据": [
+      "缺少当前规则回读或实时 DRC 核验记录"
+    ],
+    "实时 DRC 关闭": [
+      "短路检查或实时 DRC 未开启"
+    ],
+    "短路检查关闭": [
+      "短路检查或实时 DRC 未开启"
+    ],
+    "线宽越界": [
+      "trace_mm 低于板厂量产下限",
+      "trace_mm 低于 K6 起点，需板厂例外依据",
+      "trace_mm 低于已确认工艺设置"
+    ],
+    "线距越界": [
+      "space_mm 低于板厂量产下限",
+      "space_mm 低于 K6 起点，需板厂例外依据",
+      "space_mm 低于已确认工艺设置"
+    ],
+    "漏网络": [
+      "CLK12M 网络类分配不符",
+      "基础网络类存在遗漏、重复或未知网络"
+    ],
+    "缺差分规则": [
+      "CLK12M 缺少差分规则",
+      "CLK12M 差分阻抗须提供含耦合的计算记录"
+    ],
+    "缺等长规则": [
+      "CLK12M 缺少等长组规则"
+    ],
+    "缺安规规则": [
+      "VIN 缺少 K18 规则确认"
+    ],
+    "缺阻抗规则": [
+      "缺少受控网络阻抗规则"
+    ],
+    "阻抗超差": [
+      "CLK12M 阻抗超出指定公差"
+    ],
+    "阻焊未核实": [
+      "CLK12M 微带层位或阻焊修正依据缺失"
+    ],
+    "宽度变化": [
+      "CLK12M 线宽低于规则或中途变化"
+    ],
+    "环宽不足": [
+      "PTH 单边环宽不足"
+    ],
+    "孔径过小": [
+      "PTH 孔径低于板厂下限",
+      "通孔孔径低于选型档位"
+    ],
+    "厚径比超限": [
+      "PTH 厚径比超限，孔深/孔径为 5.249，板厂上限为 5"
+    ],
+    "盘中孔未处理": [
+      "激光孔或盘中孔缺少填孔电镀",
+      "盘中孔缺少平整化"
+    ],
+    "过孔过多": [
+      "过孔规格需为 1 至 3 种"
+    ],
+    "高速背钻未评估": [
+      "5 Gbps 及以上需记录背钻评估"
+    ],
+    "过期 M15": [
+      "等待同版 M15 电源审查放行"
+    ],
+    "L1 启用 HDI": [
+      "特种工艺缺少单独确认或交期影响说明",
+      "L1 不启用 HDI 或背钻"
+    ],
+    "5 MHz 边界": [
+      "K5 高速条件触发，需多层板",
+      "未指定高速信号层",
+      "缺少受控网络阻抗规则"
+    ],
+    "快速边沿": [
+      "K5 高速条件触发，需多层板",
+      "未指定高速信号层",
+      "缺少受控网络阻抗规则"
+    ],
+    "差分缺计算记录": [
+      "D_P 差分阻抗须提供含耦合的计算记录",
+      "D_N 差分对参数不一致"
+    ]
+  },
+  "simulated_readback": "通过",
+  "low_speed": "通过"
+}

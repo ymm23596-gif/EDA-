@@ -399,6 +399,12 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
         result["handoff"] = {
             "next_module": "M15" if drawing.get("deep_power") else "M05",
             "board": drawing["board"],
+            "schematic_uuid": drawing["uuid"],
+            "proposal_id": manual["proposal_id"],
+            "rigor_level": context["rigor_level"],
+            "process": plan["process"],
+            "pin_nets": {ref: {number: pin.get("net") for number, pin in item["pins"].items()}
+                         for ref, item in components.items()},
             "pages": {p["name"]: list(p["modules"]) for p in drawing["pages"]},
             "networks": drawing["nets"],
             "packages": {ref: c["package"] for ref, c in components.items()},

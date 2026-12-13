@@ -1,0 +1,124 @@
+{
+  "data_kind": "fixture",
+  "review_ready": true,
+  "revision": "R1",
+  "fingerprint": "67ba866d31ae02bd0e898c8c255b4e20a200e2b2ac702445b7a2b9b25fa119aa",
+  "req_coverage": {
+    "DEMO-01": [
+      "U2",
+      "CLK12M"
+    ]
+  },
+  "nc_pins": [
+    "U2.2"
+  ],
+  "erc": {
+    "origin": "fixture",
+    "errors": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "visual": "geometry_only",
+  "issues": [],
+  "risks": [
+    "当前环境无法视觉自检。已核对坐标，文字遮挡、线条疏密及渲染清晰度待复核。"
+  ],
+  "handoff": {
+    "next_module": "M05",
+    "board": "DEMO-BOARD",
+    "schematic_uuid": "sample-schematic",
+    "proposal_id": "5295d59b659240d7d6d02af9992e4f3e4d1670341a9954c40d0c3bb9d9579162",
+    "rigor_level": "L2",
+    "process": {
+      "profile": "模拟常规档位",
+      "factory_ref": "模拟边界表",
+      "special": [],
+      "layers": 4,
+      "thickness_mm": 1.6,
+      "trace_mm": 0.25,
+      "space_mm": 0.25,
+      "via_drill_mm": 0.3,
+      "limits": {
+        "layers": [
+          4,
+          4
+        ],
+        "thickness_mm": [
+          1,
+          1.6
+        ],
+        "trace_mm": [
+          0.2,
+          2
+        ],
+        "space_mm": [
+          0.2,
+          10
+        ],
+        "via_drill_mm": [
+          0.25,
+          1
+        ]
+      }
+    },
+    "pin_nets": {
+      "U1": {
+        "1": "VIN",
+        "2": "CLK12M"
+      },
+      "C1": {
+        "1": "VIN",
+        "2": "GND"
+      },
+      "U2": {
+        "1": "CLK12M",
+        "2": null
+      },
+      "R1": {
+        "1": "CLK12M",
+        "2": "GND"
+      }
+    },
+    "pages": {
+      "POWER": [
+        "演示供电"
+      ],
+      "CONTROL": [
+        "演示控制"
+      ]
+    },
+    "networks": {
+      "VIN": {
+        "kind": "power",
+        "symbol": "VIN"
+      },
+      "CLK12M": {
+        "kind": "clock",
+        "critical": true,
+        "req": [
+          "DEMO-01"
+        ],
+        "controlled": true
+      },
+      "GND": {
+        "kind": "ground",
+        "symbol": "GND"
+      }
+    },
+    "packages": {
+      "U1": "DEMO-2",
+      "C1": "DEMO-2",
+      "U2": "DEMO-2",
+      "R1": "DEMO-2"
+    },
+    "placement_rules": [
+      {
+        "code": "DEMO-ITEM",
+        "mandatory": true,
+        "ref": "模拟手册 p.1",
+        "location": "模拟页 5 区域 P",
+        "rule": "演示输入支路限于示例区域 P。"
+      }
+    ]
+  }
+}
