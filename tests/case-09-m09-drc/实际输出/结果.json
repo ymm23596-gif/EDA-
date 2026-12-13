@@ -1,0 +1,606 @@
+{
+  "fixture": {
+    "data_kind": "fixture",
+    "review_ready": true,
+    "pcb_uuid": "MOCK-PCB-07",
+    "finish_digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2",
+    "rounds": [
+      [
+        {
+          "rule": "丝印压焊盘",
+          "text": "U1",
+          "pad": "DEMO-P1",
+          "xy": [
+            12.999999999999998,
+            20.6
+          ]
+        },
+        {
+          "rule": "丝印压焊盘",
+          "text": "U2",
+          "pad": "DEMO-P2",
+          "xy": [
+            25.999999999999996,
+            20.6
+          ]
+        }
+      ],
+      [
+        {
+          "rule": "丝印压焊盘",
+          "text": "U2",
+          "pad": "DEMO-P2",
+          "xy": [
+            25.999999999999996,
+            20.6
+          ]
+        }
+      ],
+      []
+    ],
+    "repairs": [
+      {
+        "type": "丝印压焊盘",
+        "location": "U1/DEMO-P1",
+        "cause": "丝印占用框与焊盘相交",
+        "before": [
+          0,
+          -28
+        ],
+        "after": [
+          0,
+          0
+        ],
+        "error": {
+          "rule": "丝印压焊盘",
+          "text": "U1",
+          "pad": "DEMO-P1",
+          "xy": [
+            12.999999999999998,
+            20.6
+          ]
+        },
+        "round": 1
+      },
+      {
+        "type": "丝印压焊盘",
+        "location": "U2/DEMO-P2",
+        "cause": "丝印占用框与焊盘相交",
+        "before": [
+          0,
+          -28
+        ],
+        "after": [
+          0,
+          0
+        ],
+        "error": {
+          "rule": "丝印压焊盘",
+          "text": "U2",
+          "pad": "DEMO-P2",
+          "xy": [
+            25.999999999999996,
+            20.6
+          ]
+        },
+        "round": 2
+      }
+    ],
+    "blacklist_types": [
+      "丝印压焊盘"
+    ],
+    "pending_diagnoses": [],
+    "erc": {
+      "violations": [],
+      "warnings": [],
+      "resolved_warnings": []
+    },
+    "drc_count": 0,
+    "checks": {
+      "1.1": {
+        "section": "原理图",
+        "item": "ERC 0错0警",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.1",
+        "reason": null
+      },
+      "1.2": {
+        "section": "原理图",
+        "item": "位号唯一连续",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.2",
+        "reason": null
+      },
+      "1.3": {
+        "section": "原理图",
+        "item": "引脚全连或标NC",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.3",
+        "reason": null
+      },
+      "1.4": {
+        "section": "原理图",
+        "item": "电源地区分正确",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.4",
+        "reason": null
+      },
+      "1.5": {
+        "section": "原理图",
+        "item": "网络语义化",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.5",
+        "reason": null
+      },
+      "1.6": {
+        "section": "原理图",
+        "item": "去耦在电源脚旁",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.6",
+        "reason": null
+      },
+      "1.7": {
+        "section": "原理图",
+        "item": "封装全绑定并库校验",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.7",
+        "reason": null
+      },
+      "1.8": {
+        "section": "原理图",
+        "item": "标题栏版本日期说明齐",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.8",
+        "reason": null
+      },
+      "1.9": {
+        "section": "原理图",
+        "item": "REQ追溯标注",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.9",
+        "reason": null
+      },
+      "1.10": {
+        "section": "原理图",
+        "item": "视觉自检",
+        "status": "pass",
+        "evidence": "模拟审查记录 1.10",
+        "reason": null
+      },
+      "2.1": {
+        "section": "布局",
+        "item": "功能分区物理隔离",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.1",
+        "reason": null
+      },
+      "2.2": {
+        "section": "布局",
+        "item": "晶振近IC挖空打地孔",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.2",
+        "reason": null
+      },
+      "2.3": {
+        "section": "布局",
+        "item": "去耦贴引脚",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.3",
+        "reason": null
+      },
+      "2.4": {
+        "section": "布局",
+        "item": "接口靠板边",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.4",
+        "reason": null
+      },
+      "2.5": {
+        "section": "布局",
+        "item": "发热分散",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.5",
+        "reason": null
+      },
+      "2.6": {
+        "section": "布局",
+        "item": "安装孔限高禁布确认",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.6",
+        "reason": null
+      },
+      "2.7": {
+        "section": "布局",
+        "item": "测试点预留",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.7",
+        "reason": null
+      },
+      "2.8": {
+        "section": "布局",
+        "item": "方向一致",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.8",
+        "reason": null
+      },
+      "2.9": {
+        "section": "布局",
+        "item": "机械集成核对",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.9",
+        "reason": null
+      },
+      "2.10": {
+        "section": "布局",
+        "item": "布局视觉自检",
+        "status": "pass",
+        "evidence": "模拟审查记录 2.10",
+        "reason": null
+      },
+      "3.1": {
+        "section": "布线",
+        "item": "电源加粗×1.3",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.1",
+        "reason": null
+      },
+      "3.2": {
+        "section": "布线",
+        "item": "关键信号3W",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.2",
+        "reason": null
+      },
+      "3.3": {
+        "section": "布线",
+        "item": "无直角/STUB/自环/悬空线",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.3",
+        "reason": null
+      },
+      "3.4": {
+        "section": "布线",
+        "item": "同网同宽",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.4",
+        "reason": null
+      },
+      "3.5": {
+        "section": "布线",
+        "item": "相邻层正交",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.5",
+        "reason": null
+      },
+      "3.6": {
+        "section": "布线",
+        "item": "参考面连续未跨分割",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.6",
+        "reason": null
+      },
+      "3.7": {
+        "section": "布线",
+        "item": "换层有回流孔",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.7",
+        "reason": null
+      },
+      "3.8": {
+        "section": "布线",
+        "item": "差分等长等距过孔对称",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.8",
+        "reason": null
+      },
+      "3.9": {
+        "section": "布线",
+        "item": "泪滴已加铺铜无孤岛",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.9",
+        "reason": null
+      },
+      "3.10": {
+        "section": "布线",
+        "item": "连接器中心出线同网不直连",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.10",
+        "reason": null
+      },
+      "3.11": {
+        "section": "布线",
+        "item": "板边禁布区无走线",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.11",
+        "reason": null
+      },
+      "3.12": {
+        "section": "布线",
+        "item": "高速换层≤2",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.12",
+        "reason": null
+      },
+      "3.13": {
+        "section": "布线",
+        "item": "布线视觉自检",
+        "status": "pass",
+        "evidence": "模拟审查记录 3.13",
+        "reason": null
+      },
+      "4.1": {
+        "section": "工艺",
+        "item": "线宽线距满足板厂",
+        "status": "pass",
+        "evidence": "模拟审查记录 4.1",
+        "reason": null
+      },
+      "4.2": {
+        "section": "工艺",
+        "item": "孔径焊盘环阻焊桥合规",
+        "status": "pass",
+        "evidence": "模拟审查记录 4.2",
+        "reason": null
+      },
+      "4.3": {
+        "section": "工艺",
+        "item": "丝印不压焊盘极性清晰",
+        "status": "pass",
+        "evidence": "模拟审查记录 4.3",
+        "reason": null
+      },
+      "4.4": {
+        "section": "工艺",
+        "item": "拼板工艺边Mark确认",
+        "status": "pass",
+        "evidence": "模拟审查记录 4.4",
+        "reason": null
+      },
+      "4.5": {
+        "section": "工艺",
+        "item": "阻抗控制表已标注",
+        "status": "pass",
+        "evidence": "模拟审查记录 4.5",
+        "reason": null
+      },
+      "4.6": {
+        "section": "工艺",
+        "item": "层叠对称每层有参考面已确认Dk",
+        "status": "pass",
+        "evidence": "模拟审查记录 4.6",
+        "reason": null
+      },
+      "4.7": {
+        "section": "工艺",
+        "item": "高压板安规四项核对（隔离带/爬电/保护地/安规器件，L2/L3）",
+        "status": "na",
+        "evidence": "模拟审查记录 4.7",
+        "reason": "模拟低压板"
+      },
+      "4.8": {
+        "section": "工艺",
+        "item": "立创库存MOQ已核",
+        "status": "pass",
+        "evidence": "模拟审查记录 4.8",
+        "reason": null
+      },
+      "4.9": {
+        "section": "工艺",
+        "item": "工艺档位贴合确认",
+        "status": "pass",
+        "evidence": "模拟审查记录 4.9",
+        "reason": null
+      },
+      "4.10": {
+        "section": "工艺",
+        "item": "Gerber钻孔坐标BOM齐全",
+        "status": "pass",
+        "evidence": "模拟审查记录 4.10",
+        "reason": null
+      },
+      "5.1": {
+        "section": "体系项（L2/L3）",
+        "item": "追溯表完整",
+        "status": "pass",
+        "evidence": "模拟审查记录 5.1",
+        "reason": null
+      },
+      "5.2": {
+        "section": "体系项（L2/L3）",
+        "item": "证据分类陈述不混冒充",
+        "status": "pass",
+        "evidence": "模拟审查记录 5.2",
+        "reason": null
+      },
+      "5.3": {
+        "section": "体系项（L2/L3）",
+        "item": "检查矩阵按级别激活",
+        "status": "pass",
+        "evidence": "模拟审查记录 5.3",
+        "reason": null
+      },
+      "5.4": {
+        "section": "体系项（L2/L3）",
+        "item": "ECO回归完成",
+        "status": "pass",
+        "evidence": "模拟审查记录 5.4",
+        "reason": null
+      },
+      "5.5": {
+        "section": "体系项（L2/L3）",
+        "item": "发布清单版本一致",
+        "status": "pass",
+        "evidence": "模拟审查记录 5.5",
+        "reason": null
+      },
+      "5.6": {
+        "section": "体系项（L2/L3）",
+        "item": "硬件固件契约附上",
+        "status": "pass",
+        "evidence": "模拟审查记录 5.6",
+        "reason": null
+      },
+      "5.7": {
+        "section": "体系项（L2/L3）",
+        "item": "收尾四要素",
+        "status": "pass",
+        "evidence": "模拟审查记录 5.7",
+        "reason": null
+      },
+      "5.8": {
+        "section": "体系项（L2/L3）",
+        "item": "未决风险列明",
+        "status": "pass",
+        "evidence": "模拟审查记录 5.8",
+        "reason": null
+      }
+    },
+    "issues": [],
+    "notice": "DRC 清零后仍须复核回流、拓扑、散热和 EMC。执行 K0～K23、人工复查、可用时的仿真和打样测试，L2/L3 用 K25 验证矩阵补证。",
+    "hints": {
+      "印刷模糊": "避开焊盘过孔"
+    },
+    "teaching": [
+      {
+        "type": "丝印压焊盘",
+        "location": "U1/DEMO-P1",
+        "cause": "丝印占用框与焊盘相交",
+        "before": [
+          0,
+          -28
+        ],
+        "after": [
+          0,
+          0
+        ],
+        "error": {
+          "rule": "丝印压焊盘",
+          "text": "U1",
+          "pad": "DEMO-P1",
+          "xy": [
+            12.999999999999998,
+            20.6
+          ]
+        },
+        "round": 1
+      },
+      {
+        "type": "丝印压焊盘",
+        "location": "U2/DEMO-P2",
+        "cause": "丝印占用框与焊盘相交",
+        "before": [
+          0,
+          -28
+        ],
+        "after": [
+          0,
+          0
+        ],
+        "error": {
+          "rule": "丝印压焊盘",
+          "text": "U2",
+          "pad": "DEMO-P2",
+          "xy": [
+            25.999999999999996,
+            20.6
+          ]
+        },
+        "round": 2
+      }
+    ],
+    "confirmation": "DRC 0错误确认",
+    "handoff": {
+      "M12": {
+        "risks": [
+          "模拟样板的散热待打样验证"
+        ],
+        "finish_digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2"
+      },
+      "next": [
+        "M10",
+        "M11"
+      ],
+      "optional_review": "S10"
+    }
+  },
+  "missing_items": {
+    "1.1": "1.1 ERC 0错0警",
+    "1.2": "1.2 位号唯一连续",
+    "1.3": "1.3 引脚全连或标NC",
+    "1.4": "1.4 电源地区分正确",
+    "1.5": "1.5 网络语义化",
+    "1.6": "1.6 去耦在电源脚旁",
+    "1.7": "1.7 封装全绑定并库校验",
+    "1.8": "1.8 标题栏版本日期说明齐",
+    "1.9": "1.9 REQ追溯标注",
+    "1.10": "1.10 视觉自检",
+    "2.1": "2.1 功能分区物理隔离",
+    "2.2": "2.2 晶振近IC挖空打地孔",
+    "2.3": "2.3 去耦贴引脚",
+    "2.4": "2.4 接口靠板边",
+    "2.5": "2.5 发热分散",
+    "2.6": "2.6 安装孔限高禁布确认",
+    "2.7": "2.7 测试点预留",
+    "2.8": "2.8 方向一致",
+    "2.9": "2.9 机械集成核对",
+    "2.10": "2.10 布局视觉自检",
+    "3.1": "3.1 电源加粗×1.3",
+    "3.2": "3.2 关键信号3W",
+    "3.3": "3.3 无直角/STUB/自环/悬空线",
+    "3.4": "3.4 同网同宽",
+    "3.5": "3.5 相邻层正交",
+    "3.6": "3.6 参考面连续未跨分割",
+    "3.7": "3.7 换层有回流孔",
+    "3.8": "3.8 差分等长等距过孔对称",
+    "3.9": "3.9 泪滴已加铺铜无孤岛",
+    "3.10": "3.10 连接器中心出线同网不直连",
+    "3.11": "3.11 板边禁布区无走线",
+    "3.12": "3.12 高速换层≤2",
+    "3.13": "3.13 布线视觉自检",
+    "4.1": "4.1 线宽线距满足板厂",
+    "4.2": "4.2 孔径焊盘环阻焊桥合规",
+    "4.3": "4.3 丝印不压焊盘极性清晰",
+    "4.4": "4.4 拼板工艺边Mark确认",
+    "4.5": "4.5 阻抗控制表已标注",
+    "4.6": "4.6 层叠对称每层有参考面已确认Dk",
+    "4.7": "4.7 高压板安规四项核对（隔离带/爬电/保护地/安规器件，L2/L3）",
+    "4.8": "4.8 立创库存MOQ已核",
+    "4.9": "4.9 工艺档位贴合确认",
+    "4.10": "4.10 Gerber钻孔坐标BOM齐全",
+    "5.1": "5.1 追溯表完整",
+    "5.2": "5.2 证据分类陈述不混冒充",
+    "5.3": "5.3 检查矩阵按级别激活",
+    "5.4": "5.4 ECO回归完成",
+    "5.5": "5.5 发布清单版本一致",
+    "5.6": "5.6 硬件固件契约附上",
+    "5.7": "5.7 收尾四要素",
+    "5.8": "5.8 未决风险列明"
+  },
+  "unresolved": [
+    {
+      "rule": "模拟未知错误",
+      "xy": [
+        7,
+        8
+      ]
+    }
+  ],
+  "confirmed_warning": {
+    "violations": [
+      {
+        "type": "warn",
+        "message": "模拟 ERC 警告"
+      }
+    ],
+    "warnings": [
+      {
+        "violation": {
+          "type": "warn",
+          "message": "模拟 ERC 警告"
+        },
+        "confirmation": "模拟逐条确认"
+      }
+    ],
+    "resolved_warnings": []
+  }
+}

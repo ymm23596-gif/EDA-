@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M08，等待下一份模块正文",
+  "stage": "参赛工具已集成 M09，等待下一份模块正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M08 已集成，M09～M17 和 S1～S13 共 22 个位置待正文"
+      "status": "M01～M09 已集成，M10～M17 和 S1～S13 共 21 个位置待正文"
     },
     {
       "paths": [
@@ -129,6 +129,16 @@
         "docs/报告/M08-板级收尾模块集成.md"
       ],
       "status": "M08 工具集成基线"
+    },
+    {
+      "paths": [
+        "modules/M09.md",
+        "src/m09.py",
+        "src/m09_eda.py",
+        "tests/case-09-m09-drc/",
+        "docs/报告/M09-DRC闭环模块集成.md"
+      ],
+      "status": "M09 工具集成基线"
     }
   ],
   "runtime": {
@@ -186,6 +196,10 @@
         "scope": "已核对覆铜边框、实际填充、文本、重建及详细 DRC 签名。原生快照分支使用模拟数据。",
         "teardrops": "未验证独立泪滴接口，需复核本版生成记录与原生预览。",
         "evidence": "docs/报告/M08-板级收尾模块集成.md"
+      },
+      "drc_review": {
+        "scope": "已核对详细 DRC 和丝印图元 get/modify、x/y 属性。闭环在合成几何与模拟接口验证。",
+        "evidence": "docs/报告/M09-DRC闭环模块集成.md"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -200,7 +214,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-13T13:26:34.390204+08:00",
+  "updated_at": "2026-12-13T13:39:28.922971+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -227,9 +241,9 @@
     ]
   },
   "module_delivery": {
-    "module": "M08",
-    "scope": "板级收尾与 DFM 工具集成",
-    "report": "docs/报告/M08-板级收尾模块集成.md",
+    "module": "M09",
+    "scope": "DRC 闭环与检查清单工具集成",
+    "report": "docs/报告/M09-DRC闭环模块集成.md",
     "hardware_run_complete": false
   },
   "knowledge_sources": {
@@ -318,6 +332,14 @@
     "finish_digest": null,
     "dfm": null,
     "comparison": null,
+    "handoff": null
+  },
+  "drc_review": {
+    "status": "等待实际工程 M08 放行",
+    "review_ready": false,
+    "drc_count": null,
+    "checks": null,
+    "confirmation": null,
     "handoff": null
   }
 }

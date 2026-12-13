@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)和 [M08 板级收尾](modules/M08.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)和 [M09 DRC 闭环](modules/M09.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -182,6 +182,21 @@ python -B -X utf8 "$p/run.py"
 ```
 
 去掉 `--table` 可查看完整 JSON。真实工程的版本绑定、原生读回与人工取证见 [M08 报告](docs/报告/M08-板级收尾模块集成.md)。
+
+## M09 DRC 闭环
+
+[案例 09](tests/case-09-m09-drc/输入说明.md)将两个模拟丝印移入焊盘区域，按当前几何重新检查，恢复后分别得到 1 项和 0 项违规。L2 清单核对 51 项，确认文件同时列出两次修复的病因解析卡。[模拟清零确认](tests/case-09-m09-drc/实际输出/DRC零错误确认.md)
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .local/m06-deps).Path
+$p = 'tests/case-09-m09-drc'
+$u = 'tests/case-08-m08-finishing/实际输出/结果.json'
+python -B -X utf8 src/m09.py --example $u "$p/review.json" --report --teach
+python -B -X utf8 src/m09.py --lookup 印刷模糊
+python -B -X utf8 "$p/run.py"
+```
+
+工程写回、证据格式与回归条件见 [M09 报告](docs/报告/M09-DRC闭环模块集成.md)。
 
 ## 工程文件
 

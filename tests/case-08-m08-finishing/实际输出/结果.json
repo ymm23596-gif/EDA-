@@ -331,6 +331,85 @@
     },
     "handoff": {
       "M09": {
+        "rigor_level": "L2",
+        "readback_sha256": null,
+        "silk": [
+          {
+            "role": "ref",
+            "text": "U1",
+            "side": "top",
+            "mirror": false,
+            "box": [
+              10,
+              48,
+              16,
+              49.2
+            ],
+            "height_mm": 1.2,
+            "stroke_mm": 0.24,
+            "rotation": 0
+          },
+          {
+            "role": "ref",
+            "text": "U2",
+            "side": "top",
+            "mirror": false,
+            "box": [
+              23,
+              48,
+              29,
+              49.2
+            ],
+            "height_mm": 1.2,
+            "stroke_mm": 0.24,
+            "rotation": 0
+          },
+          {
+            "role": "version",
+            "text": "R1",
+            "side": "top",
+            "mirror": false,
+            "box": [
+              36,
+              48,
+              42,
+              49.2
+            ],
+            "height_mm": 1.2,
+            "stroke_mm": 0.24,
+            "rotation": 0
+          },
+          {
+            "role": "logo",
+            "text": "DEMO",
+            "side": "top",
+            "mirror": false,
+            "box": [
+              49,
+              48,
+              55,
+              49.2
+            ],
+            "height_mm": 1.2,
+            "stroke_mm": 0.24,
+            "rotation": 0
+          },
+          {
+            "role": "date",
+            "text": "2026",
+            "side": "bottom",
+            "mirror": true,
+            "box": [
+              62,
+              48,
+              68,
+              49.2
+            ],
+            "height_mm": 1.2,
+            "stroke_mm": 0.24,
+            "rotation": 0
+          }
+        ],
         "pcb_uuid": "MOCK-PCB-07",
         "finish_digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2",
         "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",

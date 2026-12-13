@@ -337,6 +337,9 @@ def assess(u, r, snap=None, before=None):
     if ready:
         handoff = {
             "M09": {
+                "rigor_level": s["rigor_level"],
+                "readback_sha256": r.get("readback_sha256"),
+                "silk": r["silk"],
                 "pcb_uuid": s["pcb_uuid"],
                 "finish_digest": digest,
                 "routing_digest": s["routing_digest"],
