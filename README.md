@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md) 和 [M03 手册研读](modules/M03.md)。后续按用户提供的正文逐个开发工具模块。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)和 [M04 原理图检查](modules/M04.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -97,6 +97,23 @@ python -B -X utf8 tests/case-03-m03-manuals/run.py
 3. 参照[研读证据结构](tests/case-03-m03-manuals/evidence.json)，两份工程输入都使用 `data_kind=project`。用 M02 方案编号关联研读记录。填写每项结论和页码或章节，核对手册与编辑器的引脚类型、名称、编号和焊盘。类型采用一致的分类名称。库不符时，先修正库并回读，重新确认变更后的选型。
 4. 执行 `python -B -X utf8 src/m03.py 方案.json 研读记录.json`。通过时输出追溯表、M04 绘图要点和 M05 强制布局规则，实际项目的必读要点自动写入本地个人库。运行 `python -B -X utf8 src/m03.py --recall 完整型号` 可调出同型号记录，复用前核对版本、封装及本次工况。
 5. 退出码 2 表示待补证据，1 表示输入或版本错误。通过后执行者将 `datasheets_read` 和 `library_checks` 写入项目状态，并将 `handoff` 内容交给 M04 和 M05。当前检查针对提交的研读和库记录，结论准确性由研读者对照原件确认。
+
+## M04 原理图检查与交接
+
+[案例 04](tests/case-04-m04-schematic/输入说明.md)使用双页合成记录。第一条命令展示需求覆盖、NC 清单、风险和交接内容。第二条应拦截 40 组异常，另验警告分级、会话范围和深度电源项目路由。
+
+```powershell
+python -B -X utf8 src/m04.py --example tests/case-04-m04-schematic/plan.json tests/case-04-m04-schematic/evidence.json tests/case-04-m04-schematic/drawing.json
+python -B -X utf8 tests/case-04-m04-schematic/run.py
+```
+
+### 工程运行方式
+
+1. 经 M03 放行后，执行者把 `review_ready`、`proposal_id`、`handoff` 同步到状态文件的 `manual_review`。根据[原理图模块](modules/M04.md)和逐件要点，使用官方 CLI 完成工程操作。当前 Python 命令负责检查和交接。
+2. 按[图页记录结构](tests/case-04-m04-schematic/drawing.json)整理本版原理图读回数据，各输入使用 `project`，省去 `fixture_erc`。图页 UUID 须与实际原理图对应。坐标统一换算为左上原点、向右向下递增的同一单位。矩形为左、上、右、下，器件框包含图形和文字，标签锚点缺省取左下角。多部件按物理位号汇总，用 `unit_pins` 记录部件到引脚的映射。
+3. 激活目标原理图，用本任务的活动 CLI 会话运行 `python -B -X utf8 src/m04.py 方案.json 研读记录.json 原理图记录.json --session SESSION_ID`。必要时追加 `--client` 指定客户端。工具等待文档同步，核对图页身份，读取 `SCH_Drc.check(true, false, true)` 的详细结果。检查范围为当前原理图。
+4. 有预览能力时，先取得导出授权，在 ERC 零错误后导出并逐页复核。用返回的 `fingerprint` 绑定核验记录。填写 `visual.approved` 和 `visual.pages`，按页 UUID 记录 PNG/SVG、`review_ref` 和框线压字、标注遮挡、连线交叉、疏密、超图框、清晰度六项的检查通过标记。能力不可用时记录原因，保留几何检查盲区。M14 的 `auto_nc` 清单须按本版指纹和实际引脚确认。
+5. 退出码 2 表示存在阻断项，1 表示输入、版本或接口异常。只有 `review_ready=true` 时才生成交接。执行者将版本、覆盖表和风险写回状态。原生检查读取图页与电气检查结果，其余几何、网络和预览信息依据所提交的记录，仍需对照工程核实。
 
 ## 工程文件
 

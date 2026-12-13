@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M03，等待下一份模块正文",
+  "stage": "参赛工具已集成 M04，等待下一份模块正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M03 已集成；M04～M17 和 S1～S13 共 27 个位置待正文"
+      "status": "M01～M04 已集成；M05～M17 和 S1～S13 共 26 个位置待正文"
     },
     {
       "paths": [
@@ -72,6 +72,16 @@
         "docs/报告/M03-手册研读模块集成.md"
       ],
       "status": "M03 工具集成基线"
+    },
+    {
+      "paths": [
+        "modules/M04.md",
+        "src/m04.py",
+        "src/m04_eda.py",
+        "tests/case-04-m04-schematic/",
+        "docs/报告/M04-原理图模块集成.md"
+      ],
+      "status": "M04 工具集成基线"
     }
   ],
   "runtime": {
@@ -93,7 +103,7 @@
       "doctor": "已执行",
       "session_write": "未验证",
       "api_readback": "未验证",
-      "erc": "未验证",
+      "erc": "已核对 SCH_Drc.check 详细模式签名，模拟响应流程通过，待真实工程验证",
       "drc": "未验证",
       "visual_check": "本机 PNG 输入已读图；工程画面验收待案例",
       "session_ownership": "临时会话 origin=cli，关闭后读回 status=closed",
@@ -124,7 +134,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-13T08:30:30.3052907+08:00",
+  "updated_at": "2026-12-13T08:40:58.3854263+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -151,9 +161,9 @@
     ]
   },
   "module_delivery": {
-    "module": "M03",
-    "scope": "手册研读与库校验工具集成",
-    "report": "docs/报告/M03-手册研读模块集成.md",
+    "module": "M04",
+    "scope": "原理图检查与交接工具集成",
+    "report": "docs/报告/M04-原理图模块集成.md",
     "hardware_run_complete": false
   },
   "knowledge_sources": {
@@ -188,6 +198,20 @@
     "status": "等待实际工程 M02 选型确认",
     "proposal_id": null,
     "review_ready": false,
+    "handoff": null
+  },
+  "schematic": {
+    "status": "等待实际工程 M03 放行",
+    "revision": null,
+    "fingerprint": null,
+    "review_ready": false,
+    "req_coverage": {},
+    "erc": null,
+    "visual": null,
+    "nc_pins": [],
+    "risks": [
+      "实际工程原生 ERC 与视觉验收待板卡任务验证"
+    ],
     "handoff": null
   }
 }

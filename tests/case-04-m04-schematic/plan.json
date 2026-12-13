@@ -1,0 +1,229 @@
+{
+  "data_kind": "fixture",
+  "example_context": {
+    "rigor_level": "L2",
+    "requirements_baseline": [
+      "DEMO-01"
+    ],
+    "collaboration_mode": "A 标准工程执行",
+    "cost_saving_mode": false
+  },
+  "example_time": "2026-12-12T12:00:00+08:00",
+  "review_started_at": "2026-12-12T11:50:00+08:00",
+  "requirements_baseline": [
+    "DEMO-01"
+  ],
+  "boards": 5,
+  "function": "双页检查器合成样例",
+  "process": {
+    "profile": "模拟常规档位",
+    "factory_ref": "模拟边界表",
+    "special": [],
+    "layers": 2,
+    "thickness_mm": 1.6,
+    "trace_mm": 0.25,
+    "space_mm": 0.25,
+    "via_drill_mm": 0.3,
+    "limits": {
+      "layers": [
+        2,
+        2
+      ],
+      "thickness_mm": [
+        1,
+        1.6
+      ],
+      "trace_mm": [
+        0.2,
+        2
+      ],
+      "space_mm": [
+        0.2,
+        10
+      ],
+      "via_drill_mm": [
+        0.25,
+        1
+      ]
+    }
+  },
+  "parts": [
+    {
+      "code": "DEMO-ITEM",
+      "mpn": "DEMO-PRIMARY",
+      "role": "演示控制器",
+      "package": " demo-2 ",
+      "critical": true,
+      "quantity": 1,
+      "library": "basic",
+      "editor_ref": "模拟库记录 #1",
+      "datasheet_ref": "模拟手册 p.1",
+      "pins": {
+        "datasheet": {
+          "1": "A",
+          "2": "B"
+        },
+        "symbol": {
+          "1": "A",
+          "2": "B"
+        },
+        "pads": [
+          "2",
+          "1"
+        ]
+      },
+      "supply": {
+        "code": "DEMO-ITEM",
+        "stock": 10,
+        "moq": 1,
+        "provider": "LCSC-CN",
+        "source": "模拟来源字段，未查询商城",
+        "queried_at": "2026-12-12T11:59:00+08:00"
+      },
+      "avl": [
+        {
+          "manufacturer": "甲",
+          "mpn": "DEMO-A",
+          "pin_to_pin": true,
+          "evidence": "模拟对照表 A"
+        },
+        {
+          "manufacturer": "乙",
+          "mpn": "DEMO-B",
+          "pin_to_pin": true,
+          "evidence": "模拟对照表 B"
+        }
+      ],
+      "category": "主控"
+    },
+    {
+      "code": "DEMO-Q",
+      "mpn": "DEMO-Q",
+      "role": "LDO",
+      "package": " demo-2 ",
+      "critical": false,
+      "quantity": 1,
+      "library": "basic",
+      "editor_ref": "模拟库 DEMO-Q",
+      "datasheet_ref": "模拟资料 DEMO-Q",
+      "pins": {
+        "datasheet": {
+          "1": "A",
+          "2": "B"
+        },
+        "symbol": {
+          "1": "A",
+          "2": "B"
+        },
+        "pads": [
+          "2",
+          "1"
+        ]
+      },
+      "supply": {
+        "code": "DEMO-Q",
+        "stock": 10,
+        "moq": 1,
+        "provider": "LCSC-CN",
+        "source": "模拟来源字段，未查询商城",
+        "queried_at": "2026-12-12T11:59:00+08:00"
+      },
+      "category": "LDO"
+    },
+    {
+      "code": "DEMO-R",
+      "mpn": "DEMO-R",
+      "role": "电阻",
+      "package": " demo-2 ",
+      "critical": false,
+      "quantity": 1,
+      "library": "basic",
+      "editor_ref": "模拟库 DEMO-R",
+      "datasheet_ref": "模拟资料 DEMO-R",
+      "pins": {
+        "datasheet": {
+          "1": "A",
+          "2": "B"
+        },
+        "symbol": {
+          "1": "A",
+          "2": "B"
+        },
+        "pads": [
+          "2",
+          "1"
+        ]
+      },
+      "supply": {
+        "code": "DEMO-R",
+        "stock": 10,
+        "moq": 1,
+        "provider": "LCSC-CN",
+        "source": "模拟来源字段，未查询商城",
+        "queried_at": "2026-12-12T11:59:00+08:00"
+      },
+      "category": "电阻"
+    },
+    {
+      "code": "DEMO-C",
+      "mpn": "DEMO-C",
+      "role": "电容",
+      "package": " demo-2 ",
+      "critical": false,
+      "quantity": 1,
+      "library": "basic",
+      "editor_ref": "模拟库 DEMO-C",
+      "datasheet_ref": "模拟资料 DEMO-C",
+      "pins": {
+        "datasheet": {
+          "1": "A",
+          "2": "B"
+        },
+        "symbol": {
+          "1": "A",
+          "2": "B"
+        },
+        "pads": [
+          "2",
+          "1"
+        ]
+      },
+      "supply": {
+        "code": "DEMO-C",
+        "stock": 10,
+        "moq": 1,
+        "provider": "LCSC-CN",
+        "source": "模拟来源字段，未查询商城",
+        "queried_at": "2026-12-12T11:59:00+08:00"
+      },
+      "category": "电容"
+    }
+  ],
+  "budgets": {
+    "power_w": {
+      "entries": {
+        "主回路": 0.1,
+        "辅助": 0.2
+      },
+      "limit": 0.3,
+      "basis": "模拟分项"
+    },
+    "cost_cny": {
+      "entries": {
+        "物料": 2
+      },
+      "limit": 3,
+      "basis": "模拟分项"
+    },
+    "temperature_c": {
+      "entries": {
+        "位置一": 42,
+        "位置二": 49
+      },
+      "limit": 60,
+      "basis": "模拟稳态热点"
+    }
+  },
+  "confirmed_id": "f4a31b594e92bf995c067734c960131177a1cf10372baf237d4b2223abf6dd20",
+  "confirmation_ref": "合成测试确认，仅供流程演示"
+}

@@ -1,0 +1,385 @@
+{
+  "data_kind": "fixture",
+  "project": "M04 合成案例",
+  "proposal_id": "f4a31b594e92bf995c067734c960131177a1cf10372baf237d4b2223abf6dd20",
+  "revision": "R1",
+  "uuid": "sample-schematic",
+  "board": "DEMO-BOARD",
+  "board_source": "schematic",
+  "font": 12,
+  "annotated": true,
+  "pages": [
+    {
+      "name": "POWER",
+      "uuid": "sample-page-1",
+      "board": "DEMO-BOARD",
+      "paper": "A4",
+      "frame": [
+        0,
+        0,
+        297,
+        210
+      ],
+      "title": {
+        "project": "M04 合成案例",
+        "sheet": "POWER",
+        "company": "演示单位",
+        "designer": "演示绘制",
+        "reviewer": "演示审阅",
+        "index": 1,
+        "total": 2,
+        "created": "2026-12-12",
+        "updated": "2026-12-13",
+        "material_code": "TEST-04",
+        "revision": "R1"
+      },
+      "modules": {
+        "演示供电": {
+          "box": [
+            18,
+            18,
+            240,
+            165
+          ],
+          "style": "dashed",
+          "font": 12
+        }
+      },
+      "components": [
+        {
+          "ref": "U1",
+          "code": "DEMO-Q",
+          "mpn": "DEMO-Q",
+          "package": "DEMO-2",
+          "editor_ref": "模拟库 DEMO-Q",
+          "box": [
+            92,
+            45,
+            108,
+            55
+          ],
+          "symbol": "IEC",
+          "pins": {
+            "1": {
+              "point": [
+                90,
+                50
+              ],
+              "net": "VIN",
+              "group_ref": "G1",
+              "decoupling_nf": [
+                100
+              ],
+              "capacitors": [
+                "C1"
+              ]
+            },
+            "2": {
+              "point": [
+                110,
+                50
+              ],
+              "net": "VOUT"
+            }
+          },
+          "module": "演示供电"
+        },
+        {
+          "ref": "C1",
+          "code": "DEMO-C",
+          "mpn": "DEMO-C",
+          "package": "DEMO-2",
+          "editor_ref": "模拟库 DEMO-C",
+          "box": [
+            62,
+            85,
+            78,
+            95
+          ],
+          "symbol": "IEC",
+          "pins": {
+            "1": {
+              "point": [
+                60,
+                90
+              ],
+              "net": "VIN"
+            },
+            "2": {
+              "point": [
+                80,
+                90
+              ],
+              "net": "GND"
+            }
+          },
+          "capacitance": "100 nF",
+          "value_nf": 100,
+          "voltage": "演示耐压",
+          "group_ref": "G1",
+          "module": "演示供电"
+        }
+      ],
+      "wires": [
+        {
+          "net": "VIN",
+          "points": [
+            [
+              90,
+              50
+            ],
+            [
+              60,
+              50
+            ],
+            [
+              60,
+              90
+            ]
+          ]
+        },
+        {
+          "net": "VOUT",
+          "points": [
+            [
+              110,
+              50
+            ],
+            [
+              150,
+              50
+            ]
+          ]
+        },
+        {
+          "net": "GND",
+          "points": [
+            [
+              80,
+              90
+            ],
+            [
+              80,
+              120
+            ]
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "net": "VIN",
+          "box": [
+            60,
+            46,
+            76,
+            50
+          ]
+        },
+        {
+          "net": "VOUT",
+          "box": [
+            150,
+            46,
+            166,
+            50
+          ]
+        },
+        {
+          "net": "GND",
+          "box": [
+            80,
+            116,
+            96,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CONTROL",
+      "uuid": "sample-page-2",
+      "board": "DEMO-BOARD",
+      "paper": "A4",
+      "frame": [
+        0,
+        0,
+        297,
+        210
+      ],
+      "title": {
+        "project": "M04 合成案例",
+        "sheet": "CONTROL",
+        "company": "演示单位",
+        "designer": "演示绘制",
+        "reviewer": "演示审阅",
+        "index": 2,
+        "total": 2,
+        "created": "2026-12-12",
+        "updated": "2026-12-13",
+        "material_code": "TEST-04",
+        "revision": "R1"
+      },
+      "modules": {
+        "演示控制": {
+          "box": [
+            18,
+            18,
+            240,
+            165
+          ],
+          "style": "dashed",
+          "font": 12
+        }
+      },
+      "components": [
+        {
+          "ref": "U2",
+          "code": "DEMO-ITEM",
+          "mpn": "DEMO-PRIMARY",
+          "package": "DEMO-2",
+          "editor_ref": "模拟库记录 #1",
+          "box": [
+            132,
+            50,
+            148,
+            60
+          ],
+          "symbol": "IEC",
+          "pins": {
+            "1": {
+              "point": [
+                130,
+                55
+              ],
+              "net": "VOUT"
+            },
+            "2": {
+              "point": [
+                150,
+                55
+              ],
+              "net": null,
+              "nc": true,
+              "nc_basis": "模拟页 1 表 A"
+            }
+          },
+          "req": [
+            "DEMO-01"
+          ],
+          "module": "演示控制"
+        },
+        {
+          "ref": "R1",
+          "code": "DEMO-R",
+          "mpn": "DEMO-R",
+          "package": "DEMO-2",
+          "editor_ref": "模拟库 DEMO-R",
+          "box": [
+            102,
+            95,
+            118,
+            105
+          ],
+          "symbol": "IEC",
+          "pins": {
+            "1": {
+              "point": [
+                100,
+                100
+              ],
+              "net": "VOUT"
+            },
+            "2": {
+              "point": [
+                120,
+                100
+              ],
+              "net": "GND"
+            }
+          },
+          "resistance": "演示阻值",
+          "power": "演示额定功率",
+          "module": "演示控制"
+        }
+      ],
+      "wires": [
+        {
+          "net": "VOUT",
+          "points": [
+            [
+              130,
+              55
+            ],
+            [
+              100,
+              55
+            ],
+            [
+              100,
+              100
+            ]
+          ]
+        },
+        {
+          "net": "GND",
+          "points": [
+            [
+              120,
+              100
+            ],
+            [
+              120,
+              130
+            ]
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "net": "VOUT",
+          "box": [
+            100,
+            51,
+            116,
+            55
+          ]
+        },
+        {
+          "net": "GND",
+          "box": [
+            120,
+            126,
+            136,
+            130
+          ]
+        }
+      ]
+    }
+  ],
+  "nets": {
+    "VIN": {
+      "kind": "power",
+      "symbol": "VIN"
+    },
+    "VOUT": {
+      "kind": "power",
+      "symbol": "VOUT",
+      "critical": true,
+      "req": [
+        "DEMO-01"
+      ]
+    },
+    "GND": {
+      "kind": "ground",
+      "symbol": "GND"
+    }
+  },
+  "visual": {
+    "available": false,
+    "reason": "离线案例没有原生图像"
+  },
+  "fixture_erc": {
+    "fingerprint": "068851d363fa9d698e4fa5c0c33c58159a7109b4c08902669a1bb7c073a3ac1a",
+    "violations": []
+  }
+}
