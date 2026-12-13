@@ -58,6 +58,11 @@ def snapshot(client, session, source):
 def verify_native(snap, source, record):
     if not snap or snap["sha256"] != record["readback_sha256"]:
         raise ValueError("缺失或过期的布线快照")
+    verify_geometry(snap, source, record)
+
+
+def verify_geometry(snap, source, record):
+    """校验已配准的铜层图元。收尾后允许非铜层图形变化。"""
     cfg, data = record["registration"], snap["data"]
     scale = positive(cfg["mm_per_unit"], "单位比例")
     origin = xy(cfg["origin"])

@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M07，等待下一份模块正文",
+  "stage": "参赛工具已集成 M08，等待下一份模块正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M07 已集成，M08～M17 和 S1～S13 共 23 个位置待正文"
+      "status": "M01～M08 已集成，M09～M17 和 S1～S13 共 22 个位置待正文"
     },
     {
       "paths": [
@@ -117,6 +117,18 @@
         "docs/报告/M07-布线模块集成.md"
       ],
       "status": "M07 工具集成基线"
+    },
+    {
+      "paths": [
+        "modules/M08.md",
+        "src/m08.py",
+        "src/m08_eda.py",
+        "src/m08_dfm.py",
+        "src/m08_panel.py",
+        "tests/case-08-m08-finishing/",
+        "docs/报告/M08-板级收尾模块集成.md"
+      ],
+      "status": "M08 工具集成基线"
     }
   ],
   "runtime": {
@@ -169,6 +181,11 @@
         "scope": "已核对直线、圆弧、过孔、网表的只读接口签名。原生读取使用模拟响应验证。",
         "via_span": "本机未查到 getState_StartLayer / getState_EndLayer，盲埋孔须核实跨度。",
         "evidence": "docs/报告/M07-布线模块集成.md"
+      },
+      "finishing": {
+        "scope": "已核对覆铜边框、实际填充、文本、重建及详细 DRC 签名。原生快照分支使用模拟数据。",
+        "teardrops": "未验证独立泪滴接口，需复核本版生成记录与原生预览。",
+        "evidence": "docs/报告/M08-板级收尾模块集成.md"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -183,7 +200,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-13T09:26:02.861066+08:00",
+  "updated_at": "2026-12-13T13:26:34.390204+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -210,9 +227,9 @@
     ]
   },
   "module_delivery": {
-    "module": "M07",
-    "scope": "布线复核工具集成",
-    "report": "docs/报告/M07-布线模块集成.md",
+    "module": "M08",
+    "scope": "板级收尾与 DFM 工具集成",
+    "report": "docs/报告/M08-板级收尾模块集成.md",
     "hardware_run_complete": false
   },
   "knowledge_sources": {
@@ -292,6 +309,15 @@
     "metrics": null,
     "risks": [],
     "rebuild_copper": null,
+    "handoff": null
+  },
+  "finishing": {
+    "status": "等待实际工程 M07 放行",
+    "review_ready": false,
+    "revision": null,
+    "finish_digest": null,
+    "dfm": null,
+    "comparison": null,
     "handoff": null
   }
 }

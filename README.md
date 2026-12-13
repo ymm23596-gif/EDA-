@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)和 [M07 布线复核](modules/M07.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)和 [M08 板级收尾](modules/M08.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -165,6 +165,23 @@ python -B -X utf8 tests/case-07-m07-routing/run.py
 ```
 
 去掉第二条 Python 命令中的 `--table` 可查看完整 JSON。实际工程读取前须将同版 M05、M06 的工程检查结果分别记入 `pcb_preflight` 和 `layout`。只读快照、证据核对和 M08 交接见 [M07 报告](docs/报告/M07-布线模块集成.md)。
+
+## M08 板级收尾与 DFM 复扫
+
+[案例 08](tests/case-08-m08-finishing/输入说明.md)直接读取案例 07 的合成结果，检查覆铜、泪滴工序、丝印、阻焊、钢网、测试点和拼板。首次检查预期定位 U1.1 的两项钢网问题并返回 2。应用模拟方案 A 后复扫返回 0。另有 59 组异常应阻止交接。[复扫对照与阻抗表](tests/case-08-m08-finishing/实际输出/复扫与阻抗表.md)
+
+复用 M06 安装的几何依赖。在仓库根目录运行以下命令。
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .local/m06-deps).Path
+$p = 'tests/case-08-m08-finishing'
+$u = 'tests/case-07-m07-routing/实际输出/结果.json'
+python -B -X utf8 src/m08.py --example $u "$p/before.json" --table
+python -B -X utf8 src/m08.py --example $u "$p/finish.json" --before "$p/before.json" --table
+python -B -X utf8 "$p/run.py"
+```
+
+去掉 `--table` 可查看完整 JSON。真实工程的版本绑定、原生读回与人工取证见 [M08 报告](docs/报告/M08-板级收尾模块集成.md)。
 
 ## 工程文件
 

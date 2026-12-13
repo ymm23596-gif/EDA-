@@ -214,6 +214,27 @@ def assess(upstream, record, snap=None):
             "M08": {
                 "pcb_uuid": s["pcb_uuid"],
                 "routing_digest": fingerprint,
+                "layout_digest": s["layout_digest"],
+                "routes": record["routes"],
+                "registration": record.get("registration"),
+                "readback_sha256": record.get("readback_sha256"),
+                "netlist_sha256": hashlib.sha256(snap["data"]["netlist"].encode()).hexdigest()
+                if kind == "project"
+                else None,
+                **{
+                    k: s[k]
+                    for k in (
+                        "rigor_level",
+                        "stack",
+                        "networks",
+                        "rules",
+                        "process",
+                        "keepouts",
+                        "parts",
+                        "native_positions",
+                        "priority",
+                    )
+                },
                 "pours": record["pours"],
                 "silkscreen": record["silkscreen"],
                 "rebuild_copper": True,

@@ -1,0 +1,605 @@
+{
+  "data_kind": "fixture",
+  "revision": "SIM-08.2",
+  "pcb_uuid": "MOCK-PCB-07",
+  "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+  "geometry_ref": "模拟配准",
+  "events": [
+    {
+      "step": "teardrops",
+      "ok": true,
+      "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+      "ref": "模拟记录 teardrops"
+    },
+    {
+      "step": "pour",
+      "ok": true,
+      "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+      "ref": "模拟记录 pour"
+    },
+    {
+      "step": "rebuild",
+      "ok": true,
+      "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+      "ref": "模拟记录 rebuild"
+    },
+    {
+      "step": "drc",
+      "ok": true,
+      "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+      "ref": "模拟记录 drc"
+    }
+  ],
+  "drc_errors": 0,
+  "large_area_mm2": 100,
+  "via_mask": {
+    "CLK12M/V1": "tent",
+    "GND/V1": "tent",
+    "GND/V2": "tent"
+  },
+  "pads": {
+    "U1.1": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.18,
+        0.16
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U2.1": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U1.2": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U2.2": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U1.3": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U2.3": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U1.4": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U2.4": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U1.5": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U2.5": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U1.6": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    },
+    "U2.6": {
+      "mount": "SMT",
+      "mask_mm": 0.1,
+      "length_mm": 0.2,
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "volume_mm3": [
+        0.0016,
+        0.003
+      ],
+      "connection": "cross",
+      "shadow": false
+    }
+  },
+  "balances": [
+    {
+      "pads": [
+        "U1.2",
+        "U1.3"
+      ],
+      "max_dev_pct": 5,
+      "symmetric": true
+    }
+  ],
+  "copper": [
+    {
+      "id": "P1",
+      "net": "GND",
+      "layer": 1,
+      "tool": "polygon",
+      "islands": false,
+      "outline": [
+        8,
+        20.8,
+        72,
+        23
+      ],
+      "vent_ref": "模拟散热孔"
+    },
+    {
+      "id": "P2",
+      "net": "GND",
+      "layer": 4,
+      "tool": "polygon",
+      "islands": false,
+      "outline": [
+        8,
+        20.8,
+        72,
+        23
+      ],
+      "vent_ref": "模拟散热孔"
+    },
+    {
+      "id": "P3",
+      "net": "VDD",
+      "layer": 1,
+      "tool": "polygon",
+      "islands": false,
+      "outline": [
+        8,
+        28,
+        72,
+        32
+      ],
+      "vent_ref": "模拟散热孔"
+    }
+  ],
+  "silk": [
+    {
+      "role": "ref",
+      "text": "U1",
+      "side": "top",
+      "mirror": false,
+      "box": [
+        10,
+        48,
+        16,
+        49.2
+      ],
+      "height_mm": 1.2,
+      "stroke_mm": 0.24,
+      "rotation": 0
+    },
+    {
+      "role": "ref",
+      "text": "U2",
+      "side": "top",
+      "mirror": false,
+      "box": [
+        23,
+        48,
+        29,
+        49.2
+      ],
+      "height_mm": 1.2,
+      "stroke_mm": 0.24,
+      "rotation": 0
+    },
+    {
+      "role": "version",
+      "text": "R1",
+      "side": "top",
+      "mirror": false,
+      "box": [
+        36,
+        48,
+        42,
+        49.2
+      ],
+      "height_mm": 1.2,
+      "stroke_mm": 0.24,
+      "rotation": 0
+    },
+    {
+      "role": "logo",
+      "text": "DEMO",
+      "side": "top",
+      "mirror": false,
+      "box": [
+        49,
+        48,
+        55,
+        49.2
+      ],
+      "height_mm": 1.2,
+      "stroke_mm": 0.24,
+      "rotation": 0
+    },
+    {
+      "role": "date",
+      "text": "2026",
+      "side": "bottom",
+      "mirror": true,
+      "box": [
+        62,
+        48,
+        68,
+        49.2
+      ],
+      "height_mm": 1.2,
+      "stroke_mm": 0.24,
+      "rotation": 0
+    }
+  ],
+  "polarized": [],
+  "silk_actions": {
+    "模拟复查 U1 位号": "模拟复查"
+  },
+  "stencil": {
+    "thickness_mm": 0.06,
+    "min_ratio": 0.66,
+    "min_web_mm": 0.12,
+    "allowed_mm": [
+      [
+        0.12,
+        0.14
+      ],
+      [
+        0.18,
+        0.16
+      ],
+      [
+        0.2,
+        0.17
+      ],
+      [
+        0.22,
+        0.18
+      ],
+      [
+        0.24,
+        0.19
+      ]
+    ],
+    "electrical_ref": "模拟电气边界",
+    "mechanical_ref": "模拟结构边界",
+    "cost_ref": "模拟既定工艺组合",
+    "ref": "模拟钢网条件"
+  },
+  "packages": {
+    "U1": {
+      "ipc7351": "模拟核对",
+      "datasheet": "模拟手册",
+      "physical_ref": "模拟尺寸",
+      "height_mm": 1,
+      "limit_mm": 5
+    },
+    "U2": {
+      "ipc7351": "模拟核对",
+      "datasheet": "模拟手册",
+      "physical_ref": "模拟尺寸",
+      "height_mm": 1,
+      "limit_mm": 5
+    }
+  },
+  "fabrication": {
+    "thickness_mm": 1.6,
+    "material": "模拟 FR4",
+    "factory_ref": "模拟板厂确认",
+    "coupon_required": true,
+    "coupon_ref": "模拟测试条"
+  },
+  "test_points": [
+    {
+      "net": "VDD",
+      "xy": [
+        20,
+        30
+      ],
+      "diameter_mm": 1,
+      "ict": true
+    },
+    {
+      "net": "CLK12M",
+      "xy": [
+        20,
+        20
+      ],
+      "diameter_mm": 1,
+      "ict": true
+    },
+    {
+      "net": "D_P",
+      "xy": [
+        30,
+        8
+      ],
+      "diameter_mm": 1,
+      "ict": true,
+      "type": "coupler",
+      "coupler_ref": "模拟耦合结构"
+    },
+    {
+      "net": "D_N",
+      "xy": [
+        30,
+        12
+      ],
+      "diameter_mm": 1,
+      "ict": true,
+      "type": "coupler",
+      "coupler_ref": "模拟耦合结构"
+    }
+  ],
+  "panel": {
+    "size": [
+      220,
+      190
+    ],
+    "closed": true,
+    "opposite_support": true,
+    "symmetric": true,
+    "heat_balanced": true,
+    "bad_board_mark": true,
+    "rail_copper": true,
+    "rail_mm": 6,
+    "radius_mm": 1.5,
+    "opening_hole_gap_mm": 0.6,
+    "wave": true,
+    "wave_edge_mm": 6,
+    "method": "vcut",
+    "high_reliability": false,
+    "cut": {
+      "straight_through": true,
+      "trace_mm": 0.5,
+      "tab_mm": 5
+    },
+    "holes": [
+      {
+        "diameter_mm": 2,
+        "plated": false,
+        "tolerance_mm": 0.05,
+        "nominal": [
+          10,
+          3
+        ],
+        "xy": [
+          15,
+          3
+        ],
+        "offset_mm": 5
+      },
+      {
+        "diameter_mm": 2,
+        "plated": false,
+        "tolerance_mm": 0.05,
+        "nominal": [
+          210,
+          3
+        ],
+        "xy": [
+          210,
+          3
+        ],
+        "offset_mm": 0
+      },
+      {
+        "diameter_mm": 2,
+        "plated": false,
+        "tolerance_mm": 0.05,
+        "nominal": [
+          210,
+          187
+        ],
+        "xy": [
+          210,
+          187
+        ],
+        "offset_mm": 0
+      },
+      {
+        "diameter_mm": 2,
+        "plated": false,
+        "tolerance_mm": 0.05,
+        "nominal": [
+          10,
+          187
+        ],
+        "xy": [
+          10,
+          187
+        ],
+        "offset_mm": 0
+      }
+    ],
+    "marks": [
+      {
+        "diameter_mm": 1,
+        "exposed": true,
+        "finish": "bare",
+        "clear_mm": 2,
+        "nominal": [
+          4,
+          4
+        ],
+        "xy": [
+          4,
+          4
+        ],
+        "offset_mm": 0
+      },
+      {
+        "diameter_mm": 1,
+        "exposed": true,
+        "finish": "bare",
+        "clear_mm": 2,
+        "nominal": [
+          216,
+          186
+        ],
+        "xy": [
+          216,
+          186
+        ],
+        "offset_mm": 0
+      },
+      {
+        "diameter_mm": 1,
+        "exposed": true,
+        "finish": "bare",
+        "clear_mm": 2,
+        "nominal": [
+          4,
+          186
+        ],
+        "xy": [
+          4,
+          181
+        ],
+        "offset_mm": 5
+      }
+    ]
+  },
+  "review": {
+    "ref": "模拟签核",
+    "checks": {
+      "平面供电与大电流铜区": "模拟复核 平面供电与大电流铜区",
+      "铜分布与散热": "模拟复核 铜分布与散热",
+      "孤岛及死铜": "模拟复核 孤岛及死铜",
+      "泪滴逐项覆盖": "模拟复核 泪滴逐项覆盖",
+      "极性与检修方向": "模拟复核 极性与检修方向",
+      "钢网及贴装": "模拟复核 钢网及贴装",
+      "波峰焊阴影": "模拟复核 波峰焊阴影",
+      "地平面完整性": "模拟复核 地平面完整性",
+      "封装实物与外壳干涉": "模拟复核 封装实物与外壳干涉",
+      "FCT接入": "模拟复核 FCT接入",
+      "JTAG插拔": "模拟复核 JTAG插拔"
+    },
+    "digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2"
+  },
+  "change": {
+    "option": "A",
+    "user_ref": "模拟选项 A",
+    "execution_ref": "模拟开口更新",
+    "before_digest": "787d8dbbafefd99c00a19e61cd9b07e0da38db62bd25c2645343dec253e986ec"
+  }
+}

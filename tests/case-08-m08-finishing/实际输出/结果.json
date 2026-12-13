@@ -1,0 +1,1078 @@
+{
+  "fixture": {
+    "data_kind": "fixture",
+    "revision": "SIM-08.2",
+    "finish_digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2",
+    "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+    "review_ready": true,
+    "issues": [],
+    "dfm": {
+      "issues": [],
+      "stencil": {
+        "U1.1": {
+          "ratio": 0.705882,
+          "volume_mm3": 0.001728
+        },
+        "U2.1": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U1.2": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U2.2": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U1.3": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U2.3": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U1.4": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U2.4": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U1.5": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U2.5": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U1.6": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        },
+        "U2.6": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        }
+      },
+      "copper_pct": {
+        "1": 6.7829,
+        "4": 2.4068
+      },
+      "production": {
+        "stack": {
+          "layers": [
+            {
+              "role": "SIG",
+              "copper_mm": 0.035,
+              "reference": 2,
+              "high_speed": true,
+              "dk": 4.3
+            },
+            {
+              "role": "GND",
+              "copper_mm": 0.035,
+              "continuous": true
+            },
+            {
+              "role": "GND",
+              "copper_mm": 0.035,
+              "continuous": true
+            },
+            {
+              "role": "SIG",
+              "copper_mm": 0.035,
+              "reference": 3,
+              "high_speed": true
+            }
+          ],
+          "gaps_mm": [
+            0.18,
+            1.1,
+            0.18
+          ],
+          "dk_batch_ref": "模拟介质批次 A"
+        },
+        "fabrication": {
+          "thickness_mm": 1.6,
+          "material": "模拟 FR4",
+          "factory_ref": "模拟板厂确认",
+          "coupon_required": true,
+          "coupon_ref": "模拟测试条"
+        },
+        "impedance": [
+          {
+            "net": "CLK12M",
+            "layer": 1,
+            "reference": 2,
+            "target_ohm": 50,
+            "tolerance_pct": 6,
+            "width_mm": 0.27,
+            "spacing_mm": null
+          },
+          {
+            "net": "CLK12M",
+            "layer": 4,
+            "reference": 3,
+            "target_ohm": 50,
+            "tolerance_pct": 6,
+            "width_mm": 0.27,
+            "spacing_mm": null
+          },
+          {
+            "net": "D_P",
+            "layer": 1,
+            "reference": 2,
+            "target_ohm": 90,
+            "tolerance_pct": 6,
+            "width_mm": 0.25,
+            "spacing_mm": 0.3
+          },
+          {
+            "net": "D_N",
+            "layer": 1,
+            "reference": 2,
+            "target_ohm": 90,
+            "tolerance_pct": 6,
+            "width_mm": 0.25,
+            "spacing_mm": 0.3
+          }
+        ]
+      },
+      "panel": {
+        "size": [
+          220,
+          190
+        ],
+        "closed": true,
+        "opposite_support": true,
+        "symmetric": true,
+        "heat_balanced": true,
+        "bad_board_mark": true,
+        "rail_copper": true,
+        "rail_mm": 6,
+        "radius_mm": 1.5,
+        "opening_hole_gap_mm": 0.6,
+        "wave": true,
+        "wave_edge_mm": 6,
+        "method": "vcut",
+        "high_reliability": false,
+        "cut": {
+          "straight_through": true,
+          "trace_mm": 0.5,
+          "tab_mm": 5
+        },
+        "holes": [
+          {
+            "diameter_mm": 2,
+            "plated": false,
+            "tolerance_mm": 0.05,
+            "nominal": [
+              10,
+              3
+            ],
+            "xy": [
+              15,
+              3
+            ],
+            "offset_mm": 5
+          },
+          {
+            "diameter_mm": 2,
+            "plated": false,
+            "tolerance_mm": 0.05,
+            "nominal": [
+              210,
+              3
+            ],
+            "xy": [
+              210,
+              3
+            ],
+            "offset_mm": 0
+          },
+          {
+            "diameter_mm": 2,
+            "plated": false,
+            "tolerance_mm": 0.05,
+            "nominal": [
+              210,
+              187
+            ],
+            "xy": [
+              210,
+              187
+            ],
+            "offset_mm": 0
+          },
+          {
+            "diameter_mm": 2,
+            "plated": false,
+            "tolerance_mm": 0.05,
+            "nominal": [
+              10,
+              187
+            ],
+            "xy": [
+              10,
+              187
+            ],
+            "offset_mm": 0
+          }
+        ],
+        "marks": [
+          {
+            "diameter_mm": 1,
+            "exposed": true,
+            "finish": "bare",
+            "clear_mm": 2,
+            "nominal": [
+              4,
+              4
+            ],
+            "xy": [
+              4,
+              4
+            ],
+            "offset_mm": 0
+          },
+          {
+            "diameter_mm": 1,
+            "exposed": true,
+            "finish": "bare",
+            "clear_mm": 2,
+            "nominal": [
+              216,
+              186
+            ],
+            "xy": [
+              216,
+              186
+            ],
+            "offset_mm": 0
+          },
+          {
+            "diameter_mm": 1,
+            "exposed": true,
+            "finish": "bare",
+            "clear_mm": 2,
+            "nominal": [
+              4,
+              186
+            ],
+            "xy": [
+              4,
+              181
+            ],
+            "offset_mm": 5
+          }
+        ]
+      }
+    },
+    "suggestions": [],
+    "comparison": {
+      "before": [
+        {
+          "code": "钢网面积比",
+          "object": "U1.1",
+          "net": "CLK12M",
+          "xy_mm": [
+            10.0,
+            20.0
+          ]
+        },
+        {
+          "code": "锡量越界",
+          "object": "U1.1",
+          "net": "CLK12M",
+          "xy_mm": [
+            10.0,
+            20.0
+          ]
+        }
+      ],
+      "after": [],
+      "before_digest": "787d8dbbafefd99c00a19e61cd9b07e0da38db62bd25c2645343dec253e986ec",
+      "metrics": {
+        "U1.1": {
+          "before": {
+            "ratio": 0.333333,
+            "volume_mm3": 0.000384
+          },
+          "after": {
+            "ratio": 0.705882,
+            "volume_mm3": 0.001728
+          }
+        }
+      },
+      "after_digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2",
+      "option": {
+        "pads": [
+          "U1.1"
+        ],
+        "aperture_mm": [
+          0.18,
+          0.16
+        ],
+        "change_mm": 0.128062,
+        "estimates": {
+          "U1.1": {
+            "ratio": 0.705882,
+            "volume_mm3": 0.001728
+          }
+        },
+        "option": "A",
+        "recommended": true
+      },
+      "resolved": true
+    },
+    "handoff": {
+      "M09": {
+        "pcb_uuid": "MOCK-PCB-07",
+        "finish_digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2",
+        "routing_digest": "ea73ec8bc72e41b67a743e401a3a4fe60de496937866f9124946ace9e3cfd3c7",
+        "risks": [],
+        "rebuild_copper": false
+      },
+      "M11": {
+        "panel": {
+          "size": [
+            220,
+            190
+          ],
+          "closed": true,
+          "opposite_support": true,
+          "symmetric": true,
+          "heat_balanced": true,
+          "bad_board_mark": true,
+          "rail_copper": true,
+          "rail_mm": 6,
+          "radius_mm": 1.5,
+          "opening_hole_gap_mm": 0.6,
+          "wave": true,
+          "wave_edge_mm": 6,
+          "method": "vcut",
+          "high_reliability": false,
+          "cut": {
+            "straight_through": true,
+            "trace_mm": 0.5,
+            "tab_mm": 5
+          },
+          "holes": [
+            {
+              "diameter_mm": 2,
+              "plated": false,
+              "tolerance_mm": 0.05,
+              "nominal": [
+                10,
+                3
+              ],
+              "xy": [
+                15,
+                3
+              ],
+              "offset_mm": 5
+            },
+            {
+              "diameter_mm": 2,
+              "plated": false,
+              "tolerance_mm": 0.05,
+              "nominal": [
+                210,
+                3
+              ],
+              "xy": [
+                210,
+                3
+              ],
+              "offset_mm": 0
+            },
+            {
+              "diameter_mm": 2,
+              "plated": false,
+              "tolerance_mm": 0.05,
+              "nominal": [
+                210,
+                187
+              ],
+              "xy": [
+                210,
+                187
+              ],
+              "offset_mm": 0
+            },
+            {
+              "diameter_mm": 2,
+              "plated": false,
+              "tolerance_mm": 0.05,
+              "nominal": [
+                10,
+                187
+              ],
+              "xy": [
+                10,
+                187
+              ],
+              "offset_mm": 0
+            }
+          ],
+          "marks": [
+            {
+              "diameter_mm": 1,
+              "exposed": true,
+              "finish": "bare",
+              "clear_mm": 2,
+              "nominal": [
+                4,
+                4
+              ],
+              "xy": [
+                4,
+                4
+              ],
+              "offset_mm": 0
+            },
+            {
+              "diameter_mm": 1,
+              "exposed": true,
+              "finish": "bare",
+              "clear_mm": 2,
+              "nominal": [
+                216,
+                186
+              ],
+              "xy": [
+                216,
+                186
+              ],
+              "offset_mm": 0
+            },
+            {
+              "diameter_mm": 1,
+              "exposed": true,
+              "finish": "bare",
+              "clear_mm": 2,
+              "nominal": [
+                4,
+                186
+              ],
+              "xy": [
+                4,
+                181
+              ],
+              "offset_mm": 5
+            }
+          ]
+        },
+        "production": {
+          "stack": {
+            "layers": [
+              {
+                "role": "SIG",
+                "copper_mm": 0.035,
+                "reference": 2,
+                "high_speed": true,
+                "dk": 4.3
+              },
+              {
+                "role": "GND",
+                "copper_mm": 0.035,
+                "continuous": true
+              },
+              {
+                "role": "GND",
+                "copper_mm": 0.035,
+                "continuous": true
+              },
+              {
+                "role": "SIG",
+                "copper_mm": 0.035,
+                "reference": 3,
+                "high_speed": true
+              }
+            ],
+            "gaps_mm": [
+              0.18,
+              1.1,
+              0.18
+            ],
+            "dk_batch_ref": "模拟介质批次 A"
+          },
+          "fabrication": {
+            "thickness_mm": 1.6,
+            "material": "模拟 FR4",
+            "factory_ref": "模拟板厂确认",
+            "coupon_required": true,
+            "coupon_ref": "模拟测试条"
+          },
+          "impedance": [
+            {
+              "net": "CLK12M",
+              "layer": 1,
+              "reference": 2,
+              "target_ohm": 50,
+              "tolerance_pct": 6,
+              "width_mm": 0.27,
+              "spacing_mm": null
+            },
+            {
+              "net": "CLK12M",
+              "layer": 4,
+              "reference": 3,
+              "target_ohm": 50,
+              "tolerance_pct": 6,
+              "width_mm": 0.27,
+              "spacing_mm": null
+            },
+            {
+              "net": "D_P",
+              "layer": 1,
+              "reference": 2,
+              "target_ohm": 90,
+              "tolerance_pct": 6,
+              "width_mm": 0.25,
+              "spacing_mm": 0.3
+            },
+            {
+              "net": "D_N",
+              "layer": 1,
+              "reference": 2,
+              "target_ohm": 90,
+              "tolerance_pct": 6,
+              "width_mm": 0.25,
+              "spacing_mm": 0.3
+            }
+          ]
+        },
+        "finish_digest": "2f5fe099ce25a94ea1109ba8a15e3538091bc8b8be9541d28d78093c35a7f3c2"
+      }
+    }
+  },
+  "before": [
+    {
+      "code": "钢网面积比",
+      "object": "U1.1",
+      "net": "CLK12M",
+      "xy_mm": [
+        10.0,
+        20.0
+      ]
+    },
+    {
+      "code": "锡量越界",
+      "object": "U1.1",
+      "net": "CLK12M",
+      "xy_mm": [
+        10.0,
+        20.0
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "pads": [
+        "U1.1"
+      ],
+      "aperture_mm": [
+        0.18,
+        0.16
+      ],
+      "change_mm": 0.128062,
+      "estimates": {
+        "U1.1": {
+          "ratio": 0.705882,
+          "volume_mm3": 0.001728
+        }
+      },
+      "option": "A",
+      "recommended": true
+    },
+    {
+      "pads": [
+        "U1.1"
+      ],
+      "aperture_mm": [
+        0.2,
+        0.17
+      ],
+      "change_mm": 0.15,
+      "estimates": {
+        "U1.1": {
+          "ratio": 0.765766,
+          "volume_mm3": 0.00204
+        }
+      },
+      "option": "B",
+      "recommended": false
+    },
+    {
+      "pads": [
+        "U1.1"
+      ],
+      "aperture_mm": [
+        0.22,
+        0.18
+      ],
+      "change_mm": 0.172047,
+      "estimates": {
+        "U1.1": {
+          "ratio": 0.825,
+          "volume_mm3": 0.002376
+        }
+      },
+      "option": "C",
+      "recommended": false
+    }
+  ],
+  "blocked": {
+    "先覆铜后泪滴": {
+      "code": "泪滴、铺铜、重建与 DRC 顺序或版本不符",
+      "object": "工序"
+    },
+    "漏重建": {
+      "code": "泪滴、铺铜、重建与 DRC 顺序或版本不符",
+      "object": "工序"
+    },
+    "旧线泪滴": {
+      "code": "泪滴、铺铜、重建与 DRC 顺序或版本不符",
+      "object": "工序"
+    },
+    "缺重建证据": {
+      "code": "泪滴、铺铜、重建与 DRC 顺序或版本不符",
+      "object": "工序"
+    },
+    "DRC错误": {
+      "code": "DRC 未清零",
+      "object": "DRC"
+    },
+    "孤岛": {
+      "code": "孤立铜岛或缺同网锚点",
+      "object": "P1",
+      "net": "GND",
+      "xy_mm": [
+        55.0,
+        23.0
+      ]
+    },
+    "分裂孤岛": {
+      "code": "孤立铜岛或缺同网锚点",
+      "object": "P1",
+      "net": "GND",
+      "xy_mm": [
+        59.0,
+        21.9
+      ]
+    },
+    "保留孤岛": {
+      "code": "非多边形或保留孤岛",
+      "object": "P2",
+      "net": "GND",
+      "xy_mm": [
+        40.0,
+        21.9
+      ]
+    },
+    "填充工具": {
+      "code": "非多边形或保留孤岛",
+      "object": "P2",
+      "net": "GND",
+      "xy_mm": [
+        40.0,
+        21.9
+      ]
+    },
+    "异网线距": {
+      "code": "异网走线间距不足",
+      "object": "P1",
+      "net": "GND",
+      "xy_mm": [
+        40.0,
+        21.7
+      ]
+    },
+    "异网焊盘": {
+      "code": "铜皮接近异网焊盘或孔",
+      "object": "P1",
+      "net": "GND",
+      "xy_mm": [
+        10.0,
+        20.0
+      ]
+    },
+    "板边间距": {
+      "code": "铜皮板边不足",
+      "object": "P1",
+      "net": "GND",
+      "xy_mm": [
+        36.1,
+        22.0
+      ]
+    },
+    "漏铺电源": {
+      "code": "铺铜网络不符",
+      "object": "铜区",
+      "net": null,
+      "xy_mm": null
+    },
+    "散热孔": {
+      "code": "大铜面缺散热孔依据",
+      "object": "P1",
+      "net": "GND",
+      "xy_mm": [
+        40.0,
+        21.9
+      ]
+    },
+    "普通焊盘": {
+      "code": "焊盘铜连接方式",
+      "object": "U1.5",
+      "net": "GND",
+      "xy_mm": [
+        10.0,
+        21.1
+      ]
+    },
+    "功率焊盘": {
+      "code": "焊盘铜连接方式",
+      "object": "U1.4",
+      "net": "VDD",
+      "xy_mm": [
+        10.0,
+        30.0
+      ]
+    },
+    "丝印笔画": {
+      "code": "丝印字高或笔画比例",
+      "object": "U1",
+      "net": null,
+      "xy_mm": [
+        13.0,
+        48.6
+      ]
+    },
+    "丝印字高": {
+      "code": "丝印字高或笔画比例",
+      "object": "U1",
+      "net": null,
+      "xy_mm": [
+        13.0,
+        48.6
+      ]
+    },
+    "底层镜像": {
+      "code": "丝印方向或越界",
+      "object": "2026",
+      "net": null,
+      "xy_mm": [
+        65.0,
+        48.6
+      ]
+    },
+    "丝印压焊盘": {
+      "code": "丝印压焊盘或孔",
+      "object": "U1/U1.1",
+      "net": "CLK12M",
+      "xy_mm": [
+        10.0,
+        20.0
+      ]
+    },
+    "丝印压过孔": {
+      "code": "丝印压焊盘或孔",
+      "object": "U2/CLK12M/V1",
+      "net": "CLK12M",
+      "xy_mm": [
+        40.0,
+        20.0
+      ]
+    },
+    "位号方向": {
+      "code": "位号、极性或版本标识缺失",
+      "object": "丝印",
+      "net": null,
+      "xy_mm": null
+    },
+    "极性": {
+      "code": "位号、极性或版本标识缺失",
+      "object": "丝印",
+      "net": null,
+      "xy_mm": null
+    },
+    "丝印待办": {
+      "code": "M07 丝印待办未结",
+      "object": "丝印",
+      "net": null,
+      "xy_mm": null
+    },
+    "过孔盖油": {
+      "code": "过孔盖油不统一",
+      "object": "阻焊",
+      "net": null,
+      "xy_mm": null
+    },
+    "阻焊开窗": {
+      "code": "阻焊开窗不足",
+      "object": "U1.1",
+      "net": "CLK12M",
+      "xy_mm": [
+        10.0,
+        20.0
+      ]
+    },
+    "阻焊桥": {
+      "code": "阻焊桥不足",
+      "object": "U1.2/U1.3",
+      "net": "D_P/D_N",
+      "xy_mm": [
+        10.0,
+        10.0
+      ]
+    },
+    "细间距评估": {
+      "code": "细间距缺桥连评估",
+      "object": "U1.2",
+      "net": "D_P",
+      "xy_mm": [
+        10.0,
+        10.0
+      ]
+    },
+    "贴装阴影": {
+      "code": "波峰焊阴影",
+      "object": "U1.1",
+      "net": "CLK12M",
+      "xy_mm": [
+        10.0,
+        20.0
+      ]
+    },
+    "热焊盘": {
+      "code": "热焊盘阵列或开窗",
+      "object": "U1.1",
+      "net": "CLK12M",
+      "xy_mm": [
+        10.0,
+        20.0
+      ]
+    },
+    "插件外环": {
+      "code": "插件孔或外环不足",
+      "object": "U1.1",
+      "net": "CLK12M",
+      "xy_mm": [
+        10.0,
+        20.0
+      ]
+    },
+    "立碑": {
+      "code": "立碑风险",
+      "object": "U1.2/U1.3",
+      "net": "D_P",
+      "xy_mm": [
+        10.0,
+        10.0
+      ]
+    },
+    "钢网桥连": {
+      "code": "钢网桥连",
+      "object": "U1.2/U1.3",
+      "net": "D_P/D_N",
+      "xy_mm": [
+        10.0,
+        10.0
+      ]
+    },
+    "丝印重叠": {
+      "code": "同面丝印重叠",
+      "object": "U1/U2",
+      "net": null,
+      "xy_mm": [
+        13.0,
+        48.6
+      ]
+    },
+    "限高": {
+      "code": "限高不符",
+      "object": "U1",
+      "net": null,
+      "xy_mm": null
+    },
+    "手册": {
+      "code": "封装核对缺依据",
+      "object": "U1",
+      "net": null,
+      "xy_mm": null
+    },
+    "测试点": {
+      "code": "ICT 测试点不合格",
+      "object": "TP",
+      "net": "VDD",
+      "xy_mm": [
+        20.0,
+        30.0
+      ]
+    },
+    "差分中途测试": {
+      "code": "差分中途引出测试点",
+      "object": "TP",
+      "net": "D_P",
+      "xy_mm": [
+        30.0,
+        8.0
+      ]
+    },
+    "关键网漏测": {
+      "code": "关键网络缺 ICT 点",
+      "object": "TP",
+      "net": "CLK12M",
+      "xy_mm": null
+    },
+    "ICT脱网": {
+      "code": "测试点未落在同网铜上",
+      "object": "TP",
+      "net": "VDD",
+      "xy_mm": [
+        18.0,
+        32.0
+      ]
+    },
+    "ICT重叠": {
+      "code": "测试点重叠",
+      "object": "TP",
+      "net": "D_P",
+      "xy_mm": [
+        20.0,
+        20.0
+      ]
+    },
+    "耦合证据": {
+      "code": "耦合结构缺依据",
+      "object": "TP",
+      "net": "D_N",
+      "xy_mm": [
+        30.0,
+        12.0
+      ]
+    },
+    "阻抗条": {
+      "code": "阻抗测试条待核实",
+      "object": "工艺",
+      "net": null,
+      "xy_mm": null
+    },
+    "板厂确认": {
+      "code": "板厚、基材或板厂确认",
+      "object": "工艺",
+      "net": null,
+      "xy_mm": null
+    },
+    "板厚": {
+      "code": "板厚、基材或板厂确认",
+      "object": "工艺",
+      "net": null,
+      "xy_mm": null
+    },
+    "缺拼板": {
+      "code": "缺拼板参数",
+      "object": "拼板",
+      "net": null,
+      "xy_mm": null
+    },
+    "拼板比例": {
+      "code": "拼板尺寸",
+      "object": "外框",
+      "net": null,
+      "xy_mm": null
+    },
+    "外框开口": {
+      "code": "拼板结构",
+      "object": "closed",
+      "net": null,
+      "xy_mm": null
+    },
+    "不对称": {
+      "code": "拼板结构",
+      "object": "symmetric",
+      "net": null,
+      "xy_mm": null
+    },
+    "工艺边": {
+      "code": "工艺边",
+      "object": "拼板",
+      "net": null,
+      "xy_mm": null
+    },
+    "波峰件边距": {
+      "code": "波峰焊件边距",
+      "object": "拼板",
+      "net": null,
+      "xy_mm": null
+    },
+    "V切线距": {
+      "code": "V-CUT",
+      "object": "分板线",
+      "net": null,
+      "xy_mm": null
+    },
+    "定位孔公差": {
+      "code": "定位孔",
+      "object": "holes/1",
+      "net": null,
+      "xy_mm": [
+        15.0,
+        3.0
+      ]
+    },
+    "防呆错位": {
+      "code": "防呆偏移坐标",
+      "object": "holes/1",
+      "net": null,
+      "xy_mm": [
+        15.0,
+        3.0
+      ]
+    },
+    "Mark净空": {
+      "code": "Mark 净空或开窗",
+      "object": "marks/1",
+      "net": null,
+      "xy_mm": [
+        4.0,
+        4.0
+      ]
+    },
+    "Mark阻焊": {
+      "code": "Mark 净空或开窗",
+      "object": "marks/1",
+      "net": null,
+      "xy_mm": [
+        4.0,
+        4.0
+      ]
+    },
+    "缺复核证据": {
+      "code": "复核依据缺失",
+      "object": "平面供电与大电流铜区"
+    },
+    "邮票孔无铜": {
+      "code": "邮票孔",
+      "object": "连接筋",
+      "net": null,
+      "xy_mm": null
+    },
+    "连接筋": {
+      "code": "邮票孔",
+      "object": "连接筋",
+      "net": null,
+      "xy_mm": null
+    }
+  },
+  "mock_native": [
+    "原生 DRC 有未决项",
+    "保留孤岛",
+    "实际填充清单不一致"
+  ]
+}
