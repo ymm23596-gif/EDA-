@@ -1,0 +1,331 @@
+"""从 M01 状态和选型证据生成方案复核卡。不会修改工程或下单。"""
+
+import argparse
+from datetime import datetime, timezone
+from decimal import Decimal
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from m01 import query
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def library_search(client, session, keyword, offset):
+    """只读查询当前 CLI 会话。查询参数通过 JSON 传递，结果保留原始库标识。"""
+    bridge = query(client, "doctor")
+    if bridge.get("connected") is not True or bridge.get("versionMatch") is not True:
+        raise ValueError("EDA 桥接未连通或版本不匹配")
+    sessions = query(client, "session", "list")
+    if not any(s.get("sessionId") == session and s.get("origin") == "cli"
+               and s.get("status") == "alive" for s in sessions):
+        raise ValueError("未找到指定的活动 CLI 会话")
+    doc = query(client, "doc", "api", "--class-name", "LIB_Device",
+                "--method-name", "batchSearchDevices")
+    if "eda.lib_Device.batchSearchDevices" not in doc.get("example", ""):
+        raise ValueError("当前客户端的内置库方法签名需重新核对")
+    if not keyword.strip() or offset < 0:
+        raise ValueError("请提供有效的器件关键词和非负分页起点")
+    options = {"uid": "lcsc", "queries": [{"wd": keyword.strip(), "limit": 3, "offset": offset}]}
+    groups = query(client, "invoke", "--session", session, "--timeout", "20000",
+                   "--code", "return await eda.lib_Device.batchSearchDevices(__CLI__.args);",
+                   "--args", json.dumps(options))
+    if not isinstance(groups, list):
+        raise ValueError("内置库返回了意外的分组格式")
+    candidates = []
+    for group in groups:
+        for device in group["devices"]:
+            candidates.append({"uuid": device["uuid"], "title": device["displayTitle"],
+                               "symbol": (device.get("symbol") or {}).get("displayTitle"),
+                               "footprint": (device.get("footprint") or {}).get("displayTitle")})
+    return {"keyword": keyword, "offset": offset, "total": sum(g["total"] for g in groups),
+            "candidates": candidates, "scope": "模糊命中，须核对型号、料号、封装与手册"}
+
+
+def read_json(path):
+    def unique_keys(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError(f"重复的字段或引脚号：{key}")
+            result[key] = value
+        return result
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
+
+
+def number(value, label, integer=False, minimum=0):
+    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
+        raise ValueError(f"{label} 需要数值")
+    value = Decimal(str(value))
+    if not value.is_finite() or (minimum is not None and value < minimum):
+        raise ValueError(f"{label} 数值越界")
+    if integer and value != value.to_integral_value():
+        raise ValueError(f"{label} 需要整数")
+    return value
+
+
+def timestamp(value):
+    date = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if date.tzinfo is None:
+        raise ValueError("采集时间须包含时区")
+    return date
+
+
+def text_value(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def budgets(ledgers, issues, show_cost):
+    result = {}
+    for key in ("power_w", "cost_cny", "temperature_c"):
+        ledger = ledgers.get(key, {})
+        entries = ledger.get("entries", {})
+        if not entries or ledger.get("limit") is None or not text_value(ledger.get("basis")):
+            issues.append(f"三本账 {key} 缺少预算上限、分项或依据")
+            continue
+        minimum = None if key == "temperature_c" else 0
+        amounts = [number(x, key, minimum=minimum) for x in entries.values()]
+        used = max(amounts) if key == "temperature_c" else sum(amounts)
+        limit = number(ledger["limit"], key, minimum=minimum)
+        result[key] = {"used": str(used), "limit": str(limit), "margin": str(limit - used),
+                       "over": used > limit, "basis": ledger["basis"]}
+        if key == "cost_cny" and not show_cost:
+            result[key] = {"over": used > limit}
+        if used > limit:
+            issues.append(f"三本账 {key} 超预算")
+    return result
+
+
+def check_pins(part):
+    pins = part.get("pins", {})
+    spec = pins.get("datasheet", {})
+    pads = pins.get("pads", [])
+    if not (text_value(part.get("datasheet_ref")) and text_value(part.get("editor_ref"))
+            and text_value(part.get("package")) and isinstance(spec, dict) and spec
+            and all(text_value(k) and text_value(v) for k, v in spec.items())):
+        return False
+    return (spec == pins.get("symbol") and isinstance(pads, list)
+            and all(text_value(pad) for pad in pads)
+            and len(pads) == len(spec) and set(pads) == set(spec))
+
+
+def check_supply(part, needed, start, now):
+    supply = part.get("supply", {})
+    required = ("stock", "moq", "queried_at")
+    if (any(supply.get(k) is None for k in required) or supply.get("code") != part["code"]
+            or supply.get("provider") != "LCSC-CN"
+            or not text_value(supply.get("source"))):
+        return ["缺少与所选料号对应的库存、MOQ 或查询证据"]
+    checked = timestamp(supply["queried_at"])
+    stock = number(supply["stock"], "库存", integer=True)
+    moq = number(supply["moq"], "MOQ", integer=True, minimum=1)
+    problems = []
+    if not start <= checked <= now:
+        problems.append("库存采集时间不在本次选型复核区间")
+    if stock < max(needed, moq):
+        problems.append("可购库存不足")
+    if moq > needed:
+        problems.append("MOQ 高于本次需求")
+    return problems
+
+
+def savings_question(part, issues):
+    if part.get("saving_decision") == "keep":
+        return None
+    if part.get("critical") is not True and part.get("saving_target") is not True:
+        return None
+    if not text_value(part.get("search_ref")):
+        issues.append(f"{part['code']} 缺少候选检索记录")
+    eligible = []
+    for alt in part.get("saving_candidates", []):
+        if (alt.get("function_equivalent") is True and alt.get("board_unchanged") is True
+                and text_value(alt.get("code")) and alt["code"] != part["code"]
+                and text_value(alt.get("equivalence_ref")) and text_value(alt.get("quote_ref"))
+                and text_value(alt.get("same_terms_ref"))):
+            price = number(alt["unit_cny"], "替代单价")
+            original = number(part["unit_cny"], "原单价")
+            if price < original:
+                eligible.append({"code": alt["code"], "original_cny": str(original),
+                                 "unit_cny": str(price), "basis": alt["equivalence_ref"],
+                                 "quote": alt["quote_ref"], "terms": alt["same_terms_ref"]})
+    if eligible:
+        return {"subject": part["code"], "reason": "⭐ 同条件报价且整板功能等同",
+                "choices": eligible, "recommended": min(eligible, key=lambda a: Decimal(a["unit_cny"]))["code"],
+                "other_options": ["保持原方案", "补充约束后复核", "其它"]}
+    return None
+
+
+def check_process(process, issues, questions):
+    if not text_value(process.get("profile")) or not text_value(process.get("factory_ref")):
+        issues.append("缺少工艺档位或板厂能力依据")
+    limits = process.get("limits", {})
+    for key in ("layers", "thickness_mm", "trace_mm", "space_mm", "via_drill_mm"):
+        bounds = limits.get(key)
+        if not isinstance(bounds, list) or len(bounds) != 2 or key not in process:
+            issues.append(f"缺少工艺值或板厂区间 {key}")
+            continue
+        actual = number(process[key], key, integer=key == "layers")
+        if actual == 0 or not number(bounds[0], key) <= actual <= number(bounds[1], key):
+            issues.append(f"所选工艺档位不支持 {key}")
+    special = process.get("special")
+    if not isinstance(special, list) or not all(text_value(item) for item in special):
+        issues.append("特种工艺清单缺失或格式有误")
+    elif special:
+        if not text_value(process.get("cost_lead_note")):
+            issues.append("特种工艺缺少费用与交期说明")
+        if not text_value(process.get("confirmation_ref")):
+            questions.append({"subject": "特种工艺", "options": ["保留常规工艺 ⭐", "确认特种工艺", "调整约束", "其它"],
+                              "impact": process.get("cost_lead_note")})
+
+
+def proposal_id(context, plan):
+    # 库存刷新本身不改变方案，供应异常仍由独立的检查拦截。
+    keys = ("requirements_baseline", "function", "boards", "process", "budgets")
+    data = {key: plan.get(key) for key in keys}
+    data["rigor_level"] = context["rigor_level"]
+    data["parts"] = [{k: v for k, v in part.items() if k != "supply"} for part in plan["parts"]]
+    raw = json.dumps(data, sort_keys=True, ensure_ascii=False, allow_nan=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def review(context, plan, now):
+    level = context["rigor_level"]
+    if level not in ("L1", "L2", "L3") or type(context["cost_saving_mode"]) is not bool:
+        raise ValueError("请先从 M01 恢复已确认的严谨度与任务设置")
+    if not context.get("requirements_baseline") or not context.get("collaboration_mode"):
+        raise ValueError("缺少 M01 需求基线或协作模式")
+    if plan.get("requirements_baseline") != context["requirements_baseline"]:
+        raise ValueError("方案引用的需求基线与 M01 不一致")
+    issues, questions, notes, bom, manuals, supply_issues = [], [], [], [], [], []
+    start = timestamp(plan["review_started_at"])
+    if start > now:
+        raise ValueError("复核起始时间晚于当前时间")
+    boards = number(plan["boards"], "制板数量", integer=True, minimum=1)
+    process = plan.get("process", {})
+    check_process(process, issues, questions)
+    function = plan.get("function")
+    if level != "L1" and not text_value(function):
+        issues.append("缺少方案功能说明")
+    teaching = "边教边做" in context["collaboration_mode"]
+    if teaching and not text_value(plan.get("architecture_explanation")):
+        issues.append("陪练模式缺少架构选型说明")
+    seen = set()
+    for part in plan["parts"]:
+        code = part["code"]
+        if not text_value(code) or code in seen:
+            raise ValueError("每个采购料号须唯一，重复器件请汇总用量")
+        seen.add(code)
+        needed = boards * number(part["quantity"], "单板用量", integer=True, minimum=1)
+        if not text_value(part.get("role")) or not text_value(part.get("mpn")):
+            issues.append(f"{code} 器件型号或用途缺失")
+        pins_ok = check_pins(part)
+        if not pins_ok:
+            issues.append(f"{code} 手册、符号与封装逐脚追溯未通过")
+        manuals.append({"code": code, "datasheet_ref": part.get("datasheet_ref")})
+        if part.get("library") == "extended":
+            notes.append(f"{code} 属扩展库，须核对扩展费与备料周期")
+        elif part.get("library") not in ("basic", "not_smt"):
+            issues.append(f"{code} 尚未核实 SMT 库类别")
+        faults = check_supply(part, needed, start, now)
+        if faults:
+            supply_issues.append({"code": code, "issues": faults})
+            issues.extend(f"{code} {fault}" for fault in faults)
+            questions.append({"subject": code, "reason": "供应异常",
+                              "options": ["核实可供应替代料 ⭐", "调整采购数量", "等待补货", "其它"]})
+        derating = part.get("derating", {})
+        if text_value(derating.get("curve_ref")) and text_value(derating.get("target_ref")):
+            margin = number(derating["percent"], "降额百分比")
+            if margin > 100:
+                raise ValueError("降额百分比超过 100")
+            basis = "手册曲线与项目目标"
+        else:
+            margin = 50 if part.get("severe") is True else 30
+            basis = "缺省降额未按项目确认"
+            notes.append(f"{code} {basis}")
+        avl = []
+        if type(part.get("critical")) is not bool:
+            issues.append(f"{code} 未判定是否为关键物料")
+        if level != "L1" and part.get("critical") is True:
+            avl = [a for a in part.get("avl", []) if text_value(a.get("manufacturer"))
+                   and text_value(a.get("mpn")) and a["mpn"] != part.get("mpn")
+                   and a.get("pin_to_pin") is True and text_value(a.get("evidence"))]
+            if (len({a["manufacturer"].strip().casefold() for a in avl}) < 2
+                    or len({a["mpn"].strip().casefold() for a in avl}) < 2):
+                issues.append(f"{code} 缺少两家有 pin-to-pin 依据的 AVL 备选")
+        bom.append({"code": code, "mpn": part.get("mpn"), "role": part.get("role"),
+                    "package": str(part.get("package") or "").strip().upper(),
+                    "quantity": part["quantity"], "needed": int(needed),
+                    "derating_percent": str(margin), "derating_basis": basis, "avl_note": avl,
+                    "pin_check": pins_ok, "editor_ref": part.get("editor_ref"),
+                    "library": part.get("library")})
+        if context["cost_saving_mode"]:
+            choice = savings_question(part, issues)
+            if choice:
+                questions.append(choice)
+    if not bom:
+        issues.append("候选清单为空")
+    ledger = {} if level == "L1" else budgets(plan.get("budgets", {}), issues, context["cost_saving_mode"])
+    digest = proposal_id(context, plan)
+    if not text_value(plan.get("confirmation_ref")) or plan.get("confirmed_id") != digest:
+        questions.append({"subject": "方案卡", "options": ["核对后确认 ⭐", "调整选型", "补充需求", "其它"]})
+    card = {"selections": bom}
+    if level != "L1":
+        card["function"] = function
+    if teaching:
+        card["architecture_explanation"] = plan.get("architecture_explanation")
+    return {
+        "review_ready": not issues and not questions,
+        "proposal_id": digest, "card": card, "issues": issues, "questions": questions,
+        "notes": notes, "handoff": {"process": process, "budgets": ledger,
+                                   "required_manuals": manuals, "supply_exceptions": supply_issues},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", nargs="?", type=Path)
+    parser.add_argument("--example", action="store_true", help="使用标记为 fixture 的独立样例上下文")
+    parser.add_argument("--library", metavar="KEYWORD", help="查询编辑器内置系统库")
+    parser.add_argument("--client", default="lceda-pro")
+    parser.add_argument("--session", help="本任务已打开的 CLI 会话 ID")
+    parser.add_argument("--offset", type=int, default=0)
+    args = parser.parse_args()
+    if args.library is not None:
+        if not args.session or args.example or args.plan:
+            parser.error("查库需提供 --session，并与方案复核分开运行")
+        result = library_search(args.client, args.session, args.library, args.offset)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    context = read_json(ROOT / ".eda-master/state.json")
+    if not args.example and not context.get("requirements_baseline"):
+        print(json.dumps({"stage": "等待硬件需求基线", "rigor_level": context["rigor_level"],
+                          "hardware_review_started": False}, ensure_ascii=False))
+        return 2 if args.plan else 0
+    if not args.plan:
+        parser.error("需要方案输入文件")
+    plan = read_json(args.plan)
+    if args.example:
+        if plan.get("data_kind") != "fixture":
+            raise ValueError("样例模式仅处理标记为 fixture 的数据")
+        context = plan["example_context"]
+        now = timestamp(plan["example_time"])
+    else:
+        if plan.get("data_kind") != "project":
+            raise ValueError("真实项目只接受 project 证据")
+        now = datetime.now(timezone.utc)
+    result = review(context, plan, now)
+    result["data_kind"] = plan["data_kind"]
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+    return 0 if result["review_ready"] else 2
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, ArithmeticError,
+            subprocess.SubprocessError) as exc:
+        print(f"M02 输入或证据格式有误：{exc}", file=sys.stderr)
+        sys.exit(1)

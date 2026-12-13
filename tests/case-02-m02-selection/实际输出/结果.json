@@ -1,0 +1,151 @@
+{
+  "data_kind": "fixture",
+  "confirmed_example": {
+    "review_ready": true,
+    "proposal_id": "bd534011ad1afe8e8c39a458b8168608b3fa61895fc1bceda3fab7faf090eb25",
+    "card": {
+      "selections": [
+        {
+          "code": "DEMO-ITEM",
+          "mpn": "DEMO-PRIMARY",
+          "role": "测试元件",
+          "package": "DEMO-2",
+          "quantity": 2,
+          "needed": 10,
+          "derating_percent": "30",
+          "derating_basis": "缺省降额未按项目确认",
+          "avl_note": [
+            {
+              "manufacturer": "甲",
+              "mpn": "DEMO-A",
+              "pin_to_pin": true,
+              "evidence": "模拟对照表 A"
+            },
+            {
+              "manufacturer": "乙",
+              "mpn": "DEMO-B",
+              "pin_to_pin": true,
+              "evidence": "模拟对照表 B"
+            }
+          ],
+          "pin_check": true,
+          "editor_ref": "模拟库记录 #1",
+          "library": "basic"
+        }
+      ],
+      "function": "合成输入，用于验证双端器件选型规则"
+    },
+    "issues": [],
+    "questions": [],
+    "notes": [
+      "DEMO-ITEM 缺省降额未按项目确认"
+    ],
+    "handoff": {
+      "process": {
+        "profile": "模拟常规档位",
+        "factory_ref": "模拟边界表",
+        "special": [],
+        "layers": 2,
+        "thickness_mm": 1.6,
+        "trace_mm": 0.25,
+        "space_mm": 0.25,
+        "via_drill_mm": 0.3,
+        "limits": {
+          "layers": [
+            2,
+            2
+          ],
+          "thickness_mm": [
+            1,
+            1.6
+          ],
+          "trace_mm": [
+            0.2,
+            2
+          ],
+          "space_mm": [
+            0.2,
+            10
+          ],
+          "via_drill_mm": [
+            0.25,
+            1
+          ]
+        }
+      },
+      "budgets": {
+        "power_w": {
+          "used": "0.3",
+          "limit": "0.3",
+          "margin": "0.0",
+          "over": false,
+          "basis": "模拟分项"
+        },
+        "cost_cny": {
+          "over": false
+        },
+        "temperature_c": {
+          "used": "49",
+          "limit": "60",
+          "margin": "11",
+          "over": false,
+          "basis": "模拟稳态热点"
+        }
+      },
+      "required_manuals": [
+        {
+          "code": "DEMO-ITEM",
+          "datasheet_ref": "模拟手册 p.1"
+        }
+      ],
+      "supply_exceptions": []
+    }
+  },
+  "blocked_variants": {
+    "引脚对调": [
+      "DEMO-ITEM 手册、符号与封装逐脚追溯未通过"
+    ],
+    "重复焊盘": [
+      "DEMO-ITEM 手册、符号与封装逐脚追溯未通过"
+    ],
+    "无货": [
+      "DEMO-ITEM 可购库存不足"
+    ],
+    "缺失 MOQ": [
+      "DEMO-ITEM 缺少与所选料号对应的库存、MOQ 或查询证据"
+    ],
+    "起订量异常": [
+      "DEMO-ITEM 可购库存不足",
+      "DEMO-ITEM MOQ 高于本次需求"
+    ],
+    "料号不符": [
+      "DEMO-ITEM 缺少与所选料号对应的库存、MOQ 或查询证据"
+    ],
+    "过期查询": [
+      "DEMO-ITEM 库存采集时间不在本次选型复核区间"
+    ],
+    "厂商重复": [
+      "DEMO-ITEM 缺少两家有 pin-to-pin 依据的 AVL 备选"
+    ],
+    "越过工艺边界": [
+      "所选工艺档位不支持 trace_mm"
+    ],
+    "超功耗": [
+      "三本账 power_w 超预算"
+    ],
+    "超热预算": [
+      "三本账 temperature_c 超预算"
+    ],
+    "超支": [
+      "三本账 cost_cny 超预算"
+    ],
+    "缺账": [
+      "三本账 power_w 缺少预算上限、分项或依据",
+      "三本账 cost_cny 缺少预算上限、分项或依据",
+      "三本账 temperature_c 缺少预算上限、分项或依据"
+    ]
+  },
+  "确认失效与特殊工艺": "通过",
+  "分级与教学": "通过",
+  "候选分流与保留原方案": "通过"
+}

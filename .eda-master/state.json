@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M01，等待下一份模块正文",
+  "stage": "参赛工具已集成 M02，等待下一份模块正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01 已集成；M02～M17、S1～S13 共 29 个位置待用户发送"
+      "status": "M01、M02 已集成；M03～M17 和 S1～S13 共 28 个位置待正文"
     },
     {
       "paths": [
@@ -54,6 +54,15 @@
         "docs/报告/M01-启动模块集成.md"
       ],
       "status": "M01 工具集成基线"
+    },
+    {
+      "paths": [
+        "modules/M02.md",
+        "src/m02.py",
+        "tests/case-02-m02-selection/",
+        "docs/报告/M02-方案与选型模块集成.md"
+      ],
+      "status": "M02 工具集成基线"
     }
   ],
   "runtime": {
@@ -85,7 +94,14 @@
         "SCH_ManufactureData.getPngFile",
         "PCB_RayTracerEngine.exportImage"
       ],
-      "preview_export": "已查签名；无板卡样例，未导出"
+      "preview_export": "已查签名；无板卡样例，未导出",
+      "library": {
+        "method": "LIB_Device.batchSearchDevices",
+        "tested": true,
+        "scope": "系统库模糊检索与关联符号、封装回读",
+        "session_status": "closed",
+        "evidence": "docs/报告/M02-方案与选型模块集成.md"
+      }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
     "probe_context": "无工程隐藏会话存续期间"
@@ -99,7 +115,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-12T21:16:05.957288+08:00",
+  "updated_at": "2026-12-13T08:23:24.5514840+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -126,9 +142,9 @@
     ]
   },
   "module_delivery": {
-    "module": "M01",
-    "scope": "启动模块集成",
-    "report": "docs/报告/M01-启动模块集成.md",
+    "module": "M02",
+    "scope": "方案与选型工具集成",
+    "report": "docs/报告/M02-方案与选型模块集成.md",
     "hardware_run_complete": false
   },
   "knowledge_sources": {
@@ -146,5 +162,16 @@
       "REQ-WF-003"
     ],
     "record": "docs/变更日志.md"
+  },
+  "selection": {
+    "status": "硬件任务暂缓",
+    "parts": [],
+    "alternatives": [],
+    "budgets": null,
+    "process": null,
+    "required_manuals": [],
+    "supply_exceptions": [],
+    "inventory_verified": false,
+    "confirmed_id": null
   }
 }

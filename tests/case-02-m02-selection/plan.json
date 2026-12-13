@@ -1,0 +1,66 @@
+{
+  "data_kind": "fixture",
+  "example_context": {
+    "rigor_level": "L2",
+    "requirements_baseline": ["DEMO-01"],
+    "collaboration_mode": "A 标准工程执行",
+    "cost_saving_mode": false
+  },
+  "example_time": "2026-12-12T12:00:00+08:00",
+  "review_started_at": "2026-12-12T11:50:00+08:00",
+  "requirements_baseline": ["DEMO-01"],
+  "boards": 5,
+  "function": "合成输入，用于验证双端器件选型规则",
+  "process": {
+    "profile": "模拟常规档位",
+    "factory_ref": "模拟边界表",
+    "special": [],
+    "layers": 2,
+    "thickness_mm": 1.6,
+    "trace_mm": 0.25,
+    "space_mm": 0.25,
+    "via_drill_mm": 0.3,
+    "limits": {
+      "layers": [2, 2],
+      "thickness_mm": [1, 1.6],
+      "trace_mm": [0.2, 2],
+      "space_mm": [0.2, 10],
+      "via_drill_mm": [0.25, 1]
+    }
+  },
+  "parts": [
+    {
+      "code": "DEMO-ITEM",
+      "mpn": "DEMO-PRIMARY",
+      "role": "测试元件",
+      "package": " demo-2 ",
+      "critical": true,
+      "quantity": 2,
+      "library": "basic",
+      "editor_ref": "模拟库记录 #1",
+      "datasheet_ref": "模拟手册 p.1",
+      "pins": {
+        "datasheet": {"1": "A", "2": "B"},
+        "symbol": {"1": "A", "2": "B"},
+        "pads": ["2", "1"]
+      },
+      "supply": {
+        "code": "DEMO-ITEM",
+        "stock": 10,
+        "moq": 1,
+        "provider": "LCSC-CN",
+        "source": "模拟来源字段，未查询商城",
+        "queried_at": "2026-12-12T11:59:00+08:00"
+      },
+      "avl": [
+        {"manufacturer": "甲", "mpn": "DEMO-A", "pin_to_pin": true, "evidence": "模拟对照表 A"},
+        {"manufacturer": "乙", "mpn": "DEMO-B", "pin_to_pin": true, "evidence": "模拟对照表 B"}
+      ]
+    }
+  ],
+  "budgets": {
+    "power_w": {"entries": {"主回路": 0.1, "辅助": 0.2}, "limit": 0.3, "basis": "模拟分项"},
+    "cost_cny": {"entries": {"物料": 2}, "limit": 3, "basis": "模拟分项"},
+    "temperature_c": {"entries": {"位置一": 42, "位置二": 49}, "limit": 60, "basis": "模拟稳态热点"}
+  }
+}

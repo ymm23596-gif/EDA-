@@ -69,17 +69,18 @@ def status(root):
     }
 
 
-def probe(client):
-    def query(*args):
-        proc = subprocess.run([client, *args], capture_output=True, timeout=30,
-                              encoding="utf-8-sig", errors="strict", check=True)
-        reply = json.loads(proc.stdout)
-        if reply.get("ok") is not True:
-            raise ValueError("EDA CLI 调用失败：" + " ".join(args))
-        return reply["value"]
+def query(client, *args):
+    proc = subprocess.run([client, *args], capture_output=True, timeout=30,
+                          encoding="utf-8-sig", errors="strict", check=True)
+    reply = json.loads(proc.stdout)
+    if reply.get("ok") is not True:
+        raise ValueError("EDA CLI 调用失败：" + args[0])
+    return reply["value"]
 
-    bridge = query("doctor")
-    sessions = query("session", "list")
+
+def probe(client):
+    bridge = query(client, "doctor")
+    sessions = query(client, "session", "list")
     return {
         "connected": bridge["connected"],
         "bridge_version": bridge.get("bridgeVersion"),

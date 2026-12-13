@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控和 [M01 启动与需求模块](modules/M01.md)。后续按用户提供的正文逐个开发工具模块。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求模块](modules/M01.md)和 [M02 方案与选型模块](modules/M02.md)。后续按用户提供的正文逐个开发工具模块。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -53,6 +53,33 @@ status 返回当前阶段、首个案例设置、交接和黑名单。doctor 在
 个人知识保存在本仓库的本机忽略目录。用 `python src/m01.py knowledge add knowledge "条目内容"` 新增，`knowledge list knowledge` 列出，`knowledge edit knowledge 编号 "新内容"` 修改，`knowledge delete knowledge 编号` 删除。后三条均接在 `python src/m01.py` 后。分类可选 `knowledge`（知识）、`dna`（设计偏好）、`blacklist`（新增黑名单）。
 
 [案例 01](tests/case-01-m01-startup/输入说明.md) 的预期结果为成功恢复交接、读取主控黑名单、三类条目增删改查通过，跨类别操作和空文本被拒绝。案例在独立数据上运行。[目标验收表](docs/验收表.md)
+
+## M02 方案卡与器件库
+
+在根目录运行以下命令。第一条在硬件需求暂缓时显示等待状态。第二条返回合成方案卡和待确认项，预期退出码为 2。第三条运行[案例 02](tests/case-02-m02-selection/输入说明.md)，预期模拟确认通过，并逐项拦截 13 组异常，退出码为 0。
+
+```powershell
+python -B -X utf8 src/m02.py
+python -B -X utf8 src/m02.py --example tests/case-02-m02-selection/plan.json
+python -B -X utf8 tests/case-02-m02-selection/run.py
+```
+
+### 查库
+
+有已归属本任务的活动 CLI 会话时，用下列命令查询本机编辑器的系统库。将 `SESSION_ID` 换成本次会话 ID，按需用 `--client` 指定程序。每页最多 3 项，下一页追加 `--offset 3`。优先查基础库可在关键词里加 `basic`。命中结果要核对器件参数和封装，库存与起订量另取商城证据。[实机回读记录](docs/报告/M02-方案与选型模块集成.md)
+
+```powershell
+python -B -X utf8 src/m02.py --library "10k 0402" --session SESSION_ID
+```
+
+### 复核项目方案
+
+启动硬件案例并确认 M01 需求后，参照[输入结构](tests/case-02-m02-selection/plan.json)准备项目数据。使用 `data_kind=project`，去掉样例时间与样例上下文，按本次项目重新采集证据。执行 `python -B -X utf8 src/m02.py 方案.json`。程序从状态文件读取等级、协作模式和需求基线。
+
+- 填入本次复核起点、带时区的查询时间、立创商城来源与同一采购料号的库存、MOQ。以 `LCSC-CN` 标记国内商城，保留可复查的来源。输入记录的真实性和时效需在实际选型时核实。
+- 使用手册与编辑器逐脚数据，按引脚号记录名称，焊盘用原始编号列表。多个物理焊盘共用编号等特殊封装会进入人工复核。工艺边界使用本项目板厂提供的范围，热账以相同工况下各热点最高温度为判据。
+- 工具用 `proposal_id` 标记方案版本。用户确认后，把该值写入输入的 `confirmed_id` 并用 `confirmation_ref` 记录依据。变更器件、用量、工艺或预算会使原确认失效。特种工艺还要在 `process` 内记录单独确认。
+- 退出码 0 表示输入规则通过，2 表示待确认或证据待补，1 表示数据或接口异常。结果输出到终端，包含方案卡、问题、手册清单和交接数据。项目复核通过后由执行者对照证据更新工程基线。
 
 ## 工程文件
 
