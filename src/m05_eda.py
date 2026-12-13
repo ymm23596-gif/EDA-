@@ -20,7 +20,7 @@ return {uuid:first.uuid, stack, rules, netRules, netlist};
 """
 
 
-def readback(client, session, uuid):
+def check_session(client, session, uuid):
     if not text_value(uuid):
         raise ValueError("缺少目标 PCB UUID")
     bridge = query(client, "doctor")
@@ -30,6 +30,10 @@ def readback(client, session, uuid):
     if not any(s.get("sessionId") == session and s.get("origin") == "cli"
                and s.get("status") == "alive" for s in sessions):
         raise ValueError("未找到当前任务指定的活动 CLI 会话")
+
+
+def readback(client, session, uuid):
+    check_session(client, session, uuid)
     for cls, method in (("DMT_Pcb", "getCurrentPcbInfo"), ("PCB_Layer", "getStackup"),
                         ("PCB_Drc", "getCurrentRuleConfiguration"), ("PCB_Drc", "getNetRules"),
                         ("PCB_Net", "getNetlist")):

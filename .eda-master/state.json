@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M05，等待下一份模块正文",
+  "stage": "参赛工具已集成 M06，等待下一份模块正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M05 已集成；M06～M17 和 S1～S13 共 25 个位置待正文"
+      "status": "M01～M06 已集成，M07～M17 和 S1～S13 共 24 个位置待正文"
     },
     {
       "paths": [
@@ -92,6 +92,19 @@
         "docs/报告/M05-PCB前置模块集成.md"
       ],
       "status": "M05 工具集成基线"
+    },
+    {
+      "paths": [
+        "modules/M06.md",
+        "src/m06.py",
+        "src/m06_eda.py",
+        "src/m06_geometry.py",
+        "src/m06_map.py",
+        "src/requirements-m06.txt",
+        "tests/case-06-m06-layout/",
+        "docs/报告/M06-布局模块集成.md"
+      ],
+      "status": "M06 工具集成基线"
     }
   ],
   "runtime": {
@@ -135,6 +148,10 @@
         "scope": "已查询本机原理图导入、叠层、设计规则及网表签名；CLI 回读仅用模拟响应验证",
         "realtime_drc": "本机 4.1.126 状态接口未公开签名，待人工核验",
         "evidence": "docs/报告/M05-PCB前置模块集成.md"
+      },
+      "layout": {
+        "scope": "已核对元件列表、位号、坐标、层号、旋转角及 3D 预览接口签名。位置回读使用模拟响应。",
+        "evidence": "docs/报告/M06-布局模块集成.md"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -149,7 +166,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-13T08:55:51.0615441+08:00",
+  "updated_at": "2026-12-13T09:11:10.769360+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -176,9 +193,9 @@
     ]
   },
   "module_delivery": {
-    "module": "M05",
-    "scope": "PCB 前置复核工具集成",
-    "report": "docs/报告/M05-PCB前置模块集成.md",
+    "module": "M06",
+    "scope": "布局复核工具集成",
+    "report": "docs/报告/M06-布局模块集成.md",
     "hardware_run_complete": false
   },
   "knowledge_sources": {
@@ -238,6 +255,16 @@
     "impedance": null,
     "process": null,
     "factory": null,
+    "handoff": null
+  },
+  "layout": {
+    "status": "等待实际工程 M05 放行",
+    "review_ready": false,
+    "revision": null,
+    "layout_digest": null,
+    "zone_map": null,
+    "key_positions": [],
+    "issues": [],
     "handoff": null
   }
 }

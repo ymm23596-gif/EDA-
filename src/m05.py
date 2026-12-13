@@ -312,6 +312,9 @@ def assess(schematic, pcb, power=None, snapshot=None):
     if not issues:
         handoff = {
             "M06": {"board": source["board"], "stack": pcb["stack"], "outline": pcb["outline"],
+                    "pcb_uuid": pcb["pcb_uuid"], "rigor_level": source["rigor_level"],
+                    "pin_nets": source["pin_nets"], "networks": source["networks"],
+                    "timing": pcb["timing"], "power_review": power if source["next_module"] == "M15" else None,
                     "placement_rules": source["placement_rules"], "packages": source["packages"]},
             "M07": {"rules": pcb["rules"], "vias": pcb["vias"], "impedance": estimates,
                     "process": source["process"], "factory": pcb["factory"]},

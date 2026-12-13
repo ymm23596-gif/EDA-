@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)和 [M05 PCB 前置检查](modules/M05.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)和 [M06 布局复核](modules/M06.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -132,6 +132,24 @@ python -B -X utf8 tests/case-05-m05-stackup/run.py
 4. 工具将显式的层号按 1 起算，尺寸统一使用 mm。板厂 `max_aspect` 指孔深除以成品孔径的上限。微带 H 取相邻介质厚度，带状线 H 由受控叠层记录提供并注明定义。差分目标、线距与耦合计算依据单独提供。M06 接收叠层和结构约束，M07 继承规则和阻抗记录。
 
 当前工具只读核验。工程导入与规则写入由执行者按模块协议操作；原生数据整理、实时 DRC 开关及板厂证据须对照核实。[记录与人工接力说明](docs/报告/M05-PCB前置模块集成.md)
+
+## M06 布局复核
+
+[案例 06](tests/case-06-m06-layout/输入说明.md)使用 12 个模拟器件与五个功能区，演示异形板框检查、装配复核、三级问题清单和 M07 交接。预期板面积 5850 mm²，三条候选路径满足几何约束，44 组异常停止交接。[查看分区示意图](tests/case-06-m06-layout/实际输出/分区图.svg)
+
+在仓库根目录运行以下命令。首次安装依赖时将临时文件和依赖放在仓库忽略的目录下。已安装时可从设置 PYTHONPATH 开始。
+
+```powershell
+New-Item -ItemType Directory -Force .local/m06-tmp
+$env:TEMP = (Resolve-Path .local/m06-tmp).Path
+$env:TMP = $env:TEMP
+python -B -m pip install --no-cache-dir --target .local/m06-deps -r src/requirements-m06.txt
+$env:PYTHONPATH = (Resolve-Path .local/m06-deps).Path
+python -B -X utf8 src/m06.py --example tests/case-06-m06-layout/m05.json tests/case-06-m06-layout/layout.json
+python -B -X utf8 tests/case-06-m06-layout/run.py
+```
+
+实际工程的 M05 通过后，将完整检查结果填入状态文件的 `pcb_preflight`。在已确认归属的会话激活关联 PCB，执行 `python -B -X utf8 src/m06.py --session SESSION_ID --snapshot` 读回位置。按[输入说明](tests/case-06-m06-layout/输入说明.md)整理同版记录后用 `python -B -X utf8 src/m06.py layout.json --session SESSION_ID` 复核。可追加 `--dxf board.dxf --layer OUTLINE` 从指定图层读取外框，或追加 `--map` 将标准输出切换为 SVG。工程预览与装配检查步骤见[M06 报告](docs/报告/M06-布局模块集成.md)。
 
 ## 工程文件
 

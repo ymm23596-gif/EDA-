@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="800" viewBox="0 0 1080 800" font-family="Microsoft YaHei, sans-serif" fill="#18324a">
+<rect width="1080" height="800" fill="#f7f9fc"/>
+<text x="40.00" y="49.00" font-size="26" text-anchor="start">M06   /   合成案例   ·   DEMO-06</text>
+<text x="1040.00" y="49.00" font-size="18" text-anchor="end">5850 mm²   ·   12 个器件</text>
+<polygon points="290.00,710.00 290.00,410.00 40.00,410.00 40.00,710.00 290.00,710.00" fill="#f9e6c9" stroke="#ffffff" stroke-width="3"/>
+<text x="165.00" y="444.00" font-size="18" text-anchor="middle">输入保护   12.8%</text>
+<polygon points="690.00,710.00 690.00,410.00 290.00,410.00 290.00,710.00 690.00,710.00" fill="#f9d5cc" stroke="#ffffff" stroke-width="3"/>
+<text x="490.00" y="444.00" font-size="18" text-anchor="middle">开关电源   20.5%</text>
+<polygon points="540.00,410.00 540.00,110.00 40.00,110.00 40.00,410.00 540.00,410.00" fill="#d6e7fc" stroke="#ffffff" stroke-width="3"/>
+<text x="290.00" y="144.00" font-size="18" text-anchor="middle">数字控制   25.6%</text>
+<polygon points="890.00,410.00 890.00,110.00 540.00,110.00 540.00,410.00 890.00,410.00" fill="#ccebe3" stroke="#ffffff" stroke-width="3"/>
+<text x="715.00" y="144.00" font-size="18" text-anchor="middle">模拟采样   17.9%</text>
+<polygon points="1040.00,710.00 1040.00,410.00 690.00,410.00 690.00,710.00 1040.00,710.00" fill="#e6defb" stroke="#ffffff" stroke-width="3"/>
+<text x="865.00" y="444.00" font-size="18" text-anchor="middle">通信接口   17.9%</text>
+<polygon points="40.00,710.00 1040.00,710.00 1040.00,210.00 890.00,210.00 890.00,110.00 40.00,110.00 40.00,710.00" fill="none" stroke="#243d53" stroke-width="3"/>
+<polygon points="400.00,290.00 400.00,270.00 370.00,270.00 370.00,290.00 400.00,290.00" fill="#ffb2a7" stroke="#b4352e" stroke-width="1"/>
+<polygon points="910.00,690.00 910.00,640.00 800.00,640.00 800.00,690.00 910.00,690.00" fill="#ffb2a7" stroke="#b4352e" stroke-width="1"/>
+<polygon points="190.00,490.00 190.00,470.00 160.00,470.00 160.00,490.00 190.00,490.00" fill="#ffb2a7" stroke="#b4352e" stroke-width="1"/>
+<circle cx="140.00" cy="630.00" r="15.00" fill="#ffffff" stroke="#213751"/>
+<circle cx="70.00" cy="680.00" r="5.00" fill="#27394a" stroke="#213751"/>
+<circle cx="1010.00" cy="680.00" r="5.00" fill="#27394a" stroke="#213751"/>
+<circle cx="70.00" cy="140.00" r="5.00" fill="#27394a" stroke="#213751"/>
+<polyline points="330.00,280.00 370.00,280.00" fill="none" stroke="#007a7b" stroke-width="3" stroke-dasharray="6 3"/>
+<polyline points="110.00,560.00 340.00,560.00" fill="none" stroke="#007a7b" stroke-width="3" stroke-dasharray="6 3"/>
+<polyline points="250.00,280.00 236.00,280.00" fill="none" stroke="#007a7b" stroke-width="3" stroke-dasharray="6 3"/>
+<polygon points="110.00,590.00 110.00,530.00 60.00,530.00 60.00,590.00 110.00,590.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="85.00" y="609.00" font-size="14" text-anchor="middle">J1</text>
+<polygon points="360.00,570.00 360.00,550.00 340.00,550.00 340.00,570.00 360.00,570.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="350.00" y="589.00" font-size="14" text-anchor="middle">C2</text>
+<polygon points="410.00,580.00 410.00,540.00 370.00,540.00 370.00,580.00 410.00,580.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="390.00" y="599.00" font-size="14" text-anchor="middle">Q1</text>
+<polygon points="500.00,580.00 500.00,540.00 460.00,540.00 460.00,580.00 500.00,580.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="480.00" y="599.00" font-size="14" text-anchor="middle">L1</text>
+<polygon points="580.00,570.00 580.00,550.00 560.00,550.00 560.00,570.00 580.00,570.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="570.00" y="589.00" font-size="14" text-anchor="middle">C3</text>
+<polygon points="330.00,320.00 330.00,240.00 250.00,240.00 250.00,320.00 330.00,320.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="290.00" y="339.00" font-size="14" text-anchor="middle">U2</text>
+<polygon points="236.00,282.50 236.00,277.50 226.00,277.50 226.00,282.50 236.00,282.50" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="231.00" y="301.50" font-size="14" text-anchor="middle">C1</text>
+<polygon points="400.00,290.00 400.00,270.00 370.00,270.00 370.00,290.00 400.00,290.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="385.00" y="309.00" font-size="14" text-anchor="middle">Y1</text>
+<polygon points="750.00,310.00 750.00,260.00 700.00,260.00 700.00,310.00 750.00,310.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="725.00" y="329.00" font-size="14" text-anchor="middle">U4</text>
+<polygon points="940.00,580.00 940.00,540.00 900.00,540.00 900.00,580.00 940.00,580.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="920.00" y="599.00" font-size="14" text-anchor="middle">U3</text>
+<polygon points="1020.00,590.00 1020.00,530.00 980.00,530.00 980.00,590.00 1020.00,590.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="1000.00" y="609.00" font-size="14" text-anchor="middle">J2</text>
+<polygon points="890.00,680.00 890.00,660.00 820.00,660.00 820.00,680.00 890.00,680.00" fill="#304761" stroke="#172f42" stroke-width="1"/>
+<text x="855.00" y="632.00" font-size="14" text-anchor="middle">ANT1</text>
+<circle cx="190.00" cy="560.00" r="5.00" fill="#ffdd57" stroke="#213751"/>
+<circle cx="350.00" cy="280.00" r="5.00" fill="#ffdd57" stroke="#213751"/>
+<circle cx="243.00" cy="280.00" r="5.00" fill="#ffdd57" stroke="#213751"/>
+<text x="40.00" y="764.00" font-size="16" text-anchor="start">深蓝  器件     /     红框  局部禁布区     /     虚线  候选路径     /     黄色  测试点</text>
+<text x="1040.00" y="764.00" font-size="16" text-anchor="end">几何示意图  ·  待对照原生预览</text>
+</svg>

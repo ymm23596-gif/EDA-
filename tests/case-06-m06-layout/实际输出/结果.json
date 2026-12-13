@@ -1,0 +1,1307 @@
+{
+  "fixture": {
+    "data_kind": "fixture",
+    "review_ready": true,
+    "revision": "DEMO-06",
+    "fingerprint": "DEMO-M06-SCHEMATIC",
+    "layout_digest": "774a102e2762bd7d9368a04326e2910cd4227aa12ac91c87d05dacde53b4c61f",
+    "issues": [],
+    "zone_map": {
+      "输入保护": [
+        0,
+        0,
+        25,
+        30
+      ],
+      "开关电源": [
+        25,
+        0,
+        65,
+        30
+      ],
+      "数字控制": [
+        0,
+        30,
+        50,
+        60
+      ],
+      "模拟采样": [
+        50,
+        30,
+        85,
+        60
+      ],
+      "通信接口": [
+        65,
+        0,
+        100,
+        30
+      ]
+    },
+    "key_positions": [
+      {
+        "location": "J1",
+        "rule": "器件离板边",
+        "actual_mm": 2.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "J1",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 12.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "J1",
+        "rule": "连接器靠边",
+        "actual_mm": 2.0,
+        "relation": "<=",
+        "limit_mm": 4.0,
+        "passed": true
+      },
+      {
+        "location": "C2",
+        "rule": "器件离板边",
+        "actual_mm": 14.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "C2",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 14.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "Q1",
+        "rule": "器件离板边",
+        "actual_mm": 13.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "Q1",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 13.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "L1",
+        "rule": "器件离板边",
+        "actual_mm": 13.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "L1",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 13.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "C3",
+        "rule": "器件离板边",
+        "actual_mm": 14.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "C3",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 14.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "U2",
+        "rule": "器件离板边",
+        "actual_mm": 13.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "U2",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 39.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "C1",
+        "rule": "器件离板边",
+        "actual_mm": 16.75,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "C1",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 42.75,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "Y1",
+        "rule": "器件离板边",
+        "actual_mm": 16.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "Y1",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 42.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "U4",
+        "rule": "器件离板边",
+        "actual_mm": 14.86607,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "U4",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 40.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "U3",
+        "rule": "器件离板边",
+        "actual_mm": 10.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "U3",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 13.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "J2",
+        "rule": "器件离板边",
+        "actual_mm": 2.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "J2",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 12.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "J2",
+        "rule": "连接器靠边",
+        "actual_mm": 2.0,
+        "relation": "<=",
+        "limit_mm": 4.0,
+        "passed": true
+      },
+      {
+        "location": "ANT1",
+        "rule": "器件离板边",
+        "actual_mm": 3.0,
+        "relation": ">=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "ANT1",
+        "rule": "器件离 V-CUT",
+        "actual_mm": 3.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "J1/C2",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 23.0,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/Q1",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 26.0,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/L1",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 35.0,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/C3",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 45.0,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/U2",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 25.23886,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/C1",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 27.33354,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/Y1",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 35.38361,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/U4",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 62.96825,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/U3",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 79.0,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/J2",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 87.0,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "J1/ANT1",
+        "rule": "调试拆焊间隙",
+        "actual_mm": 71.34424,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "Q1/U4",
+        "rule": "模拟隔离",
+        "actual_mm": 37.01351,
+        "relation": ">=",
+        "limit_mm": 12.0,
+        "passed": true
+      },
+      {
+        "location": "Q1/U4",
+        "rule": "热敏隔离",
+        "actual_mm": 37.01351,
+        "relation": ">=",
+        "limit_mm": 10.0,
+        "passed": true
+      },
+      {
+        "location": "L1/U4",
+        "rule": "模拟隔离",
+        "actual_mm": 30.4795,
+        "relation": ">=",
+        "limit_mm": 12.0,
+        "passed": true
+      },
+      {
+        "location": "C1/U2.1",
+        "rule": "去耦贴脚",
+        "actual_mm": 1.4,
+        "relation": "<",
+        "limit_mm": 2.0,
+        "passed": true
+      },
+      {
+        "location": "Y1/U2",
+        "rule": "关键器件近置",
+        "actual_mm": 4.0,
+        "relation": "<=",
+        "limit_mm": 5.0,
+        "passed": true
+      },
+      {
+        "location": "U3/J2",
+        "rule": "关键器件近置",
+        "actual_mm": 4.0,
+        "relation": "<=",
+        "limit_mm": 5.0,
+        "passed": true
+      },
+      {
+        "location": "Q1/U4",
+        "rule": "current_a 数量级隔离",
+        "actual_mm": 37.01351,
+        "relation": ">=",
+        "limit_mm": 8.0,
+        "passed": true
+      },
+      {
+        "location": "Buck",
+        "rule": "输入陶瓷电容到开关管",
+        "actual_mm": 1.0,
+        "relation": "<=",
+        "limit_mm": 1.5,
+        "passed": true
+      },
+      {
+        "location": "Buck",
+        "rule": "功率路径中心距之和",
+        "actual_mm": 22.0,
+        "relation": "<=",
+        "limit_mm": 25.0,
+        "passed": true
+      },
+      {
+        "location": "L1",
+        "rule": "反馈与噪声源隔离",
+        "actual_mm": 5.0,
+        "relation": ">=",
+        "limit_mm": 3.0,
+        "passed": true
+      },
+      {
+        "location": "VIN",
+        "rule": "测试点直径",
+        "actual_mm": 1.0,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "CLK12M",
+        "rule": "测试点直径",
+        "actual_mm": 1.0,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      },
+      {
+        "location": "VDD",
+        "rule": "测试点直径",
+        "actual_mm": 1.0,
+        "relation": ">=",
+        "limit_mm": 1.0,
+        "passed": true
+      }
+    ],
+    "proposal": {
+      "rails": [
+        [
+          -5.0,
+          0.0,
+          0.0,
+          60.0
+        ],
+        [
+          100.0,
+          0.0,
+          105.0,
+          60.0
+        ]
+      ],
+      "marks": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          58.0
+        ],
+        [
+          98.0,
+          48.0
+        ]
+      ],
+      "keepouts": {
+        "outline": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            100.0,
+            0.0
+          ],
+          [
+            100.0,
+            50.0
+          ],
+          [
+            85.0,
+            50.0
+          ],
+          [
+            85.0,
+            60.0
+          ],
+          [
+            0.0,
+            60.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "edge_mm": {
+          "default": 1,
+          "sensitive": 2,
+          "high_speed": 4.8
+        },
+        "holes": [
+          {
+            "center": [
+              10,
+              8
+            ],
+            "diameter_mm": 3
+          }
+        ],
+        "hole_margin_mm": 1,
+        "areas": [
+          {
+            "ref": "Y1",
+            "layers": "all",
+            "block": [
+              "signal",
+              "power"
+            ],
+            "copper_void_side": "top",
+            "polygon": [
+              [
+                36.0,
+                42.0
+              ],
+              [
+                36.0,
+                44.0
+              ],
+              [
+                33.0,
+                44.0
+              ],
+              [
+                33.0,
+                42.0
+              ],
+              [
+                36.0,
+                42.0
+              ]
+            ]
+          },
+          {
+            "ref": "ANT1",
+            "layers": "all",
+            "block": [
+              "copper",
+              "tracks"
+            ],
+            "polygon": [
+              [
+                87.0,
+                2.0
+              ],
+              [
+                87.0,
+                7.0
+              ],
+              [
+                76.0,
+                7.0
+              ],
+              [
+                76.0,
+                2.0
+              ],
+              [
+                87.0,
+                2.0
+              ]
+            ]
+          },
+          {
+            "ref": "结构禁布",
+            "polygon": [
+              12,
+              22,
+              15,
+              24
+            ],
+            "layers": "all",
+            "block": [
+              "tracks"
+            ]
+          }
+        ]
+      }
+    },
+    "metrics": {
+      "area_mm2": 5850.0,
+      "zone_pct": {
+        "输入保护": 12.821,
+        "开关电源": 20.513,
+        "数字控制": 25.641,
+        "模拟采样": 17.949,
+        "通信接口": 17.949
+      },
+      "thermal_mm": {
+        "sources": 2,
+        "min_gap_mm": 49.0,
+        "mean_gap_mm": 49.0
+      },
+      "routes": {
+        "CLK12M": {
+          "length_mm": 4.0,
+          "edge_mm": 16.865,
+          "required_edge_mm": 4.8,
+          "points": [
+            [
+              29,
+              43
+            ],
+            [
+              33,
+              43
+            ]
+          ],
+          "clear": true
+        },
+        "VIN": {
+          "length_mm": 23.0,
+          "edge_mm": 6.7,
+          "required_edge_mm": 1,
+          "points": [
+            [
+              7,
+              15
+            ],
+            [
+              30,
+              15
+            ]
+          ],
+          "clear": true
+        },
+        "VDD": {
+          "length_mm": 1.4,
+          "edge_mm": 16.875,
+          "required_edge_mm": 1,
+          "points": [
+            [
+              21,
+              43
+            ],
+            [
+              19.6,
+              43
+            ]
+          ],
+          "clear": true
+        }
+      },
+      "clear_count": 3
+    },
+    "handoff": {
+      "M07": {
+        "rules": {
+          "unit": "mm",
+          "grid_mm": 0.127,
+          "trace_mm": 0.25,
+          "space_mm": 0.25,
+          "ring_mm": 0.1524,
+          "hole_gap_mm": 0.2032,
+          "edge_mm": 0.508,
+          "short_check": true,
+          "realtime_drc": true,
+          "realtime_ref": "模拟开关确认记录",
+          "readback_ref": "模拟规则回读",
+          "classes": {
+            "power": [
+              "VIN",
+              "GND",
+              "VDD"
+            ],
+            "signal": [
+              "CLK12M",
+              "SW",
+              "TX",
+              "BUS"
+            ]
+          },
+          "impedance": {
+            "CLK12M": {
+              "layer": 1,
+              "model": "microstrip",
+              "target_ohm": 50,
+              "tolerance_pct": 6,
+              "width_mm": 0.27,
+              "constant_width": true,
+              "mask_ohm": 4,
+              "mask_ref": "模拟阻焊修正"
+            }
+          }
+        },
+        "vias": [
+          {
+            "kind": "PTH",
+            "drill_mm": 0.3048,
+            "pad_mm": 0.6096
+          }
+        ],
+        "impedance": {
+          "CLK12M": {
+            "basis": "K16 解析估算",
+            "ohm": 49.0078,
+            "target_ohm": 50.0,
+            "deviation_pct": -1.9843,
+            "tolerance_pct": 6.0
+          }
+        },
+        "process": {
+          "profile": "模拟常规档位",
+          "factory_ref": "模拟边界表",
+          "special": [],
+          "layers": 4,
+          "thickness_mm": 1.6,
+          "trace_mm": 0.25,
+          "space_mm": 0.25,
+          "via_drill_mm": 0.3,
+          "limits": {
+            "layers": [
+              4,
+              4
+            ],
+            "thickness_mm": [
+              1,
+              1.6
+            ],
+            "trace_mm": [
+              0.2,
+              2
+            ],
+            "space_mm": [
+              0.2,
+              10
+            ],
+            "via_drill_mm": [
+              0.25,
+              1
+            ]
+          }
+        },
+        "factory": {
+          "profile": "模拟常规档位",
+          "ref": "模拟边界表",
+          "confirmation_ref": "测试用板厂能力记录",
+          "finished_copper": true,
+          "min": {
+            "trace_mm": 0.1524,
+            "space_mm": 0.1524,
+            "hole_gap_mm": 0.1524,
+            "edge_mm": 0.508,
+            "ring_mm": 0.1524
+          },
+          "via_types": [
+            "PTH"
+          ],
+          "min_drill_mm": {
+            "PTH": 0.3
+          },
+          "max_aspect": {
+            "PTH": 8
+          }
+        },
+        "pcb_uuid": "sample-only",
+        "layout_digest": "774a102e2762bd7d9368a04326e2910cd4227aa12ac91c87d05dacde53b4c61f",
+        "priority": [
+          "CLK12M",
+          "VIN",
+          "VDD"
+        ],
+        "guard_nets": [
+          "CLK12M"
+        ],
+        "keepouts": {
+          "outline": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              100.0,
+              0.0
+            ],
+            [
+              100.0,
+              50.0
+            ],
+            [
+              85.0,
+              50.0
+            ],
+            [
+              85.0,
+              60.0
+            ],
+            [
+              0.0,
+              60.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "edge_mm": {
+            "default": 1,
+            "sensitive": 2,
+            "high_speed": 4.8
+          },
+          "holes": [
+            {
+              "center": [
+                10,
+                8
+              ],
+              "diameter_mm": 3
+            }
+          ],
+          "hole_margin_mm": 1,
+          "areas": [
+            {
+              "ref": "Y1",
+              "layers": "all",
+              "block": [
+                "signal",
+                "power"
+              ],
+              "copper_void_side": "top",
+              "polygon": [
+                [
+                  36.0,
+                  42.0
+                ],
+                [
+                  36.0,
+                  44.0
+                ],
+                [
+                  33.0,
+                  44.0
+                ],
+                [
+                  33.0,
+                  42.0
+                ],
+                [
+                  36.0,
+                  42.0
+                ]
+              ]
+            },
+            {
+              "ref": "ANT1",
+              "layers": "all",
+              "block": [
+                "copper",
+                "tracks"
+              ],
+              "polygon": [
+                [
+                  87.0,
+                  2.0
+                ],
+                [
+                  87.0,
+                  7.0
+                ],
+                [
+                  76.0,
+                  7.0
+                ],
+                [
+                  76.0,
+                  2.0
+                ],
+                [
+                  87.0,
+                  2.0
+                ]
+              ]
+            },
+            {
+              "ref": "结构禁布",
+              "polygon": [
+                12,
+                22,
+                15,
+                24
+              ],
+              "layers": "all",
+              "block": [
+                "tracks"
+              ]
+            }
+          ]
+        },
+        "probes": {
+          "CLK12M": {
+            "length_mm": 4.0,
+            "edge_mm": 16.865,
+            "required_edge_mm": 4.8,
+            "points": [
+              [
+                29,
+                43
+              ],
+              [
+                33,
+                43
+              ]
+            ],
+            "clear": true
+          },
+          "VIN": {
+            "length_mm": 23.0,
+            "edge_mm": 6.7,
+            "required_edge_mm": 1,
+            "points": [
+              [
+                7,
+                15
+              ],
+              [
+                30,
+                15
+              ]
+            ],
+            "clear": true
+          },
+          "VDD": {
+            "length_mm": 1.4,
+            "edge_mm": 16.875,
+            "required_edge_mm": 1,
+            "points": [
+              [
+                21,
+                43
+              ],
+              [
+                19.6,
+                43
+              ]
+            ],
+            "clear": true
+          }
+        },
+        "risks": []
+      }
+    }
+  },
+  "blocked": {
+    "缺区": {
+      "level": "缺失",
+      "location": "输入保护",
+      "finding": "缺少分区轮廓或器件",
+      "basis": "K7.2",
+      "evidence": "layout.json"
+    },
+    "分区重叠": {
+      "level": "缺陷",
+      "location": "输入保护/数字控制",
+      "finding": "功能区重叠",
+      "basis": "K7.2",
+      "evidence": "layout.json"
+    },
+    "凹口越界": {
+      "level": "缺陷",
+      "location": "J2",
+      "finding": "越出板框或与安装孔干涉",
+      "basis": "K7.7",
+      "evidence": "layout.json"
+    },
+    "板边间距": {
+      "level": "缺陷",
+      "location": "J1",
+      "finding": "器件离板边",
+      "basis": ">= 1.5 mm",
+      "evidence": "轮廓或焊盘间距 1.00000 mm"
+    },
+    "分板侧": {
+      "level": "缺陷",
+      "location": "J1",
+      "finding": "器件离 V-CUT",
+      "basis": ">= 3.0 mm",
+      "evidence": "轮廓或焊盘间距 2.00000 mm"
+    },
+    "安装孔": {
+      "level": "缺陷",
+      "location": "J1",
+      "finding": "越出板框或与安装孔干涉",
+      "basis": "K7.7",
+      "evidence": "layout.json"
+    },
+    "限高区": {
+      "level": "缺陷",
+      "location": "U2",
+      "finding": "器件超出区域限高",
+      "basis": "K7.7",
+      "evidence": "layout.json"
+    },
+    "跨面": {
+      "level": "缺陷",
+      "location": "SMT",
+      "finding": "贴片器件跨面",
+      "basis": "K7.8",
+      "evidence": "layout.json"
+    },
+    "波峰焊": {
+      "level": "缺陷",
+      "location": "C1",
+      "finding": "0402 位于波峰焊阴影区",
+      "basis": "K7.7",
+      "evidence": "layout.json"
+    },
+    "插件焊盘": {
+      "level": "缺陷",
+      "location": "C1",
+      "finding": "SMD 与插件焊盘投影重叠",
+      "basis": "K7.7",
+      "evidence": "layout.json"
+    },
+    "BGA": {
+      "level": "缺陷",
+      "location": "U2/C1",
+      "finding": "BGA 间距",
+      "basis": ">= 5.0 mm",
+      "evidence": "轮廓或焊盘间距 1.40000 mm"
+    },
+    "返修": {
+      "level": "缺陷",
+      "location": "J1/C2",
+      "finding": "调试拆焊间隙",
+      "basis": ">= 30.0 mm",
+      "evidence": "轮廓或焊盘间距 23.00000 mm"
+    },
+    "模拟隔离": {
+      "level": "缺陷",
+      "location": "Q1/U4",
+      "finding": "模拟隔离",
+      "basis": ">= 50.0 mm",
+      "evidence": "轮廓或焊盘间距 37.01351 mm"
+    },
+    "热敏隔离": {
+      "level": "缺陷",
+      "location": "Q1/U4",
+      "finding": "热敏隔离",
+      "basis": ">= 50.0 mm",
+      "evidence": "轮廓或焊盘间距 37.01351 mm"
+    },
+    "去耦恰好2mm": {
+      "level": "缺陷",
+      "location": "C1/U2.1",
+      "finding": "去耦贴脚",
+      "basis": "< 2.0 mm",
+      "evidence": "轮廓或焊盘间距 2.00000 mm"
+    },
+    "去耦接错": {
+      "level": "缺陷",
+      "location": "C1",
+      "finding": "去耦焊盘坐标或连接网络不符",
+      "basis": "K7.4",
+      "evidence": "layout.json"
+    },
+    "晶振距离": {
+      "level": "缺陷",
+      "location": "Y1/U2",
+      "finding": "关键器件近置",
+      "basis": "<= 3.0 mm",
+      "evidence": "轮廓或焊盘间距 4.00000 mm"
+    },
+    "包地缺失": {
+      "level": "缺失",
+      "location": "Y1",
+      "finding": "缺晶振包地网络或地孔依据",
+      "basis": "K7.4",
+      "evidence": "layout.json"
+    },
+    "天线全层": {
+      "level": "缺陷",
+      "location": "ANT1",
+      "finding": "天线区须全层禁铜禁线",
+      "basis": "K7.4",
+      "evidence": "layout.json"
+    },
+    "散热通道": {
+      "level": "缺陷",
+      "location": "Q1",
+      "finding": "缺热源靠边、散热区或散热通道依据",
+      "basis": "K7.4",
+      "evidence": "layout.json"
+    },
+    "数量级隔离": {
+      "level": "缺失",
+      "location": "Q1/U4",
+      "finding": "缺地线隔离记录",
+      "basis": "K7.3",
+      "evidence": "layout.json"
+    },
+    "手册约束": {
+      "level": "缺失",
+      "location": "DEMO-ITEM",
+      "finding": "M03 强制摆位约束缺复核记录",
+      "basis": "M03",
+      "evidence": "layout.json"
+    },
+    "电流路径": {
+      "level": "缺失",
+      "location": "流向",
+      "finding": "缺电流或信号路径",
+      "basis": "K7.1",
+      "evidence": "layout.json"
+    },
+    "无共用网络": {
+      "level": "缺陷",
+      "location": "J1/J2",
+      "finding": "路径相邻器件缺少共用的非地网络",
+      "basis": "K7.1",
+      "evidence": "layout.json"
+    },
+    "输入电容": {
+      "level": "缺陷",
+      "location": "Buck",
+      "finding": "输入陶瓷电容到开关管",
+      "basis": "<= 0.5 mm",
+      "evidence": "轮廓或焊盘间距 1.00000 mm"
+    },
+    "功率路径": {
+      "level": "缺陷",
+      "location": "Buck",
+      "finding": "功率路径中心距之和",
+      "basis": "<= 10.0 mm",
+      "evidence": "轮廓或焊盘间距 22.00000 mm"
+    },
+    "反馈串扰": {
+      "level": "缺陷",
+      "location": "L1",
+      "finding": "反馈与噪声源隔离",
+      "basis": ">= 3.0 mm",
+      "evidence": "轮廓或焊盘间距 0.00000 mm"
+    },
+    "同步换流": {
+      "level": "缺失",
+      "location": "Buck",
+      "finding": "功率铜区或同步换流回路缺记录",
+      "basis": "K7.5",
+      "evidence": "layout.json"
+    },
+    "接地频段": {
+      "level": "缺陷",
+      "location": "接地",
+      "finding": "缺少对应频段接地依据",
+      "basis": "K7.6",
+      "evidence": "layout.json"
+    },
+    "数模接地": {
+      "level": "缺失",
+      "location": "接地",
+      "finding": "缺少数模地连接或参考面说明",
+      "basis": "K7.6",
+      "evidence": "layout.json"
+    },
+    "缺关键测试点": {
+      "level": "缺失",
+      "location": "CLK12M",
+      "finding": "缺关键测试点",
+      "basis": "K7.7",
+      "evidence": "layout.json"
+    },
+    "测试点过小": {
+      "level": "缺陷",
+      "location": "VIN",
+      "finding": "测试点直径",
+      "basis": ">= 1.0 mm",
+      "evidence": "轮廓或焊盘间距 0.99000 mm"
+    },
+    "Mark共线": {
+      "level": "缺陷",
+      "location": "Mark",
+      "finding": "需要三处分散、不共线且无干涉的标记",
+      "basis": "K7.8",
+      "evidence": "layout.json"
+    },
+    "走线禁区": {
+      "level": "缺陷",
+      "location": "VIN",
+      "finding": "候选通道触及禁布区或边距不足",
+      "basis": "K7.8",
+      "evidence": "layout.json"
+    },
+    "孔边1mm": {
+      "level": "缺陷",
+      "location": "VIN",
+      "finding": "候选通道触及禁布区或边距不足",
+      "basis": "K7.8",
+      "evidence": "layout.json"
+    },
+    "高速板边": {
+      "level": "缺陷",
+      "location": "CLK12M",
+      "finding": "候选通道触及禁布区或边距不足",
+      "basis": "K7.8",
+      "evidence": "layout.json"
+    },
+    "晶振穿越": {
+      "level": "缺陷",
+      "location": "CLK12M",
+      "finding": "候选通道触及禁布区或边距不足",
+      "basis": "K7.8",
+      "evidence": "layout.json"
+    },
+    "错误端点": {
+      "level": "缺陷",
+      "location": "VIN",
+      "finding": "预布路径端点与焊盘或网表不符",
+      "basis": "M05",
+      "evidence": "layout.json"
+    },
+    "线宽变化": {
+      "level": "缺陷",
+      "location": "CLK12M",
+      "finding": "预布线宽不符合 M05 规则",
+      "basis": "M05",
+      "evidence": "layout.json"
+    },
+    "关键网遗漏": {
+      "level": "缺失",
+      "location": "优先级",
+      "finding": "关键网络缺失、未知或重复",
+      "basis": "K7.11",
+      "evidence": "layout.json"
+    },
+    "视觉不合格": {
+      "level": "缺失",
+      "location": "visual",
+      "finding": "丝印初排未通过复核",
+      "basis": "K7",
+      "evidence": "layout.json"
+    },
+    "三维记录缺失": {
+      "level": "缺失",
+      "location": "assembly",
+      "finding": "缺少本版通过记录或指纹过期",
+      "basis": "K7",
+      "evidence": "layout.json"
+    },
+    "评审缺失": {
+      "level": "缺失",
+      "location": "review",
+      "finding": "缺少本版通过记录或指纹过期",
+      "basis": "K7",
+      "evidence": "layout.json"
+    },
+    "预览盲区未说明": {
+      "level": "缺失",
+      "location": "预览",
+      "finding": "缺少预览能力或不可用原因",
+      "basis": "K7.10",
+      "evidence": "layout.json"
+    }
+  },
+  "stale": [
+    {
+      "level": "缺失",
+      "location": "assembly",
+      "finding": "缺少本版通过记录或指纹过期",
+      "basis": "K7",
+      "evidence": "layout.json"
+    },
+    {
+      "level": "缺失",
+      "location": "review",
+      "finding": "缺少本版通过记录或指纹过期",
+      "basis": "K7",
+      "evidence": "layout.json"
+    },
+    {
+      "level": "缺失",
+      "location": "visual",
+      "finding": "缺少本版通过记录或指纹过期",
+      "basis": "K7",
+      "evidence": "layout.json"
+    }
+  ],
+  "blind_spots": [
+    {
+      "level": "风险",
+      "location": "预览",
+      "finding": "当前环境无法视觉自检，分区、密度、对称、散热及丝印待查看",
+      "basis": "K7.10",
+      "evidence": "模拟无预览接口"
+    }
+  ],
+  "dxf": {
+    "area_mm2": 5850.0,
+    "open_rejected": true,
+    "unitless_rejected": true
+  },
+  "cli": "模拟响应通过，重复位号与非有限坐标已拒绝"
+}

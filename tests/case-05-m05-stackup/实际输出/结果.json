@@ -59,6 +59,50 @@
           "keepouts": "模拟禁布区域 K",
           "connectors": "样例无外接接口"
         },
+        "pcb_uuid": "sample-only",
+        "rigor_level": "L2",
+        "pin_nets": {
+          "U1": {
+            "1": "VIN",
+            "2": "CLK12M"
+          },
+          "C1": {
+            "1": "VIN",
+            "2": "GND"
+          },
+          "U2": {
+            "1": "CLK12M",
+            "2": null
+          },
+          "R1": {
+            "1": "CLK12M",
+            "2": "GND"
+          }
+        },
+        "networks": {
+          "VIN": {
+            "kind": "power",
+            "symbol": "VIN"
+          },
+          "CLK12M": {
+            "kind": "clock",
+            "critical": true,
+            "req": [
+              "DEMO-01"
+            ],
+            "controlled": true
+          },
+          "GND": {
+            "kind": "ground",
+            "symbol": "GND"
+          }
+        },
+        "timing": {
+          "max_mhz": 12,
+          "rise_ns": 3,
+          "rate_gbps": 0.012
+        },
+        "power_review": null,
         "placement_rules": [
           {
             "code": "DEMO-ITEM",
