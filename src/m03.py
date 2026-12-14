@@ -109,6 +109,7 @@ def check_parameters(part, record, level, errors):
 def assess(context, plan, evidence, now):
     if plan["data_kind"] != evidence["data_kind"]:
         raise ValueError("方案与研读材料的数据类别不一致")
+    from s8 import baseline as supply_baseline
     selected = review(context, plan, now)
     proposal = selected["proposal_id"]
     if evidence.get("proposal_id") != proposal:
@@ -170,7 +171,8 @@ def assess(context, plan, evidence, now):
         "data_kind": plan["data_kind"], "proposal_id": proposal, "review_ready": ready,
         "required": sorted(required), "completed": len(manuals),
         "datasheets_read": manuals, "library_checks": trace, "issues": issues,
-        "handoff": {"M04": summaries, "M05": rules} if ready else None,
+        "handoff": {"M04": summaries, "M05": rules,
+                    **({"S8": supply_baseline(selected, plan)} if selected.get("S8") else {})} if ready else None,
     }
 
 

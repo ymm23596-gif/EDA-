@@ -82,7 +82,7 @@ def status(root):
         **({"S7": security} if security["mode"] != "未触发" else {}),
         "final_commit": final_id,
         "pcb_skill": {"version": skill.get("version", 0), "rules": skill.get("rules", [])},
-        "preflight": list(dict.fromkeys(seeds + checks + skill.get("checks", []))),
+        "preflight": list(dict.fromkeys(seeds + checks + skill.get("checks", []) + state.get("s8_rules", []))),
         "design_dna": knowledge(root, "list", "dna"),
         "rigor_level": state["rigor_level"],
         "collaboration_mode": state["collaboration_mode"],

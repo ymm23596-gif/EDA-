@@ -133,6 +133,8 @@ def verify_package(result, state):
             status="已导出", manifest_sha256=file_digest(folder / "Manifest.json")
         )
         state["release"] = receipt
+        from s8 import remember
+        remember(state, manifest)
     elif (
         manifest.get("design_digest") == m11.lineage(state)
         and manifest.get("status") == "未选任何产物"
@@ -218,6 +220,10 @@ def pipeline(args, folder, progress=print):
         pre = state["pcb_preflight"]["handoff"]
         request = files["build"]["release"]
         if request.get("selections"):
+            from s8 import release as supply_release
+            supply = supply_release(state, request)
+            if supply:
+                base = digest([base, supply, (ROOT / "src/s8.py").read_text(encoding="utf8")])
             from s7 import release as security_release
             security = security_release(state, request["version"], request.get("firmware_contract"))
             if security:

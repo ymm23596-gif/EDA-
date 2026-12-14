@@ -254,6 +254,11 @@ def main():
     ):
         raise ValueError("复盘输入与交付范围或版本不符")
     result = report(state, record, manifest)
+    supply = manifest.get("production", {}).get("S8")
+    if supply:
+        result["report"] += ("\n## S8 供应链审核\n\n" + supply["phase"]
+                             + ("，首件资料已核对。" if supply["production_ready"] else "，不得据此放量产。")
+                             + f"已登记 {len(supply['rules'])} 条 8D 规则。\n")
     if manifest.get("S7"):
         result["report"] += "\n## S7 产品安全\n\n" + manifest["S7"]["mode"] + "。实际安全能力与认证需独立核验。\n"
     topics = state["drc_review"]["handoff"].get("S6")

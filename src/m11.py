@@ -297,6 +297,10 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         raise ValueError("验收案例记录须在仓库 tests 下")
     level = state["rigor_level"]
     context = evidence(record, level, handoff["production"])
+    from s8 import release as supply_release
+    supply = supply_release(state, record)
+    if supply:
+        context["S8"] = supply
     topics = (state.get("pcb_preflight") or {}).get("handoff", {}).get("M07", {}).get("S6")
     if topics:
         summary = state["drc_review"]["handoff"].get("S6", {})
@@ -450,6 +454,13 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
                 f"# {version} 交付报告",
                 "",
                 "数据来源：" + kind,
+                *(["", "## S8 厂方准备度 · " + supply["phase"],
+                   *[name + " · " + " / ".join(info[k] for k in
+                     ("capability", "certification", "capacity", "lead_time", "ref"))
+                     for name, info in (("板厂", supply["audit"]["factories"]["pcb"]),
+                                        ("装配厂", supply["audit"]["factories"]["assembly"]))],
+                   "首件记录核对通过" if supply["production_ready"] else "仅限试产，尚未放行量产"]
+                  if supply else []),
                 "",
                 "文件 | 工程版本 | 统一时间",
                 "--- | --- | ---",
@@ -662,7 +673,10 @@ def main():
             )
         else:
             receipt = out
-        save_state(state, dict(state, release=receipt))
+        from s8 import remember
+        updated = dict(state, release=receipt)
+        remember(updated, out)
+        save_state(state, updated)
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 

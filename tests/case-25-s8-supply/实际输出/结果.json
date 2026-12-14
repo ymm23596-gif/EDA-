@@ -1,10 +1,10 @@
 {
   "data_kind": "fixture",
-  "scope": "仅已收到的 BOM 与 AVL 片段",
   "approved": [
     {
       "manufacturer": "甲",
       "mpn": "DEMO-A",
+      "lifecycle": "量产",
       "equivalence_ref": "模拟规格表",
       "test_ref": "模拟测试记录",
       "approver": "模拟批准人"
@@ -16,7 +16,32 @@
     "test_ref",
     "approver",
     "pin_to_pin",
-    "lifecycle"
+    "lifecycle",
+    "fai",
+    "fai.appearance.passed",
+    "fai.dimensions.passed",
+    "fai.function.passed",
+    "fai.test_points.passed",
+    "fai.version",
+    "factories.pcb.capacity",
+    "factories.assembly.ready",
+    "materials.DEMO-ITEM.suspect",
+    "materials.DEMO-ITEM.supply.stock",
+    "materials.DEMO-ITEM.supply.moq",
+    "materials.DEMO-ITEM.replacement",
+    "notices.1.resolved",
+    "incidents.0.8D.D4",
+    "incidents.0.closed",
+    "retention",
+    "eol_plans",
+    "variants.0.difference",
+    "settlement.power_w.limit",
+    "settlement.cost_cny.limit",
+    "service_space"
   ],
-  "s8_complete": false
+  "phase": "量产",
+  "rules": [
+    "模拟规则"
+  ],
+  "actual_production": false
 }

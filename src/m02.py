@@ -216,6 +216,8 @@ def review(context, plan, now):
     if plan.get("requirements_baseline") != context["requirements_baseline"]:
         raise ValueError("方案引用的需求基线与 M01 不一致")
     issues, questions, notes, bom, manuals, supply_issues = [], [], [], [], [], []
+    if plan.get("data_kind") == "project":
+        notes.append("满足功能和可靠性时优先立创 SMT 基础库，优先核对常规或免费打样工艺边界。")
     start = timestamp(plan["review_started_at"])
     if start > now:
         raise ValueError("复核起始时间晚于当前时间")
