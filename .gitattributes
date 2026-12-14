@@ -7,3 +7,4 @@ GEMINI.md -text
 exports/release/** -text
 tests/case-11-m11-release/inputs/** -text
 tests/case-11-m11-release/实际输出/v*/** -text
+tests/case-14-m14-authoring/实际输出/** -text

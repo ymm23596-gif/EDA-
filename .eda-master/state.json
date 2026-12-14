@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M13，等待 M14 正文",
+  "stage": "参赛工具已集成 M14，等待 M15 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M13 已集成，M14～M17 和 S1～S13 共 17 个位置待正文"
+      "status": "M01～M14 已集成，M15～M17 和 S1～S13 共 16 个位置待正文"
     },
     {
       "paths": [
@@ -188,6 +188,17 @@
         "docs/报告/M13-人工接力操作单.md"
       ],
       "status": "M13 工具集成，服务器部署待触发"
+    },
+    {
+      "paths": [
+        "modules/M14.md",
+        "src/m14.py",
+        "src/m14_author.py",
+        "src/m14_eda.py",
+        "tests/case-14-m14-authoring/",
+        "docs/报告/M14-脚本化流水线模块集成.md"
+      ],
+      "status": "M14 工具集成，实际工程待启动"
     }
   ],
   "runtime": {
@@ -270,6 +281,10 @@
         "connected": false,
         "scope": "Windows CLI 帮助与 doctor",
         "evidence": "docs/报告/M13-服务器化部署模块集成.md"
+      },
+      "authoring": {
+        "connected": false,
+        "verified": "离线案例，原生写入待实测"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -284,7 +299,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T08:43:24+08:00",
+  "updated_at": "2026-12-14T09:06:25+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -311,12 +326,12 @@
     ]
   },
   "module_delivery": {
-    "module": "M13",
-    "scope": "服务器托管与通道工具集成",
-    "report": "docs/报告/M13-服务器化部署模块集成.md",
+    "module": "M14",
+    "scope": "脚本化 Authoring 流水线工具集成",
+    "report": "docs/报告/M14-脚本化流水线模块集成.md",
     "hardware_run_complete": false,
-    "next": "M14",
-    "status": "工具回归通过，服务器未部署"
+    "next": "M15",
+    "status": "14 个案例回归通过，真实板卡尚未启动"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -465,5 +480,53 @@
     "screenshot": null,
     "remote_channel": null,
     "cache_baseline": null
+  },
+  "pipeline": {
+    "status": "等待实际工程",
+    "complete": false,
+    "version": "1.0",
+    "cache": null,
+    "report": null,
+    "fixture": {
+      "complete": true,
+      "version": "1.0",
+      "data_kind": "fixture",
+      "cache": {
+        "generate": "0c8a941bbf9f653b1021786032aac3bd3a0e3d6be4e68e0f38e5a6751fb823df",
+        "geometry": "b73d5ad6519c770c000282e280e21bc15e3196bd852564c07d27a73ff1511931",
+        "wires": "73c3b7002a33584be483bdb54cf00374d0fd8054d18f85c57a9686e98ec5d0c8",
+        "build": "44a63addf51fa12ee4ec097e2495f5624dc641f809413073e88ce63c52cda307"
+      },
+      "report": "tests/case-14-m14-authoring/实际输出/Report.md",
+      "drc": 0,
+      "events": [
+        {
+          "stage": "generate",
+          "cached": false,
+          "ms": 7.63,
+          "tokens": 1982
+        },
+        {
+          "stage": "geometry",
+          "cached": false,
+          "ms": 11.74,
+          "tokens": 941
+        },
+        {
+          "stage": "wires",
+          "cached": false,
+          "ms": 12.5,
+          "tokens": 1138
+        },
+        {
+          "stage": "build",
+          "cached": false,
+          "ms": 23.82,
+          "tokens": 3261
+        }
+      ],
+      "manifest": "tests/case-14-m14-authoring/实际输出/exports/v0.1-4081e2c8d41f",
+      "next": "M11"
+    }
   }
 }

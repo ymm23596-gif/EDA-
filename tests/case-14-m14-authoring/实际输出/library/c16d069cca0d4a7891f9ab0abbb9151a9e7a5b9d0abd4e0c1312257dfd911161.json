@@ -1,0 +1,126 @@
+{
+  "seed": {
+    "USB_TYPE_A": {
+      "version": 1,
+      "ref": "J3",
+      "pins": {
+        "1": "5V",
+        "2": "USB_DM_S",
+        "3": "USB_DP_S",
+        "4": "GND",
+        "5": "GND",
+        "6": "SHIELD",
+        "7": "SHIELD",
+        "8": "SHIELD",
+        "9": "SHIELD",
+        "10": "SHIELD"
+      },
+      "labels": {
+        "1": "VBUS",
+        "2": "D-",
+        "3": "D+",
+        "6-10": "屏蔽"
+      }
+    }
+  },
+  "entries": {
+    "ITEM-U1": {
+      "code": "ITEM-U1",
+      "package": "DEMO-U1",
+      "manual": {
+        "mpn": "ITEM-U1",
+        "summary": "模拟器件 U1，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U1",
+            "finding": "7 脚 NC"
+          }
+        }
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "5": "passive",
+        "7": "nc"
+      },
+      "version": "a0f90e6d283d85160be845d904fccd9c83c3003ccf4c807e13f3bdd50b7f8ed5"
+    },
+    "ITEM-U2": {
+      "code": "ITEM-U2",
+      "package": "DEMO-U2",
+      "manual": {
+        "mpn": "ITEM-U2",
+        "summary": "模拟器件 U2，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U2",
+            "finding": "全部使用"
+          }
+        }
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive",
+        "5": "passive"
+      },
+      "version": "6f66e4d3f01a5ed5c9aa20722d933b91cad40c5a075cc175f185f2d323f10164"
+    },
+    "ITEM-U3": {
+      "code": "ITEM-U3",
+      "package": "DEMO-U3",
+      "manual": {
+        "mpn": "ITEM-U3",
+        "summary": "模拟器件 U3，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U3",
+            "finding": "全部使用"
+          }
+        }
+      },
+      "types": {
+        "1": "passive"
+      },
+      "version": "89b169bddc3bb1590f908719af9677a29b1bf98392bdcb558c33a1f4ef20cd0a"
+    },
+    "ITEM-U4": {
+      "code": "ITEM-U4",
+      "package": "DEMO-U4",
+      "manual": {
+        "mpn": "ITEM-U4",
+        "summary": "模拟器件 U4，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U4",
+            "finding": "全部使用"
+          }
+        }
+      },
+      "types": {
+        "1": "passive"
+      },
+      "version": "22b77a5cbf13dccd77bb593e4848bb1310fdb7922d8094102b4606bed8d6a760"
+    },
+    "ITEM-U5": {
+      "code": "ITEM-U5",
+      "package": "DEMO-U5",
+      "manual": {
+        "mpn": "ITEM-U5",
+        "summary": "模拟器件 U5，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U5",
+            "finding": "全部使用"
+          }
+        }
+      },
+      "types": {
+        "1": "passive"
+      },
+      "version": "dd0dfcd7aff9182196db85b7383f7a8875338ae6a479f1660cf53611768a5cbf"
+    }
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "data_kind": "fixture",
+  "revision": "DEMO-06",
+  "fingerprint": "af2fa0db1c30b751d4b1e6612a46a6edd7627819f0e1b9a541df3d80d6cb5174",
+  "pcb_uuid": "MOCK-PCB-07",
+  "outline": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      100.0,
+      0.0
+    ],
+    [
+      100.0,
+      50.0
+    ],
+    [
+      85.0,
+      50.0
+    ],
+    [
+      85.0,
+      60.0
+    ],
+    [
+      0.0,
+      60.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "outline_ref": "合成轮廓与结构约束样例",
+  "zones": {
+    "输入保护": [
+      0,
+      0,
+      45,
+      27
+    ],
+    "开关电源": [
+      45,
+      0,
+      100,
+      35
+    ],
+    "数字控制": [
+      0,
+      27,
+      45,
+      35
+    ],
+    "模拟采样": [
+      0,
+      35,
+      45,
+      60
+    ],
+    "通信接口": [
+      45,
+      35,
+      85,
+      60
+    ]
+  },
+  "vcut": [],
+  "holes": [
+    {
+      "center": [
+        82,
+        12
+      ],
+      "diameter_mm": 3
+    }
+  ],
+  "height_limits": [],
+  "wave_shadows": [],
+  "tht_pads": [],
+  "limits": {
+    "connector_mm": 4,
+    "rework_mm": 1,
+    "analog_mm": 12,
+    "thermal_mm": 10,
+    "crystal_mm": 5,
+    "transceiver_mm": 5,
+    "decoupling_mm": 3,
+    "hot_edge_mm": 5,
+    "isolation_mm": 8,
+    "switch_cap_mm": 1.5,
+    "feedback_mm": 3
+  },
+  "parts": {
+    "U1": {
+      "role": "ic",
+      "pads": {
+        "1": [
+          10,
+          20
+        ],
+        "2": [
+          10,
+          10
+        ],
+        "3": [
+          10,
+          10.55
+        ],
+        "5": [
+          10,
+          21.1
+        ],
+        "7": [
+          10,
+          24
+        ]
+      },
+      "zone": "输入保护",
+      "body": [
+        8,
+        9,
+        12,
+        25
+      ],
+      "package": "DEMO-U1",
+      "side": "top",
+      "mount": "SMT",
+      "height_mm": 1
+    },
+    "U2": {
+      "role": "ic",
+      "pads": {
+        "1": [
+          70,
+          20
+        ],
+        "2": [
+          70,
+          10
+        ],
+        "3": [
+          70,
+          10.55
+        ],
+        "4": [
+          70,
+          30
+        ],
+        "5": [
+          70,
+          21.1
+        ]
+      },
+      "zone": "开关电源",
+      "body": [
+        68,
+        9,
+        72,
+        32
+      ],
+      "package": "DEMO-U2",
+      "side": "top",
+      "mount": "SMT",
+      "height_mm": 1
+    },
+    "U3": {
+      "role": "ic",
+      "pads": {
+        "1": [
+          10,
+          30
+        ]
+      },
+      "zone": "数字控制",
+      "body": [
+        8,
+        29,
+        12,
+        31
+      ],
+      "package": "DEMO-U3",
+      "side": "top",
+      "mount": "SMT",
+      "height_mm": 1
+    },
+    "U4": {
+      "role": "ic",
+      "pads": {
+        "1": [
+          10,
+          40
+        ]
+      },
+      "zone": "模拟采样",
+      "body": [
+        8,
+        39,
+        12,
+        41
+      ],
+      "package": "DEMO-U4",
+      "side": "top",
+      "mount": "SMT",
+      "height_mm": 1
+    },
+    "U5": {
+      "role": "ic",
+      "pads": {
+        "1": [
+          70,
+          40
+        ]
+      },
+      "zone": "通信接口",
+      "body": [
+        68,
+        39,
+        72,
+        41
+      ],
+      "package": "DEMO-U5",
+      "side": "top",
+      "mount": "SMT",
+      "height_mm": 1
+    }
+  },
+  "placement_refs": {
+    "DEMO-ITEM": "演示区 P 检查"
+  },
+  "ground_barrier_ref": "模拟隔离带",
+  "current_path": [
+    "U3",
+    "U2"
+  ],
+  "signal_path": [
+    "U4",
+    "U5"
+  ],
+  "buck": null,
+  "ground": {
+    "mode": "multi",
+    "analog_join": "示例单点",
+    "return_path_ref": "模拟回流路径"
+  },
+  "keepouts": [
+    [
+      75,
+      25,
+      79,
+      30
+    ]
+  ],
+  "rail_width_mm": 5,
+  "mark_inset_mm": 2,
+  "marks": [
+    [
+      5,
+      5
+    ],
+    [
+      92,
+      5
+    ],
+    [
+      80,
+      55
+    ]
+  ],
+  "priority": [
+    "CLK12M",
+    "D_P",
+    "D_N",
+    "VDD"
+  ],
+  "test_points": [
+    {
+      "net": "VDD",
+      "center": [
+        20,
+        30
+      ],
+      "diameter_mm": 1
+    },
+    {
+      "net": "CLK12M",
+      "center": [
+        20,
+        20
+      ],
+      "diameter_mm": 1
+    },
+    {
+      "net": "D_P",
+      "center": [
+        30,
+        8
+      ],
+      "diameter_mm": 1
+    },
+    {
+      "net": "D_N",
+      "center": [
+        30,
+        12
+      ],
+      "diameter_mm": 1
+    }
+  ],
+  "probes": {
+    "CLK12M": {
+      "width_mm": 0.27,
+      "points": [
+        [
+          10,
+          20
+        ],
+        [
+          70,
+          20
+        ]
+      ],
+      "ends": [
+        [
+          "U1",
+          "1"
+        ],
+        [
+          "U2",
+          "1"
+        ]
+      ]
+    },
+    "D_P": {
+      "width_mm": 0.25,
+      "points": [
+        [
+          10,
+          10
+        ],
+        [
+          70,
+          10
+        ]
+      ],
+      "ends": [
+        [
+          "U1",
+          "2"
+        ],
+        [
+          "U2",
+          "2"
+        ]
+      ]
+    },
+    "D_N": {
+      "width_mm": 0.25,
+      "points": [
+        [
+          10,
+          10.55
+        ],
+        [
+          70,
+          10.55
+        ]
+      ],
+      "ends": [
+        [
+          "U1",
+          "3"
+        ],
+        [
+          "U2",
+          "3"
+        ]
+      ]
+    },
+    "VDD": {
+      "width_mm": 0.55,
+      "points": [
+        [
+          10,
+          30
+        ],
+        [
+          70,
+          30
+        ]
+      ],
+      "ends": [
+        [
+          "U3",
+          "1"
+        ],
+        [
+          "U2",
+          "4"
+        ]
+      ]
+    }
+  },
+  "visual": {
+    "ref": "模拟检查记录 / visual",
+    "fingerprint": "1ba872fec0a0ea112adf74bc97031b387716c656308fbe352b9867a434590c63",
+    "approved": true,
+    "checks": {
+      "分区清晰": true,
+      "器件密度": true,
+      "对称性": true,
+      "散热布局": true,
+      "丝印初排": true
+    },
+    "available": true
+  },
+  "review": {
+    "ref": "模拟检查记录 / review",
+    "fingerprint": "1ba872fec0a0ea112adf74bc97031b387716c656308fbe352b9867a434590c63",
+    "approved": true,
+    "checks": {
+      "功能分区": true,
+      "隔离与回流": true,
+      "热与装配": true,
+      "关键器件": true
+    }
+  },
+  "assembly": {
+    "ref": "模拟检查记录 / assembly",
+    "fingerprint": "1ba872fec0a0ea112adf74bc97031b387716c656308fbe352b9867a434590c63",
+    "approved": true,
+    "checks": {
+      "干涉": true,
+      "限高": true,
+      "连接器": true,
+      "外壳公差链": true
+    }
+  }
+}

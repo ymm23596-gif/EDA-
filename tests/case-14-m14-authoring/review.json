@@ -1,0 +1,260 @@
+{
+  "data_kind": "fixture",
+  "pcb_uuid": "MOCK-PCB-07",
+  "finish_digest": "bb484e9e423ae796b06125bc46c4971b44f4ac20486bfe98afab189cc1e0b839",
+  "high_voltage": false,
+  "checks": {
+    "1.1": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.1"
+    },
+    "1.2": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.2"
+    },
+    "1.3": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.3"
+    },
+    "1.4": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.4"
+    },
+    "1.5": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.5"
+    },
+    "1.6": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.6"
+    },
+    "1.7": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.7"
+    },
+    "1.8": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.8"
+    },
+    "1.9": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.9"
+    },
+    "1.10": {
+      "status": "pass",
+      "evidence": "模拟审查记录 1.10"
+    },
+    "2.1": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.1"
+    },
+    "2.2": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.2"
+    },
+    "2.3": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.3"
+    },
+    "2.4": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.4"
+    },
+    "2.5": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.5"
+    },
+    "2.6": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.6"
+    },
+    "2.7": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.7"
+    },
+    "2.8": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.8"
+    },
+    "2.9": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.9"
+    },
+    "2.10": {
+      "status": "pass",
+      "evidence": "模拟审查记录 2.10"
+    },
+    "3.1": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.1"
+    },
+    "3.2": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.2"
+    },
+    "3.3": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.3"
+    },
+    "3.4": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.4"
+    },
+    "3.5": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.5"
+    },
+    "3.6": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.6"
+    },
+    "3.7": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.7"
+    },
+    "3.8": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.8"
+    },
+    "3.9": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.9"
+    },
+    "3.10": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.10"
+    },
+    "3.11": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.11"
+    },
+    "3.12": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.12"
+    },
+    "3.13": {
+      "status": "pass",
+      "evidence": "模拟审查记录 3.13"
+    },
+    "4.1": {
+      "status": "pass",
+      "evidence": "模拟审查记录 4.1"
+    },
+    "4.2": {
+      "status": "pass",
+      "evidence": "模拟审查记录 4.2"
+    },
+    "4.3": {
+      "status": "pass",
+      "evidence": "模拟审查记录 4.3"
+    },
+    "4.4": {
+      "status": "pass",
+      "evidence": "模拟审查记录 4.4"
+    },
+    "4.5": {
+      "status": "pass",
+      "evidence": "模拟审查记录 4.5"
+    },
+    "4.6": {
+      "status": "pass",
+      "evidence": "模拟审查记录 4.6"
+    },
+    "4.7": {
+      "status": "na",
+      "evidence": "模拟审查记录 4.7",
+      "reason": "模拟低压板"
+    },
+    "4.8": {
+      "status": "pass",
+      "evidence": "模拟审查记录 4.8"
+    },
+    "4.9": {
+      "status": "pass",
+      "evidence": "模拟审查记录 4.9"
+    },
+    "4.10": {
+      "status": "pass",
+      "evidence": "模拟审查记录 4.10",
+      "files": {
+        "Gerber": "模拟文件 Gerber",
+        "钻孔": "模拟文件 钻孔",
+        "坐标": "模拟文件 坐标",
+        "BOM": "模拟文件 BOM"
+      }
+    },
+    "5.1": {
+      "status": "pass",
+      "evidence": "模拟审查记录 5.1"
+    },
+    "5.2": {
+      "status": "pass",
+      "evidence": "模拟审查记录 5.2"
+    },
+    "5.3": {
+      "status": "pass",
+      "evidence": "模拟审查记录 5.3"
+    },
+    "5.4": {
+      "status": "pass",
+      "evidence": "模拟审查记录 5.4"
+    },
+    "5.5": {
+      "status": "pass",
+      "evidence": "模拟审查记录 5.5"
+    },
+    "5.6": {
+      "status": "pass",
+      "evidence": "模拟审查记录 5.6"
+    },
+    "5.7": {
+      "status": "pass",
+      "evidence": "模拟审查记录 5.7"
+    },
+    "5.8": {
+      "status": "pass",
+      "evidence": "模拟审查记录 5.8"
+    }
+  },
+  "erc": [],
+  "risks": [
+    "模拟样板的散热待打样验证"
+  ],
+  "symptoms": [
+    "印刷模糊"
+  ],
+  "model": {
+    "offsets": {
+      "U1": [
+        0,
+        -28
+      ],
+      "U2": [
+        0,
+        -28
+      ]
+    },
+    "obstacles": [
+      {
+        "ref": "DEMO-P1",
+        "box": [
+          10,
+          20,
+          12,
+          22
+        ],
+        "side": "top"
+      },
+      {
+        "ref": "DEMO-P2",
+        "box": [
+          23,
+          20,
+          25,
+          22
+        ],
+        "side": "top"
+      }
+    ]
+  }
+}

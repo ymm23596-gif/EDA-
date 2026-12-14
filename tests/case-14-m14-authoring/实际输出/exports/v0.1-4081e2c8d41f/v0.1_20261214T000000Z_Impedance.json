@@ -1,0 +1,80 @@
+{
+  "stack": {
+    "layers": [
+      {
+        "role": "SIG",
+        "copper_mm": 0.035,
+        "reference": 2,
+        "high_speed": true,
+        "dk": 4.3
+      },
+      {
+        "role": "GND",
+        "copper_mm": 0.035,
+        "continuous": true
+      },
+      {
+        "role": "GND",
+        "copper_mm": 0.035,
+        "continuous": true
+      },
+      {
+        "role": "SIG",
+        "copper_mm": 0.035,
+        "reference": 3,
+        "high_speed": true
+      }
+    ],
+    "gaps_mm": [
+      0.18,
+      1.1,
+      0.18
+    ],
+    "dk_batch_ref": "模拟介质批次 A"
+  },
+  "fabrication": {
+    "thickness_mm": 1.6,
+    "material": "模拟 FR4",
+    "factory_ref": "模拟板厂确认",
+    "coupon_required": true,
+    "coupon_ref": "模拟测试条"
+  },
+  "impedance": [
+    {
+      "net": "CLK12M",
+      "layer": 1,
+      "reference": 2,
+      "target_ohm": 50,
+      "tolerance_pct": 6,
+      "width_mm": 0.27,
+      "spacing_mm": null
+    },
+    {
+      "net": "CLK12M",
+      "layer": 4,
+      "reference": 3,
+      "target_ohm": 50,
+      "tolerance_pct": 6,
+      "width_mm": 0.27,
+      "spacing_mm": null
+    },
+    {
+      "net": "D_P",
+      "layer": 1,
+      "reference": 2,
+      "target_ohm": 90,
+      "tolerance_pct": 6,
+      "width_mm": 0.25,
+      "spacing_mm": 0.3
+    },
+    {
+      "net": "D_N",
+      "layer": 1,
+      "reference": 2,
+      "target_ohm": 90,
+      "tolerance_pct": 6,
+      "width_mm": 0.25,
+      "spacing_mm": 0.3
+    }
+  ]
+}

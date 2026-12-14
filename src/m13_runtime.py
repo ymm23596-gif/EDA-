@@ -34,9 +34,13 @@ def writer(directory):
         lock.mkdir()
     except FileExistsError as exc:
         raise ValueError("工程已有写会话，需先核实占用者") from exc
+    owner = lock / "owner"
     try:
-        yield
+        key = secrets.token_hex(32)
+        owner.write_text(key, encoding="ascii")
+        yield key
     finally:
+        owner.unlink(missing_ok=True)
         lock.rmdir()
 
 
@@ -78,11 +82,24 @@ def plan(root):
             p = (root / name).resolve()
             if (
                 not p.is_relative_to(root)
-                or p.suffix.lower() != ".json"
+                or (
+                    p.suffix.lower() != ".json"
+                    and not (module == "M14" and p.match("build-*-authoring.py"))
+                )
                 or not p.is_file()
             ):
                 raise ValueError("只读取工作区内登记的 JSON 输入")
             inputs[name] = file_digest(p)
+        if module == "M14":
+            from m14_author import declaration
+
+            for arg in args:
+                if arg.endswith(".py"):
+                    if arg not in inputs:
+                        raise ValueError("M14 声明未登记")
+                    board, _ = declaration(root / arg)
+                    if not set(board["inputs"].values()) <= inputs.keys():
+                        raise ValueError("M14 交接输入未完整登记")
         if any(x.lower().endswith(".json") and x not in inputs for x in args):
             raise ValueError("输入文件未纳入指纹")
         readonly = (

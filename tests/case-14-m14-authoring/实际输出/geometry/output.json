@@ -1,0 +1,736 @@
+{
+  "data_kind": "fixture",
+  "review_ready": true,
+  "revision": "DEMO-06",
+  "fingerprint": "af2fa0db1c30b751d4b1e6612a46a6edd7627819f0e1b9a541df3d80d6cb5174",
+  "layout_digest": "1ba872fec0a0ea112adf74bc97031b387716c656308fbe352b9867a434590c63",
+  "issues": [],
+  "zone_map": {
+    "输入保护": [
+      0,
+      0,
+      45,
+      27
+    ],
+    "开关电源": [
+      45,
+      0,
+      100,
+      35
+    ],
+    "数字控制": [
+      0,
+      27,
+      45,
+      35
+    ],
+    "模拟采样": [
+      0,
+      35,
+      45,
+      60
+    ],
+    "通信接口": [
+      45,
+      35,
+      85,
+      60
+    ]
+  },
+  "key_positions": [
+    {
+      "location": "U1",
+      "rule": "器件离板边",
+      "actual_mm": 8.0,
+      "relation": ">=",
+      "limit_mm": 1.5,
+      "passed": true
+    },
+    {
+      "location": "U2",
+      "rule": "器件离板边",
+      "actual_mm": 9.0,
+      "relation": ">=",
+      "limit_mm": 1.5,
+      "passed": true
+    },
+    {
+      "location": "U3",
+      "rule": "器件离板边",
+      "actual_mm": 8.0,
+      "relation": ">=",
+      "limit_mm": 1.5,
+      "passed": true
+    },
+    {
+      "location": "U4",
+      "rule": "器件离板边",
+      "actual_mm": 8.0,
+      "relation": ">=",
+      "limit_mm": 1.5,
+      "passed": true
+    },
+    {
+      "location": "U5",
+      "rule": "器件离板边",
+      "actual_mm": 15.81139,
+      "relation": ">=",
+      "limit_mm": 1.5,
+      "passed": true
+    },
+    {
+      "location": "VDD",
+      "rule": "测试点直径",
+      "actual_mm": 1.0,
+      "relation": ">=",
+      "limit_mm": 1.0,
+      "passed": true
+    },
+    {
+      "location": "CLK12M",
+      "rule": "测试点直径",
+      "actual_mm": 1.0,
+      "relation": ">=",
+      "limit_mm": 1.0,
+      "passed": true
+    },
+    {
+      "location": "D_P",
+      "rule": "测试点直径",
+      "actual_mm": 1.0,
+      "relation": ">=",
+      "limit_mm": 1.0,
+      "passed": true
+    },
+    {
+      "location": "D_N",
+      "rule": "测试点直径",
+      "actual_mm": 1.0,
+      "relation": ">=",
+      "limit_mm": 1.0,
+      "passed": true
+    }
+  ],
+  "proposal": {
+    "rails": [
+      [
+        -5.0,
+        0.0,
+        0.0,
+        60.0
+      ],
+      [
+        100.0,
+        0.0,
+        105.0,
+        60.0
+      ]
+    ],
+    "marks": [
+      [
+        2.0,
+        2.0
+      ],
+      [
+        2.0,
+        58.0
+      ],
+      [
+        98.0,
+        48.0
+      ]
+    ],
+    "keepouts": {
+      "outline": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          100.0,
+          0.0
+        ],
+        [
+          100.0,
+          50.0
+        ],
+        [
+          85.0,
+          50.0
+        ],
+        [
+          85.0,
+          60.0
+        ],
+        [
+          0.0,
+          60.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "edge_mm": {
+        "default": 1,
+        "sensitive": 2,
+        "high_speed": 4.8
+      },
+      "holes": [
+        {
+          "center": [
+            82,
+            12
+          ],
+          "diameter_mm": 3
+        }
+      ],
+      "hole_margin_mm": 1,
+      "areas": [
+        {
+          "ref": "结构禁布",
+          "polygon": [
+            75,
+            25,
+            79,
+            30
+          ],
+          "layers": "all",
+          "block": [
+            "tracks"
+          ]
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "area_mm2": 5850.0,
+    "zone_pct": {
+      "输入保护": 20.769,
+      "开关电源": 32.906,
+      "数字控制": 6.154,
+      "模拟采样": 19.231,
+      "通信接口": 17.094
+    },
+    "thermal_mm": {
+      "sources": 0,
+      "min_gap_mm": null,
+      "mean_gap_mm": null
+    },
+    "routes": {
+      "CLK12M": {
+        "length_mm": 60.0,
+        "edge_mm": 9.865,
+        "required_edge_mm": 4.8,
+        "points": [
+          [
+            10,
+            20
+          ],
+          [
+            70,
+            20
+          ]
+        ],
+        "clear": true
+      },
+      "D_P": {
+        "length_mm": 60.0,
+        "edge_mm": 9.875,
+        "required_edge_mm": 4.8,
+        "points": [
+          [
+            10,
+            10
+          ],
+          [
+            70,
+            10
+          ]
+        ],
+        "clear": true
+      },
+      "D_N": {
+        "length_mm": 60.0,
+        "edge_mm": 9.875,
+        "required_edge_mm": 4.8,
+        "points": [
+          [
+            10,
+            10.55
+          ],
+          [
+            70,
+            10.55
+          ]
+        ],
+        "clear": true
+      },
+      "VDD": {
+        "length_mm": 60.0,
+        "edge_mm": 9.725,
+        "required_edge_mm": 1,
+        "points": [
+          [
+            10,
+            30
+          ],
+          [
+            70,
+            30
+          ]
+        ],
+        "clear": true
+      }
+    },
+    "clear_count": 4
+  },
+  "handoff": {
+    "M07": {
+      "rules": {
+        "unit": "mm",
+        "grid_mm": 0.127,
+        "trace_mm": 0.25,
+        "space_mm": 0.25,
+        "ring_mm": 0.1524,
+        "hole_gap_mm": 0.2032,
+        "edge_mm": 0.508,
+        "short_check": true,
+        "realtime_drc": true,
+        "realtime_ref": "模拟开关确认记录",
+        "readback_ref": "模拟规则回读",
+        "classes": {
+          "signal": [
+            "D_P",
+            "D_N",
+            "CLK12M",
+            "IO"
+          ],
+          "power": [
+            "VDD",
+            "GND"
+          ]
+        },
+        "impedance": {
+          "CLK12M": {
+            "layer": 1,
+            "model": "microstrip",
+            "target_ohm": 50,
+            "tolerance_pct": 6,
+            "width_mm": 0.27,
+            "constant_width": true,
+            "mask_ohm": 4,
+            "mask_ref": "模拟阻焊修正"
+          },
+          "D_P": {
+            "layer": 1,
+            "model": "differential",
+            "width_mm": 0.25,
+            "spacing_mm": 0.3,
+            "target_ohm": 90,
+            "tolerance_pct": 6,
+            "calculator_ref": "模拟计算记录"
+          },
+          "D_N": {
+            "layer": 1,
+            "model": "differential",
+            "width_mm": 0.25,
+            "spacing_mm": 0.3,
+            "target_ohm": 90,
+            "tolerance_pct": 6,
+            "calculator_ref": "模拟计算记录"
+          }
+        },
+        "differential": {
+          "D_P": "模拟 USB 规则",
+          "D_N": "模拟 USB 规则"
+        }
+      },
+      "factory": {
+        "profile": "模拟常规档位",
+        "ref": "模拟边界表",
+        "confirmation_ref": "测试用板厂能力记录",
+        "finished_copper": true,
+        "min": {
+          "trace_mm": 0.1524,
+          "space_mm": 0.1524,
+          "hole_gap_mm": 0.1524,
+          "edge_mm": 0.508,
+          "ring_mm": 0.1524
+        },
+        "via_types": [
+          "PTH"
+        ],
+        "min_drill_mm": {
+          "PTH": 0.3
+        },
+        "max_aspect": {
+          "PTH": 8
+        }
+      },
+      "process": {
+        "profile": "模拟常规档位",
+        "factory_ref": "模拟边界表",
+        "special": [],
+        "layers": 4,
+        "thickness_mm": 1.6,
+        "trace_mm": 0.25,
+        "space_mm": 0.25,
+        "via_drill_mm": 0.3,
+        "limits": {
+          "layers": [
+            4,
+            4
+          ],
+          "thickness_mm": [
+            1,
+            1.6
+          ],
+          "trace_mm": [
+            0.2,
+            2
+          ],
+          "space_mm": [
+            0.2,
+            10
+          ],
+          "via_drill_mm": [
+            0.25,
+            1
+          ]
+        }
+      },
+      "vias": [
+        {
+          "kind": "PTH",
+          "drill_mm": 0.3048,
+          "pad_mm": 0.6096
+        }
+      ],
+      "impedance": {
+        "CLK12M": {
+          "ohm": 50,
+          "basis": "模拟数据"
+        },
+        "D_P": {
+          "ohm": 90,
+          "basis": "模拟数据"
+        },
+        "D_N": {
+          "ohm": 90,
+          "basis": "模拟数据"
+        }
+      },
+      "pcb_uuid": "MOCK-PCB-07",
+      "layout_digest": "1ba872fec0a0ea112adf74bc97031b387716c656308fbe352b9867a434590c63",
+      "pin_nets": {
+        "U1": {
+          "1": "CLK12M",
+          "2": "D_P",
+          "3": "D_N",
+          "5": "GND",
+          "7": null
+        },
+        "U2": {
+          "1": "CLK12M",
+          "2": "D_P",
+          "3": "D_N",
+          "4": "VDD",
+          "5": "GND"
+        },
+        "U3": {
+          "1": "VDD"
+        },
+        "U4": {
+          "1": "IO"
+        },
+        "U5": {
+          "1": "IO"
+        }
+      },
+      "networks": {
+        "CLK12M": {
+          "kind": "clock",
+          "controlled": true,
+          "critical": true
+        },
+        "D_P": {
+          "kind": "differential",
+          "pair": "D_N",
+          "protocol": "USB",
+          "high_speed": true
+        },
+        "D_N": {
+          "kind": "differential",
+          "pair": "D_P",
+          "protocol": "USB",
+          "high_speed": true
+        },
+        "VDD": {
+          "kind": "power"
+        },
+        "GND": {
+          "kind": "ground"
+        },
+        "IO": {
+          "kind": "signal"
+        }
+      },
+      "stack": {
+        "layers": [
+          {
+            "role": "SIG",
+            "copper_mm": 0.035,
+            "reference": 2,
+            "high_speed": true,
+            "dk": 4.3
+          },
+          {
+            "role": "GND",
+            "copper_mm": 0.035,
+            "continuous": true
+          },
+          {
+            "role": "GND",
+            "copper_mm": 0.035,
+            "continuous": true
+          },
+          {
+            "role": "SIG",
+            "copper_mm": 0.035,
+            "reference": 3,
+            "high_speed": true
+          }
+        ],
+        "gaps_mm": [
+          0.18,
+          1.1,
+          0.18
+        ],
+        "dk_batch_ref": "模拟介质批次 A"
+      },
+      "timing": {
+        "max_mhz": 12,
+        "rise_ns": 3,
+        "rate_gbps": 0.012
+      },
+      "rigor_level": "L2",
+      "parts": {
+        "U1": {
+          "pads": {
+            "1": [
+              10,
+              20
+            ],
+            "2": [
+              10,
+              10
+            ],
+            "3": [
+              10,
+              10.55
+            ],
+            "5": [
+              10,
+              21.1
+            ],
+            "7": [
+              10,
+              24
+            ]
+          },
+          "role": "ic"
+        },
+        "U2": {
+          "pads": {
+            "1": [
+              70,
+              20
+            ],
+            "2": [
+              70,
+              10
+            ],
+            "3": [
+              70,
+              10.55
+            ],
+            "4": [
+              70,
+              30
+            ],
+            "5": [
+              70,
+              21.1
+            ]
+          },
+          "role": "ic"
+        },
+        "U3": {
+          "pads": {
+            "1": [
+              10,
+              30
+            ]
+          },
+          "role": "ic"
+        },
+        "U4": {
+          "pads": {
+            "1": [
+              10,
+              40
+            ]
+          },
+          "role": "ic"
+        },
+        "U5": {
+          "pads": {
+            "1": [
+              70,
+              40
+            ]
+          },
+          "role": "ic"
+        }
+      },
+      "native_positions": null,
+      "priority": [
+        "CLK12M",
+        "D_P",
+        "D_N",
+        "VDD"
+      ],
+      "guard_nets": [],
+      "keepouts": {
+        "outline": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            100.0,
+            0.0
+          ],
+          [
+            100.0,
+            50.0
+          ],
+          [
+            85.0,
+            50.0
+          ],
+          [
+            85.0,
+            60.0
+          ],
+          [
+            0.0,
+            60.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "edge_mm": {
+          "default": 1,
+          "sensitive": 2,
+          "high_speed": 4.8
+        },
+        "holes": [
+          {
+            "center": [
+              82,
+              12
+            ],
+            "diameter_mm": 3
+          }
+        ],
+        "hole_margin_mm": 1,
+        "areas": [
+          {
+            "ref": "结构禁布",
+            "polygon": [
+              75,
+              25,
+              79,
+              30
+            ],
+            "layers": "all",
+            "block": [
+              "tracks"
+            ]
+          }
+        ]
+      },
+      "probes": {
+        "CLK12M": {
+          "length_mm": 60.0,
+          "edge_mm": 9.865,
+          "required_edge_mm": 4.8,
+          "points": [
+            [
+              10,
+              20
+            ],
+            [
+              70,
+              20
+            ]
+          ],
+          "clear": true
+        },
+        "D_P": {
+          "length_mm": 60.0,
+          "edge_mm": 9.875,
+          "required_edge_mm": 4.8,
+          "points": [
+            [
+              10,
+              10
+            ],
+            [
+              70,
+              10
+            ]
+          ],
+          "clear": true
+        },
+        "D_N": {
+          "length_mm": 60.0,
+          "edge_mm": 9.875,
+          "required_edge_mm": 4.8,
+          "points": [
+            [
+              10,
+              10.55
+            ],
+            [
+              70,
+              10.55
+            ]
+          ],
+          "clear": true
+        },
+        "VDD": {
+          "length_mm": 60.0,
+          "edge_mm": 9.725,
+          "required_edge_mm": 1,
+          "points": [
+            [
+              10,
+              30
+            ],
+            [
+              70,
+              30
+            ]
+          ],
+          "clear": true
+        }
+      },
+      "risks": []
+    }
+  }
+}

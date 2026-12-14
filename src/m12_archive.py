@@ -14,7 +14,7 @@ from m11 import jsonfile
 def replace_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(
-        mode="w", encoding="utf8", dir=path.parent, delete=False
+        mode="w", encoding="utf8", newline="\n", dir=path.parent, delete=False
     ) as tmp:
         json.dump(value, tmp, ensure_ascii=False, indent=2)
         tmp.write("\n")

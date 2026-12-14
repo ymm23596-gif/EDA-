@@ -1,0 +1,55 @@
+{
+  "data_kind": "fixture",
+  "version": "v0.1",
+  "revision": "SIM-08.2",
+  "pcb_uuid": "MOCK-PCB-07",
+  "finish_digest": "bb484e9e423ae796b06125bc46c4971b44f4ac20486bfe98afab189cc1e0b839",
+  "case_record": "tests/case-14-m14-authoring/预期结果.md",
+  "selections": [
+    "impedance",
+    "report"
+  ],
+  "process": {
+    "finish": "ENIG",
+    "fine_pitch": true,
+    "export": true,
+    "lead_free": true,
+    "microstrip": true,
+    "special": "模拟常规通孔，无盲埋孔、盘中孔或背钻"
+  },
+  "firmware_contract": {
+    "boot_pins": [
+      {
+        "pin": "BOOT0",
+        "level": "低电平启动（模拟）"
+      }
+    ],
+    "debug": [
+      {
+        "pin": "SWDIO",
+        "signal": "SWD 双向数据（模拟）"
+      }
+    ],
+    "version_readout": "模拟版本寄存器 HW_REV",
+    "compatibility": [
+      {
+        "hardware": "v0.1",
+        "firmware": "sim-1.0"
+      }
+    ]
+  },
+  "trace": [
+    {
+      "req": "REQ-14",
+      "device": "U1",
+      "pcb": "MOCK-PCB-07",
+      "evidence": "模拟布局与布线检查"
+    }
+  ],
+  "changes": [
+    {
+      "revision": "SIM-08.2",
+      "change": "建立模拟交付基线"
+    }
+  ]
+}

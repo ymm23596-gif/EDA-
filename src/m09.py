@@ -314,6 +314,49 @@ def report(out):
     return "\n".join(lines)
 
 
+def project_review(state, u, r, args, teach=False):
+    s = gate(u, r)
+    routing = state["routing"]
+    sch = state["schematic"]
+    if (
+        not all(
+            x.get("review_ready") is True and x.get("data_kind") == "project" for x in (routing, sch)
+        )
+        or routing["routing_digest"] != s["routing_digest"]
+        or s["rigor_level"] != state["rigor_level"]
+        or r["schematic"]["uuid"] != sch["handoff"]["schematic_uuid"]
+        or r["schematic"]["fingerprint"] != sch["fingerprint"]
+    ):
+        raise ValueError("工程版本需重新核对")
+    erc = native_check(args.client, args.schematic_session, r["schematic"])
+    engine = Native(args.client, args.session, s)
+
+    def current():
+        snap = snapshot(args.client, args.session, routing["handoff"]["M08"])
+        return snap["sha256"] == s["readback_sha256"] and not snap["data"]["violations"]
+
+    out = assess(
+        u,
+        r,
+        engine,
+        erc,
+        final_check=current,
+        remember=lambda name: add_type(ROOT, name),
+        teach=teach,
+        prior_erc=sch["erc"]["violations"],
+    )
+    if out["review_ready"]:
+        from m11_source import sources
+        pages = r["schematic"]["pages"]
+        def revision_sources():
+            return sources(args.client, args.session, args.schematic_session, s["pcb_uuid"], pages)
+        sealed = revision_sources()
+        if native_check(args.client, args.schematic_session, r["schematic"]) or not current() or revision_sources() != sealed:
+            raise ValueError("清零与封存之间工程发生变化")
+        out["handoff"]["M11"] = {"sources": sealed, "pages": [{"uuid": p["uuid"]} for p in pages]}
+    return out
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("record", type=Path, nargs="?")
@@ -358,44 +401,7 @@ def main():
         engine = Fixture(s, r["model"])
         out = assess(u, r, engine, r["erc"], teach=teach)
     else:
-        routing = state["routing"]
-        sch = state["schematic"]
-        if (
-            not all(
-                x.get("review_ready") is True and x.get("data_kind") == "project" for x in (routing, sch)
-            )
-            or routing["routing_digest"] != s["routing_digest"]
-            or s["rigor_level"] != state["rigor_level"]
-            or r["schematic"]["uuid"] != sch["handoff"]["schematic_uuid"]
-            or r["schematic"]["fingerprint"] != sch["fingerprint"]
-        ):
-            raise ValueError("工程版本需重新核对")
-        erc = native_check(args.client, args.schematic_session, r["schematic"])
-        engine = Native(args.client, args.session, s)
-
-        def current():
-            snap = snapshot(args.client, args.session, routing["handoff"]["M08"])
-            return snap["sha256"] == s["readback_sha256"] and not snap["data"]["violations"]
-
-        out = assess(
-            u,
-            r,
-            engine,
-            erc,
-            final_check=current,
-            remember=lambda name: add_type(ROOT, name),
-            teach=teach,
-            prior_erc=sch["erc"]["violations"],
-        )
-        if out["review_ready"]:
-            from m11_source import sources
-            pages = r["schematic"]["pages"]
-            def revision_sources():
-                return sources(args.client, args.session, args.schematic_session, s["pcb_uuid"], pages)
-            sealed = revision_sources()
-            if native_check(args.client, args.schematic_session, r["schematic"]) or not current() or revision_sources() != sealed:
-                raise ValueError("清零与封存之间工程发生变化")
-            out["handoff"]["M11"] = {"sources": sealed, "pages": [{"uuid": p["uuid"]} for p in pages]}
+        out = project_review(state, u, r, args, teach)
         if state != read_json(statepath):
             raise ValueError("检查期间工程状态变化，需重读")
         state["drc_review"] = out

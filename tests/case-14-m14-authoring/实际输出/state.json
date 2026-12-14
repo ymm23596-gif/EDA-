@@ -1,0 +1,41 @@
+{
+  "complete": true,
+  "version": "1.0",
+  "data_kind": "fixture",
+  "cache": {
+    "generate": "0c8a941bbf9f653b1021786032aac3bd3a0e3d6be4e68e0f38e5a6751fb823df",
+    "geometry": "b73d5ad6519c770c000282e280e21bc15e3196bd852564c07d27a73ff1511931",
+    "wires": "73c3b7002a33584be483bdb54cf00374d0fd8054d18f85c57a9686e98ec5d0c8",
+    "build": "44a63addf51fa12ee4ec097e2495f5624dc641f809413073e88ce63c52cda307"
+  },
+  "report": "tests/case-14-m14-authoring/实际输出/Report.md",
+  "drc": 0,
+  "events": [
+    {
+      "stage": "generate",
+      "cached": false,
+      "ms": 7.63,
+      "tokens": 1982
+    },
+    {
+      "stage": "geometry",
+      "cached": false,
+      "ms": 11.74,
+      "tokens": 941
+    },
+    {
+      "stage": "wires",
+      "cached": false,
+      "ms": 12.5,
+      "tokens": 1138
+    },
+    {
+      "stage": "build",
+      "cached": false,
+      "ms": 23.82,
+      "tokens": 3261
+    }
+  ],
+  "manifest": "tests/case-14-m14-authoring/实际输出/exports/v0.1-4081e2c8d41f",
+  "next": "M11"
+}

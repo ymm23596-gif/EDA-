@@ -1,0 +1,434 @@
+{
+  "pin_nets": {
+    "U1": {
+      "1": "CLK12M",
+      "2": "D_P",
+      "3": "D_N",
+      "5": "GND",
+      "7": null
+    },
+    "U2": {
+      "1": "CLK12M",
+      "2": "D_P",
+      "3": "D_N",
+      "4": "VDD",
+      "5": "GND"
+    },
+    "U3": {
+      "1": "VDD"
+    },
+    "U4": {
+      "1": "IO"
+    },
+    "U5": {
+      "1": "IO"
+    }
+  },
+  "packages": {
+    "U1": "DEMO-U1",
+    "U2": "DEMO-U2",
+    "U3": "DEMO-U3",
+    "U4": "DEMO-U4",
+    "U5": "DEMO-U5"
+  },
+  "networks": {
+    "CLK12M": {
+      "kind": "clock",
+      "controlled": true,
+      "critical": true
+    },
+    "D_P": {
+      "kind": "differential",
+      "pair": "D_N",
+      "protocol": "USB",
+      "high_speed": true
+    },
+    "D_N": {
+      "kind": "differential",
+      "pair": "D_P",
+      "protocol": "USB",
+      "high_speed": true
+    },
+    "VDD": {
+      "kind": "power"
+    },
+    "GND": {
+      "kind": "ground"
+    },
+    "IO": {
+      "kind": "signal"
+    }
+  },
+  "auto_nc": {
+    "pins": [
+      "U1.7"
+    ],
+    "fingerprint": "af2fa0db1c30b751d4b1e6612a46a6edd7627819f0e1b9a541df3d80d6cb5174",
+    "decisions": [
+      {
+        "pin": "U1.7",
+        "action": "NC",
+        "nc": true,
+        "manual": {
+          "location": "模拟表 U1",
+          "finding": "7 脚 NC"
+        }
+      }
+    ],
+    "confirmed": true
+  },
+  "library": {
+    "ITEM-U1": {
+      "code": "ITEM-U1",
+      "package": "DEMO-U1",
+      "manual": {
+        "mpn": "ITEM-U1",
+        "summary": "模拟器件 U1，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U1",
+            "finding": "7 脚 NC"
+          }
+        }
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "5": "passive",
+        "7": "nc"
+      },
+      "version": "a0f90e6d283d85160be845d904fccd9c83c3003ccf4c807e13f3bdd50b7f8ed5"
+    },
+    "ITEM-U2": {
+      "code": "ITEM-U2",
+      "package": "DEMO-U2",
+      "manual": {
+        "mpn": "ITEM-U2",
+        "summary": "模拟器件 U2，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U2",
+            "finding": "全部使用"
+          }
+        }
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive",
+        "5": "passive"
+      },
+      "version": "6f66e4d3f01a5ed5c9aa20722d933b91cad40c5a075cc175f185f2d323f10164"
+    },
+    "ITEM-U3": {
+      "code": "ITEM-U3",
+      "package": "DEMO-U3",
+      "manual": {
+        "mpn": "ITEM-U3",
+        "summary": "模拟器件 U3，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U3",
+            "finding": "全部使用"
+          }
+        }
+      },
+      "types": {
+        "1": "passive"
+      },
+      "version": "89b169bddc3bb1590f908719af9677a29b1bf98392bdcb558c33a1f4ef20cd0a"
+    },
+    "ITEM-U4": {
+      "code": "ITEM-U4",
+      "package": "DEMO-U4",
+      "manual": {
+        "mpn": "ITEM-U4",
+        "summary": "模拟器件 U4，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U4",
+            "finding": "全部使用"
+          }
+        }
+      },
+      "types": {
+        "1": "passive"
+      },
+      "version": "22b77a5cbf13dccd77bb593e4848bb1310fdb7922d8094102b4606bed8d6a760"
+    },
+    "ITEM-U5": {
+      "code": "ITEM-U5",
+      "package": "DEMO-U5",
+      "manual": {
+        "mpn": "ITEM-U5",
+        "summary": "模拟器件 U5，按声明引脚映射连接",
+        "notes": {
+          "未用引脚处理": {
+            "location": "模拟表 U5",
+            "finding": "全部使用"
+          }
+        }
+      },
+      "types": {
+        "1": "passive"
+      },
+      "version": "dd0dfcd7aff9182196db85b7383f7a8875338ae6a479f1660cf53611768a5cbf"
+    }
+  },
+  "requirements": {
+    "REQ-14": [
+      "U1"
+    ]
+  },
+  "pcb": {
+    "data_kind": "fixture",
+    "review_ready": true,
+    "issues": [],
+    "fingerprint": "af2fa0db1c30b751d4b1e6612a46a6edd7627819f0e1b9a541df3d80d6cb5174",
+    "handoff": {
+      "M06": {
+        "board": "Demo14",
+        "pcb_uuid": "MOCK-PCB-07",
+        "packages": {
+          "U1": "DEMO-U1",
+          "U2": "DEMO-U2",
+          "U3": "DEMO-U3",
+          "U4": "DEMO-U4",
+          "U5": "DEMO-U5"
+        },
+        "pin_nets": {
+          "U1": {
+            "1": "CLK12M",
+            "2": "D_P",
+            "3": "D_N",
+            "5": "GND",
+            "7": null
+          },
+          "U2": {
+            "1": "CLK12M",
+            "2": "D_P",
+            "3": "D_N",
+            "4": "VDD",
+            "5": "GND"
+          },
+          "U3": {
+            "1": "VDD"
+          },
+          "U4": {
+            "1": "IO"
+          },
+          "U5": {
+            "1": "IO"
+          }
+        },
+        "networks": {
+          "CLK12M": {
+            "kind": "clock",
+            "controlled": true,
+            "critical": true
+          },
+          "D_P": {
+            "kind": "differential",
+            "pair": "D_N",
+            "protocol": "USB",
+            "high_speed": true
+          },
+          "D_N": {
+            "kind": "differential",
+            "pair": "D_P",
+            "protocol": "USB",
+            "high_speed": true
+          },
+          "VDD": {
+            "kind": "power"
+          },
+          "GND": {
+            "kind": "ground"
+          },
+          "IO": {
+            "kind": "signal"
+          }
+        },
+        "stack": {
+          "layers": [
+            {
+              "role": "SIG",
+              "copper_mm": 0.035,
+              "reference": 2,
+              "high_speed": true,
+              "dk": 4.3
+            },
+            {
+              "role": "GND",
+              "copper_mm": 0.035,
+              "continuous": true
+            },
+            {
+              "role": "GND",
+              "copper_mm": 0.035,
+              "continuous": true
+            },
+            {
+              "role": "SIG",
+              "copper_mm": 0.035,
+              "reference": 3,
+              "high_speed": true
+            }
+          ],
+          "gaps_mm": [
+            0.18,
+            1.1,
+            0.18
+          ],
+          "dk_batch_ref": "模拟介质批次 A"
+        },
+        "timing": {
+          "max_mhz": 12,
+          "rise_ns": 3,
+          "rate_gbps": 0.012
+        },
+        "rigor_level": "L2",
+        "power_review": null,
+        "placement_rules": []
+      },
+      "M07": {
+        "rules": {
+          "unit": "mm",
+          "grid_mm": 0.127,
+          "trace_mm": 0.25,
+          "space_mm": 0.25,
+          "ring_mm": 0.1524,
+          "hole_gap_mm": 0.2032,
+          "edge_mm": 0.508,
+          "short_check": true,
+          "realtime_drc": true,
+          "realtime_ref": "模拟开关确认记录",
+          "readback_ref": "模拟规则回读",
+          "classes": {
+            "signal": [
+              "D_P",
+              "D_N",
+              "CLK12M",
+              "IO"
+            ],
+            "power": [
+              "VDD",
+              "GND"
+            ]
+          },
+          "impedance": {
+            "CLK12M": {
+              "layer": 1,
+              "model": "microstrip",
+              "target_ohm": 50,
+              "tolerance_pct": 6,
+              "width_mm": 0.27,
+              "constant_width": true,
+              "mask_ohm": 4,
+              "mask_ref": "模拟阻焊修正"
+            },
+            "D_P": {
+              "layer": 1,
+              "model": "differential",
+              "width_mm": 0.25,
+              "spacing_mm": 0.3,
+              "target_ohm": 90,
+              "tolerance_pct": 6,
+              "calculator_ref": "模拟计算记录"
+            },
+            "D_N": {
+              "layer": 1,
+              "model": "differential",
+              "width_mm": 0.25,
+              "spacing_mm": 0.3,
+              "target_ohm": 90,
+              "tolerance_pct": 6,
+              "calculator_ref": "模拟计算记录"
+            }
+          },
+          "differential": {
+            "D_P": "模拟 USB 规则",
+            "D_N": "模拟 USB 规则"
+          }
+        },
+        "factory": {
+          "profile": "模拟常规档位",
+          "ref": "模拟边界表",
+          "confirmation_ref": "测试用板厂能力记录",
+          "finished_copper": true,
+          "min": {
+            "trace_mm": 0.1524,
+            "space_mm": 0.1524,
+            "hole_gap_mm": 0.1524,
+            "edge_mm": 0.508,
+            "ring_mm": 0.1524
+          },
+          "via_types": [
+            "PTH"
+          ],
+          "min_drill_mm": {
+            "PTH": 0.3
+          },
+          "max_aspect": {
+            "PTH": 8
+          }
+        },
+        "process": {
+          "profile": "模拟常规档位",
+          "factory_ref": "模拟边界表",
+          "special": [],
+          "layers": 4,
+          "thickness_mm": 1.6,
+          "trace_mm": 0.25,
+          "space_mm": 0.25,
+          "via_drill_mm": 0.3,
+          "limits": {
+            "layers": [
+              4,
+              4
+            ],
+            "thickness_mm": [
+              1,
+              1.6
+            ],
+            "trace_mm": [
+              0.2,
+              2
+            ],
+            "space_mm": [
+              0.2,
+              10
+            ],
+            "via_drill_mm": [
+              0.25,
+              1
+            ]
+          }
+        },
+        "vias": [
+          {
+            "kind": "PTH",
+            "drill_mm": 0.3048,
+            "pad_mm": 0.6096
+          }
+        ],
+        "impedance": {
+          "CLK12M": {
+            "ohm": 50,
+            "basis": "模拟数据"
+          },
+          "D_P": {
+            "ohm": 90,
+            "basis": "模拟数据"
+          },
+          "D_N": {
+            "ohm": 90,
+            "basis": "模拟数据"
+          }
+        }
+      }
+    }
+  }
+}

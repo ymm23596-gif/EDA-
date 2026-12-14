@@ -1,0 +1,19 @@
+{
+  "pins": [
+    "U1.7"
+  ],
+  "fingerprint": "af2fa0db1c30b751d4b1e6612a46a6edd7627819f0e1b9a541df3d80d6cb5174",
+  "decisions": [
+    {
+      "pin": "U1.7",
+      "action": "NC",
+      "nc": true,
+      "manual": {
+        "location": "模拟表 U1",
+        "finding": "7 脚 NC"
+      }
+    }
+  ],
+  "approval": "500833ec6680f845253c64ddb90b83777b99503c1fb761db4f4c7780399f58b4",
+  "scope": "fixture"
+}

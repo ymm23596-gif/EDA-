@@ -77,7 +77,7 @@ def doctor():
 
 def execute(root, stamp, progress):
     local = root / ".eda-master/local/m13"
-    with writer(local):
+    with writer(local) as owner:
         if stamp != binding(root):
             raise ValueError("已确认计划发生变化")
         stages = plan(root)
@@ -114,10 +114,13 @@ def execute(root, stamp, progress):
                 ],
                 cwd=root,
                 env={
-                    key: value
-                    for key, value in os.environ.items()
-                    if key
-                    not in {"OPENCLAW_GATEWAY_TOKEN", "EDA_ACCOUNT", "EDA_SENDER"}
+                    **{
+                        key: value
+                        for key, value in os.environ.items()
+                        if key
+                        not in {"OPENCLAW_GATEWAY_TOKEN", "EDA_ACCOUNT", "EDA_SENDER"}
+                    },
+                    "EDA_M13_OWNER": owner,
                 },
                 check=True,
                 timeout=1800,

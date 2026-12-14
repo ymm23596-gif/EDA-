@@ -1,0 +1,447 @@
+"""M14 同版声明、布局、布线及发布。"""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from contextlib import nullcontext
+from pathlib import Path
+
+import m06
+import m07
+import m08
+import m09
+import m11
+from m02 import ROOT, read_json
+from m10 import digest, eligible, file_digest
+from m12_archive import replace_json
+from m13_runtime import LOCAL, writer
+from m14_author import SEED, declaration, generate
+from m14_eda import Editor, operations, transaction
+
+CASE = ROOT / "tests/case-14-m14-authoring"
+STAGES = {
+    "generate": (),
+    "geometry": ("layout",),
+    "wires": ("routing",),
+    "build": ("finish", "before", "review", "release"),
+}
+KEYS = (
+    "manual_review",
+    "schematic",
+    "pcb_preflight",
+    "rigor_level",
+    "requirements_baseline",
+    "cli_probe",
+)
+VERSION = "1.0"
+
+
+def input_data(board, stage):
+    data = {}
+    for name in STAGES[stage]:
+        if name == "before" and name not in board["inputs"]:
+            continue
+        path = (ROOT / board["inputs"][name]).resolve()
+        if path.suffix != ".json" or not path.is_relative_to(ROOT):
+            raise ValueError("中间输入须为仓库内 JSON")
+        data[name] = read_json(path)
+    return data
+
+
+def checked(out):
+    if out.get("review_ready") is not True:
+        raise ValueError(str(out.get("issues", "未放行"))[:600])
+    return out
+
+
+def build(state, args, data, folder):
+    native = not args.example
+    snap = None
+    if native:
+        from m08_eda import snapshot
+
+        snap = snapshot(args.client, args.session, state["routing"]["handoff"]["M08"])
+    fin = checked(
+        m08.assess(state["routing"], data["finish"], snap, before=data.get("before"))
+    )
+    record = data["review"]
+    source = m09.gate(fin, record)
+    if native:
+        review = m09.project_review(state, fin, record, args)
+    else:
+        review = m09.assess(
+            fin, record, m09.Fixture(source, record["model"]), record["erc"]
+        )
+    if not eligible(review):
+        raise ValueError("M09 未清零或检查不完整")
+    state.update(finishing=fin, drc_review=review)
+    request = data["release"]
+    if request["data_kind"] != review["data_kind"] or not isinstance(
+        request.get("selections"), list
+    ):
+        raise ValueError("M11 等待同版导出勾选")
+
+    def fetch(key):
+        if not native:
+            raise ValueError("本例仅演示阻抗表与报告，禁止伪造制造文件")
+        return m11.native_file(args.session, source["pcb_uuid"], key, request)
+
+    def recheck():
+        if native:
+            m11.live(state, args.session, args.schematic_session)
+
+    parent = ROOT / "exports/release" if native else folder / "exports"
+    release = m11.publish(
+        state,
+        request,
+        parent,
+        review["data_kind"],
+        fetch,
+        recheck,
+        None if native else "2026-12-14T00:00:00+00:00",
+    )
+    return {"finishing": fin, "drc_review": review, "release": release}
+
+
+def verify_package(result, state):
+    if not eligible(result["drc_review"]):
+        raise ValueError("DRC 状态已失效")
+    manifest = result["release"]
+    state.update(finishing=result["finishing"], drc_review=result["drc_review"])
+    if manifest.get("folder"):
+        folder = (ROOT / manifest["folder"]).resolve()
+        if not folder.is_relative_to(ROOT):
+            raise ValueError("交付目录越界")
+        m11.verify(folder, manifest, state)
+        receipt = {
+            k: manifest[k]
+            for k in (
+                "folder",
+                "tag",
+                "timestamp",
+                "version",
+                "files",
+                "design_digest",
+                "handoff",
+                "video",
+            )
+        }
+        receipt.update(
+            status="已导出", manifest_sha256=file_digest(folder / "Manifest.json")
+        )
+        state["release"] = receipt
+    elif (
+        manifest.get("design_digest") == m11.lineage(state)
+        and manifest.get("status") == "未选任何产物"
+    ):
+        state["release"] = manifest
+    else:
+        raise ValueError("缺少有效交付记录")
+
+
+def native_stage(stage, state, data, editor, args, folder):
+    if stage == "geometry":
+        from m06_eda import positions
+
+        anchors = positions(args.client, args.session, editor.uuid) if editor else None
+        return checked(
+            m06.assess(state["pcb_preflight"], data["layout"], anchors=anchors)
+        )
+    if stage == "wires":
+        from m07_eda import snapshot
+
+        snap = (
+            snapshot(args.client, args.session, state["layout"]["handoff"]["M07"])
+            if editor
+            else None
+        )
+        return checked(m07.assess(state["layout"], data["routing"], snap))
+    return build(state, args, data, folder)
+
+
+def pipeline(args, folder, progress=print):
+    script = args.script.resolve()
+    if not script.is_relative_to(ROOT):
+        raise ValueError("声明脚本须位于工程目录")
+    board, script_id = declaration(script)
+    kind = "fixture" if args.example else "project"
+    if board["data_kind"] != kind:
+        raise ValueError("工程与测试不可混用")
+    original = read_json(CASE / "upstream.json" if args.example else m11.STATE)
+    state = original.copy()
+    upstream = {k: state[k] for k in KEYS}
+    generated = generate(board, upstream)
+    engine = digest(
+        [p.read_text(encoding="utf8") for p in sorted((ROOT / "src").glob("m*.py"))]
+    )
+    base = digest([VERSION, script_id, upstream, SEED])
+    checklist = generated["auto_nc"]
+    approval = digest([base, checklist])
+    folder.mkdir(parents=True, exist_ok=True)
+    replace_json(folder / "autoNC.json", dict(checklist, approval=approval, scope=kind))
+    if args.confirm_nc != approval:
+        replace_json(
+            folder / "state.json",
+            {"complete": False, "pending": "autoNC", "approval": approval},
+        )
+        progress("等待抽检 autoNC.json，确认后传入 --confirm-nc " + approval)
+        return {"complete": False, "approval": approval}
+    uuid = state["pcb_preflight"]["handoff"]["M06"]["pcb_uuid"]
+    editor = None
+    if not args.example:
+        if not args.session or not args.schematic_session:
+            raise ValueError("需指定本版 PCB 和原理图会话")
+        from m04_eda import native_check
+
+        sch = input_data(board, "build")["review"]["schematic"]
+        if (
+            sch["uuid"] != state["schematic"]["handoff"]["schematic_uuid"]
+            or sch["fingerprint"] != state["schematic"]["fingerprint"]
+            or native_check(args.client, args.schematic_session, sch)
+        ):
+            raise ValueError("原理图身份、版本或 ERC 不符")
+        editor = Editor(args, uuid, folder)
+    files = {stage: input_data(board, stage) for stage in STAGES}
+    plan_id = digest([base, files, engine])
+    if editor and args.confirm_write != plan_id:
+        replace_json(
+            folder / "state.json",
+            {"complete": False, "pending": "工程写入", "plan": plan_id},
+        )
+        progress(
+            "等待确认试写、批量及交付范围 "
+            + str(files["build"]["release"]["selections"])
+            + "，传入 --confirm-write "
+            + plan_id
+        )
+        return {"complete": False, "write_plan": plan_id}
+    checkpoints = {}
+    events = []
+    parent = digest([base, engine])
+    dirty = args.full
+    for stage, data in files.items():
+        replace_json(
+            folder / "state.json",
+            {"complete": False, "current": stage, "cache": checkpoints},
+        )
+        start = time.perf_counter()
+        progress(stage + " 开始")
+        if declaration(script)[1] != script_id or data != input_data(board, stage):
+            raise ValueError("执行期间输入发生变化")
+        if editor and read_json(m11.STATE) != original:
+            raise ValueError("并发工程状态变化")
+        payload = {
+            "parent": parent,
+            "stage": stage,
+            "data": data
+            if stage != "generate"
+            else {"script": board, "source": upstream},
+        }
+        key = digest(payload)
+        slot = folder / stage
+        slot.mkdir(exist_ok=True)
+        last = slot / "checkpoint.json"
+        target = slot / "output.json"
+        source = slot / "input.json"
+        cached = False
+        if not dirty and all(p.exists() for p in (last, target, source)):
+            try:
+                saved = read_json(last)
+                cached = (
+                    saved.get("status") == "complete"
+                    and saved["key"] == key
+                    and digest(read_json(source)) == key
+                    and saved["sha256"] == file_digest(target)
+                )
+            except (KeyError, ValueError):
+                cached = False
+        if cached:
+            result = read_json(target)
+            if editor and stage == "geometry":
+                from m06_eda import positions
+
+                if (
+                    positions(args.client, args.session, uuid)
+                    != result["handoff"]["M07"]["native_positions"]
+                ):
+                    raise ValueError("缓存布局与当前工程不一致，需复核后完整重跑")
+            if editor and stage == "wires":
+                from m07_eda import snapshot, verify_geometry
+
+                layout = state["layout"]["handoff"]["M07"]
+                verify_geometry(
+                    snapshot(args.client, args.session, layout), layout, data["routing"]
+                )
+            if stage == "build":
+                verify_package(result, state)
+                if editor:
+                    m11.live(state, args.session, args.schematic_session)
+        else:
+            dirty = True
+            replace_json(last, {"key": key, "status": "running"})
+            replace_json(source, payload)
+            try:
+                if stage == "generate":
+                    result = generated
+                    result["auto_nc"]["confirmed"] = True
+                    replace_json(
+                        folder / "library" / (digest(result["library"]) + ".json"),
+                        {"seed": SEED, "entries": result["library"]},
+                    )
+                else:
+                    ops = []
+                    if editor:
+                        if stage == "geometry":
+                            checked(
+                                m06.assess(
+                                    state["pcb_preflight"],
+                                    data["layout"],
+                                    anchors=data["layout"]["native_positions"],
+                                )
+                            )
+                            ops = operations(
+                                editor, stage, data["layout"], state["pcb_preflight"]
+                            )
+                        if stage == "wires":
+                            ops = operations(
+                                editor, stage, data["routing"], state["layout"]
+                            )
+                        if stage == "build":
+                            m08.source(state["routing"], data["finish"])
+                            ops = operations(
+                                editor, stage, data["finish"], state["routing"]
+                            )
+                    with transaction(editor, stage, ops):
+                        result = native_stage(stage, state, data, editor, args, folder)
+                        if stage == "build":
+                            verify_package(result, state)
+                replace_json(target, result)
+                replace_json(
+                    last,
+                    {"key": key, "status": "complete", "sha256": file_digest(target)},
+                )
+            except BaseException:
+                replace_json(last, {"key": key, "status": "failed"})
+                progress(stage + " 未通过，保留已完成阶段")
+                raise
+        if stage == "geometry":
+            state["layout"] = result
+        elif stage == "wires":
+            state["routing"] = result
+        parent = digest([key, result])
+        checkpoints[stage] = parent
+        elapsed = round((time.perf_counter() - start) * 1000, 2)
+        events.append(
+            {
+                "stage": stage,
+                "cached": cached,
+                "ms": elapsed,
+                "tokens": 0
+                if cached
+                else (len(json.dumps(payload, ensure_ascii=False).encode()) + 3) // 4,
+            }
+        )
+        progress(stage + (" 缓存复用" if cached else " 完成"))
+    summary = {
+        "complete": True,
+        "version": board["version"],
+        "data_kind": kind,
+        "cache": checkpoints,
+        "report": (folder / "Report.md").relative_to(ROOT).as_posix(),
+        "drc": state["drc_review"]["drc_count"],
+        "events": events,
+        "manifest": state["release"].get("folder"),
+        "next": "M11" if state["release"]["files"] else "M12",
+    }
+    lines = [
+        "# 流水线报告 · " + board["version"],
+        "",
+        "范围 " + kind + "，autoNC 已确认，DRC 0 错误。",
+        "",
+        "阶段 | 耗时 ms | 命中缓存 | 估算 token",
+        "--- | --- | --- | ---",
+    ]
+    lines.extend(
+        f"{e['stage']} | {e['ms']} | {e['cached']} | {e['tokens']}" for e in events
+    )
+    image = "状态截图未请求，无法核验画布视觉效果。"
+    if getattr(args, "screenshot", False):
+        from m13_runtime import capture
+
+        try:
+            shot = capture(LOCAL, "用户指令")
+            image = "本机截图 " + shot["timestamp"] + " · " + shot["purpose"]
+            summary["screenshot"] = shot
+        except (ValueError, OSError, subprocess.SubprocessError):
+            image = "截图不可用，无法核验画布视觉效果。"
+    lines.extend(
+        [
+            "",
+            "按阶段 JSON 输入 UTF-8 字节数除以 4 向上取整，仅作上下文估算。",
+            "",
+            image,
+            "",
+            "交付目录 " + str(summary["manifest"] or "用户空选"),
+        ]
+    )
+    (folder / "Report.md").write_text("\n".join(lines) + "\n", encoding="utf8", newline="\n")
+    replace_json(folder / "state.json", summary)
+    if editor:
+        state["pipeline"] = summary
+        m11.save_state(original, state)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("script", type=Path, nargs="?")
+    parser.add_argument("--example", action="store_true")
+    parser.add_argument("--full", action="store_true")
+    parser.add_argument("--screenshot", action="store_true")
+    parser.add_argument("--confirm-nc")
+    parser.add_argument("--confirm-write")
+    parser.add_argument("--session")
+    parser.add_argument("--schematic-session")
+    args = parser.parse_args()
+    args.client = "lceda-pro"
+    if args.example:
+        args.script = args.script or CASE / "build-Demo14-authoring.py"
+        if (
+            args.confirm_nc is None
+            and args.script.resolve() == CASE / "build-Demo14-authoring.py"
+        ):
+            args.confirm_nc = read_json(CASE / "confirmation.json")["approval"]
+    if not args.script:
+        print("等待 M04 ERC 清零与 M05 同版工艺记录，或使用 --example")
+        return 0
+    folder = (
+        CASE / "实际输出"
+        if args.example
+        else ROOT / ".eda-master/local/m14" / args.script.stem
+    )
+    LOCAL.mkdir(parents=True, exist_ok=True)
+    owner = Path(os.environ.get("EDA_SHARED_LOCK") or LOCAL) / "writer.lock/owner"
+    delegated = owner.is_file() and owner.read_text(encoding="ascii") == os.environ.get(
+        "EDA_M13_OWNER"
+    )
+    with nullcontext() if delegated else writer(LOCAL):
+        result = pipeline(args, folder, lambda text: print(text, flush=True))
+    return 0 if result["complete"] else 2
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        RuntimeError,
+        SyntaxError,
+        subprocess.SubprocessError,
+    ) as error:
+        sys.exit("M14 阶段中止：" + str(error))

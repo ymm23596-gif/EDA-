@@ -1,0 +1,36 @@
+{
+  "data_kind": "fixture",
+  "阶段": [
+    "generate",
+    "geometry",
+    "wires",
+    "build"
+  ],
+  "断点命中": [
+    "generate",
+    "geometry"
+  ],
+  "自动NC": [
+    "U1.7"
+  ],
+  "网络数": 6,
+  "DRC轮次": [
+    2,
+    1,
+    0
+  ],
+  "产物数": 2,
+  "拦截": [
+    "manual_review",
+    "schematic",
+    "pcb_preflight",
+    "ERC 非零",
+    "缺少手册",
+    "NC 接网",
+    "输入脚悬空",
+    "可执行语句",
+    "布线中断",
+    "交付物篡改"
+  ],
+  "试写和回滚": "模拟首项回读后批量失败，已恢复"
+}
