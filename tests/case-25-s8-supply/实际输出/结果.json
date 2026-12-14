@@ -1,0 +1,22 @@
+{
+  "data_kind": "fixture",
+  "scope": "仅已收到的 BOM 与 AVL 片段",
+  "approved": [
+    {
+      "manufacturer": "甲",
+      "mpn": "DEMO-A",
+      "equivalence_ref": "模拟规格表",
+      "test_ref": "模拟测试记录",
+      "approver": "模拟批准人"
+    }
+  ],
+  "rejected": [
+    "equivalent",
+    "equivalence_ref",
+    "test_ref",
+    "approver",
+    "pin_to_pin",
+    "lifecycle"
+  ],
+  "s8_complete": false
+}

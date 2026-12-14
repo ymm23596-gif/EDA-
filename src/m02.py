@@ -195,10 +195,13 @@ def check_process(process, issues, questions):
 
 
 def proposal_id(context, plan):
+    from s8 import active
     # 库存刷新本身不改变方案，供应异常仍由独立的检查拦截。
     keys = ("requirements_baseline", "function", "boards", "process", "budgets")
     data = {key: plan.get(key) for key in keys}
     data["rigor_level"] = context["rigor_level"]
+    if active(context, plan):
+        data["mass_production"] = True
     data["parts"] = [{k: v for k, v in part.items() if k != "supply"} for part in plan["parts"]]
     raw = json.dumps(data, sort_keys=True, ensure_ascii=False, allow_nan=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -281,6 +284,10 @@ def review(context, plan, now):
                 questions.append(choice)
     if not bom:
         issues.append("候选清单为空")
+    from s8 import active, inspect as inspect_supply
+    supply_review = inspect_supply(plan["parts"], bom, issues) if active(context, plan) else None
+    if supply_review and supply_review["eol"]:
+        notes.append("S8 EOL 物料待复核：" + "、".join(supply_review["eol"]))
     ledger = {} if level == "L1" else budgets(plan.get("budgets", {}), issues, context["cost_saving_mode"])
     digest = proposal_id(context, plan)
     if not text_value(plan.get("confirmation_ref")) or plan.get("confirmed_id") != digest:
@@ -292,6 +299,7 @@ def review(context, plan, now):
         card["architecture_explanation"] = plan.get("architecture_explanation")
     return {
         "review_ready": not issues and not questions,
+        **({"S8": supply_review} if supply_review else {}),
         "proposal_id": digest, "card": card, "issues": issues, "questions": questions,
         "notes": notes, "handoff": {"process": process, "budgets": ledger,
                                    "required_manuals": manuals, "supply_exceptions": supply_issues},

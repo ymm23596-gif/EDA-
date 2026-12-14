@@ -293,6 +293,10 @@ node --check src/m13_openclaw/index.js
 
 [S7 原文](modules/S7.md)已接入 M01、M11、M12、M14、M16 和 M17。运行 `python -B -X utf8 src/s7.py` 查看产品安全适用性，运行 `python -B -X utf8 tests/case-24-s7-safety/run.py` 复核模拟异常。程序只审核记录，无法控制物理断电。参见[案例 24](tests/case-24-s7-safety/输入说明.md)和[安全边界](docs/报告/S7-样机安全与产品安全包集成.md)。
 
+## S8 量产与供应链包（部分）
+
+[已收正文](modules/S8.md)截至“批准人”。M02 已加入 BOM 生命周期和 AVL 批准资料预检，完整 K27 待补。参见[案例 25](tests/case-25-s8-supply/输入说明.md)与[阶段记录](docs/报告/S8-量产与供应链包集成.md)。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

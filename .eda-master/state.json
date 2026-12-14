@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M01～M17 和 S1～S7，等待 S8 正文",
+  "stage": "M01～M17 和 S1～S7 已集成，S8 已接入 BOM 与 AVL 预检，等待“批准人”之后的正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M17 和 S1～S7 已集成，S8～S13 共 6 个位置待正文"
+      "status": "M01～M17 和 S1～S7 已集成，S8 部分接收，S9～S13 待正文"
     },
     {
       "paths": [
@@ -294,6 +294,15 @@
         "docs/报告/S7-样机安全与产品安全包集成.md"
       ],
       "status": "S7 样机安全与产品安全包工具集成，真实工程未启动"
+    },
+    {
+      "paths": [
+        "modules/S8.md",
+        "src/s8.py",
+        "tests/case-25-s8-supply/",
+        "docs/报告/S8-量产与供应链包集成.md"
+      ],
+      "status": "S8 部分接收，整包未完成"
     }
   ],
   "runtime": {
@@ -404,7 +413,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T16:08:30+08:00",
+  "updated_at": "2026-12-14T16:50:08+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -757,5 +766,11 @@
     "evidence": "tests/case-24-s7-safety/实际输出/结果.json",
     "software_stops": 4,
     "physical_cutoff": "未执行"
+  },
+  "s8_tool_fixture": {
+    "data_kind": "fixture",
+    "evidence": "tests/case-25-s8-supply/实际输出/结果.json",
+    "complete": false,
+    "pending": "批准人之后的正文"
   }
 }
