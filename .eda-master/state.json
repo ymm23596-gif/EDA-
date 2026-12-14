@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M12，等待 M13 正文",
+  "stage": "参赛工具已集成 M13，等待 M14 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M12 已集成，M13～M17 和 S1～S13 共 18 个位置待正文"
+      "status": "M01～M13 已集成，M14～M17 和 S1～S13 共 17 个位置待正文"
     },
     {
       "paths": [
@@ -175,6 +175,19 @@
         "docs/报告/M12-收尾复盘模块集成.md"
       ],
       "status": "M12 工具集成与模拟收尾"
+    },
+    {
+      "paths": [
+        "modules/M13.md",
+        "src/m13.py",
+        "src/m13_runtime.py",
+        "src/m13_deploy.py",
+        "src/m13_openclaw/",
+        "tests/case-13-m13-server/",
+        "docs/报告/M13-服务器化部署模块集成.md",
+        "docs/报告/M13-人工接力操作单.md"
+      ],
+      "status": "M13 工具集成，服务器部署待触发"
     }
   ],
   "runtime": {
@@ -252,6 +265,11 @@
       "closeout": {
         "connected": false,
         "evidence": "docs/报告/M12-收尾复盘模块集成.md"
+      },
+      "server": {
+        "connected": false,
+        "scope": "Windows CLI 帮助与 doctor",
+        "evidence": "docs/报告/M13-服务器化部署模块集成.md"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -266,7 +284,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T08:33:00+08:00",
+  "updated_at": "2026-12-14T08:43:24+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -293,14 +311,12 @@
     ]
   },
   "module_delivery": {
-    "module": "M12",
-    "scope": "参赛工具收尾复盘模块集成",
-    "report": "docs/报告/M12-收尾复盘模块集成.md",
+    "module": "M13",
+    "scope": "服务器托管与通道工具集成",
+    "report": "docs/报告/M13-服务器化部署模块集成.md",
     "hardware_run_complete": false,
-    "next": "M13",
-    "status": "工具模块完成归档",
-    "baseline_commit": "327934a",
-    "inspection": "docs/报告/M12-全盘自检与升级建议单.md"
+    "next": "M14",
+    "status": "工具回归通过，服务器未部署"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -432,5 +448,22 @@
     "hardware_runs": 0,
     "planned_cases": 105
   },
-  "final_commit_ref": ":/^M12·基线登记·327934a"
+  "final_commit_ref": ":/^M12·基线登记·327934a",
+  "closeout_tool": {
+    "module": "M12",
+    "scope": "参赛工具收尾复盘模块集成",
+    "report": "docs/报告/M12-收尾复盘模块集成.md",
+    "hardware_run_complete": false,
+    "next": "M13",
+    "status": "工具模块完成归档",
+    "baseline_commit": "327934a",
+    "inspection": "docs/报告/M12-全盘自检与升级建议单.md"
+  },
+  "server_deployment": {
+    "ready": false,
+    "services": {},
+    "screenshot": null,
+    "remote_channel": null,
+    "cache_baseline": null
+  }
 }

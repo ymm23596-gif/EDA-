@@ -59,7 +59,9 @@ def audit(root, online=False):
         "三例以上": len(cases) >= 3,
         "拍摄脚本": (root / "docs/视频脚本.md").is_file(),
         "演示视频链接": bool(links),
-        "逐模块提交": all(f"M{i:02}" in commits for i in range(13)),
+        "逐模块提交": "M00" in commits and all(
+            path.stem.upper() in commits for path in (root / "src").glob("m[0-9][0-9].py")
+        ),
         "仓库匿名访问": None,
         "远端与本地一致": None,
     }

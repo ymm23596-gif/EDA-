@@ -1,0 +1,13 @@
+{
+  "version": "demo-1",
+  "stages": [
+    {
+      "module": "M12",
+      "action": "只读检查",
+      "args": [
+        "--audit"
+      ],
+      "inputs": []
+    }
+  ]
+}

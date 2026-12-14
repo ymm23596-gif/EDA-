@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)和 [M12 收尾复盘](modules/M12.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)和 [M13 服务器化部署](modules/M13.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -238,6 +238,15 @@ python -B -X utf8 tests/case-11-m11-release/run.py
 python -B -X utf8 src/m12.py --example
 python -B -X utf8 tests/case-12-m12-closeout/run.py
 python -B -X utf8 src/m12.py --audit
+```
+
+## M13 服务器化部署与无人值守
+
+[案例 13](tests/case-13-m13-server/输入说明.md)离线验证服务定义、通道确认、暂停、共享锁争用、截图调用和阶段缓存。预期拦截 14 类异常，同一只读计划第二次命中缓存。[实际结果](tests/case-13-m13-server/实际输出/结果.json) · [服务部署及人工接力](docs/报告/M13-人工接力操作单.md)
+
+```powershell
+python -B -X utf8 tests/case-13-m13-server/run.py
+node --check src/m13_openclaw/index.js
 ```
 
 ## 工程文件

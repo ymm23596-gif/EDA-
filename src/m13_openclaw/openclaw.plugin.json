@@ -1,0 +1,10 @@
+{
+  "id": "eda-control",
+  "name": "EDA Control",
+  "description": "EDA 本地计划控制",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
