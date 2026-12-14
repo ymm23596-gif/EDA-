@@ -1,0 +1,83 @@
+{
+  "data_kind": "fixture",
+  "version": "v0.1",
+  "batch": "SIM-012",
+  "difficulty": "基础",
+  "choice": "A",
+  "claims": [
+    {
+      "claim": "案例 11 默认三件产物均可读回",
+      "source": "实测",
+      "scope": "软件测试",
+      "evidence": "案例 11 Manifest.json 及 SHA-256 复核",
+      "confidence": "高",
+      "risk": "低",
+      "status": "通过"
+    },
+    {
+      "claim": "样机热性能仍需验证",
+      "source": "推算",
+      "evidence": "案例 09 交接的未决风险",
+      "confidence": "低",
+      "risk": "中",
+      "status": "未验证"
+    }
+  ],
+  "risks": [
+    {
+      "issue": "模拟样板的散热待打样验证",
+      "action": "样机到位后按负载工况记录温升"
+    }
+  ],
+  "changes": [
+    {
+      "location": "模拟丝印 U1",
+      "reason": "移出焊盘区域"
+    }
+  ],
+  "choice_preference": "模拟选择偏好",
+  "layout_preference": "模拟布局偏好",
+  "cost_attitude": "仅限本轮",
+  "reuse_cost": false,
+  "remember": [
+    "模拟经验条目"
+  ],
+  "errors": [
+    "模拟丝印偏移"
+  ],
+  "templates": [
+    "风险登记册",
+    "验证计划"
+  ],
+  "approve_upgrade": false,
+  "stable": [
+    {
+      "scope": "模拟布局",
+      "lesson": "复核丝印位置"
+    }
+  ],
+  "triggered": [
+    "S10"
+  ],
+  "matrix": {
+    "S10": {
+      "scenario": "模拟复扫",
+      "unit": "处",
+      "before": 2,
+      "after": 0,
+      "unmet": []
+    }
+  },
+  "comparison": true,
+  "metrics": {
+    "model": "模拟模型",
+    "status": "模拟完成",
+    "switches": 10,
+    "compliant": 9,
+    "erc_rounds": 1,
+    "drc_rounds": 3,
+    "calls": 20,
+    "failures": 1,
+    "interventions": 2
+  }
+}

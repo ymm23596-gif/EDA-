@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)和 [M11 交付发布](modules/M11.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)和 [M12 收尾复盘](modules/M12.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -229,6 +229,16 @@ python -B -X utf8 tests/case-11-m11-release/run.py
 ```
 
 [案例 11 输入](tests/case-11-m11-release/输入说明.md) · [预期结果](tests/case-11-m11-release/预期结果.md) · [实际回归记录](tests/case-11-m11-release/实际输出/结果.json)
+
+## M12 收尾复盘
+
+[案例 12](tests/case-12-m12-closeout/输入说明.md)复核 M11 样例包和 M09 风险，输出带证据边界的[收尾报告](tests/case-12-m12-closeout/实际输出/收尾报告.md)。回归覆盖三个级别、十种模板、十二组异常和本地经验版本。实际归档与 Git 同步步骤见 [M12 集成报告](docs/报告/M12-收尾复盘模块集成.md)。
+
+```powershell
+python -B -X utf8 src/m12.py --example
+python -B -X utf8 tests/case-12-m12-closeout/run.py
+python -B -X utf8 src/m12.py --audit
+```
 
 ## 工程文件
 

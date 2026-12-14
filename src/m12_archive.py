@@ -1,0 +1,125 @@
+"""工程内的本机复盘记录与版本化经验。"""
+
+import json
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+
+from m01 import knowledge
+from m02 import read_json
+from m10 import digest
+from m11 import jsonfile
+
+
+def replace_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(
+        mode="w", encoding="utf8", dir=path.parent, delete=False
+    ) as tmp:
+        json.dump(value, tmp, ensure_ascii=False, indent=2)
+        tmp.write("\n")
+    os.replace(tmp.name, path)
+
+
+def remember(root, record, result):
+    errors = result["evolution"]["issues"]
+    dna = []
+    if result["review"]:
+        dna = [f"{c['location']} · {c['reason']}" for c in record["changes"]]
+        for key in ("choice_preference", "layout_preference"):
+            if record.get(key):
+                dna.append(record[key])
+        if record.get("reuse_cost") is True and record.get("cost_attitude"):
+            dna.append("跨任务成本偏好 · " + record["cost_attitude"])
+    for kind, values in (
+        ("blacklist", errors),
+        ("dna", dna),
+        ("knowledge", record.get("remember", [])),
+    ):
+        known = {row["content"] for row in knowledge(root, "list", kind)}
+        for value in values:
+            if value.strip() not in known:
+                knowledge(root, "add", kind, content=value)
+                known.add(value.strip())
+
+
+def upgrade(root, record, result):
+    folder = root / "skills/pcb-skill"
+    current = folder / "current.json"
+    old = (
+        read_json(current)
+        if current.exists()
+        else {"version": 0, "rules": [], "checks": [], "log": []}
+    )
+    checks = list(dict.fromkeys(old["checks"] + result["evolution"]["issues"]))
+    rules = old["rules"].copy()
+    if record.get("approve_upgrade") is True:
+        for rule in record.get("stable", []):
+            if not rule["scope"].strip() or not rule["lesson"].strip():
+                raise ValueError("经验须注明适用范围")
+            if rule not in rules:
+                rules.append(rule)
+    if checks == old["checks"] and rules == old["rules"]:
+        return old["version"]
+    version = old["version"] + 1
+    new = {
+        "version": version,
+        "checks": checks,
+        "rules": rules,
+        "log": [
+            *old["log"],
+            {
+                "version": version,
+                "batch": record["batch"],
+                "added_checks": checks[len(old["checks"]) :],
+                "added_rules": rules[len(old["rules"]) :],
+            },
+        ],
+    }
+    backups = folder / "backups"
+    if not (backups / "baseline.json").exists():
+        replace_json(backups / "baseline.json", old)
+    if (
+        not (backups / "latest.json").exists()
+        or read_json(backups / "latest.json") != old
+    ):
+        replace_json(backups / "latest.json", old)
+    replace_json(current, new)
+    return version
+
+
+def archive(root, state, record, result, manifest, audit):
+    local = root / ".eda-master/local"
+    local.mkdir(parents=True, exist_ok=True)
+    lock = local / "review.lock"
+    with lock.open("x"):
+        pass
+    try:
+        handoff = (root / ".eda-master/handoff.md").read_text(encoding="utf8")
+        changes = (root / state["changelog"]).read_text(encoding="utf8")
+        payload = {
+            "result": result,
+            "release": manifest,
+            "audit": audit,
+            "handoff": handoff,
+            "changelog": changes,
+        }
+        folder = local / "archive" / digest(payload)[:20]
+        if not folder.exists():
+            folder.parent.mkdir(exist_ok=True)
+            with TemporaryDirectory(dir=folder.parent) as work:
+                draft = Path(work) / "archive"
+                draft.mkdir()
+                jsonfile(draft / "Record.json", payload)
+                (draft / "Report.md").write_text(result["report"], encoding="utf8")
+                jsonfile(draft / "Evaluation.json", result["evolution"])
+                draft.rename(folder)
+        remember(root, record, result)
+        version = upgrade(root, record, result)
+        return {
+            "archive": folder.relative_to(root).as_posix(),
+            "skill_version": version,
+            "review": result["review"],
+        }
+    finally:
+        lock.unlink()

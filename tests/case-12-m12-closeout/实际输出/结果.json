@@ -1,0 +1,58 @@
+{
+  "data_kind": "fixture",
+  "分级": "L1/L2/L3 通过",
+  "拒绝": [
+    "L3 跳过复盘",
+    "遗漏 M09 风险",
+    "遗漏技能",
+    "计数错误",
+    "M16 未完成",
+    "{'source': '仿真'}",
+    "{'source': '解析估算'}",
+    "{'source': '推算', 'scope': '认证'}",
+    "{'status': '已投产'}",
+    "{'risk': '未知'}",
+    "空选后改版",
+    "发布后改版"
+  ],
+  "自检模块数": 30,
+  "可选模板": 10,
+  "升级": "0 → 1 → 2，重试无重复，保留基线与最近版本",
+  "评测": {
+    "batch": "SIM-012",
+    "difficulty": "基础",
+    "issues": [
+      "丝印压焊盘",
+      "模拟丝印偏移"
+    ],
+    "improvements": [
+      "下一轮前置复查 · 丝印压焊盘",
+      "下一轮前置复查 · 模拟丝印偏移"
+    ],
+    "evaluation": {
+      "matrix": {
+        "S10": {
+          "scenario": "模拟复扫",
+          "unit": "处",
+          "before": 2,
+          "after": 0,
+          "unmet": []
+        }
+      },
+      "model": {
+        "model": "模拟模型",
+        "status": "模拟完成",
+        "switches": 10,
+        "compliant": 9,
+        "erc_rounds": 1,
+        "drc_rounds": 3,
+        "calls": 20,
+        "failures": 1,
+        "interventions": 2,
+        "compliance": 0.9,
+        "failure_rate": 0.05
+      }
+    }
+  },
+  "个人数据": "仅临时库"
+}

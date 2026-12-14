@@ -63,8 +63,21 @@ def status(root):
         from m11 import lineage
         if release["design_digest"] != lineage(state):
             release_status = "设计已变更，旧产物失效"
+    skill_path = root / "skills/pcb-skill/current.json"
+    skill = json.loads(skill_path.read_text(encoding="utf8")) if skill_path.exists() else {}
+    checks = [item["content"] for item in knowledge(root, "list", "blacklist")]
+    final_id = None
+    if state.get("final_commit_ref") and (root / ".git").exists():
+        ref = subprocess.run(["git", "rev-parse", "--short", "--verify", "--end-of-options",
+                              state["final_commit_ref"]], cwd=root, capture_output=True, text=True)
+        if ref.returncode == 0:
+            final_id = ref.stdout.strip()
     return {
         "stage": state["stage"],
+        "final_commit": final_id,
+        "pcb_skill": {"version": skill.get("version", 0), "rules": skill.get("rules", [])},
+        "preflight": list(dict.fromkeys(seeds + checks + skill.get("checks", []))),
+        "design_dna": knowledge(root, "list", "dna"),
         "rigor_level": state["rigor_level"],
         "collaboration_mode": state["collaboration_mode"],
         "hardware_case": state.get("hardware_case"),

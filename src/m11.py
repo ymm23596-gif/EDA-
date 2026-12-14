@@ -267,7 +267,7 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         raise ValueError("导出选择无效")
     handoff = gate(state, record, kind)
     if not selection:
-        return {"status": "未选任何产物", "files": [], "handoff": "M12"}
+        return {"status": "未选任何产物", "files": [], "handoff": "M12", "design_digest": lineage(state)}
     version = record["version"]
     case_record = Path(record["case_record"])
     if (
@@ -546,6 +546,7 @@ def main():
             if not selected:
                 updated["release"] = {
                     "status": "未选任何产物",
+                    "design_digest": lineage(state),
                     "files": [],
                     "handoff": "M12",
                 }

@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M11，等待 M12 正文",
+  "stage": "参赛工具已集成 M12，等待 M13 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M11 已集成，M12～M17 和 S1～S13 共 19 个位置待正文"
+      "status": "M01～M12 已集成，M13～M17 和 S1～S13 共 18 个位置待正文"
     },
     {
       "paths": [
@@ -164,6 +164,17 @@
         "docs/视频脚本.md"
       ],
       "status": "M11 工具发布基线 v0.1-M11"
+    },
+    {
+      "paths": [
+        "modules/M12.md",
+        "src/m12.py",
+        "src/m12_review.py",
+        "src/m12_archive.py",
+        "tests/case-12-m12-closeout/",
+        "docs/报告/M12-收尾复盘模块集成.md"
+      ],
+      "status": "M12 工具集成与模拟收尾"
     }
   ],
   "runtime": {
@@ -237,6 +248,10 @@
         "version_match": true,
         "evidence": "docs/报告/M11-交付发布模块集成.md",
         "scope": "已读本机制造文件与文档源接口签名，实板导出待验证"
+      },
+      "closeout": {
+        "connected": false,
+        "evidence": "docs/报告/M12-收尾复盘模块集成.md"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -251,7 +266,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-13T18:54:42+08:00",
+  "updated_at": "2026-12-14T08:33:00+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -278,17 +293,12 @@
     ]
   },
   "module_delivery": {
-    "module": "M11",
-    "scope": "参赛工具发布；模拟案例交付",
-    "report": "docs/报告/M11-交付发布模块集成.md",
+    "module": "M12",
+    "scope": "参赛工具收尾复盘模块集成",
+    "report": "docs/报告/M12-收尾复盘模块集成.md",
     "hardware_run_complete": false,
-    "version": "v0.1",
-    "tag": "v0.1-M11",
-    "timestamp": "2026-12-13T18:54:42+08:00",
-    "video": "docs/视频脚本.md",
-    "manifest": "tests/case-11-m11-release/实际输出/v0.1-8b22e83f45b7/Manifest.json",
-    "next": "M12",
-    "baseline_commit": "1a356e0"
+    "next": "M13",
+    "status": "工具模块完成归档"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -400,5 +410,24 @@
     "timestamp": null,
     "tag": null,
     "video": "docs/视频脚本.md"
+  },
+  "tool_release": {
+    "module": "M11",
+    "scope": "参赛工具发布；模拟案例交付",
+    "report": "docs/报告/M11-交付发布模块集成.md",
+    "hardware_run_complete": false,
+    "version": "v0.1",
+    "tag": "v0.1-M11",
+    "timestamp": "2026-12-13T18:54:42+08:00",
+    "video": "docs/视频脚本.md",
+    "manifest": "tests/case-11-m11-release/实际输出/v0.1-8b22e83f45b7/Manifest.json",
+    "next": "M12",
+    "baseline_commit": "1a356e0"
+  },
+  "competition": {
+    "video_url": null,
+    "public_http_status": 200,
+    "hardware_runs": 0,
+    "planned_cases": 105
   }
 }

@@ -1,0 +1,314 @@
+"""M12 收尾、分级复盘、归档和参赛检查。"""
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from m02 import ROOT, read_json
+from m10 import eligible, file_digest
+from m11 import STATE, TOPIC, fixture, lineage, live, save_state, verify
+from m11_git import git
+from m12_archive import archive
+from m12_review import decision, report, table
+
+CASE = ROOT / "tests/case-12-m12-closeout"
+SAMPLE = ROOT / "tests/case-11-m11-release/实际输出/v0.1-8b22e83f45b7/Manifest.json"
+
+
+def inventory(root):
+    modules = [f"M{n:02}" for n in range(1, 18)] + [f"S{n}" for n in range(1, 14)]
+    result = {}
+    for name in modules:
+        p = root / "modules" / (name + ".md")
+        content = p.read_text(encoding="utf8") if p.exists() else ""
+        if "◆完成判据" not in content:
+            result[name] = "待正文，收到后核对接口、门禁和异常路径"
+        elif not (root / "src" / (name.lower() + ".py")).exists():
+            result[name] = "已收正文，核对实现入口"
+        else:
+            result[name] = "已有入口，需按实际工程复核"
+    return result
+
+
+def audit(root, online=False):
+    readme = (root / "README.md").read_text(encoding="utf8")
+    cases = [
+        p.name
+        for p in sorted((root / "tests").glob("case-*"))
+        if all(
+            (p / f).is_file()
+            for f in ("输入说明.md", "预期结果.md", "run.py", "实际输出/结果.json")
+        )
+    ]
+    video = readme.partition("## 演示视频")[2].split("\n## ", 1)[0]
+    links = re.findall(r"https?://[^\s)\]>]+", video)
+    history = git("log", "--reverse", "--format=%h %cs %s").splitlines()
+    commits = {}
+    for line in history:
+        match = re.match(r"([a-f0-9]+) (\S+) (M\d\d)·", line)
+        if match:
+            commits.setdefault(match[3], []).append(match[1] + " " + match[2])
+    checks = {
+        "主控双入口": file_digest(root / "AGENTS.md")
+        == file_digest(root / "GEMINI.md"),
+        "README 与完整话题": TOPIC in readme,
+        "目标验收表": (root / "docs/验收表.md").is_file(),
+        "三例以上": len(cases) >= 3,
+        "拍摄脚本": (root / "docs/视频脚本.md").is_file(),
+        "演示视频链接": bool(links),
+        "逐模块提交": all(f"M{i:02}" in commits for i in range(13)),
+        "仓库匿名访问": None,
+        "远端与本地一致": None,
+    }
+    if online:
+        url = read_json(root / ".eda-master/state.json")["repo_url"]
+        if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+", url):
+            raise ValueError("仓库地址无效")
+        response = subprocess.run(
+            [
+                "curl",
+                "-q",
+                "--silent",
+                "--max-time",
+                "15",
+                "--output",
+                "NUL" if sys.platform == "win32" else "/dev/null",
+                "--write-out",
+                "%{http_code}",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        checks["仓库匿名访问"] = response.stdout == "200"
+        check_origin(url)
+        ref = git("ls-remote", "--exit-code", "origin", "refs/heads/main")
+        checks["远端与本地一致"] = ref.split()[0] == git("rev-parse", "HEAD")
+    return {
+        "checks": checks,
+        "cases": cases,
+        "commits": commits,
+        "video": links,
+        "competition_ready": all(checks.values()),
+        "modules": inventory(root),
+    }
+
+
+def inspection(data):
+    lines = [
+        "# 全盘自检与升级建议单",
+        "按模块和专项包逐项检查正文、入口及待验证内容。",
+        table(["模块", "建议"], data["modules"].items()),
+        table(
+            ["检查项", "状态"],
+            [
+                (k, {True: "通过", False: "待补", None: "未验证"}[v])
+                for k, v in data["checks"].items()
+            ],
+        ),
+        "主控纪律需对照任务日志检查模块切换、提示和确认。CLI 断连时保留人工接力记录，重连后核对工程快照。状态看板需与未决风险和发布指纹对照。Git 记录应逐项核对远端提交与标签，视频须由本人录制并回填链接。建议逐项确认后再更新规则。",
+    ]
+    return "\n\n".join(lines) + "\n"
+
+
+def released(state, example):
+    review = state["drc_review"]
+    if not eligible(review):
+        raise ValueError("等待同版 M09 清零确认")
+    if example:
+        path = SAMPLE
+    else:
+        receipt = state["release"]
+        if receipt["status"] == "未选任何产物" and not receipt["files"]:
+            if receipt.get("design_digest") != lineage(state):
+                raise ValueError("请按当前版本重新确认空选")
+            return {
+                "version": state["finishing"]["revision"],
+                "data_kind": "project",
+                "files": [],
+            }
+        if receipt["status"] != "已导出":
+            raise ValueError("等待 M11 发布")
+        path = (ROOT / receipt["folder"] / "Manifest.json").resolve()
+        if (
+            not path.is_relative_to((ROOT / "exports/release").resolve())
+            or file_digest(path) != receipt["manifest_sha256"]
+        ):
+            raise ValueError("M11 清单已变化")
+    manifest = read_json(path)
+    verify(path.parent, manifest, state)
+    if not example:
+        if manifest["data_kind"] != "project" or any(
+            receipt[k] != manifest[k] for k in ("files", "version", "timestamp", "tag")
+        ):
+            raise ValueError("M11 登记与发布包不符")
+        if (
+            git("rev-parse", "--short", "refs/tags/" + manifest["tag"])
+            != receipt["baseline_commit"]
+        ):
+            raise ValueError("M11 发布基线不一致")
+    return manifest
+
+
+def check_origin(url):
+    repo = url.removeprefix("https://github.com/")
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo) or git(
+        "remote", "get-url", "--push", "--all", "origin"
+    ) not in {f"git@github.com:{repo}.git", f"ssh://git@ssh.github.com:443/{repo}.git"}:
+        raise ValueError("仓库绑定不符")
+
+
+def finalize(state):
+    check_origin(state["repo_url"])
+    if git("branch", "--show-current") != "main":
+        raise ValueError("请核对主分支")
+    summary = state["closeout"]
+    paths = [".eda-master/state.json", summary["report"], summary["evaluation"]]
+    if "inspection" in summary:
+        paths.append(summary["inspection"])
+    identity = ["-c", "user.name=Codex", "-c", "user.email=codex@localhost.invalid"]
+    git("add", "--", *paths)
+    if git("diff", "--cached", "--name-only", "--", *paths):
+        git(
+            *identity,
+            "commit",
+            "--only",
+            "-m",
+            "M12·收尾复盘·归档工程记录",
+            "--",
+            *paths,
+        )
+    if not summary.get("baseline_commit"):
+        baseline = git("rev-parse", "--short", "HEAD")
+        updated = dict(
+            state,
+            project_baseline_commit=baseline,
+            final_commit_ref=":/^M12·基线登记·" + baseline,
+            stage="任务完结归档",
+            closeout=dict(summary, baseline_commit=baseline),
+        )
+        save_state(state, updated)
+        git(
+            *identity,
+            "commit",
+            "--only",
+            "-m",
+            "M12·基线登记·" + baseline,
+            "--",
+            paths[0],
+        )
+    git("push", "origin", "main")
+    if git("ls-remote", "--exit-code", "origin", "refs/heads/main").split()[0] != git(
+        "rev-parse", "HEAD"
+    ):
+        raise ValueError("未核实远端收尾提交")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("record", nargs="?", type=Path)
+    parser.add_argument("--example", action="store_true")
+    parser.add_argument("--audit", action="store_true")
+    parser.add_argument("--online", action="store_true")
+    parser.add_argument("--finalize", action="store_true")
+    parser.add_argument("--session")
+    parser.add_argument("--schematic-session")
+    args = parser.parse_args()
+    if args.audit:
+        print(inspection(audit(ROOT, args.online)))
+        return
+    if args.example and args.finalize:
+        parser.error("合成案例禁止发布")
+    state = fixture() if args.example else read_json(STATE)
+    if not eligible(state["drc_review"]):
+        print("等待实际工程完成 M09 与 M11")
+        return
+    manifest = released(state, args.example)
+    if args.finalize:
+        if state["closeout"]["design_digest"] != lineage(state):
+            raise ValueError("归档后工程已变化")
+        live(state, args.session, args.schematic_session)
+        finalize(state)
+        print(inspection(audit(ROOT, True)))
+        return
+    record = (
+        read_json(args.record or CASE / "request.json")
+        if args.record or args.example
+        else {}
+    )
+    action = decision(state["rigor_level"], record.get("choice"))
+    if isinstance(action, str):
+        print(action)
+        return
+    if not record:
+        raise ValueError("请提供结论与未决风险记录")
+    if (
+        record["data_kind"] != manifest["data_kind"]
+        or record["version"] != manifest["version"]
+    ):
+        raise ValueError("复盘输入与交付范围或版本不符")
+    result = report(state, record, manifest)
+    if args.example:
+        print(result["report"])
+        return
+    live(state, args.session, args.schematic_session)
+    data = audit(ROOT, args.online)
+    if record.get("first_full_run", not state.get("closeout")):
+        print(inspection(data))
+        result["inspection"] = inspection(data)
+    if state != read_json(STATE):
+        raise ValueError("状态已变化，需重新读取")
+    summary = archive(ROOT, state, record, result, manifest, data)
+    folder = ROOT / "docs/报告" / ("M12-" + Path(summary["archive"]).name)
+    folder.mkdir(exist_ok=True)
+    for key, filename in (
+        ("report", "Report.md"),
+        ("evaluation", "Evaluation.json"),
+        ("inspection", "Inspection.md"),
+    ):
+        if key == "inspection" and key not in result:
+            continue
+        path = folder / filename
+        if key == "evaluation":
+            path.write_text(
+                json.dumps(result["evolution"], ensure_ascii=False, indent=2) + "\n",
+                encoding="utf8",
+            )
+        else:
+            path.write_text(result[key], encoding="utf8")
+        summary[key] = path.relative_to(ROOT).as_posix()
+    summary["design_digest"] = lineage(state)
+    summary.update(
+        status="工程记录已归档",
+        competition_ready=data["competition_ready"],
+        pending=[k for k, v in data["checks"].items() if not v],
+    )
+    save_state(
+        state,
+        dict(
+            state,
+            closeout=summary,
+            stage="工程已归档，待 Git 收尾",
+            active_module=None,
+            active_special_packs=[],
+        ),
+    )
+    print(result["report"])
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (
+        OSError,
+        KeyError,
+        ValueError,
+        TypeError,
+        subprocess.SubprocessError,
+    ) as exc:
+        sys.exit("M12：" + str(exc))
