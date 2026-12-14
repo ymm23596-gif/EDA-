@@ -81,6 +81,8 @@ def triggers(state, record=None):
                     flags.add(flag)
 
     scan(state.get("requirements_baseline"))
+    if (((state.get("schematic") or {}).get("handoff") or {}).get("isolation") is True):
+        flags.add("isolation")
     if state.get("rigor_level") == "L3":
         flags.add("L3")
     if any(

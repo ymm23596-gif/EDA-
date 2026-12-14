@@ -285,6 +285,10 @@ node --check src/m13_openclaw/index.js
 
 [S5 原文](modules/S5.md)已接入 M05～M12 和 M14。运行 `python -B -X utf8 tests/case-22-s5-flex/run.py`，复核六层刚挠叠层、弯折半径及弯折区禁布。参见[案例 22](tests/case-22-s5-flex/输入说明.md)和[证据边界](docs/报告/S5-柔性板专项包集成.md)。挠曲寿命及组装后阻抗待实测。
 
+## S6 应用专题包
+
+[S6 原文](modules/S6.md)列出 8 个编号流程、7 个应用专题和 6 个深化专题。运行 `python -B -X utf8 src/s6.py` 查看各阶段字段，运行 `python -B -X utf8 tests/case-23-s6-applications/run.py` 复核组合触发、预算、等长组与散热铜面积。参见[案例 23](tests/case-23-s6-applications/输入说明.md)和[专题对照表](docs/报告/S6-应用专题包集成.md)。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

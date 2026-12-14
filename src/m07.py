@@ -183,6 +183,9 @@ def assess(upstream, record, snap=None):
         ):
             manual.append(n + " 自动布线等长、耦合与回流")
     skew = differential(g, routes, lengths, issues)
+    if s.get("S6"):
+        from s6 import routing as topic_routing
+        group_skew = topic_routing(s["S6"], record)
     interfaces = {}
     if s.get("S4") or kind == "project":
         from s4 import plan, routing as review_interfaces
@@ -228,6 +231,7 @@ def assess(upstream, record, snap=None):
     if not issues:
         handoff = {
             "M08": {
+                **({"S6": s["S6"], "group_skew_mil": group_skew} if s.get("S6") else {}),
                 **({"S5": s["S5"]} if s.get("S5") else {}),
                 "pcb_uuid": s["pcb_uuid"],
                 "routing_digest": fingerprint,

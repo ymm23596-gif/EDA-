@@ -273,6 +273,7 @@ def assess(u, r, engine, erc, *, root=ROOT, final_check=None, remember=None, tea
         "handoff": {
             "M10":{"question":QUESTION,"options":OPTIONS},
             **({"S5": s["S5"]} if s.get("S5") else {}),
+            **({"S6": s["S6"]} if s.get("S6") else {}),
             "M12": {"risks": risks, "finish_digest": s["finish_digest"]},
             "next": ["M10", "M11"],
             "optional_review": "S10" if s["rigor_level"] != "L1" else None,

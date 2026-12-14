@@ -36,6 +36,8 @@ def triggers(state, layout=None):
     source = (pcb.get("handoff") or {}).get("M06", {})
     timing = source.get("timing", {})
     flags = set()
+    if "emc" in (pcb.get("handoff") or {}).get("M07", {}).get("S6", {}).get("active", []):
+        flags.add("S6 电磁调试")
     if state.get("rigor_level") == "L3" or source.get("rigor_level") == "L3":
         flags.add("L3")
     if (

@@ -319,6 +319,9 @@ def assess(schematic, pcb, power=None, snapshot=None):
     s4 = plan_interfaces(source, pcb)
     from s5 import plan as plan_flex
     s5 = plan_flex(source, pcb)
+    from s6 import plan as plan_topics
+    s6 = (plan_topics(source, pcb, s4, s5)
+          if kind == "project" or "applications" in source or "s6" in pcb else {})
     timing = pcb["timing"]
     frequency = number(timing["max_mhz"], "最高频率")
     rise = positive(timing["rise_ns"], "最快上升时间")
@@ -338,6 +341,7 @@ def assess(schematic, pcb, power=None, snapshot=None):
                     "placement_rules": source["placement_rules"], "packages": source["packages"]},
             "M07": {**({"S3": s3} if s3 else {}), **({"S4": s4} if s4 else {}),
                     **({"S5": s5} if s5 else {}),
+                    **({"S6": s6} if s6 else {}),
                     "rules": pcb["rules"], "vias": pcb["vias"], "impedance": estimates,
                     "process": source["process"], "factory": pcb["factory"]},
         }

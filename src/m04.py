@@ -407,9 +407,17 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
                          for ref, item in components.items()},
             "pages": {p["name"]: list(p["modules"]) for p in drawing["pages"]},
             "networks": drawing["nets"],
+            **({"applications": drawing["applications"]} if "applications" in drawing else {}),
+            **({"isolation": True} if drawing.get("isolation") is True else {}),
             "packages": {ref: c["package"] for ref, c in components.items()},
             "placement_rules": manual["handoff"]["M05"],
         }
+        if kind == "project" or "applications" in drawing:
+            from s6 import detect
+            topics = detect(drawing["nets"], drawing.get("applications", []))
+            if set(topics) & {"industrial", "poe"} and drawing.get("isolation") is not True:
+                raise ValueError("S6 工业隔离或 PoE 须声明 isolation 并执行 S1")
+            result["S6_before_stack"] = topics
         if any("mcu" in note for note in manual["handoff"]["M04"].values()):
             result["handoff"]["part_codes"] = {ref: c["code"] for ref, c in components.items()}
     return result

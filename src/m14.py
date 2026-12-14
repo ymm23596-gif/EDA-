@@ -216,6 +216,13 @@ def pipeline(args, folder, progress=print):
             guard(state, index, data, before_drc=True)
         from s3 import placement, routing as check_fanout, manufacture
         pre = state["pcb_preflight"]["handoff"]
+        if pre["M07"].get("S6"):
+            import s6
+            topics = pre["M07"]["S6"]
+            s6.placement(topics, files["geometry"]["layout"])
+            s6.routing(topics, files["wires"]["routing"])
+            s6.finish(topics, files["build"]["finish"])
+            base = digest([base, topics, (ROOT / "src/s6.py").read_text(encoding="utf8")])
         import s4
         ports = s4.plan(pre["M06"], {**pre["M07"], "s4": pre["M07"].get("S4", {})})
         s4.placement(ports, files["geometry"]["layout"])

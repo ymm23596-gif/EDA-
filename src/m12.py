@@ -254,6 +254,11 @@ def main():
     ):
         raise ValueError("复盘输入与交付范围或版本不符")
     result = report(state, record, manifest)
+    topics = state["drc_review"]["handoff"].get("S6")
+    if topics:
+        result["S6"] = topics
+        result["report"] += ("\n## S6 应用专题\n\n" + "、".join(topics["plan"]["active"])
+                             + "。预算及几何检查基于输入数据，手册、受控标准和实测证据须独立核实。\n")
     if state["drc_review"]["handoff"].get("S5"):
         from s5 import verification
         tests = manifest.get("production", {}).get("S5", {}).get("tests") or verification({})

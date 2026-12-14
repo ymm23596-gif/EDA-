@@ -339,6 +339,9 @@ def assess(upstream, layout, board=None, anchors=None):
     digest = fingerprint(layout, upstream, board)
     review = Review()
     bodies = {ref: polygon(part["body"]) for ref, part in parts.items()}
+    if routing.get("S6"):
+        from s6 import placement as topic_placement
+        topic_placement(routing["S6"], layout)
     if routing.get("S5"):
         from s5 import placement as flex_placement
         flex_placement(routing["S5"], layout, board)

@@ -261,6 +261,10 @@ def assess(u, r, snap=None, before=None):
         from s5 import finish as flex_finish
         flex_finish(s["S5"], r, s["routes"])
     dfm = scan(s, r)
+    if s.get("S6"):
+        from s6 import finish as topic_finish
+        dfm["S6"] = {"plan": s["S6"], "group_skew_mil": s["group_skew_mil"],
+                     "thermal": topic_finish(s["S6"], r)}
     issues = list(dfm["issues"])
 
     def block(code, obj):
@@ -340,6 +344,7 @@ def assess(u, r, snap=None, before=None):
     if ready:
         handoff = {
             "M09": {
+                **({"S6": dfm["S6"]} if s.get("S6") else {}),
                 **({"S5": s["S5"]} if s.get("S5") else {}),
                 "rigor_level": s["rigor_level"],
                 "readback_sha256": r.get("readback_sha256"),
@@ -479,6 +484,7 @@ def main():
             or s["rigor_level"] != state["rigor_level"]
             or s["pcb_uuid"] != layout["handoff"]["M07"]["pcb_uuid"]
             or s.get("S5") != layout["handoff"]["M07"].get("S5")
+            or s.get("S6") != layout["handoff"]["M07"].get("S6")
             or any(
                 s[k] != layout["handoff"]["M07"][k]
                 for k in (
