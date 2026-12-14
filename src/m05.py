@@ -52,7 +52,10 @@ def prerequisites(schematic, power):
             or set(handoff["pin_nets"]) != set(handoff.get("packages", {}))):
         return "缺少逐脚网表或工艺档位，请用当前版本重新生成 M04 交接"
     if handoff.get("next_module") == "M15":
-        if power.get("review_ready") is not True or power.get("fingerprint") != schematic["fingerprint"]:
+        if (power.get("review_ready") is not True or power.get("fingerprint") != schematic["fingerprint"]
+                or power.get("data_kind") != schematic["data_kind"] or power.get("issues")
+                or power.get("rigor_level") != handoff["rigor_level"] or not power.get("margins")
+                or not isinstance((power.get("handoff") or {}).get("M06"), list)):
             return "等待同版 M15 电源审查放行"
     elif handoff.get("next_module") != "M05":
         return "M04 交接路由不符"

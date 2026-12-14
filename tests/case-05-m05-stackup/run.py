@@ -104,7 +104,9 @@ def run():
 
     deep = deepcopy(schematic)
     deep["handoff"]["next_module"] = "M15"
-    confirmation = {"review_ready": True, "fingerprint": schematic["fingerprint"]}
+    confirmation = {"review_ready": True, "fingerprint": schematic["fingerprint"],
+                    "data_kind": "fixture", "rigor_level": deep["handoff"]["rigor_level"],
+                    "margins": {"5V": {"isat_ratio": 1.5}}, "handoff": {"M06": []}}
     require(assess(deep, pcb, confirmation)["review_ready"], "同版 M15")
     reject("过期 M15", assess(deep, pcb, dict(confirmation, fingerprint="old")), "M15")
     l1 = deepcopy(schematic)

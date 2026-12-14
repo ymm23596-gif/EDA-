@@ -1,0 +1,209 @@
+{
+  "data_kind": "fixture",
+  "fingerprint": "DEMO15-r1",
+  "sources": {
+    "J1.1": 12
+  },
+  "loads": [
+    {
+      "site": "U3.1",
+      "max_a": 1,
+      "step_a": 0.5
+    },
+    {
+      "site": "J2.1",
+      "max_a": 0.5,
+      "step_a": 0.2
+    }
+  ],
+  "stages": [
+    {
+      "ref": "U1",
+      "code": "SIM1",
+      "mpn": "SIM1",
+      "vin": "1",
+      "sw": "2",
+      "en": "3",
+      "pg": "4",
+      "inductor": "L1",
+      "voltage": 5,
+      "efficiency": 0.91,
+      "reverse_blocked": true,
+      "reverse_basis": "模拟反向截止",
+      "startup_ms": 1,
+      "deadline_ms": 4,
+      "l_min_uh": 10,
+      "fs_min_hz": 500000,
+      "isat_a": 3,
+      "loss_w": {
+        "switch": 0.2,
+        "conduction": 0.35
+      },
+      "ambient_k": 313.15,
+      "theta_c_w": 40,
+      "tj_max_c": 125,
+      "thermal_path": "示例裸焊盘与内层地铜",
+      "limit_a": 3,
+      "short_max_a": 3.2,
+      "model": "incremental-rc-v1",
+      "reg_ohm": 0.1,
+      "tolerance": 0.1,
+      "max_drop_mv": 32,
+      "max_recovery_us": 50,
+      "fitted": 1,
+      "options": [
+        {
+          "caps": [
+            {
+              "ref": "C1",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "J2",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        },
+        {
+          "caps": [
+            {
+              "ref": "C1",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "J2",
+              "max_mm": 2
+            },
+            {
+              "ref": "C2",
+              "effective_uf": 100,
+              "esr": 0.02,
+              "near": "J2",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "code": "SIM2",
+      "mpn": "SIM2",
+      "vin": "1",
+      "sw": "2",
+      "en": "3",
+      "pg": "4",
+      "inductor": "L2",
+      "voltage": 3.3,
+      "efficiency": 0.91,
+      "reverse_blocked": true,
+      "reverse_basis": "模拟反向截止",
+      "startup_ms": 1,
+      "deadline_ms": 4,
+      "l_min_uh": 10,
+      "fs_min_hz": 500000,
+      "isat_a": 3,
+      "loss_w": {
+        "switch": 0.2,
+        "conduction": 0.35
+      },
+      "ambient_k": 313.15,
+      "theta_c_w": 40,
+      "tj_max_c": 125,
+      "thermal_path": "示例裸焊盘与内层地铜",
+      "limit_a": 3,
+      "short_max_a": 3.2,
+      "model": "incremental-rc-v1",
+      "reg_ohm": 0.1,
+      "tolerance": 0.1,
+      "max_drop_mv": 32,
+      "max_recovery_us": 50,
+      "fitted": 1,
+      "options": [
+        {
+          "caps": [
+            {
+              "ref": "C3",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "U3",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        },
+        {
+          "caps": [
+            {
+              "ref": "C3",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "U3",
+              "max_mm": 2
+            },
+            {
+              "ref": "C4",
+              "effective_uf": 100,
+              "esr": 0.02,
+              "near": "U3",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "rigor_level": "L2",
+  "schematic": {
+    "data_kind": "fixture",
+    "fingerprint": "DEMO15-r1",
+    "review_ready": true,
+    "erc": {
+      "origin": "fixture",
+      "errors": 0,
+      "violations": []
+    },
+    "handoff": {
+      "next_module": "M15",
+      "proposal_id": "DEMO15",
+      "process": {
+        "layers": 4
+      },
+      "pin_nets": {
+        "J1": {
+          "1": "VIN"
+        },
+        "U1": {
+          "1": "VIN",
+          "2": "SW1",
+          "3": "VIN",
+          "4": "PG1"
+        },
+        "L1": {
+          "1": "SW1",
+          "2": "5V"
+        },
+        "U2": {
+          "1": "5V",
+          "2": "SW2",
+          "3": "PG1",
+          "4": "PG2"
+        },
+        "L2": {
+          "1": "SW2",
+          "2": "3V3"
+        },
+        "U3": {
+          "1": "3V3"
+        },
+        "J2": {
+          "1": "5V"
+        },
+        "C1": {
+          "1": "5V",
+          "2": "GND"
+        },
+        "C2": {
+          "1": "5V",
+          "2": "GND"
+        },
+        "C3": {
+          "1": "3V3",
+          "2": "GND"
+        },
+        "C4": {
+          "1": "3V3",
+          "2": "GND"
+        }
+      },
+      "networks": {
+        "VIN": {
+          "kind": "power"
+        },
+        "SW1": {
+          "kind": "signal"
+        },
+        "PG1": {
+          "kind": "signal"
+        },
+        "5V": {
+          "kind": "power"
+        },
+        "SW2": {
+          "kind": "signal"
+        },
+        "PG2": {
+          "kind": "signal"
+        },
+        "3V3": {
+          "kind": "power"
+        },
+        "GND": {
+          "kind": "ground"
+        }
+      },
+      "packages": {
+        "J1": "fixture",
+        "U1": "fixture",
+        "L1": "fixture",
+        "U2": "fixture",
+        "L2": "fixture",
+        "U3": "fixture",
+        "J2": "fixture",
+        "C1": "fixture",
+        "C2": "fixture",
+        "C3": "fixture",
+        "C4": "fixture"
+      },
+      "rigor_level": "L2"
+    }
+  },
+  "manual_review": {
+    "data_kind": "fixture",
+    "proposal_id": "DEMO15",
+    "review_ready": true,
+    "library_checks": {
+      "SIM1": {
+        "ok": true
+      },
+      "SIM2": {
+        "ok": true
+      }
+    },
+    "handoff": {
+      "M04": {
+        "SIM1": {
+          "mpn": "SIM1",
+          "summary": "合成降压级，模拟手册给定双极点及限流特性"
+        },
+        "SIM2": {
+          "mpn": "SIM2",
+          "summary": "合成降压级，模拟手册给定双极点及限流特性"
+        }
+      }
+    }
+  }
+}

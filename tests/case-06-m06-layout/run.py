@@ -153,6 +153,11 @@ def main():
     power["handoff"]["M06"]["power_review"] = {"review_ready": True, "fingerprint": u["fingerprint"]}
     assert not evaluate(power, deepcopy(l))["review_ready"]
     assert evaluate(power, dict(deepcopy(l), power_constraints_ref="模拟 M15 检查"))["review_ready"]
+    rule = {"ref": "C1", "near": "U2", "max_mm": 0.001}
+    power["handoff"]["M06"]["power_review"]["handoff"] = {"M06": [rule]}
+    assert not evaluate(power, dict(deepcopy(l), power_constraints_ref="模拟 M15 检查"))["review_ready"]
+    rule["max_mm"] = 20
+    assert evaluate(power, dict(deepcopy(l), power_constraints_ref="模拟 M15 检查"))["review_ready"]
     reject(lambda: assess(dict(u, review_ready=False), l), "M05")
     reject(lambda: assess(u, dict(l, pcb_uuid="other")), "PCB")
     reject(lambda: assess(u, dict(l, data_kind="project")), "来源")

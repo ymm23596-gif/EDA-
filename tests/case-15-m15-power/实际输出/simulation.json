@@ -1,0 +1,1576 @@
+{
+  "data_kind": "fixture",
+  "fingerprint": "DEMO15-r1",
+  "rigor_level": "L2",
+  "input_id": "6ac6ab2e1b90369585facf8215bdaa86844ff39d641be073d5cd6b17f3622548",
+  "review_ready": true,
+  "issues": [],
+  "margins": {
+    "5V": {
+      "ref": "U1",
+      "peak_a": 1.5169413919413919,
+      "isat_ratio": 1.9776637488680955,
+      "loss_w": 0.6059050839270612,
+      "tj_c": 64.23620335708245,
+      "headroom_c": 60.763796642917555,
+      "phase_deg": 55.2849,
+      "drop_mv": 24.12171,
+      "recovery_us": 15.736,
+      "improvement_mv": 31.74492
+    },
+    "3V3": {
+      "ref": "U2",
+      "peak_a": 1.1122,
+      "isat_ratio": 2.6973565905412693,
+      "loss_w": 0.55,
+      "tj_c": 62.0,
+      "headroom_c": 63.0,
+      "phase_deg": 55.2849,
+      "drop_mv": 21.43629,
+      "recovery_us": 19.736,
+      "improvement_mv": 28.21082
+    }
+  },
+  "rails": {
+    "5V": {
+      "ref": "U1",
+      "code": "SIM1",
+      "mpn": "SIM1",
+      "vin": "1",
+      "sw": "2",
+      "en": "3",
+      "pg": "4",
+      "inductor": "L1",
+      "voltage": 5,
+      "efficiency": 0.91,
+      "reverse_blocked": true,
+      "reverse_basis": "模拟反向截止",
+      "startup_ms": 1,
+      "deadline_ms": 4,
+      "l_min_uh": 10,
+      "fs_min_hz": 500000,
+      "isat_a": 3,
+      "loss_w": {
+        "switch": 0.2,
+        "conduction": 0.35
+      },
+      "ambient_k": 313.15,
+      "theta_c_w": 40,
+      "tj_max_c": 125,
+      "thermal_path": "示例裸焊盘与内层地铜",
+      "limit_a": 3,
+      "short_max_a": 3.2,
+      "model": "incremental-rc-v1",
+      "reg_ohm": 0.1,
+      "tolerance": 0.1,
+      "max_drop_mv": 32,
+      "max_recovery_us": 50,
+      "fitted": 1,
+      "options": [
+        {
+          "caps": [
+            {
+              "ref": "C1",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "J2",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        },
+        {
+          "caps": [
+            {
+              "ref": "C1",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "J2",
+              "max_mm": 2
+            },
+            {
+              "ref": "C2",
+              "effective_uf": 100,
+              "esr": 0.02,
+              "near": "J2",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        }
+      ],
+      "vin_net": "VIN",
+      "en_net": "VIN",
+      "pg_net": "PG1",
+      "loads": [
+        {
+          "site": "J2.1",
+          "max_a": 0.5,
+          "step_a": 0.2
+        },
+        {
+          "site": "U2.1",
+          "max_a": 0.7252747252747253,
+          "step_a": 0.3626373626373626
+        }
+      ],
+      "manual": "合成降压级，模拟手册给定双极点及限流特性",
+      "input_v": 12.0,
+      "dependencies": [],
+      "ready_ms": 1.0,
+      "max_a": 1.2252747252747254,
+      "step_a": 0.5626373626373626
+    },
+    "3V3": {
+      "ref": "U2",
+      "code": "SIM2",
+      "mpn": "SIM2",
+      "vin": "1",
+      "sw": "2",
+      "en": "3",
+      "pg": "4",
+      "inductor": "L2",
+      "voltage": 3.3,
+      "efficiency": 0.91,
+      "reverse_blocked": true,
+      "reverse_basis": "模拟反向截止",
+      "startup_ms": 1,
+      "deadline_ms": 4,
+      "l_min_uh": 10,
+      "fs_min_hz": 500000,
+      "isat_a": 3,
+      "loss_w": {
+        "switch": 0.2,
+        "conduction": 0.35
+      },
+      "ambient_k": 313.15,
+      "theta_c_w": 40,
+      "tj_max_c": 125,
+      "thermal_path": "示例裸焊盘与内层地铜",
+      "limit_a": 3,
+      "short_max_a": 3.2,
+      "model": "incremental-rc-v1",
+      "reg_ohm": 0.1,
+      "tolerance": 0.1,
+      "max_drop_mv": 32,
+      "max_recovery_us": 50,
+      "fitted": 1,
+      "options": [
+        {
+          "caps": [
+            {
+              "ref": "C3",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "U3",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        },
+        {
+          "caps": [
+            {
+              "ref": "C3",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "U3",
+              "max_mm": 2
+            },
+            {
+              "ref": "C4",
+              "effective_uf": 100,
+              "esr": 0.02,
+              "near": "U3",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        }
+      ],
+      "vin_net": "5V",
+      "en_net": "PG1",
+      "pg_net": "PG2",
+      "loads": [
+        {
+          "site": "U3.1",
+          "max_a": 1,
+          "step_a": 0.5
+        }
+      ],
+      "manual": "合成降压级，模拟手册给定双极点及限流特性",
+      "input_v": 5.0,
+      "dependencies": [
+        "5V"
+      ],
+      "ready_ms": 2.0,
+      "max_a": 1.0,
+      "step_a": 0.5
+    }
+  },
+  "records": {
+    "5V": [
+      {
+        "rows": [
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.3996,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.5764,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "d7073dcef8552eb140e1fd21e37b7faa4b0c0a3b1e99248f177c5d4300741f0a",
+            "c_uf": 10.0,
+            "esr": 0.02,
+            "pole_hz": 12732.395447351628
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.86663,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3084,
+            "ac_points": 1201,
+            "deck_id": "dcbdb0e220e1719e0526809e75c88e0295261bbaf748e5c47b1b4adfc0a30aa4",
+            "c_uf": 9.0,
+            "esr": 0.018000000000000002,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.86663,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3084,
+            "ac_points": 1201,
+            "deck_id": "f2f7b08c6d0f7ebca6a3af49bc9de9e9bed49f8f30c3bc8eb2c023f68954648f",
+            "c_uf": 9.0,
+            "esr": 0.018000000000000002,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.81219,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "074f98b3f03aaa5a50376bbf4a51f2ef25f898c816a8bb39bae36b6f9df6e7e4",
+            "c_uf": 9.0,
+            "esr": 0.022000000000000002,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.81219,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "c9b468f48b27bd36c6e19b057ec1ec90aab685e6e579dd9d66aaef7c4cfdaf8d",
+            "c_uf": 9.0,
+            "esr": 0.022000000000000002,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 3.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.29543,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "3294290aa39b6d567a81ee1051d1cd7d0ebcb7640eaf22779bba6e0fa490c0a0",
+            "c_uf": 11.0,
+            "esr": 0.018000000000000002,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 3.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.29543,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "45f4ad99d642764c9a6e6c4fafbda0c575ec4a7a494745630dfffc1fbb9ae0c7",
+            "c_uf": 11.0,
+            "esr": 0.018000000000000002,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 3.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.19678,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3082,
+            "ac_points": 1201,
+            "deck_id": "00998ba286e5f3c6eb537fb43eb4fe5c5780b11dc773a05128485e977d6a0b1d",
+            "c_uf": 11.0,
+            "esr": 0.022000000000000002,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 3.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.19678,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3082,
+            "ac_points": 1201,
+            "deck_id": "f11ddfee63c4fdcd6771b9799450075735df6f9e80ae79df8b8e02ddd4b6896b",
+            "c_uf": 11.0,
+            "esr": 0.022000000000000002,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.5285,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.49717,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "5c9922732f323da182331f64b984fed14977de48c0d2ce9cddb04dade8d2bf66",
+            "c_uf": 10.278231951941168,
+            "esr": 0.019702926372438975,
+            "pole_hz": 11598.977822097748
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.3398,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.47434,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "5141fd8116b4fbcf1d423cd30be22a9c028b4c460c399fb36378970b59aa5703",
+            "c_uf": 10.228816998063058,
+            "esr": 0.021575978750580482,
+            "pole_hz": 13344.863960778843
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.1441,
+            "recovery_us": 3.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.39413,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "8c834dcab39e82d1ce178908ca7a7ee401b43c5b4b87801a0fa8f0ae2cb16c46",
+            "c_uf": 10.625904231110296,
+            "esr": 0.019251863178811085,
+            "pole_hz": 13214.813902827604
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 56.3299,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.74339,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3084,
+            "ac_points": 1201,
+            "deck_id": "b9a67024f2bc0faa8c799cfc847c1f6b085a1c7ca604504820c7ef74bf49fafc",
+            "c_uf": 9.52133269285112,
+            "esr": 0.018011105863233838,
+            "pole_hz": 12071.262265868358
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.6108,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.67417,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3084,
+            "ac_points": 1201,
+            "deck_id": "8dfddd0301ba787653d657dfd203c512aa7a13e104a5cf035cc52d7c110f54fa",
+            "c_uf": 9.723575599289335,
+            "esr": 0.01896248937467873,
+            "pole_hz": 12867.344254548212
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.3106,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.71959,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "d6422a0f9e330a7baa39b8e669bfffb9cf9f37ffc200a3a9b939af75aa9e0464",
+            "c_uf": 9.38749682953511,
+            "esr": 0.02166314142392579,
+            "pole_hz": 12675.963919042724
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.0816,
+            "recovery_us": 3.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.24329,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3082,
+            "ac_points": 1201,
+            "deck_id": "4e7eeb27391d641f22d57b97917dc7a101940f97545009fe796cd031c95f650f",
+            "c_uf": 10.876973989888215,
+            "esr": 0.0219532789021335,
+            "pole_hz": 12532.041073062655
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.8534,
+            "recovery_us": 2.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 55.56097,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "c021ff2b1c8da92da34bbc622279d329f7b19fba2b4b213982e13321b6811d3c",
+            "c_uf": 10.146548413955356,
+            "esr": 0.018539826160770965,
+            "pole_hz": 13692.581430829252
+          }
+        ],
+        "failures": {
+          "负载阶跃跌落": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "worst_drop_mv": 55.86663,
+        "worst_recovery_us": 3.236,
+        "min_phase_deg": 55.2849,
+        "evidence": "ngspice-47",
+        "option": {
+          "caps": [
+            {
+              "ref": "C1",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "J2",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        }
+      },
+      {
+        "rows": [
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.3996,
+            "recovery_us": 15.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 22.4438,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "40e65041976488d1cb35d4d39c7e371a0cefb19655266d918908a8c703d8565f",
+            "c_uf": 109.99999999999999,
+            "esr": 0.01,
+            "pole_hz": 12732.395447351628
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 14.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 23.80446,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "4478027c1a112e3f8616df51873985eb7a443d57ecd3ad7600381e523abdd6a1",
+            "c_uf": 99.0,
+            "esr": 0.009000000000000001,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 14.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 23.80446,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "c55e65f82551621f9855f39d614efd504de7b7b4a2ef5d8a44f071e643aada13",
+            "c_uf": 99.0,
+            "esr": 0.009000000000000001,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 14.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 24.12171,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "a7832eed85333c95e054f37a158f226b6b6115254197b768ac07e838ee53ec72",
+            "c_uf": 99.0,
+            "esr": 0.011000000000000001,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 14.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 24.12171,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "973071c44bb7dc0f4d9af3e3f0d7df766896e78f7f2be9f5c5bf257565b99488",
+            "c_uf": 99.0,
+            "esr": 0.011000000000000001,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 15.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 20.94732,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "46bb00436f505b11215a8b524baaf79b7178be1617bfcb6c3ea8dddceefd865a",
+            "c_uf": 121.0,
+            "esr": 0.009000000000000001,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 15.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 20.94732,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "deb227be3156ec4f87d8158cf2f533a29893f830d60e8d82cc3442ae55fdf65f",
+            "c_uf": 121.0,
+            "esr": 0.009000000000000001,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 15.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 21.34564,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "74fd64f35555778203f2e087ce4fc584830680dd261f2a40cb901d9467c753c2",
+            "c_uf": 121.0,
+            "esr": 0.011000000000000001,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 15.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 21.34564,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "a63a904aec2e1fb71fe7244cbe860f9e9ef6190265d3361c2b60966de8bdfbac",
+            "c_uf": 121.0,
+            "esr": 0.011000000000000001,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.5285,
+            "recovery_us": 15.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 22.03524,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "55f83e68294aa1c70b80ac90f23fe129e4d7afbb66e2feb6e36e9e303f8c5c4c",
+            "c_uf": 113.06055147135284,
+            "esr": 0.009851463186219487,
+            "pole_hz": 11598.977822097748
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.3398,
+            "recovery_us": 15.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 22.27443,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "026ff179ff6648c25f66e1914c189178766f65bbe87883ad0b0712c7dd189835",
+            "c_uf": 112.51698697869364,
+            "esr": 0.010787989375290241,
+            "pole_hz": 13344.863960778843
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.1441,
+            "recovery_us": 15.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 21.5373,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "4e308e399c3655f549b049e2dbabf70a70315926d89fcda76e5b7a0026c41e23",
+            "c_uf": 116.88494654221324,
+            "esr": 0.009625931589405542,
+            "pole_hz": 13214.813902827604
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 56.3299,
+            "recovery_us": 15.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 22.97017,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "66694edb2e8e2b86acd96831968ef5a37dc2a1edc9ef67e1a8fed04b300e986f",
+            "c_uf": 104.73465962136233,
+            "esr": 0.009005552931616919,
+            "pole_hz": 12071.262265868358
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.6108,
+            "recovery_us": 15.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 22.74858,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "ff48b1dc313c218b7410c16907376433fa598a732d68a0290380ed747b22e914",
+            "c_uf": 106.95933159218268,
+            "esr": 0.009481244687339366,
+            "pole_hz": 12867.344254548212
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.3106,
+            "recovery_us": 14.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 23.48344,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "dd1960563d9a38484ecdca05a1c9f83e81ff6b401312fc506b0d2c1780153be8",
+            "c_uf": 103.26246512488622,
+            "esr": 0.010831570711962895,
+            "pole_hz": 12675.963919042724
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.0816,
+            "recovery_us": 15.736,
+            "startup_v": 4.99999999,
+            "drop_mv": 21.48799,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "9d9318a3188be0819b5cb8b4c806bb07ddc9aea7ec8b84f1610c62a91f2f611c",
+            "c_uf": 119.64671388877038,
+            "esr": 0.01097663945106675,
+            "pole_hz": 12532.041073062655
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.8534,
+            "recovery_us": 15.236,
+            "startup_v": 4.99999999,
+            "drop_mv": 22.10695,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 4.99999999,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "0048f11cdc7ac9ae6b65bae9c8cfb02c0935a1fc80728a27e5a406e29f13be19",
+            "c_uf": 111.61203255350894,
+            "esr": 0.009269913080385482,
+            "pole_hz": 13692.581430829252
+          }
+        ],
+        "failures": {},
+        "worst_drop_mv": 24.12171,
+        "worst_recovery_us": 15.736,
+        "min_phase_deg": 55.2849,
+        "evidence": "ngspice-47",
+        "option": {
+          "caps": [
+            {
+              "ref": "C1",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "J2",
+              "max_mm": 2
+            },
+            {
+              "ref": "C2",
+              "effective_uf": 100,
+              "esr": 0.02,
+              "near": "J2",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        }
+      }
+    ],
+    "3V3": [
+      {
+        "rows": [
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.3996,
+            "recovery_us": 3.236,
+            "startup_v": 3.3,
+            "drop_mv": 49.38919,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "faacab8224d74daf16e1e3886a892a6a94c281f2ccdb5044bc386da9283fabde",
+            "c_uf": 10.0,
+            "esr": 0.02,
+            "pole_hz": 12732.395447351628
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 2.736,
+            "startup_v": 3.3,
+            "drop_mv": 49.64711,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "89d430fcf2f38cf6273bfc9712281a17b5a3c90707cb4599922ea132590cc354",
+            "c_uf": 9.0,
+            "esr": 0.018000000000000002,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 2.736,
+            "startup_v": 3.3,
+            "drop_mv": 49.64711,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "87a1baead03cc49608f4d0b476fa95d72020be0cce1c3f0e7ac29a5b37461ec8",
+            "c_uf": 9.0,
+            "esr": 0.018000000000000002,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 2.736,
+            "startup_v": 3.3,
+            "drop_mv": 49.59873,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "5e26122237d2247553f4cb22fe8546e16044f73e0203a2664d6a904c97675716",
+            "c_uf": 9.0,
+            "esr": 0.022000000000000002,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 2.736,
+            "startup_v": 3.3,
+            "drop_mv": 49.59873,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "8083f9e2ff5ff28c82b7594af6d34ea0697afe3a54afd3311211bcba4536e9a6",
+            "c_uf": 9.0,
+            "esr": 0.022000000000000002,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 3.736,
+            "startup_v": 3.3,
+            "drop_mv": 49.1395,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "aad6e7346492b82deb5d4560fc0455499862fc19e1e1e74fae75b9c09e748309",
+            "c_uf": 11.0,
+            "esr": 0.018000000000000002,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 3.736,
+            "startup_v": 3.3,
+            "drop_mv": 49.1395,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "fefbc89c3c0d788cda7d393353aca6343f002d185b4ac44a8e769d100d6f2f7e",
+            "c_uf": 11.0,
+            "esr": 0.018000000000000002,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 3.736,
+            "startup_v": 3.3,
+            "drop_mv": 49.05183,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3082,
+            "ac_points": 1201,
+            "deck_id": "18d0f8aff8adb8b13c8011e0e9e95d2c097045d11c66c56990134b2f584ba4ec",
+            "c_uf": 11.0,
+            "esr": 0.022000000000000002,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 3.736,
+            "startup_v": 3.3,
+            "drop_mv": 49.05183,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3082,
+            "ac_points": 1201,
+            "deck_id": "c415fc1ffe215fc96430eb10a7828f39cdf7f9ce3722307d5c6b4232b8a4595b",
+            "c_uf": 11.0,
+            "esr": 0.022000000000000002,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.5285,
+            "recovery_us": 3.236,
+            "startup_v": 3.3,
+            "drop_mv": 49.31878,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "94a49c1966407039bc12bb43b2039ccf05f7e8a17b80b01e410cd83afda8b258",
+            "c_uf": 10.278231951941168,
+            "esr": 0.019702926372438975,
+            "pole_hz": 11598.977822097748
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.3398,
+            "recovery_us": 3.236,
+            "startup_v": 3.3,
+            "drop_mv": 49.2985,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3082,
+            "ac_points": 1201,
+            "deck_id": "0ed688c2634ae7c41ce27cc91590496dbe1dc4e6ce57174c0f421d3636afceff",
+            "c_uf": 10.228816998063058,
+            "esr": 0.021575978750580482,
+            "pole_hz": 13344.863960778843
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.1441,
+            "recovery_us": 3.236,
+            "startup_v": 3.3,
+            "drop_mv": 49.22721,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "2b1f6199982bc5f0a7c225ebd0d6ba30c24775a317e13cc7f462a553c644471c",
+            "c_uf": 10.625904231110296,
+            "esr": 0.019251863178811085,
+            "pole_hz": 13214.813902827604
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 56.3299,
+            "recovery_us": 3.236,
+            "startup_v": 3.3,
+            "drop_mv": 49.53759,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "c76c5a3005ef65916c025941ec4681a3fc4006dc96115c8a3f197424be4d20f6",
+            "c_uf": 9.52133269285112,
+            "esr": 0.018011105863233838,
+            "pole_hz": 12071.262265868358
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.6108,
+            "recovery_us": 3.236,
+            "startup_v": 3.3,
+            "drop_mv": 49.47608,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "24844795bfb095dee8c3c0e10a7fa7b1fba7da63e66a57d4803156b0d4524645",
+            "c_uf": 9.723575599289335,
+            "esr": 0.01896248937467873,
+            "pole_hz": 12867.344254548212
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.3106,
+            "recovery_us": 3.236,
+            "startup_v": 3.3,
+            "drop_mv": 49.51644,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "0f787f1bf080cceed5c8e147422cbe606bd83f2e353ffe57a2e4d10946766714",
+            "c_uf": 9.38749682953511,
+            "esr": 0.02166314142392579,
+            "pole_hz": 12675.963919042724
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.0816,
+            "recovery_us": 3.736,
+            "startup_v": 3.3,
+            "drop_mv": 49.09317,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3082,
+            "ac_points": 1201,
+            "deck_id": "0ece39b9d2680d0838e36c02823b04b458a0e5ce41a21c104168a1b42f62305f",
+            "c_uf": 10.876973989888215,
+            "esr": 0.0219532789021335,
+            "pole_hz": 12532.041073062655
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.8534,
+            "recovery_us": 3.236,
+            "startup_v": 3.3,
+            "drop_mv": 49.37548,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3083,
+            "ac_points": 1201,
+            "deck_id": "fe347b39df503edfd180a2d71bf1387f8d97daedf02bcb639e73469468da5429",
+            "c_uf": 10.146548413955356,
+            "esr": 0.018539826160770965,
+            "pole_hz": 13692.581430829252
+          }
+        ],
+        "failures": {
+          "负载阶跃跌落": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "worst_drop_mv": 49.64711,
+        "worst_recovery_us": 3.736,
+        "min_phase_deg": 55.2849,
+        "evidence": "ngspice-47",
+        "option": {
+          "caps": [
+            {
+              "ref": "C3",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "U3",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        }
+      },
+      {
+        "rows": [
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.3996,
+            "recovery_us": 18.736,
+            "startup_v": 3.3,
+            "drop_mv": 19.94518,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "9f5af5da8805170ea0412349fb2f3cecd58b2ca5ab4a605e929635a78c862c45",
+            "c_uf": 109.99999999999999,
+            "esr": 0.01,
+            "pole_hz": 12732.395447351628
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 17.736,
+            "startup_v": 3.3,
+            "drop_mv": 21.15437,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "eb54f69467504387dc7730f4155c9ce726f4c85348f4454273641e6c8d202372",
+            "c_uf": 99.0,
+            "esr": 0.009000000000000001,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 17.736,
+            "startup_v": 3.3,
+            "drop_mv": 21.15437,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "fd5bb0d50d44550931285068dd0680fcf5c2e22ef5a781fd782518f96456b322",
+            "c_uf": 99.0,
+            "esr": 0.009000000000000001,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 17.736,
+            "startup_v": 3.3,
+            "drop_mv": 21.43629,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "a991a9d9b778ed42c579d1f11a33a0e7009d65a9997f69d3e1b694fcbf31a6df",
+            "c_uf": 99.0,
+            "esr": 0.011000000000000001,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 17.736,
+            "startup_v": 3.3,
+            "drop_mv": 21.43629,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "fe78b89c3bed1d93abd936ed7557280b29dfc4c45de64b4e08d044bfb20058a0",
+            "c_uf": 99.0,
+            "esr": 0.011000000000000001,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 19.736,
+            "startup_v": 3.3,
+            "drop_mv": 18.6153,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "11eed10f4b92da43876e9a4de67fbe25b971d097cd112c65ee90d28838fdc6cc",
+            "c_uf": 121.0,
+            "esr": 0.009000000000000001,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 19.736,
+            "startup_v": 3.3,
+            "drop_mv": 18.6153,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "b1084419b9ac9a9bc5e991a5c538a6053dcb266245ed07f329b7288a5bc68092",
+            "c_uf": 121.0,
+            "esr": 0.009000000000000001,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.2849,
+            "recovery_us": 19.736,
+            "startup_v": 3.3,
+            "drop_mv": 18.96928,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "130012c5970c0b0f22d46dd95e3074c213ab1fdf1c98030f07c565506d360764",
+            "c_uf": 121.0,
+            "esr": 0.011000000000000001,
+            "pole_hz": 11459.155902616465
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 59.3035,
+            "recovery_us": 19.736,
+            "startup_v": 3.3,
+            "drop_mv": 18.96928,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "5ed3e526d7c9d77d2c82f59be711a4d852ca4a94de1f884aeb126c3f6cd2214e",
+            "c_uf": 121.0,
+            "esr": 0.011000000000000001,
+            "pole_hz": 14005.634992086792
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 55.5285,
+            "recovery_us": 19.236,
+            "startup_v": 3.3,
+            "drop_mv": 19.58211,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "46bbd068b7b9fba08f0126d89c8702c115cdc7ed09a2bcc61d00b5d2c88abf1f",
+            "c_uf": 113.06055147135284,
+            "esr": 0.009851463186219487,
+            "pole_hz": 11598.977822097748
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.3398,
+            "recovery_us": 19.236,
+            "startup_v": 3.3,
+            "drop_mv": 19.79467,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "0797a2b8bf24667a5f4d58e6ff351836bd4e8a4653041215944edfa4ca1d3e5a",
+            "c_uf": 112.51698697869364,
+            "esr": 0.010787989375290241,
+            "pole_hz": 13344.863960778843
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.1441,
+            "recovery_us": 19.236,
+            "startup_v": 3.3,
+            "drop_mv": 19.1396,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "7d44835cad4f3be585a4a473ab86db700d3809255b0a2c7c74f637bd153ad6b1",
+            "c_uf": 116.88494654221324,
+            "esr": 0.009625931589405542,
+            "pole_hz": 13214.813902827604
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 56.3299,
+            "recovery_us": 18.736,
+            "startup_v": 3.3,
+            "drop_mv": 20.41295,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "9d323a520c25b8738c2877b06a836ea1d010360f592900847b5054078233c5c9",
+            "c_uf": 104.73465962136233,
+            "esr": 0.009005552931616919,
+            "pole_hz": 12071.262265868358
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.6108,
+            "recovery_us": 18.736,
+            "startup_v": 3.3,
+            "drop_mv": 20.21603,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "8888fe300b54d6dc51391999be1106387d4744f6886b3e0619808d21a576714a",
+            "c_uf": 106.95933159218268,
+            "esr": 0.009481244687339366,
+            "pole_hz": 12867.344254548212
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.3106,
+            "recovery_us": 18.236,
+            "startup_v": 3.3,
+            "drop_mv": 20.86908,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "5865bd64d3e504a0dae7abdc44a880f26c72920e57238edb27106a31cae85944",
+            "c_uf": 103.26246512488622,
+            "esr": 0.010831570711962895,
+            "pole_hz": 12675.963919042724
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 57.0816,
+            "recovery_us": 19.736,
+            "startup_v": 3.3,
+            "drop_mv": 19.09578,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "88afed10421f801d06d15d6722844e50f902a3e2ac08c832a73e3202cf6468f8",
+            "c_uf": 119.64671388877038,
+            "esr": 0.01097663945106675,
+            "pole_hz": 12532.041073062655
+          },
+          {
+            "tool": "ngspice-47",
+            "phase_deg": 58.8534,
+            "recovery_us": 19.236,
+            "startup_v": 3.3,
+            "drop_mv": 19.64583,
+            "short_a": 3.0,
+            "short_v": 0.003,
+            "restart_v": 3.3,
+            "transient_points": 3075,
+            "ac_points": 1201,
+            "deck_id": "ea80d944ef32cc5087e08deb9a94f4d72d34bc3c8ea39360f582811a79a070b0",
+            "c_uf": 111.61203255350894,
+            "esr": 0.009269913080385482,
+            "pole_hz": 13692.581430829252
+          }
+        ],
+        "failures": {},
+        "worst_drop_mv": 21.43629,
+        "worst_recovery_us": 19.736,
+        "min_phase_deg": 55.2849,
+        "evidence": "ngspice-47",
+        "option": {
+          "caps": [
+            {
+              "ref": "C3",
+              "effective_uf": 10,
+              "esr": 0.02,
+              "near": "U3",
+              "max_mm": 2
+            },
+            {
+              "ref": "C4",
+              "effective_uf": 100,
+              "esr": 0.02,
+              "near": "U3",
+              "max_mm": 2
+            }
+          ],
+          "loop": {
+            "dc_gain": 100,
+            "rc_ohm_nf": [
+              [
+                15915,
+                100
+              ],
+              [
+                12500,
+                1
+              ]
+            ],
+            "basis": "合成手册双 RC 开环等效"
+          }
+        }
+      }
+    ]
+  },
+  "missing_models": [],
+  "handoff": {
+    "M06": [
+      {
+        "ref": "C1",
+        "near": "J2",
+        "max_mm": 2.0,
+        "rail": "5V"
+      },
+      {
+        "ref": "C2",
+        "near": "J2",
+        "max_mm": 2.0,
+        "rail": "5V"
+      },
+      {
+        "ref": "C3",
+        "near": "U3",
+        "max_mm": 2.0,
+        "rail": "3V3"
+      },
+      {
+        "ref": "C4",
+        "near": "U3",
+        "max_mm": 2.0,
+        "rail": "3V3"
+      }
+    ]
+  }
+}

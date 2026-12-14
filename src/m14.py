@@ -171,6 +171,9 @@ def pipeline(args, folder, progress=print):
     if board["data_kind"] != kind:
         raise ValueError("工程与测试不可混用")
     original = read_json(CASE / "upstream.json" if args.example else m11.STATE)
+    if (original["schematic"]["handoff"]["next_module"] == "M15"
+            and original.get("power_review") != original["pcb_preflight"]["handoff"]["M06"]["power_review"]):
+        raise ValueError("M15 复核已变更，请重新执行 M05")
     state = original.copy()
     upstream = {k: state[k] for k in KEYS}
     generated = generate(board, upstream)

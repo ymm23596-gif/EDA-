@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M14，等待 M15 正文",
+  "stage": "参赛工具已集成 M15，等待 M16 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M14 已集成，M15～M17 和 S1～S13 共 16 个位置待正文"
+      "status": "M01～M15 已集成，M16～M17 和 S1～S13 共 15 个位置待正文"
     },
     {
       "paths": [
@@ -199,6 +199,17 @@
         "docs/报告/M14-脚本化流水线模块集成.md"
       ],
       "status": "M14 工具集成，实际工程待启动"
+    },
+    {
+      "paths": [
+        "modules/M15.md",
+        "src/m15.py",
+        "src/m15_power.py",
+        "src/m15_spice.py",
+        "tests/case-15-m15-power/",
+        "docs/报告/M15-电源与仿真验证模块集成.md"
+      ],
+      "status": "M15 工具集成，实际工程待启动"
     }
   ],
   "runtime": {
@@ -285,6 +296,10 @@
       "authoring": {
         "connected": false,
         "verified": "离线案例，原生写入待实测"
+      },
+      "spice": {
+        "tool": "ngspice-47",
+        "verified": "两级模拟电源降阶模型，68 个工况"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -299,7 +314,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T09:06:25+08:00",
+  "updated_at": "2026-12-14T09:19:25+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -326,12 +341,12 @@
     ]
   },
   "module_delivery": {
-    "module": "M14",
-    "scope": "脚本化 Authoring 流水线工具集成",
-    "report": "docs/报告/M14-脚本化流水线模块集成.md",
+    "module": "M15",
+    "scope": "电源与仿真验证工具集成",
+    "report": "docs/报告/M15-电源与仿真验证模块集成.md",
     "hardware_run_complete": false,
-    "next": "M15",
-    "status": "14 个案例回归通过，真实板卡尚未启动"
+    "next": "M16",
+    "status": "15 个案例回归通过，真实板卡尚未启动"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -528,5 +543,76 @@
       "manifest": "tests/case-14-m14-authoring/实际输出/exports/v0.1-4081e2c8d41f",
       "next": "M11"
     }
+  },
+  "power_review": {
+    "review_ready": false,
+    "status": "实际工程待启动",
+    "margins": {},
+    "simulation": null
+  },
+  "power_tool_fixture": {
+    "data_kind": "fixture",
+    "fingerprint": "DEMO15-r1",
+    "rigor_level": "L2",
+    "input_id": "6ac6ab2e1b90369585facf8215bdaa86844ff39d641be073d5cd6b17f3622548",
+    "review_ready": true,
+    "issues": [],
+    "margins": {
+      "5V": {
+        "ref": "U1",
+        "peak_a": 1.5169413919413919,
+        "isat_ratio": 1.9776637488680955,
+        "loss_w": 0.6059050839270612,
+        "tj_c": 64.23620335708245,
+        "headroom_c": 60.763796642917555,
+        "phase_deg": 55.2849,
+        "drop_mv": 24.12171,
+        "recovery_us": 15.736,
+        "improvement_mv": 31.74492
+      },
+      "3V3": {
+        "ref": "U2",
+        "peak_a": 1.1122,
+        "isat_ratio": 2.6973565905412693,
+        "loss_w": 0.55,
+        "tj_c": 62.0,
+        "headroom_c": 63.0,
+        "phase_deg": 55.2849,
+        "drop_mv": 21.43629,
+        "recovery_us": 19.736,
+        "improvement_mv": 28.21082
+      }
+    },
+    "missing_models": [],
+    "handoff": {
+      "M06": [
+        {
+          "ref": "C1",
+          "near": "J2",
+          "max_mm": 2.0,
+          "rail": "5V"
+        },
+        {
+          "ref": "C2",
+          "near": "J2",
+          "max_mm": 2.0,
+          "rail": "5V"
+        },
+        {
+          "ref": "C3",
+          "near": "U3",
+          "max_mm": 2.0,
+          "rail": "3V3"
+        },
+        {
+          "ref": "C4",
+          "near": "U3",
+          "max_mm": 2.0,
+          "rail": "3V3"
+        }
+      ]
+    },
+    "report": "tests/case-15-m15-power/实际输出/电源与仿真验证报告.md",
+    "simulation": "tests/case-15-m15-power/实际输出/simulation.json"
   }
 }

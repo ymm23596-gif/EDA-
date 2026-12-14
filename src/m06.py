@@ -185,6 +185,10 @@ def check_power(layout, bodies, source, review):
             review.flag(rule["code"], "M03 强制摆位约束缺复核记录", "M03", "缺失")
     if source["power_review"] and not text_value(layout.get("power_constraints_ref")):
         review.flag("电源", "缺少 M15 裕量及去耦约束复核", "M15", "缺失")
+    for rule in (source["power_review"] or {}).get("handoff", {}).get("M06", []):
+        ref, near = rule["ref"], rule["near"]
+        review.distance(f"{ref}/{near}", "M15 去耦器件边缘间距", bodies[ref].distance(bodies[near]),
+                        rule["max_mm"], "<=")
     if not layout["current_path"] or not layout["signal_path"]:
         review.flag("流向", "缺电流或信号路径", "K7.1", "缺失")
     for path in (layout["current_path"], layout["signal_path"]):
