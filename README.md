@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)和 [M15 电源与仿真验证](modules/M15.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)和 [M16 嵌入式软硬件协同](modules/M16.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 ## 安装与启动检查
 
@@ -256,6 +256,10 @@ node --check src/m13_openclaw/index.js
 ## M15 电源与仿真验证
 
 用 `python -B -X utf8 src/m15.py --example` 复验两级降压电源。支持 ngspice 降阶仿真，缺工具时标记解析估算。参见[案例 15](tests/case-15-m15-power/输入说明.md)、[仿真报告](tests/case-15-m15-power/实际输出/电源与仿真验证报告.md)与[模型边界](docs/报告/M15-电源与仿真验证模块集成.md)。
+
+## M16 嵌入式软硬件协同
+
+运行 `python -B -X utf8 src/m16.py --example --compile` 生成 ARM 和 RISC-V 两版 C11 BSP。使用 Zig 时交叉编译到目标文件。参见[案例 16](tests/case-16-m16-bsp/输入说明.md)、[引脚复用表](tests/case-16-m16-bsp/实际输出/a3ab91cd8062f943/PinMux.md)、[迁移清单](tests/case-16-m16-bsp/实际输出/a3ab91cd8062f943/Migration.md)与[在环接力](docs/报告/M16-嵌入式软硬件协同模块集成.md)。
 
 ## 工程文件
 

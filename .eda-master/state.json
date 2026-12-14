@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M15，等待 M16 正文",
+  "stage": "参赛工具已集成 M16，等待 M17 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M15 已集成，M16～M17 和 S1～S13 共 15 个位置待正文"
+      "status": "M01～M16 已集成，M17 和 S1～S13 共 14 个位置待正文"
     },
     {
       "paths": [
@@ -210,6 +210,17 @@
         "docs/报告/M15-电源与仿真验证模块集成.md"
       ],
       "status": "M15 工具集成，实际工程待启动"
+    },
+    {
+      "paths": [
+        "modules/M16.md",
+        "src/m16.py",
+        "src/m16_bsp.py",
+        "src/m16_codegen.py",
+        "tests/case-16-m16-bsp/",
+        "docs/报告/M16-嵌入式软硬件协同模块集成.md"
+      ],
+      "status": "M16 工具集成，实际工程待启动"
     }
   ],
   "runtime": {
@@ -300,6 +311,12 @@
       "spice": {
         "tool": "ngspice-47",
         "verified": "两级模拟电源降阶模型，68 个工况"
+      },
+      "firmware": {
+        "tool": "Zig 0.13.0",
+        "verified": "ARM 与 RISC-V 合成 BSP 交叉编译，未链接",
+        "flash": "未执行",
+        "readback": "未执行"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -314,7 +331,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T09:19:25+08:00",
+  "updated_at": "2026-12-14T09:36:41+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -341,12 +358,12 @@
     ]
   },
   "module_delivery": {
-    "module": "M15",
-    "scope": "电源与仿真验证工具集成",
-    "report": "docs/报告/M15-电源与仿真验证模块集成.md",
+    "module": "M16",
+    "scope": "嵌入式软硬件协同工具集成",
+    "report": "docs/报告/M16-嵌入式软硬件协同模块集成.md",
     "hardware_run_complete": false,
-    "next": "M16",
-    "status": "15 个案例回归通过，真实板卡尚未启动"
+    "next": "M17",
+    "status": "16 个案例回归通过，未进行板端实测"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -614,5 +631,10 @@
     },
     "report": "tests/case-15-m15-power/实际输出/电源与仿真验证报告.md",
     "simulation": "tests/case-15-m15-power/实际输出/simulation.json"
+  },
+  "firmware_tool_fixture": {
+    "evidence": "tests/case-16-m16-bsp/实际输出/state.json",
+    "hil": "未验证",
+    "migration_changes": 30
   }
 }

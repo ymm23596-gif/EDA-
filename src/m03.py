@@ -151,6 +151,8 @@ def assess(context, plan, evidence, now):
             if identity_ok and not errors:
                 manuals.append(manual)
                 summary = {"mpn": part["mpn"], "summary": record["summary"]}
+                if "mcu" in record:
+                    summary["mcu"] = record["mcu"]
                 if context["rigor_level"] != "L1":
                     summary["notes"] = record["notes"]
                 if teaching:

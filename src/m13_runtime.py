@@ -243,6 +243,7 @@ def capture(local, reason, window="root", crop=None):
         )
         info = {
             "timestamp": stamp,
+            "directory": stamp + "-" + secrets.token_hex(6),
             "reason": reason,
             "purpose": LABEL,
             "window": window,
@@ -250,5 +251,5 @@ def capture(local, reason, window="root", crop=None):
             "sha256": file_digest(png),
         }
         jsonfile(draft / "Manifest.json", info)
-        draft.rename(folder / stamp)
+        draft.rename(folder / info["directory"])
     return info

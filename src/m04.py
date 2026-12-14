@@ -410,6 +410,8 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             "packages": {ref: c["package"] for ref, c in components.items()},
             "placement_rules": manual["handoff"]["M05"],
         }
+        if any("mcu" in note for note in manual["handoff"]["M04"].values()):
+            result["handoff"]["part_codes"] = {ref: c["code"] for ref, c in components.items()}
     return result
 
 

@@ -254,6 +254,12 @@ def main():
     ):
         raise ValueError("复盘输入与交付范围或版本不符")
     result = report(state, record, manifest)
+    if not args.example and "M16" in state.get("triggered_modules", []):
+        from m16 import archive_record
+        firmware = archive_record(state, manifest)
+        result["firmware"] = firmware
+        result["report"] += ("\n## M16 固件交接\n\n" + firmware["compile"]["status"]
+                             + "。板端状态为" + firmware["hil"]["status"] + "。\n")
     if args.example:
         print(result["report"])
         return

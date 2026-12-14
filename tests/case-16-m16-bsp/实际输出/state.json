@@ -1,0 +1,1029 @@
+{
+  "old": {
+    "complete": true,
+    "data_kind": "fixture",
+    "release_id": null,
+    "folder": "tests/case-16-m16-bsp/实际输出/2ea668e37c3386ab",
+    "files": {
+      "bsp.h": "a8392fbea61d39040e768577d4bf5b7f3b77c14c20c2da28a22c6d950e165901",
+      "bsp.c": "061390a8a90516218c5d210a624f9dccfb6073bd61e1d37ffce727889aa76edf",
+      "PinMux.md": "7d54a75ddd4ec0592b444d925454022372146276fe860a87296cd40b8cf1ffdb",
+      "Migration.md": "f1c0bdd25715c3fcf28a7b46ae8eec2b56d8cbf84da68b243ff8fece2770013c"
+    },
+    "model": {
+      "contract_id": "8fc9619a0c32916e683d31c97fcc80537ac74e133eae67a213a6ebffb3108f4c",
+      "hardware": "v1.0",
+      "firmware": "demo-v1.0",
+      "mpn": "SIM-A",
+      "cpu": "cortex_m4",
+      "clock": {
+        "input_hz": 8000000,
+        "source": "internal",
+        "mul": 6,
+        "div": 1,
+        "hz": 48000000
+      },
+      "level": "L2",
+      "devices": {
+        "led": {
+          "kind": "GPIO",
+          "instance": "GPIO1",
+          "pins": {
+            "OUT": {
+              "function": "GPIO1_OUT",
+              "af": "AF2",
+              "net": "LED_OUT",
+              "pin": "5",
+              "pad": "P5"
+            }
+          },
+          "bus_hz": 24000000,
+          "rate": 1,
+          "initial": 1
+        },
+        "console": {
+          "kind": "UART",
+          "instance": "UART1",
+          "pins": {
+            "TX": {
+              "function": "UART1_TX",
+              "af": "AF2",
+              "net": "CONSOLE_TX",
+              "pin": "6",
+              "pad": "P6"
+            },
+            "RX": {
+              "function": "UART1_RX",
+              "af": "AF2",
+              "net": "CONSOLE_RX",
+              "pin": "7",
+              "pad": "P7"
+            }
+          },
+          "bus_hz": 24000000,
+          "rate": 115200,
+          "initial": 0,
+          "dma": "DMA1",
+          "irq": "IRQUART1"
+        },
+        "store": {
+          "kind": "SPI",
+          "instance": "SPI1",
+          "pins": {
+            "SCK": {
+              "function": "SPI1_SCK",
+              "af": "AF2",
+              "net": "STORE_SCK",
+              "pin": "8",
+              "pad": "P8"
+            },
+            "MISO": {
+              "function": "SPI1_MISO",
+              "af": "AF2",
+              "net": "STORE_MISO",
+              "pin": "9",
+              "pad": "P9"
+            },
+            "MOSI": {
+              "function": "SPI1_MOSI",
+              "af": "AF2",
+              "net": "STORE_MOSI",
+              "pin": "10",
+              "pad": "P10"
+            }
+          },
+          "bus_hz": 24000000,
+          "rate": 4000000,
+          "initial": 0,
+          "dma": "DMA2",
+          "irq": "IRQSPI1"
+        },
+        "sensor": {
+          "kind": "I2C",
+          "instance": "I2C1",
+          "pins": {
+            "SDA": {
+              "function": "I2C1_SDA",
+              "af": "AF2",
+              "net": "SENSOR_SDA",
+              "pin": "11",
+              "pad": "P11"
+            },
+            "SCL": {
+              "function": "I2C1_SCL",
+              "af": "AF2",
+              "net": "SENSOR_SCL",
+              "pin": "12",
+              "pad": "P12"
+            }
+          },
+          "bus_hz": 24000000,
+          "rate": 400000,
+          "initial": 0,
+          "dma": "DMA3",
+          "irq": "IRQI2C1"
+        },
+        "sense": {
+          "kind": "ADC",
+          "instance": "ADC1",
+          "pins": {
+            "IN": {
+              "function": "ADC1_IN",
+              "af": "AF2",
+              "net": "SENSE_IN",
+              "pin": "13",
+              "pad": "P13"
+            }
+          },
+          "bus_hz": 24000000,
+          "rate": 10000,
+          "initial": 0,
+          "dma": "DMA4",
+          "irq": "IRQADC1"
+        }
+      },
+      "rows": [
+        {
+          "pin": "1",
+          "net": "BOOT0",
+          "pad": "P1",
+          "af": {
+            "BOOT": "FIXED"
+          },
+          "selected": {
+            "function": "BOOT",
+            "af": "FIXED",
+            "net": "BOOT0",
+            "pin": "1",
+            "pad": "P1",
+            "level": "0"
+          }
+        },
+        {
+          "pin": "2",
+          "net": "SWDIO",
+          "pad": "P2",
+          "af": {
+            "SWDIO": "FIXED"
+          },
+          "selected": {
+            "function": "SWDIO",
+            "af": "FIXED",
+            "net": "SWDIO",
+            "pin": "2",
+            "pad": "P2"
+          }
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "pad": "P3",
+          "af": {
+            "GND": "FIXED"
+          },
+          "selected": null
+        },
+        {
+          "pin": "4",
+          "net": "VDD",
+          "pad": "P4",
+          "af": {
+            "VDD": "FIXED"
+          },
+          "selected": null
+        },
+        {
+          "pin": "5",
+          "net": "LED_OUT",
+          "pad": "P5",
+          "af": {
+            "GPIO1_OUT": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "GPIO1_OUT",
+            "af": "AF2",
+            "net": "LED_OUT",
+            "pin": "5",
+            "pad": "P5"
+          }
+        },
+        {
+          "pin": "6",
+          "net": "CONSOLE_TX",
+          "pad": "P6",
+          "af": {
+            "UART1_TX": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "UART1_TX",
+            "af": "AF2",
+            "net": "CONSOLE_TX",
+            "pin": "6",
+            "pad": "P6"
+          }
+        },
+        {
+          "pin": "7",
+          "net": "CONSOLE_RX",
+          "pad": "P7",
+          "af": {
+            "UART1_RX": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "UART1_RX",
+            "af": "AF2",
+            "net": "CONSOLE_RX",
+            "pin": "7",
+            "pad": "P7"
+          }
+        },
+        {
+          "pin": "8",
+          "net": "STORE_SCK",
+          "pad": "P8",
+          "af": {
+            "SPI1_SCK": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "SPI1_SCK",
+            "af": "AF2",
+            "net": "STORE_SCK",
+            "pin": "8",
+            "pad": "P8"
+          }
+        },
+        {
+          "pin": "9",
+          "net": "STORE_MISO",
+          "pad": "P9",
+          "af": {
+            "SPI1_MISO": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "SPI1_MISO",
+            "af": "AF2",
+            "net": "STORE_MISO",
+            "pin": "9",
+            "pad": "P9"
+          }
+        },
+        {
+          "pin": "10",
+          "net": "STORE_MOSI",
+          "pad": "P10",
+          "af": {
+            "SPI1_MOSI": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "SPI1_MOSI",
+            "af": "AF2",
+            "net": "STORE_MOSI",
+            "pin": "10",
+            "pad": "P10"
+          }
+        },
+        {
+          "pin": "11",
+          "net": "SENSOR_SDA",
+          "pad": "P11",
+          "af": {
+            "I2C1_SDA": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "I2C1_SDA",
+            "af": "AF2",
+            "net": "SENSOR_SDA",
+            "pin": "11",
+            "pad": "P11"
+          }
+        },
+        {
+          "pin": "12",
+          "net": "SENSOR_SCL",
+          "pad": "P12",
+          "af": {
+            "I2C1_SCL": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "I2C1_SCL",
+            "af": "AF2",
+            "net": "SENSOR_SCL",
+            "pin": "12",
+            "pad": "P12"
+          }
+        },
+        {
+          "pin": "13",
+          "net": "SENSE_IN",
+          "pad": "P13",
+          "af": {
+            "ADC1_IN": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "ADC1_IN",
+            "af": "AF2",
+            "net": "SENSE_IN",
+            "pin": "13",
+            "pad": "P13"
+          }
+        },
+        {
+          "pin": "14",
+          "net": null,
+          "pad": "P14",
+          "af": {
+            "UART3_TX": "AF2",
+            "GPIO_IN": "AF0"
+          },
+          "selected": null
+        }
+      ],
+      "source": "模拟手册 SIM-A 表 1～3"
+    },
+    "migration": [],
+    "compile": {
+      "status": "已编译目标文件，未链接",
+      "tool": "Zig 0.13.0",
+      "flags": [
+        "cc",
+        "-target",
+        "thumb-freestanding-eabi",
+        "-mcpu=cortex_m4",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffreestanding",
+        "-c",
+        "bsp.c",
+        "-o",
+        "bsp.o"
+      ],
+      "sha256": "09b5a61ca11bc4bdef77a593beef6431954c4df4a1abd47dec30d8a1dc87a4b7"
+    },
+    "hil": {
+      "flash": "未执行",
+      "readback": "未执行",
+      "status": "未验证"
+    },
+    "next": "M12"
+  },
+  "current": {
+    "complete": true,
+    "data_kind": "fixture",
+    "release_id": null,
+    "folder": "tests/case-16-m16-bsp/实际输出/a3ab91cd8062f943",
+    "files": {
+      "bsp.h": "8771b8fc8b7661e3d17bebc1ebe6baf95482c36e3d0d550e4bb7d74b141fb746",
+      "bsp.c": "36682f44c0d5ca187949260d1ec23c6dc8b344f01f4ab7924c9429bd94083130",
+      "PinMux.md": "74848eb0ebf3f929b92557fa824330c6468e8cad3ce687035fea20fbed393435",
+      "Migration.md": "be0ce168c961e2ee5ea38fe41c1719439bbb77ccf60df6c1845e1c9f841e8a49"
+    },
+    "model": {
+      "contract_id": "28940ca2b399bd6b5e2ef56a3f0b93abc964567c16af82d544f2955b8cf8fad3",
+      "hardware": "v2.0",
+      "firmware": "demo-v2.0",
+      "mpn": "SIM-B",
+      "cpu": "rv32imac",
+      "clock": {
+        "input_hz": 8000000,
+        "source": "internal",
+        "mul": 8,
+        "div": 1,
+        "hz": 64000000
+      },
+      "level": "L2",
+      "devices": {
+        "led": {
+          "kind": "GPIO",
+          "instance": "GPIO2",
+          "pins": {
+            "OUT": {
+              "function": "GPIO2_OUT",
+              "af": "AF5",
+              "net": "LED_OUT",
+              "pin": "6",
+              "pad": "P6"
+            }
+          },
+          "bus_hz": 16000000,
+          "rate": 1,
+          "initial": 1
+        },
+        "console": {
+          "kind": "UART",
+          "instance": "UART2",
+          "pins": {
+            "TX": {
+              "function": "UART2_TX",
+              "af": "AF5",
+              "net": "CONSOLE_TX",
+              "pin": "5",
+              "pad": "P5"
+            },
+            "RX": {
+              "function": "UART2_RX",
+              "af": "AF5",
+              "net": "CONSOLE_RX",
+              "pin": "7",
+              "pad": "P7"
+            }
+          },
+          "bus_hz": 16000000,
+          "rate": 115200,
+          "initial": 0,
+          "dma": "DMA5",
+          "irq": "IRQUART2"
+        },
+        "store": {
+          "kind": "SPI",
+          "instance": "SPI2",
+          "pins": {
+            "SCK": {
+              "function": "SPI2_SCK",
+              "af": "AF5",
+              "net": "STORE_SCK",
+              "pin": "8",
+              "pad": "P8"
+            },
+            "MISO": {
+              "function": "SPI2_MISO",
+              "af": "AF5",
+              "net": "STORE_MISO",
+              "pin": "9",
+              "pad": "P9"
+            },
+            "MOSI": {
+              "function": "SPI2_MOSI",
+              "af": "AF5",
+              "net": "STORE_MOSI",
+              "pin": "10",
+              "pad": "P10"
+            }
+          },
+          "bus_hz": 16000000,
+          "rate": 4000000,
+          "initial": 0,
+          "dma": "DMA6",
+          "irq": "IRQSPI2"
+        },
+        "sensor": {
+          "kind": "I2C",
+          "instance": "I2C2",
+          "pins": {
+            "SDA": {
+              "function": "I2C2_SDA",
+              "af": "AF5",
+              "net": "SENSOR_SDA",
+              "pin": "11",
+              "pad": "P11"
+            },
+            "SCL": {
+              "function": "I2C2_SCL",
+              "af": "AF5",
+              "net": "SENSOR_SCL",
+              "pin": "12",
+              "pad": "P12"
+            }
+          },
+          "bus_hz": 16000000,
+          "rate": 400000,
+          "initial": 0,
+          "dma": "DMA7",
+          "irq": "IRQI2C2"
+        },
+        "sense": {
+          "kind": "ADC",
+          "instance": "ADC2",
+          "pins": {
+            "IN": {
+              "function": "ADC2_IN",
+              "af": "AF5",
+              "net": "SENSE_IN",
+              "pin": "13",
+              "pad": "P13"
+            }
+          },
+          "bus_hz": 16000000,
+          "rate": 10000,
+          "initial": 0,
+          "dma": "DMA8",
+          "irq": "IRQADC2"
+        }
+      },
+      "rows": [
+        {
+          "pin": "1",
+          "net": "BOOT0",
+          "pad": "P1",
+          "af": {
+            "BOOT": "FIXED"
+          },
+          "selected": {
+            "function": "BOOT",
+            "af": "FIXED",
+            "net": "BOOT0",
+            "pin": "1",
+            "pad": "P1",
+            "level": "0"
+          }
+        },
+        {
+          "pin": "2",
+          "net": "SWDIO",
+          "pad": "P2",
+          "af": {
+            "SWDIO": "FIXED"
+          },
+          "selected": {
+            "function": "SWDIO",
+            "af": "FIXED",
+            "net": "SWDIO",
+            "pin": "2",
+            "pad": "P2"
+          }
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "pad": "P3",
+          "af": {
+            "GND": "FIXED"
+          },
+          "selected": null
+        },
+        {
+          "pin": "4",
+          "net": "VDD",
+          "pad": "P4",
+          "af": {
+            "VDD": "FIXED"
+          },
+          "selected": null
+        },
+        {
+          "pin": "6",
+          "net": "LED_OUT",
+          "pad": "P6",
+          "af": {
+            "GPIO2_OUT": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "GPIO2_OUT",
+            "af": "AF5",
+            "net": "LED_OUT",
+            "pin": "6",
+            "pad": "P6"
+          }
+        },
+        {
+          "pin": "5",
+          "net": "CONSOLE_TX",
+          "pad": "P5",
+          "af": {
+            "UART2_TX": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "UART2_TX",
+            "af": "AF5",
+            "net": "CONSOLE_TX",
+            "pin": "5",
+            "pad": "P5"
+          }
+        },
+        {
+          "pin": "7",
+          "net": "CONSOLE_RX",
+          "pad": "P7",
+          "af": {
+            "UART2_RX": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "UART2_RX",
+            "af": "AF5",
+            "net": "CONSOLE_RX",
+            "pin": "7",
+            "pad": "P7"
+          }
+        },
+        {
+          "pin": "8",
+          "net": "STORE_SCK",
+          "pad": "P8",
+          "af": {
+            "SPI2_SCK": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "SPI2_SCK",
+            "af": "AF5",
+            "net": "STORE_SCK",
+            "pin": "8",
+            "pad": "P8"
+          }
+        },
+        {
+          "pin": "9",
+          "net": "STORE_MISO",
+          "pad": "P9",
+          "af": {
+            "SPI2_MISO": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "SPI2_MISO",
+            "af": "AF5",
+            "net": "STORE_MISO",
+            "pin": "9",
+            "pad": "P9"
+          }
+        },
+        {
+          "pin": "10",
+          "net": "STORE_MOSI",
+          "pad": "P10",
+          "af": {
+            "SPI2_MOSI": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "SPI2_MOSI",
+            "af": "AF5",
+            "net": "STORE_MOSI",
+            "pin": "10",
+            "pad": "P10"
+          }
+        },
+        {
+          "pin": "11",
+          "net": "SENSOR_SDA",
+          "pad": "P11",
+          "af": {
+            "I2C2_SDA": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "I2C2_SDA",
+            "af": "AF5",
+            "net": "SENSOR_SDA",
+            "pin": "11",
+            "pad": "P11"
+          }
+        },
+        {
+          "pin": "12",
+          "net": "SENSOR_SCL",
+          "pad": "P12",
+          "af": {
+            "I2C2_SCL": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "I2C2_SCL",
+            "af": "AF5",
+            "net": "SENSOR_SCL",
+            "pin": "12",
+            "pad": "P12"
+          }
+        },
+        {
+          "pin": "13",
+          "net": "SENSE_IN",
+          "pad": "P13",
+          "af": {
+            "ADC2_IN": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": {
+            "function": "ADC2_IN",
+            "af": "AF5",
+            "net": "SENSE_IN",
+            "pin": "13",
+            "pad": "P13"
+          }
+        },
+        {
+          "pin": "14",
+          "net": null,
+          "pad": "P14",
+          "af": {
+            "UART3_TX": "AF5",
+            "GPIO_IN": "AF0"
+          },
+          "selected": null
+        }
+      ],
+      "source": "模拟手册 SIM-B 表 1～3"
+    },
+    "migration": [
+      {
+        "item": "mpn",
+        "before": "SIM-A",
+        "after": "SIM-B"
+      },
+      {
+        "item": "cpu",
+        "before": "cortex_m4",
+        "after": "rv32imac"
+      },
+      {
+        "item": "clock",
+        "before": {
+          "input_hz": 8000000,
+          "source": "internal",
+          "mul": 6,
+          "div": 1,
+          "hz": 48000000
+        },
+        "after": {
+          "input_hz": 8000000,
+          "source": "internal",
+          "mul": 8,
+          "div": 1,
+          "hz": 64000000
+        }
+      },
+      {
+        "item": "console.instance",
+        "before": "UART1",
+        "after": "UART2"
+      },
+      {
+        "item": "console.bus_hz",
+        "before": 24000000,
+        "after": 16000000
+      },
+      {
+        "item": "console.dma",
+        "before": "DMA1",
+        "after": "DMA5"
+      },
+      {
+        "item": "console.irq",
+        "before": "IRQUART1",
+        "after": "IRQUART2"
+      },
+      {
+        "item": "console.RX",
+        "before": {
+          "function": "UART1_RX",
+          "af": "AF2",
+          "net": "CONSOLE_RX",
+          "pin": "7",
+          "pad": "P7"
+        },
+        "after": {
+          "function": "UART2_RX",
+          "af": "AF5",
+          "net": "CONSOLE_RX",
+          "pin": "7",
+          "pad": "P7"
+        }
+      },
+      {
+        "item": "console.TX",
+        "before": {
+          "function": "UART1_TX",
+          "af": "AF2",
+          "net": "CONSOLE_TX",
+          "pin": "6",
+          "pad": "P6"
+        },
+        "after": {
+          "function": "UART2_TX",
+          "af": "AF5",
+          "net": "CONSOLE_TX",
+          "pin": "5",
+          "pad": "P5"
+        }
+      },
+      {
+        "item": "led.instance",
+        "before": "GPIO1",
+        "after": "GPIO2"
+      },
+      {
+        "item": "led.bus_hz",
+        "before": 24000000,
+        "after": 16000000
+      },
+      {
+        "item": "led.OUT",
+        "before": {
+          "function": "GPIO1_OUT",
+          "af": "AF2",
+          "net": "LED_OUT",
+          "pin": "5",
+          "pad": "P5"
+        },
+        "after": {
+          "function": "GPIO2_OUT",
+          "af": "AF5",
+          "net": "LED_OUT",
+          "pin": "6",
+          "pad": "P6"
+        }
+      },
+      {
+        "item": "sense.instance",
+        "before": "ADC1",
+        "after": "ADC2"
+      },
+      {
+        "item": "sense.bus_hz",
+        "before": 24000000,
+        "after": 16000000
+      },
+      {
+        "item": "sense.dma",
+        "before": "DMA4",
+        "after": "DMA8"
+      },
+      {
+        "item": "sense.irq",
+        "before": "IRQADC1",
+        "after": "IRQADC2"
+      },
+      {
+        "item": "sense.IN",
+        "before": {
+          "function": "ADC1_IN",
+          "af": "AF2",
+          "net": "SENSE_IN",
+          "pin": "13",
+          "pad": "P13"
+        },
+        "after": {
+          "function": "ADC2_IN",
+          "af": "AF5",
+          "net": "SENSE_IN",
+          "pin": "13",
+          "pad": "P13"
+        }
+      },
+      {
+        "item": "sensor.instance",
+        "before": "I2C1",
+        "after": "I2C2"
+      },
+      {
+        "item": "sensor.bus_hz",
+        "before": 24000000,
+        "after": 16000000
+      },
+      {
+        "item": "sensor.dma",
+        "before": "DMA3",
+        "after": "DMA7"
+      },
+      {
+        "item": "sensor.irq",
+        "before": "IRQI2C1",
+        "after": "IRQI2C2"
+      },
+      {
+        "item": "sensor.SCL",
+        "before": {
+          "function": "I2C1_SCL",
+          "af": "AF2",
+          "net": "SENSOR_SCL",
+          "pin": "12",
+          "pad": "P12"
+        },
+        "after": {
+          "function": "I2C2_SCL",
+          "af": "AF5",
+          "net": "SENSOR_SCL",
+          "pin": "12",
+          "pad": "P12"
+        }
+      },
+      {
+        "item": "sensor.SDA",
+        "before": {
+          "function": "I2C1_SDA",
+          "af": "AF2",
+          "net": "SENSOR_SDA",
+          "pin": "11",
+          "pad": "P11"
+        },
+        "after": {
+          "function": "I2C2_SDA",
+          "af": "AF5",
+          "net": "SENSOR_SDA",
+          "pin": "11",
+          "pad": "P11"
+        }
+      },
+      {
+        "item": "store.instance",
+        "before": "SPI1",
+        "after": "SPI2"
+      },
+      {
+        "item": "store.bus_hz",
+        "before": 24000000,
+        "after": 16000000
+      },
+      {
+        "item": "store.dma",
+        "before": "DMA2",
+        "after": "DMA6"
+      },
+      {
+        "item": "store.irq",
+        "before": "IRQSPI1",
+        "after": "IRQSPI2"
+      },
+      {
+        "item": "store.MISO",
+        "before": {
+          "function": "SPI1_MISO",
+          "af": "AF2",
+          "net": "STORE_MISO",
+          "pin": "9",
+          "pad": "P9"
+        },
+        "after": {
+          "function": "SPI2_MISO",
+          "af": "AF5",
+          "net": "STORE_MISO",
+          "pin": "9",
+          "pad": "P9"
+        }
+      },
+      {
+        "item": "store.MOSI",
+        "before": {
+          "function": "SPI1_MOSI",
+          "af": "AF2",
+          "net": "STORE_MOSI",
+          "pin": "10",
+          "pad": "P10"
+        },
+        "after": {
+          "function": "SPI2_MOSI",
+          "af": "AF5",
+          "net": "STORE_MOSI",
+          "pin": "10",
+          "pad": "P10"
+        }
+      },
+      {
+        "item": "store.SCK",
+        "before": {
+          "function": "SPI1_SCK",
+          "af": "AF2",
+          "net": "STORE_SCK",
+          "pin": "8",
+          "pad": "P8"
+        },
+        "after": {
+          "function": "SPI2_SCK",
+          "af": "AF5",
+          "net": "STORE_SCK",
+          "pin": "8",
+          "pad": "P8"
+        }
+      }
+    ],
+    "compile": {
+      "status": "已编译目标文件，未链接",
+      "tool": "Zig 0.13.0",
+      "flags": [
+        "cc",
+        "-target",
+        "riscv32-freestanding-none",
+        "-mcpu=generic_rv32+m+a+c",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffreestanding",
+        "-c",
+        "bsp.c",
+        "-o",
+        "bsp.o"
+      ],
+      "sha256": "a96a778b16ff970d1583af9cd3147bc37c4338397be4a221eb7d6aaa3484b86b"
+    },
+    "hil": {
+      "flash": "未执行",
+      "readback": "未执行",
+      "status": "未验证"
+    },
+    "next": "M12"
+  }
+}

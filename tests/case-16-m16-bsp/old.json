@@ -1,0 +1,439 @@
+{
+  "state": {
+    "rigor_level": "L2",
+    "manual_review": {
+      "data_kind": "fixture",
+      "review_ready": true,
+      "proposal_id": "SIM-A",
+      "handoff": {
+        "M04": {
+          "SIM-A": {
+            "mpn": "SIM-A",
+            "mcu": {
+              "cpu": "cortex_m4",
+              "package": "DEMO14",
+              "source": "模拟手册 SIM-A 表 1～3",
+              "clocks": [
+                {
+                  "input_hz": 8000000,
+                  "source": "internal",
+                  "mul": 6,
+                  "div": 1
+                }
+              ],
+              "instances": {
+                "GPIO1": {
+                  "kind": "GPIO",
+                  "bus_div": 2,
+                  "max_rate": 8000000,
+                  "irq": [
+                    "IRQGPIO1"
+                  ],
+                  "dma": [
+                    "DMA1",
+                    "DMA2",
+                    "DMA3",
+                    "DMA4"
+                  ]
+                },
+                "UART1": {
+                  "kind": "UART",
+                  "bus_div": 2,
+                  "max_rate": 8000000,
+                  "irq": [
+                    "IRQUART1"
+                  ],
+                  "dma": [
+                    "DMA1",
+                    "DMA2",
+                    "DMA3",
+                    "DMA4"
+                  ]
+                },
+                "SPI1": {
+                  "kind": "SPI",
+                  "bus_div": 2,
+                  "max_rate": 8000000,
+                  "irq": [
+                    "IRQSPI1"
+                  ],
+                  "dma": [
+                    "DMA1",
+                    "DMA2",
+                    "DMA3",
+                    "DMA4"
+                  ]
+                },
+                "I2C1": {
+                  "kind": "I2C",
+                  "bus_div": 2,
+                  "max_rate": 8000000,
+                  "irq": [
+                    "IRQI2C1"
+                  ],
+                  "dma": [
+                    "DMA1",
+                    "DMA2",
+                    "DMA3",
+                    "DMA4"
+                  ]
+                },
+                "ADC1": {
+                  "kind": "ADC",
+                  "bus_div": 2,
+                  "max_rate": 8000000,
+                  "irq": [
+                    "IRQADC1"
+                  ],
+                  "dma": [
+                    "DMA1",
+                    "DMA2",
+                    "DMA3",
+                    "DMA4"
+                  ]
+                }
+              },
+              "pins": {
+                "1": {
+                  "pad": "P1",
+                  "af": {
+                    "BOOT": "FIXED"
+                  },
+                  "fixed": true
+                },
+                "2": {
+                  "pad": "P2",
+                  "af": {
+                    "SWDIO": "FIXED"
+                  },
+                  "fixed": true
+                },
+                "3": {
+                  "pad": "P3",
+                  "af": {
+                    "GND": "FIXED"
+                  },
+                  "fixed": true
+                },
+                "4": {
+                  "pad": "P4",
+                  "af": {
+                    "VDD": "FIXED"
+                  },
+                  "fixed": true
+                },
+                "5": {
+                  "pad": "P5",
+                  "af": {
+                    "GPIO1_OUT": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                },
+                "6": {
+                  "pad": "P6",
+                  "af": {
+                    "UART1_TX": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                },
+                "7": {
+                  "pad": "P7",
+                  "af": {
+                    "UART1_RX": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                },
+                "8": {
+                  "pad": "P8",
+                  "af": {
+                    "SPI1_SCK": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                },
+                "9": {
+                  "pad": "P9",
+                  "af": {
+                    "SPI1_MISO": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                },
+                "10": {
+                  "pad": "P10",
+                  "af": {
+                    "SPI1_MOSI": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                },
+                "11": {
+                  "pad": "P11",
+                  "af": {
+                    "I2C1_SDA": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                },
+                "12": {
+                  "pad": "P12",
+                  "af": {
+                    "I2C1_SCL": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                },
+                "13": {
+                  "pad": "P13",
+                  "af": {
+                    "ADC1_IN": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                },
+                "14": {
+                  "pad": "P14",
+                  "af": {
+                    "UART3_TX": "AF2",
+                    "GPIO_IN": "AF0"
+                  },
+                  "fixed": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "library_checks": {
+        "SIM-A": {
+          "ok": true,
+          "pins": [
+            {
+              "number": "1",
+              "ok": true
+            },
+            {
+              "number": "2",
+              "ok": true
+            },
+            {
+              "number": "3",
+              "ok": true
+            },
+            {
+              "number": "4",
+              "ok": true
+            },
+            {
+              "number": "5",
+              "ok": true
+            },
+            {
+              "number": "6",
+              "ok": true
+            },
+            {
+              "number": "7",
+              "ok": true
+            },
+            {
+              "number": "8",
+              "ok": true
+            },
+            {
+              "number": "9",
+              "ok": true
+            },
+            {
+              "number": "10",
+              "ok": true
+            },
+            {
+              "number": "11",
+              "ok": true
+            },
+            {
+              "number": "12",
+              "ok": true
+            },
+            {
+              "number": "13",
+              "ok": true
+            },
+            {
+              "number": "14",
+              "ok": true
+            }
+          ]
+        }
+      }
+    },
+    "schematic": {
+      "data_kind": "fixture",
+      "review_ready": true,
+      "erc": {
+        "errors": 0
+      },
+      "fingerprint": "SCH-v1.0",
+      "handoff": {
+        "rigor_level": "L2",
+        "proposal_id": "SIM-A",
+        "part_codes": {
+          "U1": "SIM-A"
+        },
+        "packages": {
+          "U1": "DEMO14"
+        },
+        "pin_nets": {
+          "U1": {
+            "1": "BOOT0",
+            "2": "SWDIO",
+            "3": "GND",
+            "4": "VDD",
+            "5": "LED_OUT",
+            "6": "CONSOLE_TX",
+            "7": "CONSOLE_RX",
+            "8": "STORE_SCK",
+            "9": "STORE_MISO",
+            "10": "STORE_MOSI",
+            "11": "SENSOR_SDA",
+            "12": "SENSOR_SCL",
+            "13": "SENSE_IN",
+            "14": null
+          }
+        }
+      }
+    }
+  },
+  "manifest": {
+    "data_kind": "fixture",
+    "version": "v1.0",
+    "firmware_contract": {
+      "boot_pins": [
+        {
+          "pin": "1",
+          "net": "BOOT0",
+          "level": "0"
+        }
+      ],
+      "debug": [
+        {
+          "pin": "2",
+          "net": "SWDIO",
+          "signal": "SWDIO"
+        }
+      ],
+      "version_readout": "模拟板版本寄存器",
+      "compatibility": [
+        {
+          "hardware": "v1.0",
+          "firmware": "demo-v1.0"
+        }
+      ],
+      "bsp": {
+        "ref": "U1",
+        "mpn": "SIM-A",
+        "firmware": "demo-v1.0",
+        "schematic": "SCH-v1.0",
+        "clock_hz": 48000000,
+        "clock_source": "internal",
+        "devices": [
+          {
+            "name": "led",
+            "kind": "GPIO",
+            "instance": "GPIO1",
+            "pins": {
+              "OUT": {
+                "pin": "5",
+                "net": "LED_OUT"
+              }
+            },
+            "initial": 1,
+            "rate": 1,
+            "dma": null,
+            "irq": null
+          },
+          {
+            "name": "console",
+            "kind": "UART",
+            "instance": "UART1",
+            "pins": {
+              "TX": {
+                "pin": "6",
+                "net": "CONSOLE_TX"
+              },
+              "RX": {
+                "pin": "7",
+                "net": "CONSOLE_RX"
+              }
+            },
+            "initial": 0,
+            "rate": 115200,
+            "dma": "auto",
+            "irq": "auto"
+          },
+          {
+            "name": "store",
+            "kind": "SPI",
+            "instance": "SPI1",
+            "pins": {
+              "SCK": {
+                "pin": "8",
+                "net": "STORE_SCK"
+              },
+              "MISO": {
+                "pin": "9",
+                "net": "STORE_MISO"
+              },
+              "MOSI": {
+                "pin": "10",
+                "net": "STORE_MOSI"
+              }
+            },
+            "initial": 0,
+            "rate": 4000000,
+            "dma": "auto",
+            "irq": "auto"
+          },
+          {
+            "name": "sensor",
+            "kind": "I2C",
+            "instance": "I2C1",
+            "pins": {
+              "SDA": {
+                "pin": "11",
+                "net": "SENSOR_SDA"
+              },
+              "SCL": {
+                "pin": "12",
+                "net": "SENSOR_SCL"
+              }
+            },
+            "initial": 0,
+            "rate": 400000,
+            "dma": "auto",
+            "irq": "auto"
+          },
+          {
+            "name": "sense",
+            "kind": "ADC",
+            "instance": "ADC1",
+            "pins": {
+              "IN": {
+                "pin": "13",
+                "net": "SENSE_IN"
+              }
+            },
+            "initial": 0,
+            "rate": 10000,
+            "dma": "auto",
+            "irq": "auto"
+          }
+        ]
+      }
+    }
+  }
+}

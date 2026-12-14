@@ -398,7 +398,7 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
             "folder": folder.relative_to(ROOT).as_posix(),
             "handoff": "M12",
         }
-        if level != "L1":
+        if level != "L1" or record.get("firmware_contract"):
             manifest["firmware_contract"] = record["firmware_contract"]
         if level == "L3":
             manifest["icd"] = record["icd"]
@@ -443,6 +443,17 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
 def save_state(old, new):
     if old != read_json(STATE):
         raise ValueError("并发状态变化，请重读工程")
+    prior = old.get("module_results", {}).get("M16")
+    receipt = new.get("release") or {}
+    if prior and receipt.get("manifest_sha256") != (old.get("release") or {}).get("manifest_sha256"):
+        if receipt.get("status") == "已导出":
+            from m16 import sync
+            path = (ROOT / receipt["folder"] / "Manifest.json").resolve()
+            if not path.is_relative_to((ROOT / "exports/release").resolve()) or file_digest(path) != receipt["manifest_sha256"]:
+                raise ValueError("M11 清单来源不符")
+            sync(new, read_json(path))
+        else:
+            new["module_results"] = {**new["module_results"], "M16": dict(prior, complete=False)}
     with NamedTemporaryFile(
         "w", encoding="utf8", dir=STATE.parent, delete=False
     ) as tmp:

@@ -128,13 +128,15 @@ def run():
             if argv[0] == "import":
                 Path(argv[-1]).write_bytes(b"\x89PNG\r\n\x1a\n")
 
-        with patch("m13_runtime.subprocess.run", side_effect=fake_import):
+        with patch("m13_runtime.subprocess.run", side_effect=fake_import), patch("m13_runtime.datetime") as clock:
+            clock.now.return_value.strftime.return_value = "20261214T000000000000Z"
             for window, crop in (
                 ("root", None),
                 ("0x100", None),
                 ("root", "800x600+10+10"),
             ):
                 assert capture(local, "用户指令", window, crop)["purpose"] == LABEL
+            assert len(list((local / "screens").glob("*/Manifest.json"))) == 3
         reject("非法裁剪", lambda: capture(local, "用户指令", crop=".."))
         request["stages"][0]["inputs"] = ["../escape.json"]
         jsonfile(job, request)
