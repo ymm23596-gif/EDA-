@@ -436,7 +436,11 @@ def main():
     if not args.example:
         from s1 import guard
         guard(state, 6, layout)
+        from s2 import guard as emc_guard
+        emc = emc_guard(state, 6, layout)
     result = assess(upstream, layout, board, anchors)
+    if not args.example and emc:
+        result["S2"] = emc
     if args.map:
         from m06_map import render
         print(render(layout, result))

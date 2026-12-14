@@ -84,6 +84,7 @@ def lineage(s):
             k: s.get(k)
             for k in (
                 *(("s1", "safety_scope") if s.get("s1") else ()),
+                *(("s2", "emc_scope") if s.get("s2") else ()),
                 "requirements_baseline",
                 "rigor_level",
                 "selection",
@@ -234,6 +235,9 @@ def verify(folder, manifest, state):
     if manifest["data_kind"] == "project":
         from s1 import verify_release
         verify_release(state, manifest)
+        from s2 import release as emc_release
+        if manifest.get("S2") != emc_release(state):
+            raise ValueError("S2 发布复核已过期")
     if manifest["design_digest"] != lineage(state):
         raise ValueError("设计已变更，旧产物失效，须重导")
     disk = read_json(folder / "Manifest.json")
@@ -271,6 +275,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         raise ValueError("导出选择无效")
     from s1 import guard
     safety = guard(state, 11, record) if kind == "project" else None
+    from s2 import release as emc_release
+    emc = emc_release(state) if kind == "project" else None
     handoff = gate(state, record, kind)
     if not selection:
         return {"status": "未选任何产物", "files": [], "handoff": "M12", "design_digest": lineage(state)}
@@ -406,6 +412,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         }
         if safety:
             manifest["S1"] = safety
+        if emc:
+            manifest["S2"] = emc
         if level != "L1" or record.get("firmware_contract"):
             manifest["firmware_contract"] = record["firmware_contract"]
         if level == "L3":

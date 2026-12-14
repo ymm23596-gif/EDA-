@@ -322,7 +322,11 @@ def main():
     if not args.example:
         from s1 import guard
         guard(state, 7, record)
+        from s2 import guard as emc_guard
+        emc = emc_guard(state, 7, record)
     result = assess(upstream, record, snap)
+    if not args.example and emc:
+        result["S2"] = emc
     print(
         report(result)
         if args.table

@@ -371,6 +371,11 @@ def main():
         from s1 import guard
         guard(state, 5, pcb)
     result = assess(schematic, pcb, power, snapshot)
+    if not args.example and result["review_ready"]:
+        from s2 import triggers
+        reasons = triggers(dict(state, pcb_preflight=result))
+        if reasons:
+            result["S2_before_layout"] = reasons
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return 0 if result["review_ready"] else 2
 

@@ -214,7 +214,11 @@ def pipeline(args, folder, progress=print):
                             (8, files["build"]["finish"]), (9, files["build"]["review"]),
                             (11, files["build"]["release"])):
             guard(state, index, data, before_drc=True)
-        base = digest([base, state.get("s1")])
+        from s2 import guard as emc_guard
+        layout = files["geometry"]["layout"]
+        emc = {"geometry": emc_guard(state, 6, layout),
+               "wires": emc_guard(state, 7, files["wires"]["routing"], layout)}
+        base = digest([base, state.get("s1"), state.get("s2"), emc])
     plan_id = digest([base, files, engine])
     if editor and args.confirm_write != plan_id:
         replace_json(
@@ -328,6 +332,8 @@ def pipeline(args, folder, progress=print):
                         result = native_stage(stage, state, data, editor, args, folder)
                         if stage == "build":
                             verify_package(result, state)
+                if editor and emc.get(stage):
+                    result["S2"] = emc[stage]
                 replace_json(target, result)
                 replace_json(
                     last,

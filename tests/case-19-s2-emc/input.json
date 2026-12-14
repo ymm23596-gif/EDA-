@@ -1,0 +1,256 @@
+{
+  "state": {
+    "rigor_level": "L3",
+    "requirements_baseline": [
+      "CAN 接口与 EMC 认证"
+    ],
+    "pcb_preflight": {
+      "data_kind": "fixture",
+      "fingerprint": "DEMO-19",
+      "high_speed": true,
+      "review_ready": true,
+      "handoff": {
+        "M06": {
+          "rigor_level": "L3",
+          "pcb_uuid": "SIM-S2",
+          "timing": {
+            "max_mhz": 48
+          },
+          "networks": {
+            "RAW": {
+              "kind": "signal"
+            },
+            "CLEAN": {
+              "kind": "signal"
+            },
+            "PWR": {
+              "kind": "power"
+            },
+            "SENSE": {
+              "kind": "signal"
+            },
+            "GND": {
+              "kind": "signal"
+            }
+          },
+          "packages": {
+            "J1": "DEMO",
+            "FB1": "DEMO",
+            "U1": "DEMO"
+          },
+          "pin_nets": {
+            "J1": {
+              "1": "RAW",
+              "2": "GND"
+            },
+            "FB1": {
+              "1": "RAW",
+              "2": "CLEAN"
+            },
+            "U1": {
+              "1": "CLEAN",
+              "2": "PWR",
+              "3": "SENSE",
+              "4": "GND"
+            }
+          }
+        }
+      }
+    }
+  },
+  "profile": {
+    "data_kind": "fixture",
+    "pcb_uuid": "SIM-S2",
+    "shield_can": true,
+    "short_feet": true,
+    "foot_count": 6,
+    "min_feet": 4,
+    "noisy": [
+      "J1"
+    ],
+    "clean": [
+      "U1"
+    ],
+    "zone_min_mm": 8,
+    "separation_basis": "模拟项目分区要求",
+    "fingerprint": "DEMO-19",
+    "reviewer": "模拟审核",
+    "noise": "模拟 48 MHz 时钟与边沿谐波",
+    "return_path": "示例 L2 地平面连续",
+    "tolerance": "模拟接收端裕量记录",
+    "suppression": "模拟低摆率配置",
+    "conducted": "接口入口滤波",
+    "radiated": "模拟相邻层正交与屏蔽复核",
+    "immunity": "模拟入口防护",
+    "grounding": "三地汇接方案仅作案例",
+    "dm_filter": "模拟差模路径复核",
+    "cm_filter": "模拟共模路径复核",
+    "shield": "敏感区屏蔽与短接地脚",
+    "zone_ref": "模拟分区图",
+    "standard": "案例标准占位",
+    "test_plan": "模拟验证计划",
+    "max_noise_mhz": 250,
+    "hf_review": "模拟磁珠谐振复核",
+    "metal_case": true,
+    "earthed": true,
+    "seam_mm": 10,
+    "propagation_m_s": 300000000,
+    "events": [
+      "浪涌失败",
+      "静电复位"
+    ],
+    "ports": [
+      {
+        "ref": "J1",
+        "kind": "CAN",
+        "basis": "模拟收发器与总线约束，非真实选型",
+        "shielded": true,
+        "termination": "360°",
+        "pigtail": false,
+        "values": {
+          "入口": [
+            "GDT",
+            "TVS"
+          ],
+          "串阻Ω": 22,
+          "磁珠Ω@100MHz": 600
+        },
+        "filters": [
+          {
+            "ref": "FB1",
+            "before": "RAW",
+            "after": "CLEAN",
+            "max_mm": 2
+          }
+        ]
+      }
+    ],
+    "sensitive": [
+      {
+        "power": "PWR",
+        "signal": "SENSE"
+      }
+    ],
+    "derating": [
+      {
+        "ref": "FB1",
+        "rating": 1,
+        "load": 0.8,
+        "basis": "模拟电流额定值，单位 A",
+        "policy": "使用率≤80%"
+      }
+    ],
+    "risks": {
+      "开关节点热环路": "无开关级，案例不适用",
+      "晶振": "检查 U1 时钟",
+      "接口线缆": "J1 屏蔽端接",
+      "地分割边界": "复核连续地",
+      "高阻敏感信号": "SENSE 隔离",
+      "机壳缝隙开孔": "检查机箱拼缝"
+    }
+  },
+  "layout": {
+    "data_kind": "fixture",
+    "pcb_uuid": "SIM-S2",
+    "fingerprint": "DEMO-19",
+    "parts": {
+      "J1": {
+        "role": "connector",
+        "body": [
+          1,
+          2,
+          5,
+          8
+        ]
+      },
+      "FB1": {
+        "role": "bead",
+        "body": [
+          6,
+          4,
+          7,
+          6
+        ]
+      },
+      "U1": {
+        "role": "mcu",
+        "body": [
+          15,
+          3,
+          19,
+          8
+        ]
+      }
+    }
+  },
+  "routing": {
+    "data_kind": "fixture",
+    "pcb_uuid": "SIM-S2",
+    "routes": {
+      "RAW": {
+        "tracks": [
+          {
+            "layer": 1,
+            "width": 0.2,
+            "a": [
+              5,
+              5
+            ],
+            "b": [
+              6,
+              5
+            ]
+          }
+        ]
+      },
+      "CLEAN": {
+        "tracks": [
+          {
+            "layer": 1,
+            "width": 0.2,
+            "a": [
+              7,
+              5
+            ],
+            "b": [
+              15,
+              5
+            ]
+          }
+        ]
+      },
+      "PWR": {
+        "tracks": [
+          {
+            "layer": 1,
+            "width": 0.2,
+            "a": [
+              15,
+              7
+            ],
+            "b": [
+              15,
+              25
+            ]
+          }
+        ]
+      },
+      "SENSE": {
+        "tracks": [
+          {
+            "layer": 1,
+            "width": 0.2,
+            "a": [
+              27,
+              7
+            ],
+            "b": [
+              27,
+              25
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

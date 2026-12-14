@@ -1,0 +1,71 @@
+{
+  "来源": "合成数据",
+  "设计预检": {
+    "triggers": [
+      "EMC认证",
+      "L3",
+      "接口",
+      "高速"
+    ],
+    "metrics": [
+      {
+        "filter": "FB1",
+        "port": "J1",
+        "gap_mm": 1.0
+      },
+      {
+        "pair": [
+          "PWR",
+          "SENSE"
+        ],
+        "projected_gap_mm": 11.8
+      }
+    ],
+    "seam_limit_mm": 60.0,
+    "issues": [],
+    "ready": true,
+    "advice": [
+      "复核磁珠或穿心电容及寄生谐振",
+      "评估时钟和数据线磁珠，复核信号完整性",
+      "核查通流量与多级配合，评估升级或并联均流",
+      "核查复位线 TVS、RC 和回流路径，复验复位时序"
+    ],
+    "certified": false,
+    "lab": "未验证"
+  },
+  "拦截": [
+    "profile.noise",
+    "profile.return_path",
+    "profile.tolerance",
+    "profile.risks.晶振",
+    "profile.suppression",
+    "profile.conducted",
+    "profile.radiated",
+    "profile.immunity",
+    "profile.test_plan",
+    "profile.zone_min_mm",
+    "profile.derating.0.load",
+    "profile.derating.0.policy",
+    "profile.foot_count",
+    "profile.hf_review",
+    "profile.earthed",
+    "profile.seam_mm",
+    "profile.ports",
+    "profile.ports.0.pigtail",
+    "profile.ports.0.termination",
+    "profile.ports.0.values.串阻Ω",
+    "profile.ports.0.filters.0.max_mm",
+    "profile.ports.0.filters.0.before",
+    "profile.fingerprint",
+    "routing.routes.CLEAN.tracks.0.a",
+    "routing.routes.SENSE.tracks.0.a",
+    "AC/DC",
+    "电机",
+    "RS485",
+    "电源输入",
+    "未登记",
+    "发布资料已改动",
+    "旧需求"
+  ],
+  "频率边界检查": true
+}

@@ -269,6 +269,10 @@ node --check src/m13_openclaw/index.js
 
 [S1 原文](modules/S1.md)已接入 M01 识别和 M04～M11 工程检查，并覆盖 M14 流水线。运行 `python -B -X utf8 src/s1.py --example` 查看网络对预检。详见[案例 18](tests/case-18-s1-safety/输入说明.md)和[适用范围与人工接力](docs/报告/S1-安规专项包集成.md)。当前未进行实际安规试验。
 
+## S2 EMC 专项包
+
+[S2 原文](modules/S2.md)已接入 M05 的触发判断、M06 布局、M07 布线、M14 流水线和 M11 发布复核。运行 `python -B -X utf8 src/s2.py --example` 查看合成 CAN 接口的间距结果。详见[案例 19](tests/case-19-s2-emc/输入说明.md)和[检查范围](docs/报告/S2-EMC专项包集成.md)。实板 EMC 尚未验证。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。
