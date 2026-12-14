@@ -439,6 +439,9 @@ def main():
         if plan["data_kind"] != "project":
             raise ValueError("工程检查仅接受 project")
         now = datetime.now(timezone.utc)
+    if not args.example:
+        from s1 import guard
+        guard(context, 4, drawing)
     result = evaluate(context, plan, evidence, drawing, now, args.session, args.client)
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return 0 if result["review_ready"] else 2

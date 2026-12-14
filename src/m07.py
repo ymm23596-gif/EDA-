@@ -319,6 +319,9 @@ def main():
         and record["baseline"] != state["routing"]["metrics"]
     ):
         raise ValueError("工程基线与上次布线记录不符")
+    if not args.example:
+        from s1 import guard
+        guard(state, 7, record)
     result = assess(upstream, record, snap)
     print(
         report(result)

@@ -367,6 +367,9 @@ def main():
         if args.snapshot:
             print(json.dumps(snapshot, ensure_ascii=False, indent=2))
             return 0
+    if not args.example:
+        from s1 import guard
+        guard(state, 5, pcb)
     result = assess(schematic, pcb, power, snapshot)
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return 0 if result["review_ready"] else 2

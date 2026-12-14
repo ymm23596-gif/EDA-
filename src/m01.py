@@ -57,6 +57,8 @@ def status(root):
     if not seed_line or not handoff.strip():
         raise ValueError("交接备忘或主控黑名单缺失")
     seeds = seed_line.split("：", 1)[1].split("。", 1)[0].split("/")
+    from s1 import triggers
+    safety = triggers(state)
     release = state.get("release", {})
     release_status = release.get("status")
     if release.get("design_digest"):
@@ -74,6 +76,7 @@ def status(root):
             final_id = ref.stdout.strip()
     return {
         "stage": state["stage"],
+        **({"S1": safety} if safety else {}),
         "final_commit": final_id,
         "pcb_skill": {"version": skill.get("version", 0), "rules": skill.get("rules", [])},
         "preflight": list(dict.fromkeys(seeds + checks + skill.get("checks", []))),

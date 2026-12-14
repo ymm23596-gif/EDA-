@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M01～M17，等待专项正文",
+  "stage": "参赛工具已集成 M01～M17 和 S1，等待 S2 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M17 已集成，S1～S13 共 13 个位置待正文"
+      "status": "M01～M17 和 S1 已集成，S2～S13 共 12 个位置待正文"
     },
     {
       "paths": [
@@ -231,6 +231,15 @@
         "docs/报告/M17-首板故障联合诊断模块集成.md"
       ],
       "status": "M17 工具集成，真实样机待启动"
+    },
+    {
+      "paths": [
+        "modules/S1.md",
+        "src/s1.py",
+        "tests/case-18-s1-safety/",
+        "docs/报告/S1-安规专项包集成.md"
+      ],
+      "status": "S1 安规专项包工具集成，真实工程未启动"
     }
   ],
   "runtime": {
@@ -341,7 +350,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T14:50:40+08:00",
+  "updated_at": "2026-12-14T15:04:43+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -368,12 +377,12 @@
     ]
   },
   "module_delivery": {
-    "module": "M17",
-    "scope": "首板故障联合诊断工具集成",
-    "report": "docs/报告/M17-首板故障联合诊断模块集成.md",
+    "module": "S1",
+    "scope": "安规专项包工具集成",
+    "report": "docs/报告/S1-安规专项包集成.md",
     "hardware_run_complete": false,
-    "next": "等待专项正文",
-    "status": "17 个案例回归通过，S7 和真实样机待验证"
+    "next": "S2",
+    "status": "18 个案例回归通过，无实板送检结论"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -654,5 +663,11 @@
       "设计硬伤"
     ],
     "actual_sample": false
+  },
+  "safety_tool_fixture": {
+    "data_kind": "fixture",
+    "evidence": "tests/case-18-s1-safety/实际输出/结果.json",
+    "lab": "未验证",
+    "certified": false
   }
 }

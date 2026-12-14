@@ -433,6 +433,9 @@ def main():
         parser.error("需要布局记录")
     board = load_dxf(args.dxf, args.layer) if args.dxf else None
     layout = read_json(args.layout)
+    if not args.example:
+        from s1 import guard
+        guard(state, 6, layout)
     result = assess(upstream, layout, board, anchors)
     if args.map:
         from m06_map import render

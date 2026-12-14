@@ -160,6 +160,9 @@ def main():
         review = state["drc_review"]
         parent = ROOT / "exports/enclosure"
         if eligible(review):
+            if record and record.get("choice") != "不需要":
+                from s1 import guard
+                guard(state, 10, record)
             fin = state["finishing"]
             if (
                 review.get("data_kind") != "project"

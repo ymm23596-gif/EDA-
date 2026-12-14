@@ -1,0 +1,141 @@
+{
+  "来源": "合成条件",
+  "阶段": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "拒绝项": [
+    "pairs.4.rule_mm.surface",
+    "pairs.4.rule_mm.air",
+    "pairs.4.actual_mm.solid",
+    "pairs.4.required_mm.air",
+    "pairs.4.voltage_v",
+    "pairs.4.table_ref",
+    "pairs.4.actual_mm.air",
+    "pairs.7.actual_mm.air",
+    "barrier.width_mm",
+    "barrier.keepout_mm",
+    "barrier.tracks",
+    "barrier.copper",
+    "barrier.nonisolated_parts",
+    "barrier.overlap",
+    "barrier.slots.0.width_mm",
+    "barrier.slots.0.edge_mm",
+    "barrier.slots.0.intact",
+    "pe.width_mm",
+    "pe.single_point",
+    "pe.separate",
+    "pe.bond",
+    "parts.0.near_input",
+    "parts.0.legend",
+    "parts.1.verified",
+    "parts.2.class",
+    "parts.2.impulse_kv",
+    "parts.3.certificate",
+    "parts.4.vac",
+    "primary_caps.0.v_at_2s",
+    "warnings.bottom",
+    "v0_or_better",
+    "drc.errors",
+    "standard",
+    "模拟冒充送检",
+    "megohm",
+    "vac",
+    "seconds",
+    "pe_ohm",
+    "vdc",
+    "漏登记",
+    "改动输入",
+    "旧发布"
+  ],
+  "预检": {
+    "stage": "M11",
+    "rules_mm": {
+      "P0": {
+        "air": 3,
+        "surface": 6,
+        "solid": 0.5
+      },
+      "P1": {
+        "air": 3,
+        "surface": 6,
+        "solid": 0.5
+      },
+      "P2": {
+        "air": 3,
+        "surface": 6,
+        "solid": 0.5
+      },
+      "P3": {
+        "air": 4,
+        "surface": 6,
+        "solid": 0.5
+      },
+      "P4": {
+        "air": 4,
+        "surface": 6.4,
+        "solid": 0.5
+      },
+      "P5": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "P6": {
+        "air": 2,
+        "surface": 2,
+        "solid": 0.5
+      },
+      "P7": {
+        "air": 8,
+        "surface": 8,
+        "solid": 0.5
+      }
+    },
+    "network_pairs": {
+      "P0": [
+        "L",
+        "N"
+      ],
+      "P1": [
+        "L",
+        "PE"
+      ],
+      "P2": [
+        "L",
+        "BUS"
+      ],
+      "P3": [
+        "PGND",
+        "PE"
+      ],
+      "P4": [
+        "BUS",
+        "OUT"
+      ],
+      "P5": [
+        "OUT",
+        "SGND"
+      ],
+      "P6": [
+        "SGND",
+        "PE"
+      ],
+      "P7": [
+        "PRI",
+        "SEC"
+      ]
+    },
+    "evidence": "输入记录预检，未证明原生规则已设置或取得认证",
+    "issues": [],
+    "design_ready": true,
+    "lab": "未验证",
+    "certified": false
+  }
+}

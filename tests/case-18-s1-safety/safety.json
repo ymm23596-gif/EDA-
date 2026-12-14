@@ -1,0 +1,329 @@
+{
+  "data_kind": "fixture",
+  "level": "L3",
+  "scope": {
+    "mains": true,
+    "high_voltage": true,
+    "isolation": true,
+    "pe": true
+  },
+  "family": "ITE",
+  "standard": "IEC 62368-1",
+  "edition": "模拟版本",
+  "reviewer": "模拟审核",
+  "insulation": "模拟加强绝缘",
+  "material_group": "模拟 IIIa",
+  "overvoltage": "模拟 II",
+  "conditions_ref": "模拟工况，仅作软件验证",
+  "bom_ref": "模拟 BOM",
+  "working_v": 250,
+  "altitude_m": 1000,
+  "pollution": 2,
+  "board": "FR-4",
+  "v0_or_better": true,
+  "material_ref": "模拟板材报告",
+  "pairs": [
+    {
+      "name": "P0",
+      "role": "保险丝前L-N",
+      "nets": [
+        "L",
+        "N"
+      ],
+      "voltage_v": 250,
+      "table_ref": "模拟表",
+      "hv_class": true,
+      "required_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "rule_ref": "模拟 EDA 规则",
+      "path_ref": "模拟表面与空气路径",
+      "rule_mm": {
+        "air": 3,
+        "surface": 6,
+        "solid": 0.5
+      },
+      "actual_mm": {
+        "air": 3,
+        "surface": 6,
+        "solid": 0.5
+      }
+    },
+    {
+      "name": "P1",
+      "role": "L/N-PE",
+      "nets": [
+        "L",
+        "PE"
+      ],
+      "voltage_v": 250,
+      "table_ref": "模拟表",
+      "hv_class": true,
+      "required_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "rule_ref": "模拟 EDA 规则",
+      "path_ref": "模拟表面与空气路径",
+      "rule_mm": {
+        "air": 3,
+        "surface": 6,
+        "solid": 0.5
+      },
+      "actual_mm": {
+        "air": 3,
+        "surface": 6,
+        "solid": 0.5
+      }
+    },
+    {
+      "name": "P2",
+      "role": "AC-DC",
+      "nets": [
+        "L",
+        "BUS"
+      ],
+      "voltage_v": 250,
+      "table_ref": "模拟表",
+      "hv_class": true,
+      "required_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "rule_ref": "模拟 EDA 规则",
+      "path_ref": "模拟表面与空气路径",
+      "rule_mm": {
+        "air": 3,
+        "surface": 6,
+        "solid": 0.5
+      },
+      "actual_mm": {
+        "air": 3,
+        "surface": 6,
+        "solid": 0.5
+      }
+    },
+    {
+      "name": "P3",
+      "role": "一次地-PE",
+      "nets": [
+        "PGND",
+        "PE"
+      ],
+      "voltage_v": 250,
+      "table_ref": "模拟表",
+      "hv_class": true,
+      "required_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "rule_ref": "模拟 EDA 规则",
+      "path_ref": "模拟表面与空气路径",
+      "rule_mm": {
+        "air": 4,
+        "surface": 6,
+        "solid": 0.5
+      },
+      "actual_mm": {
+        "air": 4,
+        "surface": 6,
+        "solid": 0.5
+      }
+    },
+    {
+      "name": "P4",
+      "role": "一次-二次",
+      "nets": [
+        "BUS",
+        "OUT"
+      ],
+      "voltage_v": 250,
+      "table_ref": "模拟表",
+      "hv_class": true,
+      "required_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "rule_ref": "模拟 EDA 规则",
+      "path_ref": "模拟表面与空气路径",
+      "rule_mm": {
+        "air": 4,
+        "surface": 6.4,
+        "solid": 0.5
+      },
+      "actual_mm": {
+        "air": 4,
+        "surface": 6.4,
+        "solid": 0.5
+      }
+    },
+    {
+      "name": "P5",
+      "role": "二次侧间",
+      "nets": [
+        "OUT",
+        "SGND"
+      ],
+      "voltage_v": 50,
+      "table_ref": "模拟表",
+      "hv_class": false,
+      "required_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "rule_ref": "模拟 EDA 规则",
+      "path_ref": "模拟表面与空气路径",
+      "rule_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "actual_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      }
+    },
+    {
+      "name": "P6",
+      "role": "二次地-PE",
+      "nets": [
+        "SGND",
+        "PE"
+      ],
+      "voltage_v": 50,
+      "table_ref": "模拟表",
+      "hv_class": false,
+      "required_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "rule_ref": "模拟 EDA 规则",
+      "path_ref": "模拟表面与空气路径",
+      "rule_mm": {
+        "air": 2,
+        "surface": 2,
+        "solid": 0.5
+      },
+      "actual_mm": {
+        "air": 2,
+        "surface": 2,
+        "solid": 0.5
+      }
+    },
+    {
+      "name": "P7",
+      "role": "变压器两级",
+      "nets": [
+        "PRI",
+        "SEC"
+      ],
+      "voltage_v": 250,
+      "table_ref": "模拟表",
+      "hv_class": true,
+      "required_mm": {
+        "air": 1,
+        "surface": 1.7,
+        "solid": 0.5
+      },
+      "rule_ref": "模拟 EDA 规则",
+      "path_ref": "模拟表面与空气路径",
+      "rule_mm": {
+        "air": 8,
+        "surface": 8,
+        "solid": 0.5
+      },
+      "actual_mm": {
+        "air": 8,
+        "surface": 8,
+        "solid": 0.5
+      }
+    }
+  ],
+  "parts": [
+    {
+      "ref": "F1",
+      "kind": "保险丝",
+      "verified": true,
+      "certificate": "模拟证书 F1",
+      "agency": "UL",
+      "rating": "2A",
+      "near_input": true,
+      "legend": "FUSE 2A"
+    },
+    {
+      "ref": "C1",
+      "kind": "X电容",
+      "verified": true,
+      "certificate": "模拟证书 C1"
+    },
+    {
+      "ref": "C2",
+      "kind": "Y电容",
+      "verified": true,
+      "certificate": "模拟证书 C2",
+      "crosses": true,
+      "class": "Y1",
+      "impulse_kv": 8
+    },
+    {
+      "ref": "T1",
+      "kind": "隔离变压器",
+      "verified": true,
+      "certificate": "模拟证书 T1"
+    },
+    {
+      "ref": "U1",
+      "kind": "光耦",
+      "verified": true,
+      "certificate": "模拟证书 U1",
+      "vac": 5000
+    }
+  ],
+  "primary_caps": [
+    {
+      "ref": "C1",
+      "uf": 0.22,
+      "discharge_ref": "模拟放电记录",
+      "v_at_2s": 54
+    }
+  ],
+  "pe": {
+    "separate": true,
+    "single_point": true,
+    "width_mm": 3,
+    "bond": "齿形垫片",
+    "bond_ref": "模拟记录"
+  },
+  "barrier": {
+    "width_mm": 7,
+    "keepout_mm": 2,
+    "nonisolated_parts": [],
+    "slots": [
+      {
+        "width_mm": 1,
+        "edge_mm": 2,
+        "intact": true
+      }
+    ],
+    "tracks": [],
+    "overlap": false,
+    "copper": []
+  },
+  "warnings": {
+    "top": "高压警示 CAUTION HIGH VOLTAGE",
+    "bottom": "高压警示 CAUTION HIGH VOLTAGE"
+  },
+  "drc": {
+    "errors": 0,
+    "ref": "模拟规则检查"
+  }
+}

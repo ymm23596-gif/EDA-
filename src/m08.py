@@ -496,7 +496,11 @@ def main():
             return 0
     if not args.record:
         parser.error("需要收尾记录")
-    result = assess(u, read_json(args.record), snap, read_json(args.before) if args.before else None)
+    record = read_json(args.record)
+    if not args.example:
+        from s1 import guard
+        guard(state, 8, record)
+    result = assess(u, record, snap, read_json(args.before) if args.before else None)
     print(
         report(result)
         if args.table

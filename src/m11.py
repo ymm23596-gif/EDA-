@@ -83,6 +83,7 @@ def lineage(s):
         {
             k: s.get(k)
             for k in (
+                *(("s1", "safety_scope") if s.get("s1") else ()),
                 "requirements_baseline",
                 "rigor_level",
                 "selection",
@@ -230,6 +231,9 @@ def checked_source(root, item):
 
 
 def verify(folder, manifest, state):
+    if manifest["data_kind"] == "project":
+        from s1 import verify_release
+        verify_release(state, manifest)
     if manifest["design_digest"] != lineage(state):
         raise ValueError("设计已变更，旧产物失效，须重导")
     disk = read_json(folder / "Manifest.json")
@@ -265,6 +269,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         or set(selection) - OPTIONS.keys() - extras.keys()
     ):
         raise ValueError("导出选择无效")
+    from s1 import guard
+    safety = guard(state, 11, record) if kind == "project" else None
     handoff = gate(state, record, kind)
     if not selection:
         return {"status": "未选任何产物", "files": [], "handoff": "M12", "design_digest": lineage(state)}
@@ -398,6 +404,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
             "folder": folder.relative_to(ROOT).as_posix(),
             "handoff": "M12",
         }
+        if safety:
+            manifest["S1"] = safety
         if level != "L1" or record.get("firmware_contract"):
             manifest["firmware_contract"] = record["firmware_contract"]
         if level == "L3":

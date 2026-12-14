@@ -265,6 +265,10 @@ node --check src/m13_openclaw/index.js
 
 运行 `python -B -X utf8 src/m17.py --example` 复现合成死机案例。程序核对网表、布线路径、合成波形与模拟板照标注，输出[诊断报告](tests/case-17-m17-diagnosis/实际输出/Report.md)和[待确认 ECO](tests/case-17-m17-diagnosis/实际输出/ECO.md)。详见[案例 17](tests/case-17-m17-diagnosis/输入说明.md)和[适用范围](docs/报告/M17-首板故障联合诊断模块集成.md)。实际诊断须先完成 S7，当前专项正文待提供。
 
+## S1 安规专项包
+
+[S1 原文](modules/S1.md)已接入 M01 识别和 M04～M11 工程检查，并覆盖 M14 流水线。运行 `python -B -X utf8 src/s1.py --example` 查看网络对预检。详见[案例 18](tests/case-18-s1-safety/输入说明.md)和[适用范围与人工接力](docs/报告/S1-安规专项包集成.md)。当前未进行实际安规试验。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

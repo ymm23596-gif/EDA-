@@ -208,6 +208,13 @@ def pipeline(args, folder, progress=print):
             raise ValueError("原理图身份、版本或 ERC 不符")
         editor = Editor(args, uuid, folder)
     files = {stage: input_data(board, stage) for stage in STAGES}
+    if editor:
+        from s1 import guard
+        for index, data in ((6, files["geometry"]["layout"]), (7, files["wires"]["routing"]),
+                            (8, files["build"]["finish"]), (9, files["build"]["review"]),
+                            (11, files["build"]["release"])):
+            guard(state, index, data, before_drc=True)
+        base = digest([base, state.get("s1")])
     plan_id = digest([base, files, engine])
     if editor and args.confirm_write != plan_id:
         replace_json(

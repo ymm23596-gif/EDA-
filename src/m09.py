@@ -315,6 +315,8 @@ def report(out):
 
 
 def project_review(state, u, r, args, teach=False):
+    from s1 import guard
+    guard(state, 9, r, before_drc=True)
     s = gate(u, r)
     routing = state["routing"]
     sch = state["schematic"]
@@ -346,6 +348,7 @@ def project_review(state, u, r, args, teach=False):
         prior_erc=sch["erc"]["violations"],
     )
     if out["review_ready"]:
+        guard(state, 9, r)
         from m11_source import sources
         pages = r["schematic"]["pages"]
         def revision_sources():
