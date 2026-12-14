@@ -350,6 +350,13 @@ def assess(upstream, layout, board=None, anchors=None):
         placement(routing.get("S3", {}), parts, source["pin_nets"])
     except ValueError as exc:
         review.flag("BGA", str(exc), "K20")
+    if routing.get("S4") or kind == "project":
+        from s4 import plan, placement as review_interfaces
+        try:
+            ports = plan(source, {**routing, "s4": routing.get("S4", {})})
+            review_interfaces(ports, layout)
+        except ValueError as exc:
+            review.flag("高速接口", str(exc), "K21")
     keepouts, guard = check_critical(layout, bodies, board, source, review)
     check_power(layout, bodies, source, review)
     for area in layout["keepouts"]:

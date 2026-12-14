@@ -277,6 +277,10 @@ node --check src/m13_openclaw/index.js
 
 [S3 原文](modules/S3.md)已接入 M05、M06、M07、M14 和 M11。运行 `python -B -X utf8 src/s3.py --example` 复算 0.65 mm 狗骨扇出。参见[案例 20](tests/case-20-s3-bga/输入说明.md)和[球距、孔环与制造交接](docs/报告/S3-BGA专项包集成.md)。0.35 mm 原例仍缺一层定义，真实工程待确认。
 
+## S4 高速接口专项包
+
+[S4 原文](modules/S4.md)已接入 M05～M07 和 M14。运行 `python -B -X utf8 tests/case-21-s4-highspeed/run.py`，复核 USB、Type-C、以太网及 RMII/RGMII 的合成边界和超长拦截。参见[案例 21](tests/case-21-s4-highspeed/输入说明.md)及[验证范围](docs/报告/S4-高速接口专项包集成.md)。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

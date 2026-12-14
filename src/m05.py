@@ -304,11 +304,13 @@ def assess(schematic, pcb, power=None, snapshot=None):
     check_import(schematic, pcb, issues)
     from s3 import plan
     s3 = plan(source, pcb)
+    from s4 import plan as plan_interfaces
+    s4 = plan_interfaces(source, pcb)
     timing = pcb["timing"]
     frequency = number(timing["max_mhz"], "最高频率")
     rise = positive(timing["rise_ns"], "最快上升时间")
     rate = number(timing["rate_gbps"], "最高数据率")
-    fast = frequency >= 5 or rise < 5 or rate >= 5 or timing.get("high_speed") is True
+    fast = bool(s4) or frequency >= 5 or rise < 5 or rate >= 5 or timing.get("high_speed") is True
     check_stack(pcb["stack"], source["process"], fast, issues)
     check_rules(pcb, source, issues)
     check_vias(pcb, source, issues)
@@ -321,7 +323,8 @@ def assess(schematic, pcb, power=None, snapshot=None):
                     "pin_nets": source["pin_nets"], "networks": source["networks"],
                     "timing": pcb["timing"], "power_review": power if source["next_module"] == "M15" else None,
                     "placement_rules": source["placement_rules"], "packages": source["packages"]},
-            "M07": {**({"S3": s3} if s3 else {}), "rules": pcb["rules"], "vias": pcb["vias"], "impedance": estimates,
+            "M07": {**({"S3": s3} if s3 else {}), **({"S4": s4} if s4 else {}),
+                    "rules": pcb["rules"], "vias": pcb["vias"], "impedance": estimates,
                     "process": source["process"], "factory": pcb["factory"]},
         }
     return {"data_kind": kind, "review_ready": not issues, "issues": issues,

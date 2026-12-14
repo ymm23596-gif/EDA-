@@ -1,0 +1,207 @@
+{
+  "data_kind": "fixture",
+  "results": {
+    "Ethernet": {
+      "J": {
+        "D": {
+          "length_mil": [
+            1800.0,
+            1795.0
+          ],
+          "skew_mil": 5.0
+        }
+      }
+    },
+    "RGMII": {
+      "J": {
+        "max_skew_mil": 20.0,
+        "limit_mil": 20
+      }
+    },
+    "RMII": {
+      "J": {
+        "max_skew_mil": 50.0,
+        "limit_mil": 50
+      }
+    },
+    "Type-C": {
+      "J": {
+        "D": {
+          "length_mil": [
+            1800.0,
+            1795.0
+          ],
+          "skew_mil": 5.0
+        }
+      }
+    },
+    "USB": {
+      "J": {
+        "D": {
+          "length_mil": [
+            1800.0,
+            1795.0
+          ],
+          "skew_mil": 5.0
+        }
+      }
+    },
+    "full": {
+      "J": {
+        "D": {
+          "length_mil": [
+            1800.0,
+            1795.0
+          ],
+          "skew_mil": 5.0
+        },
+        "TX1": {
+          "length_mil": [
+            1800.0,
+            1795.0
+          ],
+          "skew_mil": 5.0
+        },
+        "TX2": {
+          "length_mil": [
+            1800.0,
+            1795.0
+          ],
+          "skew_mil": 5.0
+        },
+        "RX1": {
+          "length_mil": [
+            1800.0,
+            1795.0
+          ],
+          "skew_mil": 5.0
+        },
+        "RX2": {
+          "length_mil": [
+            1800.0,
+            1795.0
+          ],
+          "skew_mil": 5.0
+        }
+      }
+    }
+  },
+  "rejected": [
+    [
+      "USB",
+      "s4",
+      "S4 需在 M05 登记接口 D+,D-"
+    ],
+    [
+      "USB",
+      "rules.impedance.D+.target_ohm",
+      "S4 D+ 阻抗规则"
+    ],
+    [
+      "USB",
+      "record.routes.D+.ohm",
+      "S4 D+ 阻抗或走线缺失"
+    ],
+    [
+      "USB",
+      "record.routes.D+.vias",
+      "S4 D+ USB 长度或换层"
+    ],
+    [
+      "USB",
+      "record.routes.D+.vias",
+      "S4 缺复核依据 paired_return_ref"
+    ],
+    [
+      "USB",
+      "record.routes.D+.tracks.0.b",
+      "S4 D 对内偏差超限"
+    ],
+    [
+      "USB",
+      "record.routes.D+.mid_testpoint",
+      "S4 D+ 中途测试点未排除"
+    ],
+    [
+      "USB",
+      "record.s4.J.guard_ref",
+      "S4 缺复核依据 guard_ref"
+    ],
+    [
+      "full",
+      "s4.J.tx_nf.TX1",
+      "S4 TX1 耦合电容"
+    ],
+    [
+      "full",
+      "s4.J.lanes",
+      "S4 J Type-C 通道缺失或模式不符"
+    ],
+    [
+      "full",
+      "record.routes.CC1.tracks.0.width",
+      "S4 J CC 线宽"
+    ],
+    [
+      "full",
+      "record.routes.VBUS.tracks.0.width",
+      "S4 J VBUS 线宽"
+    ],
+    [
+      "full",
+      "record.routes.CC1.tracks.0.b",
+      "S4 D+/CC1 同层净距不足"
+    ],
+    [
+      "full",
+      "record.s4.J.ground_vias_ref",
+      "S4 缺复核依据 ground_vias_ref"
+    ],
+    [
+      "Type-C",
+      "layout.s4.J.contacts_ab_ref",
+      "S4 缺复核依据 contacts_ab_ref"
+    ],
+    [
+      "Type-C",
+      "s4.J.rate_gbps",
+      "S4 J USB2 模式与速率冲突"
+    ],
+    [
+      "Ethernet",
+      "layout.s4.J.tap_v",
+      "S4 J 中心抽头供电或去耦"
+    ],
+    [
+      "Ethernet",
+      "layout.s4.J.magnetics_void_ref",
+      "S4 缺复核依据 magnetics_void_ref"
+    ],
+    [
+      "Ethernet",
+      "record.routes.D+.ohm",
+      "S4 D+ 阻抗或走线缺失"
+    ],
+    [
+      "RMII",
+      "record.routes.DATA.tracks.0.b",
+      "S4 J 时钟偏差超限"
+    ],
+    [
+      "RGMII",
+      "s4.J.strict",
+      "S4 J 时钟偏差超限"
+    ],
+    [
+      "RGMII",
+      "s4.J.limit_mil",
+      "S4 J 缺延时配置"
+    ],
+    [
+      "Ethernet",
+      "layout.s4.J.agnd_mil",
+      "S4 J 模拟地连接"
+    ]
+  ],
+  "M07": "案例 07 的 60 mm 合成 USB 线启用 S4 后超长，已阻止放行"
+}

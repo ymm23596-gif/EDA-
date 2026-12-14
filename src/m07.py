@@ -180,6 +180,14 @@ def assess(upstream, record, snap=None):
         ):
             manual.append(n + " 自动布线等长、耦合与回流")
     skew = differential(g, routes, lengths, issues)
+    interfaces = {}
+    if s.get("S4") or kind == "project":
+        from s4 import plan, routing as review_interfaces
+        try:
+            ports = plan(s, {**s, "s4": s.get("S4", {})})
+            interfaces = review_interfaces(ports, record, nets)
+        except ValueError as exc:
+            issues.append(str(exc))
     metrics = {
         "coverage_pct": round(100 * len(connected) / len(nets), 6),
         "via_count": len(g.vias),
@@ -251,6 +259,7 @@ def assess(upstream, record, snap=None):
         "revision": record["revision"],
         "routing_digest": fingerprint,
         **({"S3": fanout} if fanout else {}),
+        **({"S4": interfaces} if interfaces else {}),
         "layout_digest": s["layout_digest"],
         "review_ready": not issues,
         "issues": list(dict.fromkeys(issues)),
