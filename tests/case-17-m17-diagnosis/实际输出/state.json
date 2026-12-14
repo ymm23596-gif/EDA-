@@ -1,0 +1,16 @@
+{
+  "module_results": {
+    "M17": {
+      "complete": true,
+      "root_tags": [
+        "设计硬伤"
+      ],
+      "folder": "tests/case-17-m17-diagnosis/实际输出",
+      "files": {
+        "Report.md": "fed9a8e01cf1871a5077dea06ea5d7e0feaf57d9dda4243b82ae5975f5d4a008",
+        "ECO.md": "74af4182a0c9ac549c2280bac366a35c4d62dd1dd4841abf212fd882ecd8f824",
+        "Diagnosis.json": "d050abe8ff044b69e6555a7db63070c9f432114422cd297ff94375949cc833cd"
+      }
+    }
+  }
+}

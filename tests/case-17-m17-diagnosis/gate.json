@@ -1,0 +1,8 @@
+{
+  "sample": "SIM17-A",
+  "version": "v0.1",
+  "data_kind": "fixture",
+  "domain": "低压",
+  "record": "模拟 S7，仅用于分支测试",
+  "complete": true
+}

@@ -23,6 +23,10 @@ def replace_json(path, value):
 
 def remember(root, record, result):
     errors = result["evolution"]["issues"]
+    notes = list(record.get("remember", []))
+    diagnosis = result.get("diagnosis")
+    if diagnosis and diagnosis["data_kind"] == "project" and diagnosis["complete"]:
+        notes.append(diagnosis["handoff"]["knowledge"])
     dna = []
     if result["review"]:
         dna = [f"{c['location']} · {c['reason']}" for c in record["changes"]]
@@ -34,7 +38,7 @@ def remember(root, record, result):
     for kind, values in (
         ("blacklist", errors),
         ("dna", dna),
-        ("knowledge", record.get("remember", [])),
+        ("knowledge", notes),
     ):
         known = {row["content"] for row in knowledge(root, "list", kind)}
         for value in values:

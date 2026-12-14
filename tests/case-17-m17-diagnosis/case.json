@@ -1,0 +1,83 @@
+{
+  "sample": "SIM17-A",
+  "version": "v0.1",
+  "data_kind": "fixture",
+  "domain": "低压",
+  "symptom": "死机",
+  "site": "U2.1",
+  "net": "CLK12M",
+  "engineering": {
+    "sample": "SIM17-A",
+    "version": "v0.1",
+    "schematic": "af2fa0db1c30b751d4b1e6612a46a6edd7627819f0e1b9a541df3d80d6cb5174",
+    "routing": "5d8d732b0742ca41c3ebfa87f9cfcfaeb19ea4fc0f2b8445aac9d318584e0d6f",
+    "pcb_uuid": "MOCK-PCB-07",
+    "limits": {
+      "basis": "案例设定，非通用限值",
+      "max_mm": 35,
+      "max_vias": 0
+    }
+  },
+  "photo": {
+    "sample": "SIM17-A",
+    "version": "v0.1",
+    "ref": "U2",
+    "clear": true,
+    "reviewer": "模拟标注",
+    "solder": "正常",
+    "orientation": "正常",
+    "burn": "正常",
+    "presence": "正常",
+    "simulated": true
+  },
+  "wave": {
+    "sample": "SIM17-A",
+    "version": "v0.1",
+    "site": "U2.1",
+    "metric": "vpp",
+    "unit": "V",
+    "expected": [
+      2.8,
+      3.5
+    ],
+    "condition": "模拟稳定运行，空载",
+    "instrument": "合成示波器输入",
+    "basis": "模拟时钟约束",
+    "file": "Before.csv",
+    "sha256": "4326e64eb7d20aae96cb8469e33784df047dfe2058620a66f17761efc29bde71"
+  },
+  "pin_check": {
+    "site": "U2.1",
+    "basis": "模拟复用记录",
+    "expected": "CLK_IN",
+    "actual": "CLK_IN"
+  },
+  "verification": {
+    "sample": "SIM17-A",
+    "version": "v0.1",
+    "site": "U2.1",
+    "cause": "设计硬伤",
+    "change": "仅替换模拟时钟互连路径",
+    "record": "合成对照实验 A/B，非真实归因",
+    "reviewer": "模拟复核",
+    "single_change": true,
+    "symptom_resolved": true,
+    "alternatives_excluded": true,
+    "after": {
+      "sample": "SIM17-A",
+      "version": "v0.1",
+      "site": "U2.1",
+      "metric": "vpp",
+      "unit": "V",
+      "expected": [
+        2.8,
+        3.5
+      ],
+      "condition": "模拟稳定运行，空载",
+      "instrument": "合成示波器输入",
+      "basis": "模拟时钟约束",
+      "file": "After.csv",
+      "sha256": "850d562478b5fc52d68a5e5a9b5b723eee8b9325e7e3d93982be7b0948429091"
+    }
+  }
+}

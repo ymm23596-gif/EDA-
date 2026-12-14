@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M16，等待 M17 正文",
+  "stage": "参赛工具已集成 M01～M17，等待专项正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M16 已集成，M17 和 S1～S13 共 14 个位置待正文"
+      "status": "M01～M17 已集成，S1～S13 共 13 个位置待正文"
     },
     {
       "paths": [
@@ -221,6 +221,16 @@
         "docs/报告/M16-嵌入式软硬件协同模块集成.md"
       ],
       "status": "M16 工具集成，实际工程待启动"
+    },
+    {
+      "paths": [
+        "modules/M17.md",
+        "src/m17.py",
+        "src/m17_sources.py",
+        "tests/case-17-m17-diagnosis/",
+        "docs/报告/M17-首板故障联合诊断模块集成.md"
+      ],
+      "status": "M17 工具集成，真实样机待启动"
     }
   ],
   "runtime": {
@@ -331,7 +341,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T09:36:41+08:00",
+  "updated_at": "2026-12-14T14:50:40+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -358,12 +368,12 @@
     ]
   },
   "module_delivery": {
-    "module": "M16",
-    "scope": "嵌入式软硬件协同工具集成",
-    "report": "docs/报告/M16-嵌入式软硬件协同模块集成.md",
+    "module": "M17",
+    "scope": "首板故障联合诊断工具集成",
+    "report": "docs/报告/M17-首板故障联合诊断模块集成.md",
     "hardware_run_complete": false,
-    "next": "M17",
-    "status": "16 个案例回归通过，未进行板端实测"
+    "next": "等待专项正文",
+    "status": "17 个案例回归通过，S7 和真实样机待验证"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -636,5 +646,13 @@
     "evidence": "tests/case-16-m16-bsp/实际输出/state.json",
     "hil": "未验证",
     "migration_changes": 30
+  },
+  "diagnosis_tool_fixture": {
+    "data_kind": "fixture",
+    "evidence": "tests/case-17-m17-diagnosis/实际输出/state.json",
+    "root_tags": [
+      "设计硬伤"
+    ],
+    "actual_sample": false
   }
 }

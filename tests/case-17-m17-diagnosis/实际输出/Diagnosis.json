@@ -1,0 +1,203 @@
+{
+  "data_kind": "fixture",
+  "complete": true,
+  "input_id": "ea15bc85811c6614db869fc7a301cfb2570a700fc426869a0f2419e7a01a69bd",
+  "sample": "SIM17-A",
+  "version": "v0.1",
+  "symptom": "死机",
+  "tree": [
+    "时钟",
+    "复位",
+    "电源纹波",
+    "看门狗"
+  ],
+  "site": "U2.1",
+  "net": "CLK12M",
+  "safety": "上电与测量须遵守 S7。市电或高压板须执行专项安全程序。本工具仅复核已有资料。",
+  "gate": "模拟 S7，仅用于分支测试",
+  "evidence": {
+    "engineering": {
+      "pads": {
+        "U1.1": [
+          10,
+          20
+        ],
+        "U2.1": [
+          70,
+          20
+        ]
+      },
+      "length_mm": 60.0,
+      "layers": [
+        1,
+        4
+      ],
+      "vias": [
+        [
+          40,
+          20
+        ]
+      ],
+      "plane": "模拟参考平面",
+      "split": false,
+      "risks": [
+        "走线 60.000 mm 超过 35 mm",
+        "过孔 1 个超过 0 个"
+      ],
+      "basis": "案例设定，非通用限值",
+      "source": {
+        "sample": "SIM17-A",
+        "version": "v0.1",
+        "schematic": "af2fa0db1c30b751d4b1e6612a46a6edd7627819f0e1b9a541df3d80d6cb5174",
+        "routing": "5d8d732b0742ca41c3ebfa87f9cfcfaeb19ea4fc0f2b8445aac9d318584e0d6f",
+        "pcb_uuid": "MOCK-PCB-07",
+        "limits": {
+          "basis": "案例设定，非通用限值",
+          "max_mm": 35,
+          "max_vias": 0
+        }
+      }
+    },
+    "photo": {
+      "sample": "SIM17-A",
+      "version": "v0.1",
+      "ref": "U2",
+      "clear": true,
+      "reviewer": "模拟标注",
+      "solder": "正常",
+      "orientation": "正常",
+      "burn": "正常",
+      "presence": "正常",
+      "simulated": true
+    },
+    "wave": {
+      "sample": "SIM17-A",
+      "version": "v0.1",
+      "site": "U2.1",
+      "metric": "vpp",
+      "unit": "V",
+      "expected": [
+        2.8,
+        3.5
+      ],
+      "condition": "模拟稳定运行，空载",
+      "instrument": "合成示波器输入",
+      "basis": "模拟时钟约束",
+      "file": "Before.csv",
+      "sha256": "4326e64eb7d20aae96cb8469e33784df047dfe2058620a66f17761efc29bde71",
+      "actual": 1.2,
+      "inside": false
+    },
+    "pin_check": {
+      "site": "U2.1",
+      "basis": "模拟复用记录",
+      "expected": "CLK_IN",
+      "actual": "CLK_IN"
+    },
+    "verification": {
+      "sample": "SIM17-A",
+      "version": "v0.1",
+      "site": "U2.1",
+      "cause": "设计硬伤",
+      "change": "仅替换模拟时钟互连路径",
+      "record": "合成对照实验 A/B，非真实归因",
+      "reviewer": "模拟复核",
+      "single_change": true,
+      "symptom_resolved": true,
+      "alternatives_excluded": true,
+      "after": {
+        "sample": "SIM17-A",
+        "version": "v0.1",
+        "site": "U2.1",
+        "metric": "vpp",
+        "unit": "V",
+        "expected": [
+          2.8,
+          3.5
+        ],
+        "condition": "模拟稳定运行，空载",
+        "instrument": "合成示波器输入",
+        "basis": "模拟时钟约束",
+        "file": "After.csv",
+        "sha256": "850d562478b5fc52d68a5e5a9b5b723eee8b9325e7e3d93982be7b0948429091"
+      }
+    },
+    "after": {
+      "sample": "SIM17-A",
+      "version": "v0.1",
+      "site": "U2.1",
+      "metric": "vpp",
+      "unit": "V",
+      "expected": [
+        2.8,
+        3.5
+      ],
+      "condition": "模拟稳定运行，空载",
+      "instrument": "合成示波器输入",
+      "basis": "模拟时钟约束",
+      "file": "After.csv",
+      "sha256": "850d562478b5fc52d68a5e5a9b5b723eee8b9325e7e3d93982be7b0948429091",
+      "actual": 3.2,
+      "inside": true
+    }
+  },
+  "hypotheses": [
+    {
+      "cause": "漏件",
+      "likelihood": "低",
+      "basis": "装配存在性 正常，应装依据 待核",
+      "action": "对照应装 BOM、装配记录和局部照片，确认非 DNP",
+      "comparison": "[2.8, 3.5] V，记录 1.2 V，越限",
+      "site": "U2.1",
+      "remedy": "纠正装配清单并复核同批板"
+    },
+    {
+      "cause": "虚焊",
+      "likelihood": "低",
+      "basis": "焊点外观 正常，照片不能单独证明接触质量",
+      "action": "核对焊点显微记录及独立连通性报告",
+      "comparison": "[2.8, 3.5] V，记录 1.2 V，越限",
+      "site": "U2.1",
+      "remedy": "修正焊接工艺并复核相邻焊点"
+    },
+    {
+      "cause": "设计硬伤",
+      "likelihood": "高",
+      "basis": "走线 60.000 mm 超过 35 mm；过孔 1 个超过 0 个",
+      "action": "对照路径限值与同工况单变量改版记录，检查回流连续性",
+      "comparison": "[2.8, 3.5] V，记录 1.2 V，越限",
+      "site": "U2.1",
+      "remedy": "按项目约束缩短关键路径、减少换层并复核参考面"
+    },
+    {
+      "cause": "引脚配置错误",
+      "likelihood": "低",
+      "basis": "模拟复用记录 期望 CLK_IN，读回 CLK_IN",
+      "action": "对照 M11 契约、M16 复用表与运行时寄存器回读",
+      "comparison": "[2.8, 3.5] V，记录 1.2 V，越限",
+      "site": "U2.1",
+      "remedy": "纠正引脚映射并重新生成 BSP、复核固件版本"
+    }
+  ],
+  "suspects": [
+    "设计硬伤"
+  ],
+  "root_tags": [
+    "设计硬伤"
+  ],
+  "confidence": "高",
+  "regression": [
+    "复核同板号、同版本与 S7 记录",
+    "按相同工况对照原始症状和测点",
+    "复核焊接、器件方向和受影响接口",
+    "记录结论、证据出处和剩余风险",
+    "入口 D 确认变更范围，锁定板框、孔位和接口",
+    "重新核对原理图、PCB、BOM 与固件契约",
+    "重跑 ERC/DRC 至零错误，复核 DFM 与同工况实测"
+  ],
+  "countermeasure": "按项目约束缩短关键路径、减少换层并复核参考面",
+  "handoff": {
+    "blacklist": "首板 死机 · CLK12M · 设计硬伤，前置核查 对照路径限值与同工况单变量改版记录，检查回流连续性",
+    "knowledge": "SIM17-A / v0.1 / U2.1 · 设计硬伤 · 仅替换模拟时钟互连路径 · 复验 合成对照实验 A/B，非真实归因"
+  }
+}
