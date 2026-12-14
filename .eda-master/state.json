@@ -18,7 +18,7 @@
     "尚无板卡需求基线。用户决定待工具开发后再启动硬件案例。",
     "预览方法已查到签名，工程预览输出与几何视觉验收待真实案例验证。"
   ],
-  "project_baseline_commit": "1a356e0",
+  "project_baseline_commit": "327934a",
   "changelog": "docs/变更日志.md",
   "artifacts": [
     {
@@ -298,7 +298,9 @@
     "report": "docs/报告/M12-收尾复盘模块集成.md",
     "hardware_run_complete": false,
     "next": "M13",
-    "status": "工具模块完成归档"
+    "status": "工具模块完成归档",
+    "baseline_commit": "327934a",
+    "inspection": "docs/报告/M12-全盘自检与升级建议单.md"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -429,5 +431,6 @@
     "public_http_status": 200,
     "hardware_runs": 0,
     "planned_cases": 105
-  }
+  },
+  "final_commit_ref": ":/^M12·基线登记·327934a"
 }
