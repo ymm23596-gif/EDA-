@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M01～M17 和 S1～S6，等待 S7 正文",
+  "stage": "参赛工具已集成 M01～M17 和 S1～S7，等待 S8 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M17 和 S1～S6 已集成，S7～S13 共 7 个位置待正文"
+      "status": "M01～M17 和 S1～S7 已集成，S8～S13 共 6 个位置待正文"
     },
     {
       "paths": [
@@ -285,6 +285,15 @@
         "docs/报告/S6-应用专题包集成.md"
       ],
       "status": "S6 应用专题包工具集成，真实工程未启动"
+    },
+    {
+      "paths": [
+        "modules/S7.md",
+        "src/s7.py",
+        "tests/case-24-s7-safety/",
+        "docs/报告/S7-样机安全与产品安全包集成.md"
+      ],
+      "status": "S7 样机安全与产品安全包工具集成，真实工程未启动"
     }
   ],
   "runtime": {
@@ -395,7 +404,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T15:56:22+08:00",
+  "updated_at": "2026-12-14T16:08:30+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -422,12 +431,12 @@
     ]
   },
   "module_delivery": {
-    "module": "S6",
-    "scope": "应用专题包工具集成",
-    "report": "docs/报告/S6-应用专题包集成.md",
+    "module": "S7",
+    "scope": "样机安全与产品安全包工具集成",
+    "report": "docs/报告/S7-样机安全与产品安全包集成.md",
     "hardware_run_complete": false,
-    "next": "S7",
-    "status": "23 个案例回归通过，实板待验证"
+    "next": "S8",
+    "status": "24 个案例回归通过，真实台架与产品安全未验证"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -742,5 +751,11 @@
     "topics": 21,
     "lab": "未验证",
     "pending": "九大流程原文只列出 1～8"
+  },
+  "s7_tool_fixture": {
+    "data_kind": "fixture",
+    "evidence": "tests/case-24-s7-safety/实际输出/结果.json",
+    "software_stops": 4,
+    "physical_cutoff": "未执行"
   }
 }

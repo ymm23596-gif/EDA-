@@ -90,6 +90,11 @@ def verify_lab(model, files, lab):
 
 def generate(state, manifest, parent, old=None, build=False, lab=None):
     model = resolve(state, manifest)
+    if manifest["data_kind"] == "project":
+        from s7 import release, verify_sample
+        release(state, model["hardware"], manifest["firmware_contract"])
+        if lab is not None:
+            verify_sample(state, lab["flash"]["board"], model["hardware"])
     changes = migration(old, model)
     files = {**code(model), **documents(model, changes)}
     local = ROOT / ".local"
@@ -153,6 +158,8 @@ def archive_record(state, manifest):
         file = (folder / name).resolve()
         check(file.parent == folder and file_digest(file) == sha, "BSP 文件已变化")
     if "records" in rec["hil"]:
+        from s7 import verify_sample
+        verify_sample(state, rec["hil"]["records"]["flash"]["board"], rec["model"]["hardware"])
         lab = dict(
             rec["hil"]["records"],
             source_hashes=rec["files"],

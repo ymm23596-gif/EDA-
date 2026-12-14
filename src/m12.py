@@ -254,6 +254,8 @@ def main():
     ):
         raise ValueError("复盘输入与交付范围或版本不符")
     result = report(state, record, manifest)
+    if manifest.get("S7"):
+        result["report"] += "\n## S7 产品安全\n\n" + manifest["S7"]["mode"] + "。实际安全能力与认证需独立核验。\n"
     topics = state["drc_review"]["handoff"].get("S6")
     if topics:
         result["S6"] = topics

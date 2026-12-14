@@ -289,6 +289,10 @@ node --check src/m13_openclaw/index.js
 
 [S6 原文](modules/S6.md)列出 8 个编号流程、7 个应用专题和 6 个深化专题。运行 `python -B -X utf8 src/s6.py` 查看各阶段字段，运行 `python -B -X utf8 tests/case-23-s6-applications/run.py` 复核组合触发、预算、等长组与散热铜面积。参见[案例 23](tests/case-23-s6-applications/输入说明.md)和[专题对照表](docs/报告/S6-应用专题包集成.md)。
 
+## S7 样机安全与产品安全包
+
+[S7 原文](modules/S7.md)已接入 M01、M11、M12、M14、M16 和 M17。运行 `python -B -X utf8 src/s7.py` 查看产品安全适用性，运行 `python -B -X utf8 tests/case-24-s7-safety/run.py` 复核模拟异常。程序只审核记录，无法控制物理断电。参见[案例 24](tests/case-24-s7-safety/输入说明.md)和[安全边界](docs/报告/S7-样机安全与产品安全包集成.md)。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

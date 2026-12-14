@@ -226,7 +226,7 @@ def analyze(state, case, base, kind):
         "tree": checks,
         "site": case["site"],
         "net": case["net"],
-        "safety": SAFE,
+        "safety": SAFE + (" 已记录异常停机，仅可离线排查，不得据此重新上电。" if gate.get("offline_only") else ""),
         "gate": gate["record"],
         "evidence": data,
         "hypotheses": hypotheses,

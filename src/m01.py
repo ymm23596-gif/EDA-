@@ -59,6 +59,8 @@ def status(root):
     seeds = seed_line.split("：", 1)[1].split("。", 1)[0].split("/")
     from s1 import triggers
     safety = triggers(state)
+    from s7 import status as security_status
+    security = security_status(state)
     release = state.get("release", {})
     release_status = release.get("status")
     if release.get("design_digest"):
@@ -77,6 +79,7 @@ def status(root):
     return {
         "stage": state["stage"],
         **({"S1": safety} if safety else {}),
+        **({"S7": security} if security["mode"] != "未触发" else {}),
         "final_commit": final_id,
         "pcb_skill": {"version": skill.get("version", 0), "rules": skill.get("rules", [])},
         "preflight": list(dict.fromkeys(seeds + checks + skill.get("checks", []))),

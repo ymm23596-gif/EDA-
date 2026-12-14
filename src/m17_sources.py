@@ -38,7 +38,7 @@ def file_for(item, base):
 def safety(state, case, kind):
     s = state.get("module_results", {}).get("S7", {})
     require(
-        s.get("complete") is True
+        (s.get("complete") is True or (kind == "project" and s.get("offline_only") is True))
         and s.get("data_kind") == kind
         and all(
             text(case.get(k)) and case[k] == s.get(k)
@@ -49,6 +49,8 @@ def safety(state, case, kind):
     )
     require(case["domain"] in ("低压", "市电", "高压"), "电压类别不明")
     if kind == "project":
+        from s7 import verify_sample
+        verify_sample(state, case["sample"], case["version"], offline=True)
         require(s.get("evidence"), "等待 S7 安全记录")
         file_for(s["evidence"], ROOT / "projects")
     if case["domain"] != "低压":

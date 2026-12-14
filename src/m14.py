@@ -216,6 +216,12 @@ def pipeline(args, folder, progress=print):
             guard(state, index, data, before_drc=True)
         from s3 import placement, routing as check_fanout, manufacture
         pre = state["pcb_preflight"]["handoff"]
+        request = files["build"]["release"]
+        if request.get("selections"):
+            from s7 import release as security_release
+            security = security_release(state, request["version"], request.get("firmware_contract"))
+            if security:
+                base = digest([base, security, (ROOT / "src/s7.py").read_text(encoding="utf8")])
         if pre["M07"].get("S6"):
             import s6
             topics = pre["M07"]["S6"]
