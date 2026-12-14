@@ -1,0 +1,220 @@
+{
+  "source": {
+    "packages": {
+      "U1": "DEMO-BGA"
+    },
+    "pin_nets": {
+      "U1": {
+        "A1": "IO",
+        "A2": null
+      }
+    },
+    "rigor_level": "L2",
+    "process": {
+      "layers": 8,
+      "special": [
+        "HDI"
+      ],
+      "thickness_mm": 1.4
+    },
+    "networks": {
+      "IO": {
+        "kind": "signal"
+      }
+    }
+  },
+  "pcb": {
+    "stack": {
+      "layers": [
+        {
+          "role": "SIG",
+          "reference": 2,
+          "high_speed": true,
+          "copper_mm": 0.035
+        },
+        {
+          "role": "GND",
+          "continuous": true,
+          "copper_mm": 0.035
+        },
+        {
+          "role": "SIG",
+          "reference": 2,
+          "high_speed": true,
+          "copper_mm": 0.035
+        },
+        {
+          "role": "PWR",
+          "continuous": true,
+          "copper_mm": 0.035
+        },
+        {
+          "role": "GND",
+          "continuous": true,
+          "copper_mm": 0.035
+        },
+        {
+          "role": "SIG",
+          "reference": 7,
+          "high_speed": true,
+          "copper_mm": 0.035
+        },
+        {
+          "role": "GND",
+          "continuous": true,
+          "copper_mm": 0.035
+        },
+        {
+          "role": "SIG",
+          "reference": 7,
+          "high_speed": true,
+          "copper_mm": 0.035
+        }
+      ],
+      "gaps_mm": [
+        0.16,
+        0.16,
+        0.16,
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ]
+    },
+    "bga": {
+      "U1": {
+        "pitch_mm": 0.65,
+        "pad_mm": 0.3,
+        "mode": "狗骨",
+        "via_index": 0,
+        "between": 1,
+        "balls": {
+          "A1": "via"
+        },
+        "stub_limit_mil": 7,
+        "stub_ref": "模拟残桩评审",
+        "datasheet": "模拟封装图",
+        "factory_ref": "模拟工艺能力"
+      }
+    },
+    "rules": {
+      "trace_mm": 0.1,
+      "space_mm": 0.1,
+      "ring_mm": 0.05,
+      "impedance": {}
+    },
+    "factory": {
+      "via_types": [
+        "blind",
+        "PTH",
+        "laser",
+        "buried"
+      ],
+      "min_drill_mm": {
+        "blind": 0.1,
+        "PTH": 0.3,
+        "laser": 0.1,
+        "buried": 0.1
+      },
+      "min": {
+        "ring_mm": 0.05
+      },
+      "exceptions": {
+        "ring_mm": "模拟 HDI 孔环依据"
+      },
+      "fills": [
+        "填铜",
+        "填树脂"
+      ]
+    },
+    "vias": [
+      {
+        "kind": "blind",
+        "drill_mm": 0.1,
+        "pad_mm": 0.2,
+        "depth_mm": 0.16
+      }
+    ]
+  },
+  "parts": {
+    "U1": {
+      "bga": true,
+      "pads": {
+        "A1": [
+          10,
+          10
+        ],
+        "A2": [
+          10.65,
+          10
+        ]
+      }
+    }
+  },
+  "routes": {
+    "IO": {
+      "pads": [
+        {
+          "ref": "U1",
+          "pin": "A1",
+          "xy": [
+            10,
+            10
+          ],
+          "layer": 1,
+          "width": 0.3
+        }
+      ],
+      "tracks": [
+        {
+          "layer": 1,
+          "a": [
+            10,
+            10
+          ],
+          "b": [
+            10.325,
+            10.325
+          ],
+          "width": 0.127,
+          "neck": {
+            "ref": "U1",
+            "ref_doc": "模拟颈线",
+            "taper_deg": 20,
+            "pad_via_gap_mm": 0.209619
+          }
+        },
+        {
+          "layer": 3,
+          "a": [
+            10.325,
+            10.325
+          ],
+          "b": [
+            13,
+            10.325
+          ],
+          "width": 0.127
+        }
+      ],
+      "vias": [
+        {
+          "kind": "blind",
+          "drill_mm": 0.1,
+          "pad_mm": 0.2,
+          "depth_mm": 0.16,
+          "xy": [
+            10.325,
+            10.325
+          ],
+          "span": [
+            1,
+            3
+          ],
+          "stub_mil": 0,
+          "span_ref": "模拟盲孔"
+        }
+      ]
+    }
+  }
+}

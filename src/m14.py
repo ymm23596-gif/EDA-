@@ -214,6 +214,12 @@ def pipeline(args, folder, progress=print):
                             (8, files["build"]["finish"]), (9, files["build"]["review"]),
                             (11, files["build"]["release"])):
             guard(state, index, data, before_drc=True)
+        from s3 import placement, routing as check_fanout, manufacture
+        pre = state["pcb_preflight"]["handoff"]
+        parts = files["geometry"]["layout"]["parts"]
+        placement(pre["M07"].get("S3", {}), parts, pre["M06"]["pin_nets"])
+        check_fanout({**pre["M06"], **pre["M07"], "parts": parts}, files["wires"]["routing"]["routes"])
+        manufacture(state, files["build"]["release"])
         from s2 import guard as emc_guard
         layout = files["geometry"]["layout"]
         emc = {"geometry": emc_guard(state, 6, layout),

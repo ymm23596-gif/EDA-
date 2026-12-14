@@ -1,0 +1,86 @@
+{
+  "局部复核": {
+    "来源": "合成局部扇出",
+    "方案": {
+      "U1": {
+        "pitch_mm": 0.65,
+        "pad_mm": 0.3,
+        "mode": "狗骨",
+        "via_index": 0,
+        "between": 1,
+        "balls": {
+          "A1": "via"
+        },
+        "stub_limit_mil": 7,
+        "stub_ref": "模拟残桩评审",
+        "datasheet": "模拟封装图",
+        "factory_ref": "模拟工艺能力",
+        "via": {
+          "kind": "blind",
+          "drill_mm": 0.1,
+          "pad_mm": 0.2,
+          "depth_mm": 0.16
+        },
+        "ring_mm": 0.05,
+        "gap_mm": 0.209619,
+        "goal": 1,
+        "capacity": 1,
+        "fill": null
+      }
+    },
+    "球位": [
+      {
+        "site": "U1.A1",
+        "mode": "狗骨",
+        "net": "IO",
+        "via_xy": [
+          10.325,
+          10.325
+        ],
+        "span": [
+          1,
+          3
+        ],
+        "offset_mm": 0.459619,
+        "gap_mm": 0.209619,
+        "stub_mil": 0
+      }
+    ],
+    "板厂实测": false
+  },
+  "拒绝项": [
+    "pcb.bga",
+    "pcb.bga.U1.pitch_mm",
+    "pcb.bga.U1.between",
+    "pcb.stack.layers",
+    "source.process.special",
+    "pcb.vias.0.pad_mm",
+    "pcb.factory.exceptions",
+    "pcb.bga.U1.stub_limit_mil",
+    "pcb.bga.U1.balls",
+    "parts.U1.pads.A2",
+    "parts.U1.bga",
+    "routes.IO.tracks.0.width",
+    "routes.IO.tracks.0.neck.taper_deg",
+    "routes.IO.tracks.0.neck.pad_via_gap_mm",
+    "routes.IO.tracks.0.b",
+    "routes.IO.vias.0.stub_mil",
+    "routes.IO.pads.0.width",
+    "0.5 mm 净距不足",
+    "pcb.factory.fills",
+    "pcb.vias.0.sequential",
+    "pcb.vias.0.planarized",
+    "pcb.vias.0.filled_plated",
+    "pcb.bga.U1.hdi_order",
+    "routes.IO.vias.0.xy",
+    "routes.IO.vias.0.span",
+    "source.rigor_level",
+    "routes.IO.center_island",
+    "pcb.stack.layers.1.continuous",
+    "pcb.rules.impedance.IO.target_ohm",
+    "pcb.stack.layers",
+    "制造备注"
+  ],
+  "盘中孔偏移mm": 0,
+  "真实工程": false
+}

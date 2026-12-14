@@ -302,6 +302,8 @@ def assess(schematic, pcb, power=None, snapshot=None):
     if kind == "project" and (not snapshot or pcb.get("readback_sha256") != snapshot["sha256"]):
         issues.append("原生 PCB 回读缺失或指纹变化，须复核导入网表、叠层和规则")
     check_import(schematic, pcb, issues)
+    from s3 import plan
+    s3 = plan(source, pcb)
     timing = pcb["timing"]
     frequency = number(timing["max_mhz"], "最高频率")
     rise = positive(timing["rise_ns"], "最快上升时间")
@@ -319,7 +321,7 @@ def assess(schematic, pcb, power=None, snapshot=None):
                     "pin_nets": source["pin_nets"], "networks": source["networks"],
                     "timing": pcb["timing"], "power_review": power if source["next_module"] == "M15" else None,
                     "placement_rules": source["placement_rules"], "packages": source["packages"]},
-            "M07": {"rules": pcb["rules"], "vias": pcb["vias"], "impedance": estimates,
+            "M07": {**({"S3": s3} if s3 else {}), "rules": pcb["rules"], "vias": pcb["vias"], "impedance": estimates,
                     "process": source["process"], "factory": pcb["factory"]},
         }
     return {"data_kind": kind, "review_ready": not issues, "issues": issues,

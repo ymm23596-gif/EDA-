@@ -345,6 +345,11 @@ def assess(upstream, layout, board=None, anchors=None):
         review.flag("安装孔", "安装孔越界", "K7.7")
     usage = check_zones(layout, board, bodies, review)
     check_mechanics(layout, board, bodies, holes, review)
+    from s3 import placement
+    try:
+        placement(routing.get("S3", {}), parts, source["pin_nets"])
+    except ValueError as exc:
+        review.flag("BGA", str(exc), "K20")
     keepouts, guard = check_critical(layout, bodies, board, source, review)
     check_power(layout, bodies, source, review)
     for area in layout["keepouts"]:

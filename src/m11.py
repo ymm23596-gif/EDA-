@@ -291,6 +291,9 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         raise ValueError("验收案例记录须在仓库 tests 下")
     level = state["rigor_level"]
     context = evidence(record, level, handoff["production"])
+    if (state.get("pcb_preflight") or {}).get("handoff", {}).get("M07", {}).get("S3"):
+        from s3 import manufacture
+        context["bga_fill"] = manufacture(state, record)
     if kind == "project":
         schematic = state["schematic"]
         covered = {row["req"] for row in record["trace"]}

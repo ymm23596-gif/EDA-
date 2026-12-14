@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M01～M17 和 S1～S2，等待 S3 正文",
+  "stage": "参赛工具已集成 M01～M17 和 S1～S3，等待 S4 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M17 和 S1～S2 已集成，S3～S13 共 11 个位置待正文"
+      "status": "M01～M17 和 S1～S3 已集成，S4～S13 共 10 个位置待正文"
     },
     {
       "paths": [
@@ -249,6 +249,15 @@
         "docs/报告/S2-EMC专项包集成.md"
       ],
       "status": "S2 EMC 专项包工具集成，真实工程未启动"
+    },
+    {
+      "paths": [
+        "modules/S3.md",
+        "src/s3.py",
+        "tests/case-20-s3-bga/",
+        "docs/报告/S3-BGA专项包集成.md"
+      ],
+      "status": "S3 BGA 专项包工具集成，真实工程未启动"
     }
   ],
   "runtime": {
@@ -359,7 +368,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T15:15:20+08:00",
+  "updated_at": "2026-12-14T15:30:43+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -386,12 +395,12 @@
     ]
   },
   "module_delivery": {
-    "module": "S2",
-    "scope": "EMC 专项包工具集成",
-    "report": "docs/报告/S2-EMC专项包集成.md",
+    "module": "S3",
+    "scope": "BGA 专项包工具集成",
+    "report": "docs/报告/S3-BGA专项包集成.md",
     "hardware_run_complete": false,
-    "next": "S3",
-    "status": "19 个案例回归通过，无实板 EMC 结论"
+    "next": "S4",
+    "status": "20 个案例回归通过，整板及板厂待验证"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -684,5 +693,10 @@
     "evidence": "tests/case-19-s2-emc/实际输出/结果.json",
     "lab": "未验证",
     "certified": false
+  },
+  "bga_tool_fixture": {
+    "data_kind": "fixture",
+    "evidence": "tests/case-20-s3-bga/实际输出/结果.json",
+    "pending": "0.35 mm 原例层表缺一层"
   }
 }

@@ -157,7 +157,12 @@ def assess(upstream, record, snap=None):
         or [n for n in order if n in s["priority"]] != s["priority"]
     ):
         issues.append("布线优先级与 M06 或 K8 不符")
+    fanout = []
+    if s.get("S3") or kind == "project":
+        from s3 import routing as check_fanout
+        fanout = check_fanout(s, routes)
     g = Geometry(s, issues)
+    g.bga_vias = {(row["net"], tuple(row["via_xy"]), *row["span"]) for row in fanout if "via_xy" in row}
     lengths, connected = {}, []
     for n, route in routes.items():
         done, lengths[n] = g.net(n, route)
@@ -245,6 +250,7 @@ def assess(upstream, record, snap=None):
         "data_kind": kind,
         "revision": record["revision"],
         "routing_digest": fingerprint,
+        **({"S3": fanout} if fanout else {}),
         "layout_digest": s["layout_digest"],
         "review_ready": not issues,
         "issues": list(dict.fromkeys(issues)),

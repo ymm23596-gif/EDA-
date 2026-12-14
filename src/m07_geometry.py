@@ -78,6 +78,7 @@ class Geometry:
         self.s, self.issues = source, issues
         self.by_layer = defaultdict(list)
         self.vias = []
+        self.bga_vias = set()
         self.coupled = defaultdict(float)
         self.layers = source["stack"]["layers"]
         k = source["keepouts"]
@@ -228,7 +229,11 @@ class Geometry:
                 all(v[k] == row[k] for k in ("kind", "pad_mm", "drill_mm")) for row in self.s["vias"]
             ):
                 issues.append(f"{n} 未登记过孔")
-            if (d - hole) / 2 + EPS < max(0.15, rules["ring_mm"]) or hole < self.s["factory"][
+            # 仅对经过 S3 坐标复核且板厂明确批准的 HDI 扇出采用 M05 专用环宽。
+            qualified = (typ != "PTH" and text_value(self.s["factory"].get("exceptions", {}).get("ring_mm"))
+                         and (n, tuple(v["xy"]), lo, hi) in self.bga_vias)
+            ring_limit = rules["ring_mm"] if qualified else max(0.15, rules["ring_mm"])
+            if (d - hole) / 2 + EPS < ring_limit or hole < self.s["factory"][
                 "min_drill_mm"
             ][typ]:
                 issues.append(f"{n} 孔径或环宽不合格")
