@@ -223,6 +223,16 @@ def pipeline(args, folder, progress=print):
         if ports:
             base = digest([base, ports, (ROOT / "src/s4.py").read_text(encoding="utf8")])
         parts = files["geometry"]["layout"]["parts"]
+        if pre["M07"].get("S5"):
+            import s5
+            from m06_geometry import polygon
+            flex = pre["M07"]["S5"]
+            flex_layout = files["geometry"]["layout"]
+            s5.placement(flex, flex_layout, polygon(flex_layout["outline"]))
+            s5.routing(flex, files["wires"]["routing"])
+            s5.finish(flex, files["build"]["finish"], files["wires"]["routing"]["routes"])
+            s5.verification(files["build"]["release"])
+            base = digest([base, flex, (ROOT / "src/s5.py").read_text(encoding="utf8")])
         placement(pre["M07"].get("S3", {}), parts, pre["M06"]["pin_nets"])
         check_fanout({**pre["M06"], **pre["M07"], "parts": parts}, files["wires"]["routing"]["routes"])
         manufacture(state, files["build"]["release"])

@@ -257,6 +257,9 @@ def proposals(s, r, dfm):
 
 def assess(u, r, snap=None, before=None):
     s = source(u, r)
+    if s.get("S5"):
+        from s5 import finish as flex_finish
+        flex_finish(s["S5"], r, s["routes"])
     dfm = scan(s, r)
     issues = list(dfm["issues"])
 
@@ -337,6 +340,7 @@ def assess(u, r, snap=None, before=None):
     if ready:
         handoff = {
             "M09": {
+                **({"S5": s["S5"]} if s.get("S5") else {}),
                 "rigor_level": s["rigor_level"],
                 "readback_sha256": r.get("readback_sha256"),
                 "silk": r["silk"],
@@ -474,6 +478,7 @@ def main():
             or s["layout_digest"] != layout["layout_digest"]
             or s["rigor_level"] != state["rigor_level"]
             or s["pcb_uuid"] != layout["handoff"]["M07"]["pcb_uuid"]
+            or s.get("S5") != layout["handoff"]["M07"].get("S5")
             or any(
                 s[k] != layout["handoff"]["M07"][k]
                 for k in (

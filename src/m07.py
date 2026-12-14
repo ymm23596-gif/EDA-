@@ -169,6 +169,9 @@ def assess(upstream, record, snap=None):
         if done:
             connected.append(n)
     g.spacing(routes)
+    if s.get("S5"):
+        from s5 import routing as flex_routing
+        flex_routing(s["S5"], record)
     manual = []
     for n, route in routes.items():
         spec = nets[n]
@@ -225,6 +228,7 @@ def assess(upstream, record, snap=None):
     if not issues:
         handoff = {
             "M08": {
+                **({"S5": s["S5"]} if s.get("S5") else {}),
                 "pcb_uuid": s["pcb_uuid"],
                 "routing_digest": fingerprint,
                 "layout_digest": s["layout_digest"],

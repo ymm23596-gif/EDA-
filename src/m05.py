@@ -92,10 +92,12 @@ def check_import(schematic, pcb, issues):
                 issues.append(f"{ref}.{pin} 导入网表不符")
 
 
-def check_stack(stack, process, high_speed, issues):
+def check_stack(stack, process, high_speed, issues, flex=None):
     layers, gaps = stack["layers"], stack["gaps_mm"]
     n = len(layers)
-    if n < 2 or n != process["layers"] or len(gaps) != n - 1:
+    fpc = flex and flex["kind"] == "FPC"
+    single = fpc and n == 1 and not high_speed
+    if (n < 2 and not single) or n != process["layers"] or len(gaps) != n - 1:
         issues.append("叠层数量与工艺档位或介质层数不符")
         return
     if high_speed and n < 4:
@@ -104,11 +106,16 @@ def check_stack(stack, process, high_speed, issues):
     gaps = [positive(g, "介质厚度") for g in gaps]
     if gaps != gaps[::-1] or copper != copper[::-1]:
         issues.append("铜厚或介质厚度不对称")
-    if not math.isclose(sum(gaps) + sum(copper), process["thickness_mm"], abs_tol=1e-6):
+    outer = positive(flex["outer_dielectric_mm"], "外侧非铜总厚") if fpc else 0
+    if not math.isclose(sum(gaps) + sum(copper) + outer, process["thickness_mm"], abs_tol=1e-6):
         issues.append("标称叠层总厚度与工艺板厚不符")
     roles = [layer["role"] for layer in layers]
     if not set(roles) <= {"SIG", "GND", "PWR"} or "SIG" not in roles:
         issues.append("层功能缺失或未知")
+    if single:
+        if not text_value(flex.get("return_path_ref")):
+            issues.append("单面 FPC 缺少回流路径复核")
+        return
     for index, layer in enumerate(layers):
         if layer["role"] != "SIG":
             continue
@@ -177,9 +184,13 @@ def check_rules(pcb, source, issues):
             issues.append(f"缺少结构预留记录 {key}")
 
 
-def check_vias(pcb, source, issues):
+def check_vias(pcb, source, issues, flex=None):
     vias, rules, factory = pcb["vias"], pcb["rules"], pcb["factory"]
     process = source["process"]
+    if flex and flex["kind"] == "FPC" and process["layers"] == 1:
+        if vias:
+            issues.append("单面 FPC 不应设置跨层过孔")
+        return
     if not 1 <= len(vias) <= 3:
         issues.append("过孔规格需为 1 至 3 种")
     special = set(process.get("special", []))
@@ -306,14 +317,16 @@ def assess(schematic, pcb, power=None, snapshot=None):
     s3 = plan(source, pcb)
     from s4 import plan as plan_interfaces
     s4 = plan_interfaces(source, pcb)
+    from s5 import plan as plan_flex
+    s5 = plan_flex(source, pcb)
     timing = pcb["timing"]
     frequency = number(timing["max_mhz"], "最高频率")
     rise = positive(timing["rise_ns"], "最快上升时间")
     rate = number(timing["rate_gbps"], "最高数据率")
     fast = bool(s4) or frequency >= 5 or rise < 5 or rate >= 5 or timing.get("high_speed") is True
-    check_stack(pcb["stack"], source["process"], fast, issues)
+    check_stack(pcb["stack"], source["process"], fast, issues, s5)
     check_rules(pcb, source, issues)
-    check_vias(pcb, source, issues)
+    check_vias(pcb, source, issues, s5)
     estimates = impedance(pcb, source, fast, issues)
     handoff = None
     if not issues:
@@ -324,6 +337,7 @@ def assess(schematic, pcb, power=None, snapshot=None):
                     "timing": pcb["timing"], "power_review": power if source["next_module"] == "M15" else None,
                     "placement_rules": source["placement_rules"], "packages": source["packages"]},
             "M07": {**({"S3": s3} if s3 else {}), **({"S4": s4} if s4 else {}),
+                    **({"S5": s5} if s5 else {}),
                     "rules": pcb["rules"], "vias": pcb["vias"], "impedance": estimates,
                     "process": source["process"], "factory": pcb["factory"]},
         }

@@ -291,6 +291,12 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         raise ValueError("验收案例记录须在仓库 tests 下")
     level = state["rigor_level"]
     context = evidence(record, level, handoff["production"])
+    flex = (state.get("pcb_preflight") or {}).get("handoff", {}).get("M07", {}).get("S5")
+    if flex:
+        from s5 import verification
+        if state["drc_review"]["handoff"].get("S5") != flex:
+            raise ValueError("S5 与 M09 复核版本不一致")
+        context["S5"] = {"plan": flex, "tests": verification(record)}
     if (state.get("pcb_preflight") or {}).get("handoff", {}).get("M07", {}).get("S3"):
         from s3 import manufacture
         context["bga_fill"] = manufacture(state, record)

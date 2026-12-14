@@ -281,6 +281,10 @@ node --check src/m13_openclaw/index.js
 
 [S4 原文](modules/S4.md)已接入 M05～M07 和 M14。运行 `python -B -X utf8 tests/case-21-s4-highspeed/run.py`，复核 USB、Type-C、以太网及 RMII/RGMII 的合成边界和超长拦截。参见[案例 21](tests/case-21-s4-highspeed/输入说明.md)及[验证范围](docs/报告/S4-高速接口专项包集成.md)。
 
+## S5 柔性板专项包
+
+[S5 原文](modules/S5.md)已接入 M05～M12 和 M14。运行 `python -B -X utf8 tests/case-22-s5-flex/run.py`，复核六层刚挠叠层、弯折半径及弯折区禁布。参见[案例 22](tests/case-22-s5-flex/输入说明.md)和[证据边界](docs/报告/S5-柔性板专项包集成.md)。挠曲寿命及组装后阻抗待实测。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

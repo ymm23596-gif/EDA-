@@ -251,6 +251,8 @@ def assess(u, r, engine, erc, *, root=ROOT, final_check=None, remember=None, tea
                 hints_used[sym] = action
     ready = not issues
     risks = s["risks"] + r["risks"]
+    if s.get("S5"):
+        risks.append("S5 挠曲寿命及组装后阻抗须单独核对实测报告")
     return {
         "data_kind": kind,
         "review_ready": ready,
@@ -270,6 +272,7 @@ def assess(u, r, engine, erc, *, root=ROOT, final_check=None, remember=None, tea
         "confirmation": "DRC 0错误确认" if ready else None,
         "handoff": {
             "M10":{"question":QUESTION,"options":OPTIONS},
+            **({"S5": s["S5"]} if s.get("S5") else {}),
             "M12": {"risks": risks, "finish_digest": s["finish_digest"]},
             "next": ["M10", "M11"],
             "optional_review": "S10" if s["rigor_level"] != "L1" else None,

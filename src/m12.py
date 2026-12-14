@@ -254,6 +254,13 @@ def main():
     ):
         raise ValueError("复盘输入与交付范围或版本不符")
     result = report(state, record, manifest)
+    if state["drc_review"]["handoff"].get("S5"):
+        from s5 import verification
+        tests = manifest.get("production", {}).get("S5", {}).get("tests") or verification({})
+        result["S5"] = tests
+        result["report"] += ("\n## S5 柔性板验证\n\n挠曲寿命" + tests["flex_test"]["status"]
+                             + "，组装后阻抗" + tests["assembled_impedance"]["status"]
+                             + "。请核对同版试验报告，DRC 无法证明这两项。\n")
     if not args.example and "M17" in state.get("triggered_modules", []):
         from m17 import archive_record as diagnosis_record
         diagnosis = diagnosis_record(state, manifest)

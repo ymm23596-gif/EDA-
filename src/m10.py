@@ -74,6 +74,9 @@ def build(review, record, parent):
             result, status="等待自定义固定方式及尺寸", detail=record.get("detail"), options=OPTIONS
         )
     mechanism = METHODS[record["mechanism"] if choice == "其它" else choice]
+    if review["handoff"].get("S5"):
+        from s5 import refs
+        refs(record.get("s5", {}), "bend_clearance_ref")
     formats = record["formats"]
     if not formats:
         return dict(result, status="等待导出格式选择", options=["STL", "3MF", "STEP"])

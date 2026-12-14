@@ -339,6 +339,9 @@ def assess(upstream, layout, board=None, anchors=None):
     digest = fingerprint(layout, upstream, board)
     review = Review()
     bodies = {ref: polygon(part["body"]) for ref, part in parts.items()}
+    if routing.get("S5"):
+        from s5 import placement as flex_placement
+        flex_placement(routing["S5"], layout, board)
     holes = union_all([Point(xy(h["center"])).buffer(positive(h["diameter_mm"], "孔径")/2)
                        for h in layout["holes"]])
     if not holes.is_empty and not board.covers(holes):
