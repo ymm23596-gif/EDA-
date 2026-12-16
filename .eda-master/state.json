@@ -355,6 +355,12 @@
         "docs/报告/S13-历史工程资产挖掘与跨板移植包集成.md"
       ],
       "status": "S13 已集成，合成资产移植通过工具测试，真实跨板回归待开展"
+    },
+    {
+      "paths": [
+        "tests/case-31-eda-doctor/"
+      ],
+      "status": "核对 29 个接口和独立空会话，拦截桥接及归属异常"
     }
   ],
   "runtime": {
@@ -365,17 +371,17 @@
   },
   "cli_probe": {
     "client": "JLCEDA Pro",
-    "version": "4.1.126.e878aa07",
+    "version": "4.1.128.eafc08c8",
     "command": "lceda-pro doctor",
     "ok": true,
     "connected": true,
-    "bridge_version": "4.1.126.e878aa07",
+    "bridge_version": "4.1.128.eafc08c8",
     "version_match": true,
     "capabilities": {
       "help": "已读取",
       "doctor": "已执行",
       "session_write": "未验证",
-      "api_readback": "未验证",
+      "api_readback": "独立空会话中文回读与系统库检索通过",
       "erc": "已核对 SCH_Drc.check 详细模式签名，模拟响应流程通过，待真实工程验证",
       "drc": "未验证",
       "visual_check": "本机 PNG 输入已读图；工程画面验收待案例",
@@ -464,7 +470,8 @@
           "SYS_FileManager.importLibrary"
         ],
         "scope": "核对本机接口签名，未在用户会话写入。规则字段与实际 DRC 触发仍需工程验证。"
-      }
+      },
+      "diagnostic": "tests/case-31-eda-doctor/实际输出/实机联调.json"
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
     "probe_context": "无工程隐藏会话存续期间"
@@ -478,7 +485,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T14:48:35+08:00",
+  "updated_at": "2026-12-16T16:39:26+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -873,5 +880,11 @@
     "actual_capture": false,
     "actual_erc_drc": false,
     "actual_board_test": false
+  },
+  "tool_upgrade": {
+    "version": "v0.2.1",
+    "baseline": "a83e05b",
+    "scope": "核对 29 个接口和独立空会话，拦截桥接及归属异常",
+    "hardware_run_complete": false
   }
 }

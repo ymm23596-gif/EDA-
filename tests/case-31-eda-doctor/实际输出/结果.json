@@ -1,0 +1,12 @@
+{
+  "bridge_blocks": 3,
+  "session_checks": [
+    "normal",
+    "user",
+    "project",
+    "bad_echo",
+    "library_error",
+    "close_error"
+  ],
+  "scope": "离线模拟，未连接客户端"
+}

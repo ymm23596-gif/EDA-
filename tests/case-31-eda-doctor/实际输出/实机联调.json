@@ -1,0 +1,54 @@
+{
+  "connected": true,
+  "ready": true,
+  "result_channel": true,
+  "bridge_version": "4.1.128.eafc08c8",
+  "version_match": true,
+  "sessions": [
+    {
+      "origin": "user",
+      "status": "alive"
+    }
+  ],
+  "self_test": {
+    "passed": true,
+    "signatures": {
+      "DMT_Project.getCurrentProjectInfo": "通过",
+      "LIB_Device.batchSearchDevices": "通过",
+      "DMT_Schematic.getCurrentSchematicAllSchematicPagesInfo": "通过",
+      "SCH_Document.waitForAllDocsConsistent": "通过",
+      "SCH_Drc.check": "通过",
+      "DMT_Pcb.getCurrentPcbInfo": "通过",
+      "PCB_Layer.getStackup": "通过",
+      "PCB_Net.getNetlist": "通过",
+      "PCB_Drc.getCurrentRuleConfiguration": "通过",
+      "PCB_Drc.getNetRules": "通过",
+      "PCB_Drc.check": "通过",
+      "PCB_PrimitiveComponent.getAll": "通过",
+      "IPCB_PrimitiveComponent.getAllPins": "通过",
+      "PCB_PrimitiveLine.getAll": "通过",
+      "PCB_PrimitiveLine.modify": "通过",
+      "PCB_PrimitiveArc.getAll": "通过",
+      "PCB_PrimitiveVia.getAll": "通过",
+      "PCB_PrimitivePour.getAll": "通过",
+      "PCB_PrimitivePour.rebuildAllCopperRegions": "通过",
+      "PCB_PrimitivePoured.getAll": "通过",
+      "PCB_PrimitiveString.getAll": "通过",
+      "PCB_PrimitiveString.modify": "通过",
+      "SYS_FileManager.getDocumentSource": "通过",
+      "SYS_FileManager.setDocumentSource": "通过",
+      "DMT_EditorControl.getCurrentRenderedAreaImage": "通过",
+      "PCB_ManufactureData.getBomFile": "通过",
+      "PCB_ManufactureData.getGerberFile": "通过",
+      "PCB_ManufactureData.getPickAndPlaceFile": "通过",
+      "PCB_ManufactureData.getPdfFile": "通过"
+    },
+    "checked": 29,
+    "unconfirmed": [],
+    "utf8_roundtrip": true,
+    "empty_session": true,
+    "library_candidates": 3,
+    "symbol_and_footprint": 3,
+    "session_closed": true
+  }
+}

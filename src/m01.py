@@ -122,9 +122,13 @@ def _query(client, *args):
 
 def probe(client):
     bridge = query(client, "doctor")
-    sessions = query(client, "session", "list")
+    connected = bridge.get("connected") is True
+    ready = connected and bridge.get("versionMatch") is True and bridge.get("resultChannel", True) is True
+    sessions = query(client, "session", "list") if ready else []
     return {
-        "connected": bridge["connected"],
+        "connected": connected,
+        "ready": ready,
+        "result_channel": bridge.get("resultChannel"),
         "bridge_version": bridge.get("bridgeVersion"),
         "version_match": bridge.get("versionMatch"),
         "sessions": [{"origin": session.get("origin"), "status": session.get("status")}
@@ -138,6 +142,7 @@ def main():
     cmd.add_parser("status", help="读取交接、流程设置和任务前置检查")
     doctor = cmd.add_parser("doctor", help="只读回查 EDA 桥接与会话归属")
     doctor.add_argument("--client", default="lceda-pro", help="本机客户端名称或路径")
+    doctor.add_argument("--self-test", action="store_true", help="复核接口并在独立空会话测试读回和查库")
     records = cmd.add_parser("knowledge", help="管理本机知识、设计偏好和新增黑名单")
     actions = records.add_subparsers(dest="action", required=True)
     for action in ("list", "add", "edit", "delete"):
@@ -152,6 +157,9 @@ def main():
         result = status(ROOT)
     elif args.command == "doctor":
         result = probe(args.client)
+        if args.self_test:
+            from m01_check import diagnose
+            result["self_test"] = diagnose(args.client, result)
     elif args.action == "list":
         result = knowledge(ROOT, args.action, args.kind, getattr(args, "id", None),
                            getattr(args, "content", None))
@@ -161,7 +169,8 @@ def main():
             result = knowledge(ROOT, args.action, args.kind, getattr(args, "id", None),
                                getattr(args, "content", None))
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    if args.command == "doctor" and not result["connected"]:
+    if args.command == "doctor" and (not result["ready"] or
+            args.self_test and not result["self_test"]["passed"]):
         return 2
     return 0
 
