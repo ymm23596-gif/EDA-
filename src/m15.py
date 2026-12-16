@@ -217,7 +217,7 @@ def render(result):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("plan", type=Path, nargs="?")
     p.add_argument("--example", action="store_true")
     args = p.parse_args()

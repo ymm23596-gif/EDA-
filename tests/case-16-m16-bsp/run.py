@@ -82,11 +82,13 @@ def run():
         with (
             patch("m16.ROOT", parent),
             patch("m11.ROOT", parent),
-            patch("m11.STATE", parent / "state.json"),
+            patch("m11.STATE", parent / ".eda-master/state.json"),
         ):
             s = deepcopy(old["state"])
             sync(s, old["manifest"])
-            replace_json(parent / "state.json", s)
+            directory = parent / ".eda-master"
+            replace_json(directory / "state.json", s)
+            (directory / "handoff.md").write_text("模拟 M16 交接",encoding="utf8")
             path = parent / "exports/release/demo/Manifest.json"
             path.parent.mkdir(parents=True)
             replace_json(path, current["manifest"])
@@ -100,6 +102,10 @@ def run():
                 },
             }
             save_state(s, new)
+            assert read_json(directory / "state.json") == new
+            assert (directory / "handoff.md").read_text("utf8") == "模拟 M16 交接"
+            baseline, = (directory / "local/checkpoints").glob("*.json")
+            assert read_json(baseline)["state"] == s
             rec = archive_record(new, current["manifest"])
             assert rec["model"] == v2["model"] and rec["migration"] == v2["migration"]
             reject("归档旧契约", lambda: archive_record(new, modified["manifest"]))

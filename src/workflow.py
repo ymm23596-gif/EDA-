@@ -50,7 +50,7 @@ def invalidate_after(state, n):
     state["enclosure"] = {"complete": False, "files": []}
     state["release"] = {"status": "上游检查变化，待重新发布", "files": []}
     state["pipeline"] = {"complete": False}
-    for key in ("closeout", "final_commit_ref"):
+    for key in ("closeout", "final_commit_ref", "project_baseline_commit", "release_selection"):
         state.pop(key, None)
     for key in ("S7", "M16", "M17"):
         if key in state.get("module_results", {}):
@@ -102,6 +102,20 @@ def advance(previous, n, result):
         reason = prerequisites(prior, previous.get("power_review", {}))
         if reason or item.get("fingerprint") != prior["fingerprint"]:
             raise ValueError(reason or "原理图版本变化")
+    if n >= 5 and ready:
+        # 各阶段的摘要描述不同对象，必须另外检查同一个板号和同一严谨度。
+        current = item if n == 9 else item["handoff"].get(f"M{n + 1:02}") or {}
+        uuid = current.get("pcb_uuid")
+        level = previous.get("rigor_level")
+        if not isinstance(uuid, str) or not uuid.strip() or level not in ("L1", "L2", "L3"):
+            raise ValueError("缺少 PCB 身份或工程等级")
+        if n < 9 and current.get("rigor_level") != level:
+            raise ValueError("PCB 交接等级与工程不符")
+        if n >= 6:
+            for stage in range(5, n):
+                source = (previous[STAGES[stage]].get("handoff") or {}).get(f"M{stage + 1:02}") or {}
+                if source.get("pcb_uuid") != uuid or source.get("rigor_level") != level:
+                    raise ValueError("PCB 板号或工程等级发生变化，请从 M05 重新核对")
     if n >= 6 and ready:
         key = {6: "fingerprint", 7: "layout_digest", 8: "routing_digest", 9: "finish_digest"}[n]
         if not item.get(key) or item[key] != prior.get(key):
@@ -127,7 +141,7 @@ def advance(previous, n, result):
     if n == 9 and not ready and successor != "S10":
         successor = "M09"
     state = deepcopy(previous)
-    if state.get(STAGES[n]) == item:
+    if digest(state.get(STAGES[n])) == digest(item):
         current = state.get("workflow") or {}
         if n != 9 or (current.get("ready") is ready and current.get("next") == successor):
             return state
@@ -156,24 +170,8 @@ def describe(state, module, item, ready, successor):
     return state
 
 
-def persist(root, previous, state):
-    directory = root / ".eda-master"
-    path, notes = directory / "state.json", directory / "handoff.md"
-    if read_json(path) != previous:
-        raise ValueError("检查期间状态已改变，请重新检查")
-    if previous == state:
-        return
-    old = notes.read_text(encoding="utf8")
-    backup = directory / "local/checkpoints"
-    backup.mkdir(parents=True, exist_ok=True)
-    snapshot = {"state": previous, "handoff": old}
-    copy = backup / (digest(snapshot) + ".json")
-
-    def encode(obj):
-        return json.dumps(obj, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
-
+def render_handoff(old, message):
     marker = "<!-- workflow -->"
-    message = state["workflow"]
     # 只维护程序自有段，保留用户的其余交接内容。
     parts = old.split(marker)
     if len(parts) not in (1, 3):
@@ -190,6 +188,34 @@ def persist(root, previous, state):
         + marker
     )
     updated += parts[2] if len(parts) == 3 else "\n"
+    return updated
+
+
+def persist(root, previous, state, *, handoff=None):
+    directory = root / ".eda-master"
+    path, notes = directory / "state.json", directory / "handoff.md"
+    baseline = digest(previous)
+    if digest(read_json(path)) != baseline:
+        raise ValueError("检查期间状态已改变，请重新检查")
+    if digest(state) == baseline and handoff is None:
+        return
+    old = notes.read_text(encoding="utf8")
+    backup = directory / "local/checkpoints"
+    backup.mkdir(parents=True, exist_ok=True)
+    snapshot = {"state": previous, "handoff": old}
+    copy = backup / (digest(snapshot) + ".json")
+
+    def encode(obj):
+        return json.dumps(obj, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
+
+    if handoff is not None:
+        expected, updated = handoff
+        if old != expected:
+            raise ValueError("交接备忘已变化，请重新检查")
+    elif state.get("workflow") and state["workflow"] != previous.get("workflow"):
+        updated = render_handoff(old, state["workflow"])
+    else:
+        updated = old
     with TemporaryDirectory(dir=directory) as td:
         from pathlib import Path
 
@@ -197,13 +223,16 @@ def persist(root, previous, state):
         if not copy.exists():
             (temp / "backup").write_text(encode(snapshot), encoding="utf8", newline="\n")
             os.replace(temp / "backup", copy)
-        if read_json(copy) != snapshot:
+        if digest(read_json(copy)) != digest(snapshot):
             raise ValueError("交接备份校验失败")
         (temp / "state").write_text(encode(state), encoding="utf8", newline="\n")
         (temp / "notes").write_text(updated, encoding="utf8", newline="\n")
         (temp / "before").write_bytes(notes.read_bytes())
-        if read_json(path) != previous or notes.read_text(encoding="utf8") != old:
+        if digest(read_json(path)) != baseline or notes.read_text(encoding="utf8") != old:
             raise ValueError("写入前发现状态或交接已改变")
+        if updated == old:
+            os.replace(temp / "state", path)
+            return
         os.replace(temp / "notes", notes)
         try:
             os.replace(temp / "state", path)

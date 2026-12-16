@@ -136,8 +136,11 @@ def run(root):
 
         def fake_pipeline(opts, folder, progress):
             assert opts.confirm_nc == "a"*64 and opts.confirm_write == "b"*64
-            summary = dict(complete=True, drc=0, report="mock", events=[{"cached": False}])
-            replace_json(state, dict(read_json(state), pipeline=summary, drc_review={"rounds": [["demo"], []]}))
+            from workflow import persist, describe
+            summary = dict(complete=True, drc=0, report="mock", events=[{"cached": False}], next="M11")
+            previous = read_json(state)
+            new = dict(previous, pipeline=summary, drc_review={"rounds": [["demo"], []]})
+            persist(root,previous,describe(new, "M14",summary,True,"M11"))
             return summary
 
         with patch.object(s9, "ROOT", root), patch("m11.STATE", state), patch("m14.pipeline", fake_pipeline):

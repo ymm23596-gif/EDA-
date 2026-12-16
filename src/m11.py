@@ -3,13 +3,12 @@
 import argparse
 import hashlib
 import json
-import os
 import re
 import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
-from tempfile import NamedTemporaryFile, TemporaryDirectory
+from tempfile import TemporaryDirectory
 from zipfile import BadZipFile
 
 from m02 import ROOT, read_json
@@ -629,8 +628,11 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
 
 
 def save_state(old, new):
-    if old != read_json(STATE):
+    if digest(old) != digest(read_json(STATE)):
         raise ValueError("并发状态变化，请重读工程")
+    if new.get("release") != old.get("release"):
+        for key in ("closeout", "final_commit_ref", "project_baseline_commit"):
+            new.pop(key, None)
     prior = old.get("module_results", {}).get("M16")
     receipt = new.get("release") or {}
     if prior and receipt.get("manifest_sha256") != (old.get("release") or {}).get("manifest_sha256"):
@@ -642,16 +644,8 @@ def save_state(old, new):
             sync(new, read_json(path))
         else:
             new["module_results"] = {**new["module_results"], "M16": dict(prior, complete=False)}
-    if new.get("workflow") and new["workflow"] != old.get("workflow"):
-        from workflow import persist
-        persist(ROOT,old,new)
-        return
-    with NamedTemporaryFile(
-        "w", encoding="utf8", dir=STATE.parent, delete=False
-    ) as tmp:
-        json.dump(new, tmp, ensure_ascii=False, indent=2)
-        tmp.write("\n")
-    os.replace(tmp.name, STATE)
+    from workflow import persist
+    persist(ROOT, old, new)
 
 
 def live(state, session, sch_session):

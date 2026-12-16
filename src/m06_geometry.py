@@ -4,7 +4,7 @@ from itertools import combinations
 import math
 import os
 
-from shapely import LineString, Point, Polygon, box, line_merge, union_all
+from shapely import LineString, Polygon, box, line_merge, union_all
 
 from m02 import ROOT
 from m05 import positive

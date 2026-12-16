@@ -3,7 +3,7 @@
 import json
 import os
 from pathlib import Path
-from tempfile import NamedTemporaryFile, TemporaryDirectory
+from tempfile import TemporaryDirectory
 
 from m01 import knowledge
 from m02 import read_json
@@ -13,12 +13,11 @@ from m11 import jsonfile
 
 def replace_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(
-        mode="w", encoding="utf8", newline="\n", dir=path.parent, delete=False
-    ) as tmp:
-        json.dump(value, tmp, ensure_ascii=False, indent=2)
-        tmp.write("\n")
-    os.replace(tmp.name, path)
+    with TemporaryDirectory(dir=path.parent) as tmp:
+        stage = Path(tmp) / "value.json"
+        stage.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n",
+                         encoding="utf8", newline="\n")
+        os.replace(stage, path)
 
 
 def remember(root, record, result):

@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T20:33:28+08:00",
+  "updated_at": "2026-12-16T20:40:35+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -936,8 +936,18 @@
       {
         "scope": "M14 与 M11、M18 交付联动",
         "evidence": "tests/case-37-release-manual/实际输出/结果.json"
+      },
+      {
+        "scope": "工程状态与交接保护",
+        "evidence": "tests/case-38-state-guard/实际输出/结果.json"
       }
     ],
-    "version": "v0.3.1"
+    "version": "v0.3.2",
+    "report": "docs/报告/主控与模块联动优化.md",
+    "regression": {
+      "full_passed": 38,
+      "selected_passed": 10,
+      "engine": "e1f3847fbf605b67e7495bd883ecca415fdc5853e185253c3fe821ef2dc2fc77"
+    }
   }
 }

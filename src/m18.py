@@ -220,7 +220,7 @@ def export(folder, project, version, bom, netlist, options=None, *, stamp="", mo
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("snapshot", type=Path, help="同批导出快照 JSON，放在 BOM 和 Gerber 目录")
     parser.add_argument("--facts", action="store_true", help="仅输出同批事实和摘要，供本地模型使用")
     args = parser.parse_args()

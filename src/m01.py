@@ -66,6 +66,8 @@ def status(root):
     security = security_status(state)
     release = state.get("release", {})
     release_status = release.get("status")
+    if release_status == "已导出" and not release.get("design_digest"):
+        release_status = "交付缺少设计指纹，待重新核验"
     if release.get("design_digest"):
         from m11 import lineage
         if release["design_digest"] != lineage(state):

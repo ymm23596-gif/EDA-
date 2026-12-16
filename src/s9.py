@@ -1,11 +1,9 @@
 """S9 受托任务。只执行固定工程入口，不解释任务文本为命令。"""
 import argparse
 import json
-import os
 import re
 import subprocess
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from types import SimpleNamespace
 
 import m01
@@ -178,6 +176,37 @@ def perform(root, ticket, state, progress):
             "drc_rounds": None if summary["events"][-1]["cached"] else len(review["rounds"])}
 
 
+def check_transition(previous, current, before, after, module):
+    """受托写入仅允许预期的流水线结果及由它生成的交接段。"""
+    from workflow import describe, render_handoff
+    if digest(previous) == digest(current):
+        require(before == after, "交接备忘在执行中变化")
+        return
+    require(module == "M14", "状态并发变化，不采信执行结果")
+    summary = current.get("pipeline") or {}
+    require(summary.get("complete") is True and type(summary.get("drc")) is int
+            and summary["drc"] == 0, "M14 状态未完成")
+    require(summary.get("next") in ("M11","M12"), "M14 后继无效")
+    plan = describe({}, "M14", summary, True, summary["next"])
+    require(all(current.get(k) == plan[k] for k in ("active_module","workflow","stage")),
+            "M14 状态与交接不符")
+    keys = {"layout","routing","finishing","drc_review","release","pipeline",
+            "stage", "active_module", "updated_at", "workflow", "s8_rules"}
+    if previous.get("release") != current.get("release"):
+        for key in ("closeout", "final_commit_ref", "project_baseline_commit"):
+            require(key not in current, "交付变化后仍保留旧收尾")
+            keys.add(key)
+
+    def protected(obj):
+        result = {k:v for k,v in obj.items() if k not in keys}
+        result["module_results"] = {k:v for k,v in obj.get("module_results",{}).items() if k!="M16"}
+        result["triggered_modules"] = sorted(set(obj.get("triggered_modules",[]))-{"M16"})
+        return digest(result)
+    require(protected(current) == protected(previous), "状态并发变化，不采信执行结果")
+    expected = render_handoff(before, plan["workflow"])
+    require(after == expected, "交接备忘在执行中变化，暂停采信")
+
+
 def run_locked(root, name, approval, progress=print, channel="local"):
     ticket, state, info = prepare(root, name)
     require(info["approval"] == approval and ticket["channel"] == channel, "确认、交接、通道或输入已变化")
@@ -192,6 +221,9 @@ def run_locked(root, name, approval, progress=print, channel="local"):
         events.append(event)
         return event
 
+    note = root / ".eda-master/handoff.md"
+    before = note.read_text(encoding="utf8")
+    require(digest(before.removeprefix("\ufeff")) == info["handoff"], "交接备忘在执行前变化")
     progress(f"{ticket['module']} · {ticket['agent']} · pcb-skill v{info['skill_version']}")
     handle = m01.CLI_AUDIT.set(audit)
     try:
@@ -204,13 +236,8 @@ def run_locked(root, name, approval, progress=print, channel="local"):
     finally:
         m01.CLI_AUDIT.reset(handle)
     current = read_json(root / ".eda-master/state.json")
-    changed = {key for key in current.keys() | state.keys() if current.get(key) != state.get(key)}
-    pipeline_keys = {"layout", "routing", "finishing", "drc_review", "release", "pipeline", "module_results"}
-    require(current == state or ticket["module"] == "M14" and changed <= pipeline_keys,
-            "状态并发变化，不采信执行结果")
-    note = root / ".eda-master/handoff.md"
-    handoff = note.read_text(encoding="utf-8-sig")
-    require(digest(handoff) == info["handoff"], "交接备忘在执行中变化，暂停采信")
+    handoff = note.read_text(encoding="utf8")
+    check_transition(state, current, before, handoff, ticket["module"])
     row = {k: ticket[k] for k in ("id", "module", "agent", "entry", "channel")}
     row.update(status="已回读" if result["verified"] else "暂停", approval=approval,
                baseline=digest(state["requirements_baseline"]), skill_version=info["skill_version"])
@@ -240,10 +267,9 @@ def run_locked(root, name, approval, progress=print, channel="local"):
     tasks = current.get("s9", {}).get("tasks", [])
     updated = dict(current, s9={**current.get("s9", {}), "tasks": [*tasks, row],
                                 "last_verified": result["verified"]})
-    with NamedTemporaryFile("w", encoding="utf8", dir=note.parent, delete=False) as tmp:
-        tmp.write(handoff.rstrip()+f"\n\nS9 {row['id']} {row['module']} {row['status']} · {row['report']}\n")
-    replace_json(root / ".eda-master/state.json", updated)
-    os.replace(tmp.name, note)
+    from workflow import persist
+    appended = handoff.rstrip()+f"\n\nS9 {row['id']} {row['module']} {row['status']} · {row['report']}\n"
+    persist(root, current, updated, handoff=(handoff, appended))
     return {"task": row, "result": result}
 
 
@@ -255,7 +281,7 @@ def execute(root, name, approval):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--ticket", required=True)
     parser.add_argument("--run")
     args = parser.parse_args()

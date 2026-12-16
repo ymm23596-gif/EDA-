@@ -3,11 +3,10 @@
 import argparse
 import hashlib
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
-from tempfile import NamedTemporaryFile, TemporaryDirectory
+from tempfile import TemporaryDirectory
 
 from m02 import ROOT, read_json, text_value
 
@@ -147,7 +146,7 @@ def build(review, record, parent):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("record", type=Path, nargs="?")
     p.add_argument("--example", type=Path, metavar="M09")
     p.add_argument("--layout", type=Path, help="同版 M06 布局记录")
@@ -204,13 +203,13 @@ def main():
     if not args.example and (review.get("handoff") or {}).get("S12"):
         out["s12_id"] = review["handoff"]["S12"]["id"]
     if not args.example and (out["complete"] or out["status"] == "已跳过"):
-        if state != read_json(statepath):
-            raise ValueError("执行期间状态变化，请重新核对")
-        state["enclosure"] = out
-        with NamedTemporaryFile(mode="w", encoding="utf8", dir=statepath.parent, delete=False) as f:
-            json.dump(state, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-        os.replace(f.name, statepath)
+        from workflow import persist
+        updated = dict(state, enclosure=out)
+        if state.get("enclosure") != out:
+            updated["release"] = {"status": "外壳选择已变化，待重新发布", "files": []}
+            for field in ("release_selection", "closeout", "final_commit_ref", "project_baseline_commit"):
+                updated.pop(field, None)
+        persist(ROOT, state, updated)
     print(json.dumps(out, ensure_ascii=False, indent=2))
     return 0 if not record or out["complete"] or out["status"] == "已跳过" else 2
 

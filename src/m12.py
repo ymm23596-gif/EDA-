@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from m02 import ROOT, read_json
-from m10 import eligible
+from m10 import digest, eligible
 from m11 import STATE, TOPIC, fixture, lineage, live, save_state, verify
 from m11_git import git
 from m12_archive import archive
@@ -258,7 +258,7 @@ def finalize(state):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("record", nargs="?", type=Path)
     parser.add_argument("--example", action="store_true")
     parser.add_argument("--audit", action="store_true")
@@ -284,7 +284,8 @@ def main():
     transfer = check_transfer(state)
     manifest = released(state, args.example)
     if args.finalize:
-        if state["closeout"]["design_digest"] != lineage(state):
+        if (not state.get("closeout") or state["closeout"]["design_digest"] != lineage(state)
+                or state["closeout"].get("release_digest") != digest(state["release"])):
             raise ValueError("归档后工程已变化")
         live(state, args.session, args.schematic_session)
         finalize(state)
@@ -410,6 +411,7 @@ def main():
             path.write_text(result[key], encoding="utf8")
         summary[key] = path.relative_to(ROOT).as_posix()
     summary["design_digest"] = lineage(state)
+    summary["release_digest"] = digest(state["release"])
     summary.update(
         status="工程记录已归档",
         competition_ready=data["competition_ready"],

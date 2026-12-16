@@ -78,6 +78,7 @@ def main():
     )
     start = time.monotonic()
     engine = controller.engine_digest(ROOT)
+    materials = controller.audit_digest(ROOT)
 
     def execute(folder):
         when = time.monotonic()
@@ -93,7 +94,7 @@ def main():
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(execute, cases))
     failed = [r["case"] for r in results if not r["passed"]]
-    unchanged = controller.engine_digest(ROOT) == engine
+    unchanged = controller.engine_digest(ROOT) == engine and controller.audit_digest(ROOT) == materials
     if args.report:
         from tempfile import NamedTemporaryFile
 
@@ -101,6 +102,7 @@ def main():
             json.dump(
                 {
                     "engine": engine,
+                    "materials": materials,
                     "unchanged": unchanged,
                     "scope": args.modules or "full",
                     "jobs": args.jobs,
@@ -115,7 +117,7 @@ def main():
             local / ("checkup-selected.json" if args.modules else "checkup-full.json")
         )
     if not unchanged:
-        raise SystemExit("回归期间主控或工具发生变化，本轮结果失效")
+        raise SystemExit("回归期间主控、工具、提交或验收材料发生变化，本轮结果失效")
     print(
         f"工具回归通过 {len(cases) - len(failed)}/{len(cases)}，耗时 {time.monotonic() - start:.1f} 秒。"
     )

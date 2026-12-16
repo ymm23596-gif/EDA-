@@ -89,6 +89,9 @@ def run():
             upstream = prior[workflow.STAGES[n - 1]][key]
             reject(f"M{n:02} 旧指纹", lambda n=n, r=r, key=key: save(n, dict(r, **{key: "old"})))
             r[key] = upstream
+            # 用同一个虚拟板号串联独立样例，回归跨阶段身份检查。
+            if n in (5, 6):
+                r["handoff"][f"M{n+1:02}"]["pcb_uuid"] = "MOCK-PCB-07"
             if n == 9:
 
                 def check_margin(handoff):

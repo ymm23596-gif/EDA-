@@ -185,7 +185,7 @@ def sync(state, manifest, build=False, lab=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--example", action="store_true")
     parser.add_argument("--compile", action="store_true")
     parser.add_argument("--lab", type=Path)
