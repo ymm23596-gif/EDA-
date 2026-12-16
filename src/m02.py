@@ -201,6 +201,8 @@ def proposal_id(context, plan):
     data = {key: plan.get(key) for key in keys}
     if plan.get("s12"):
         data["s12"] = plan["s12"]
+    if plan.get("s13"):
+        data["s13"] = plan["s13"]
     data["rigor_level"] = context["rigor_level"]
     if active(context, plan):
         data["mass_production"] = True
@@ -294,6 +296,12 @@ def review(context, plan, now):
         notes.append("S8 EOL 物料待复核：" + "、".join(supply_review["eol"]))
     from s12 import select, TRIGGERS
     variant = select(plan,context)
+    from s13 import select as select_asset
+    transfer = select_asset(plan,context)
+    if transfer:
+        notes.append("S13 "+transfer["name"]+" 已匹配，移植后按参考级独立回归")
+    elif plan.get("historical_assets"):
+        notes.append("S13 可评估历史子系统，请核对资产来源、端口边界与验证记录")
     triggered = (supply_issues or plan.get("upgrade_reason") in TRIGGERS or
                  any(p.get("lifecycle") in ("停产","EOL") for p in plan["parts"]))
     if not variant and triggered:
@@ -313,6 +321,7 @@ def review(context, plan, now):
     return {
         "review_ready": not issues and not questions,
         **({"S12": variant} if variant else {}),
+        **({"S13": transfer} if transfer else {}),
         **({"S8": supply_review} if supply_review else {}),
         "proposal_id": digest, "card": card, "issues": issues, "questions": questions,
         "notes": notes, "handoff": {"process": process, "budgets": ledger,

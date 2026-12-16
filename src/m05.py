@@ -345,6 +345,7 @@ def assess(schematic, pcb, power=None, snapshot=None):
             **({"S11": pcb["s11"]} if source.get("S11") else {}),
             "M06": {"board": source["board"], "stack": pcb["stack"], "outline": pcb["outline"],
                     **({"S12": source["S12"]} if source.get("S12") else {}),
+                    **({"S13": source["S13"]} if source.get("S13") else {}),
                     **({"S11": library_limits} if source.get("S11") else {}),
                     "pcb_uuid": pcb["pcb_uuid"], "rigor_level": source["rigor_level"],
                     "pin_nets": source["pin_nets"], "networks": source["networks"],

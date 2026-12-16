@@ -13,7 +13,8 @@ BAD = (ValueError, KeyError, TypeError, AttributeError, ArithmeticError, IndexEr
 
 
 def required(state):
-    return state["rigor_level"] in ("L2", "L3") or "S10" in state.get("active_special_packs", [])
+    return (state["rigor_level"] in ("L2", "L3") or "S10" in state.get("active_special_packs", [])
+            or bool(((state.get("schematic") or {}).get("handoff") or {}).get("S13")))
 
 
 def binding(state, review):
@@ -125,6 +126,8 @@ def assess(state, record):
                 result = single(rule, row, lambda *args: issue(i, *args))
             digest(result)
             checks.append(dict(location=where, evidence=locations[i][1], values=result))
+            if handoff.get("S13"):
+                checks[-1]["sites"] = points
         except BAD as exc:
             issue(i, "缺失", f"参数或依据无法核实，{exc}", "按 M04 位号与网络补齐本行输入，核对手册版本、页码及工作点")
     if rows:

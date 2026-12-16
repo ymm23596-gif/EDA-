@@ -11,3 +11,4 @@ tests/case-14-m14-authoring/实际输出/** -text
 tests/case-16-m16-bsp/实际输出/** -text
 projects/firmware/** -text
 tests/case-17-m17-diagnosis/** text eol=lf
+tests/case-30-s13-reuse/** text eol=lf

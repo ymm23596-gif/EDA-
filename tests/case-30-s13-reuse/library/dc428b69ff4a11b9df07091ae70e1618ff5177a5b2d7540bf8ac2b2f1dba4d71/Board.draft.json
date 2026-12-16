@@ -1,0 +1,92 @@
+{
+  "board": "B",
+  "version": "v0.1",
+  "data_kind": "fixture",
+  "requirements": [
+    "REQ-1"
+  ],
+  "components": {
+    "J2": {
+      "code": "Host",
+      "package": "DEMO4",
+      "pins": {
+        "1": "+12V",
+        "2": "GND",
+        "3": "PWR_ON",
+        "4": "+3V3"
+      }
+    },
+    "D11": {
+      "code": "D12",
+      "package": "SMA",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      }
+    },
+    "U11": {
+      "code": "Reg",
+      "package": "DEMO5",
+      "pins": {
+        "1": "+12V",
+        "2": "GND",
+        "3": "+3V3",
+        "4": "AUX_FB",
+        "5": "AUX_EN_F"
+      }
+    },
+    "R13": {
+      "code": "R10000",
+      "package": "0603",
+      "pins": {
+        "1": "PWR_ON",
+        "2": "AUX_EN_F"
+      }
+    },
+    "C11": {
+      "code": "C2",
+      "package": "0603",
+      "pins": {
+        "1": "AUX_EN_F",
+        "2": "GND"
+      }
+    },
+    "R12": {
+      "code": "R10000",
+      "package": "0603",
+      "pins": {
+        "1": "AUX_FB",
+        "2": "GND"
+      }
+    },
+    "R11": {
+      "code": "R23000",
+      "package": "0603",
+      "pins": {
+        "1": "+3V3",
+        "2": "AUX_FB"
+      }
+    }
+  },
+  "networks": {
+    "+12V": {
+      "kind": "power"
+    },
+    "GND": {
+      "kind": "ground"
+    },
+    "PWR_ON": {
+      "kind": "signal"
+    },
+    "+3V3": {
+      "kind": "power"
+    },
+    "AUX_EN_F": {
+      "kind": "signal"
+    },
+    "AUX_FB": {
+      "kind": "signal"
+    }
+  },
+  "s13_id": "1d96795052e81f5dfdf6b9410a4ac3751e8450e0f9f31d49791ba649a59df309"
+}

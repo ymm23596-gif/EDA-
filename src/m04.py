@@ -401,6 +401,9 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             if drawing.get("s12_id") != manual["handoff"]["S12"]["id"]:
                 raise ValueError("S12 原理图变体与本次选型不符")
             schematic(manual["handoff"]["S12"],drawing,components)
+        if manual["handoff"].get("S13"):
+            from s13 import schematic as check_transfer
+            check_transfer(manual["handoff"]["S13"],drawing,components)
         result["handoff"] = {
             "next_module": "M15" if drawing.get("deep_power") else "M05",
             "board": drawing["board"],
@@ -413,6 +416,7 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             **({"S8": manual["handoff"]["S8"]} if manual["handoff"].get("S8") else {}),
             **({"S11": manual["handoff"]["S11"]} if manual["handoff"].get("S11") else {}),
             **({"S12": manual["handoff"]["S12"]} if manual["handoff"].get("S12") else {}),
+            **({"S13": manual["handoff"]["S13"]} if manual["handoff"].get("S13") else {}),
             "pin_nets": {ref: {number: pin.get("net") for number, pin in item["pins"].items()}
                          for ref, item in components.items()},
             "pages": {p["name"]: list(p["modules"]) for p in drawing["pages"]},
@@ -428,7 +432,7 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             if set(topics) & {"industrial", "poe"} and drawing.get("isolation") is not True:
                 raise ValueError("S6 工业隔离或 PoE 须声明 isolation 并执行 S1")
             result["S6_before_stack"] = topics
-        if kind == "project" or any("mcu" in note for note in manual["handoff"]["M04"].values()):
+        if kind == "project" or manual["handoff"].get("S13") or any("mcu" in note for note in manual["handoff"]["M04"].values()):
             result["handoff"]["part_codes"] = {ref: c["code"] for ref, c in components.items()}
     return result
 

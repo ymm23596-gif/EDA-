@@ -233,6 +233,8 @@ def main():
     margin = None if args.example else margin_guard(state)
     from s12 import release as variant_release
     variant = variant_release(state)
+    from s13 import guard as check_transfer
+    transfer = check_transfer(state)
     manifest = released(state, args.example)
     if args.finalize:
         if state["closeout"]["design_digest"] != lineage(state):
@@ -275,7 +277,15 @@ def main():
             "scenario": variant["variant"]+" · "+variant["status"], "before": 0,
             "after": len(state["schematic"]["handoff"]["S12"]["pin_map"]),
             "unit": "对照引脚数", "unmet": ["实板验证另行核实"]}
+    if transfer:
+        record["triggered"] = sorted(set(record.get("triggered", [])) | {"S13"})
+        record.setdefault("matrix", {})["S13"] = {
+            "scenario": "跨板移植 · "+transfer["grade"], "before": 0,
+            "after": len(state["schematic"]["handoff"]["S13"]["components"]),
+            "unit": "移入器件数", "unmet": ["实板验证单独归档"]}
     result = report(state, record, manifest)
+    if transfer:
+        result["report"] += f"\n## S13 子系统移植\n\n参考级。回归记录 {transfer['binding']}。\n"
     if variant:
         from s12 import report as variant_report
         key = variant["variant"]

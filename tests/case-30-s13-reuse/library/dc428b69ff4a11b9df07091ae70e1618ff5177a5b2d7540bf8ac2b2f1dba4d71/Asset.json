@@ -1,0 +1,401 @@
+{
+  "data_kind": "fixture",
+  "source": {
+    "project": "Sim-Old",
+    "pcb": "Board1",
+    "origin": "合成资产，模拟历史工程",
+    "version": "v0.3",
+    "reuse_basis": "测试自制"
+  },
+  "name": "稳压及使能保护",
+  "snapshot": "c25935accc0dc98565ff20942aea9e6b460cd62b0c4de63c28eee05920d93477",
+  "topology": {
+    "D1": {
+      "pins": {
+        "1": "VIN",
+        "2": "GND"
+      },
+      "code": "D5",
+      "footprint": "lib-SMA"
+    },
+    "U1": {
+      "pins": {
+        "1": "VIN",
+        "2": "GND",
+        "3": "VOUT",
+        "4": "FB",
+        "5": "EN_F"
+      },
+      "code": "Reg",
+      "footprint": "lib-DEMO5"
+    },
+    "R3": {
+      "pins": {
+        "1": "EN",
+        "2": "EN_F"
+      },
+      "code": "R10000",
+      "footprint": "lib-0603"
+    },
+    "C1": {
+      "pins": {
+        "1": "EN_F",
+        "2": "GND"
+      },
+      "code": "C1",
+      "footprint": "lib-0603"
+    },
+    "R2": {
+      "pins": {
+        "1": "FB",
+        "2": "GND"
+      },
+      "code": "R10000",
+      "footprint": "lib-0603"
+    },
+    "R1": {
+      "pins": {
+        "1": "VOUT",
+        "2": "FB"
+      },
+      "code": "R20000",
+      "footprint": "lib-0603"
+    }
+  },
+  "ports": {
+    "VIN": {
+      "kind": "supply",
+      "min_v": 4,
+      "max_v": 15,
+      "basis": "Demo Reg p.2"
+    },
+    "GND": {
+      "kind": "ground",
+      "basis": "Demo Reg p.2"
+    },
+    "EN": {
+      "kind": "control",
+      "protocol": "GPIO",
+      "active": "high",
+      "vih_min": 2,
+      "vil_max": 0.8,
+      "max_v": 5,
+      "basis": "Demo Reg p.2"
+    },
+    "VOUT": {
+      "kind": "output",
+      "min_v": 2,
+      "max_v": 4,
+      "basis": "Demo Reg p.2"
+    }
+  },
+  "nc": {},
+  "rules": [
+    {
+      "kind": "divider",
+      "ref": "R1",
+      "fixed": "R2",
+      "port": "VOUT",
+      "chip": "U1",
+      "choices": [
+        "R23000",
+        "R24000"
+      ],
+      "max_error_pct": 1,
+      "basis": "Demo Reg p.3"
+    },
+    {
+      "kind": "filter_C",
+      "ref": "C1",
+      "fixed": "R3",
+      "port": "EN",
+      "chip": "U1",
+      "choices": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "max_error_pct": 2,
+      "basis": "Demo GPIO p.4"
+    },
+    {
+      "kind": "protection",
+      "ref": "D1",
+      "port": "VIN",
+      "choices": [
+        "D5",
+        "D12",
+        "D15"
+      ]
+    }
+  ],
+  "manual_codes": {},
+  "parts": {
+    "D1": {
+      "code": "D5",
+      "mpn": "Demo-D5",
+      "package": "SMA",
+      "footprint": "lib-SMA",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "tvs",
+      "lifecycle": "active",
+      "datasheet": "Demo D5 p.2",
+      "library_ref": "mock/D5",
+      "supply_ref": "fixture",
+      "waveform": "Demo-P",
+      "polarity": "uni",
+      "standoff_v": 5.5,
+      "rated_a": 3,
+      "clamp_v": 9
+    },
+    "U1": {
+      "code": "Reg",
+      "mpn": "Demo-Reg",
+      "package": "DEMO5",
+      "footprint": "lib-DEMO5",
+      "body_mm": [
+        3,
+        3
+      ],
+      "pads": {
+        "1": [
+          -1,
+          -0.8
+        ],
+        "2": [
+          -1,
+          0.8
+        ],
+        "3": [
+          1,
+          -0.8
+        ],
+        "4": [
+          1,
+          0.8
+        ],
+        "5": [
+          0,
+          0
+        ]
+      },
+      "role": "ldo",
+      "lifecycle": "active",
+      "datasheet": "Demo Reg p.2",
+      "library_ref": "mock/Reg",
+      "supply_ref": "fixture",
+      "params": {
+        "vref_v": 1
+      }
+    },
+    "R3": {
+      "code": "R10000",
+      "mpn": "Demo-R10000",
+      "package": "0603",
+      "footprint": "lib-0603",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "passive",
+      "lifecycle": "active",
+      "datasheet": "Demo R10000 p.2",
+      "library_ref": "mock/R10000",
+      "supply_ref": "fixture",
+      "value": 10000,
+      "unit": "ohm"
+    },
+    "C1": {
+      "code": "C1",
+      "mpn": "Demo-C1",
+      "package": "0603",
+      "footprint": "lib-0603",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "passive",
+      "lifecycle": "active",
+      "datasheet": "Demo C1 p.2",
+      "library_ref": "mock/C1",
+      "supply_ref": "fixture",
+      "value": 1,
+      "unit": "nF"
+    },
+    "R2": {
+      "code": "R10000",
+      "mpn": "Demo-R10000",
+      "package": "0603",
+      "footprint": "lib-0603",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "passive",
+      "lifecycle": "active",
+      "datasheet": "Demo R10000 p.2",
+      "library_ref": "mock/R10000",
+      "supply_ref": "fixture",
+      "value": 10000,
+      "unit": "ohm"
+    },
+    "R1": {
+      "code": "R20000",
+      "mpn": "Demo-R20000",
+      "package": "0603",
+      "footprint": "lib-0603",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "passive",
+      "lifecycle": "active",
+      "datasheet": "Demo R20000 p.2",
+      "library_ref": "mock/R20000",
+      "supply_ref": "fixture",
+      "value": 20000,
+      "unit": "ohm"
+    }
+  },
+  "binding": "c4c4566e79ac3215ae98cd7e3c2fc95d0b55c717d85d19aaa4f3133b88f8f6e5",
+  "grade": "参考级",
+  "bench": null,
+  "spec": {
+    "snapshot": {
+      "file": "tests/case-30-s13-reuse/Snapshot.json",
+      "sha256": "c25935accc0dc98565ff20942aea9e6b460cd62b0c4de63c28eee05920d93477"
+    },
+    "name": "稳压及使能保护",
+    "members": {
+      "U1": "Reg",
+      "R1": "R20000",
+      "R2": "R10000",
+      "R3": "R10000",
+      "C1": "C1",
+      "D1": "D5"
+    },
+    "seeds": [
+      "U1",
+      "D1"
+    ],
+    "ports": {
+      "VIN": {
+        "kind": "supply",
+        "min_v": 4,
+        "max_v": 15,
+        "basis": "Demo Reg p.2"
+      },
+      "GND": {
+        "kind": "ground",
+        "basis": "Demo Reg p.2"
+      },
+      "EN": {
+        "kind": "control",
+        "protocol": "GPIO",
+        "active": "high",
+        "vih_min": 2,
+        "vil_max": 0.8,
+        "max_v": 5,
+        "basis": "Demo Reg p.2"
+      },
+      "VOUT": {
+        "kind": "output",
+        "min_v": 2,
+        "max_v": 4,
+        "basis": "Demo Reg p.2"
+      }
+    },
+    "rules": [
+      {
+        "kind": "divider",
+        "ref": "R1",
+        "fixed": "R2",
+        "port": "VOUT",
+        "chip": "U1",
+        "choices": [
+          "R23000",
+          "R24000"
+        ],
+        "max_error_pct": 1,
+        "basis": "Demo Reg p.3"
+      },
+      {
+        "kind": "filter_C",
+        "ref": "C1",
+        "fixed": "R3",
+        "port": "EN",
+        "chip": "U1",
+        "choices": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "max_error_pct": 2,
+        "basis": "Demo GPIO p.4"
+      },
+      {
+        "kind": "protection",
+        "ref": "D1",
+        "port": "VIN",
+        "choices": [
+          "D5",
+          "D12",
+          "D15"
+        ]
+      }
+    ]
+  }
+}

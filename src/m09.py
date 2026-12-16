@@ -376,7 +376,10 @@ def project_review(state, u, r, args, teach=False):
         attach(state, out, r.get("s10"), ROOT / "docs/报告/S10")
         if sch["handoff"].get("S12"):
             from s12 import stamp
-            out["handoff"]["S12"] = stamp(state,out,sch["handoff"]["S12"])
+            out["handoff"]["S12"] = stamp(dict(state,finishing=u),out,sch["handoff"]["S12"])
+        if sch["handoff"].get("S13") and out["handoff"].get("S10",{}).get("ready"):
+            from s13 import regression
+            out["handoff"]["S13"] = regression(dict(state,finishing=u),out)
     return out
 
 

@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M01～M17 和 S1～S12，等待 S13 正文",
+  "stage": "参赛工具已集成 00 主控、M01～M17 和 S1～S13，硬件任务按用户要求暂缓",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M17 和 S1～S12 已集成，S13 待正文"
+      "status": "已收到并集成 M01～M17 和 S1～S13 正文"
     },
     {
       "paths": [
@@ -344,6 +344,17 @@
         "docs/报告/S12-断供替代与多变体重构包集成.md"
       ],
       "status": "S12 已集成，三版合成数据通过工具测试，原生改版和实板验证待开展"
+    },
+    {
+      "paths": [
+        "modules/S13.md",
+        "src/s13.py",
+        "src/s13_adapt.py",
+        "src/s13_source.py",
+        "tests/case-30-s13-reuse/",
+        "docs/报告/S13-历史工程资产挖掘与跨板移植包集成.md"
+      ],
+      "status": "S13 已集成，合成资产移植通过工具测试，真实跨板回归待开展"
     }
   ],
   "runtime": {
@@ -467,7 +478,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T14:25:57+08:00",
+  "updated_at": "2026-12-16T14:48:35+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -494,12 +505,12 @@
     ]
   },
   "module_delivery": {
-    "module": "S12",
-    "scope": "断供替代与多变体重构包工具集成",
-    "report": "docs/报告/S12-断供替代与多变体重构包集成.md",
+    "module": "S13",
+    "scope": "历史工程资产挖掘与跨板移植包工具集成",
+    "report": "docs/报告/S13-历史工程资产挖掘与跨板移植包集成.md",
     "hardware_run_complete": false,
-    "next": "S13",
-    "status": "已验证草稿生成和模拟回归隔离，未操作真实工程"
+    "next": null,
+    "status": "30 个案例通过，未读取或移植真实板卡"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -852,6 +863,14 @@
     "evidence": "tests/case-29-s12-variants/实际输出/结果.json",
     "complete": true,
     "actual_component_swap": false,
+    "actual_erc_drc": false,
+    "actual_board_test": false
+  },
+  "s13_tool_fixture": {
+    "data_kind": "fixture",
+    "evidence": "tests/case-30-s13-reuse/实际输出/结果.json",
+    "complete": true,
+    "actual_capture": false,
     "actual_erc_drc": false,
     "actual_board_test": false
   }

@@ -166,6 +166,8 @@ def main():
         if eligible(review):
             from s10 import guard as margin_guard
             margin_guard(state)
+            from s13 import guard as transfer_guard
+            transfer_guard(state)
             if record and record.get("choice") != "不需要":
                 from s1 import guard
                 guard(state, 10, record)

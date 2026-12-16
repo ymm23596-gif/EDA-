@@ -1,0 +1,137 @@
+{
+  "data_kind": "fixture",
+  "source": {
+    "project": "Sim-Old",
+    "pcb": "Board1",
+    "origin": "合成资产，模拟历史工程",
+    "version": "v0.3",
+    "reuse_basis": "测试自制"
+  },
+  "rows": [
+    {
+      "ref": "U1",
+      "code": "Reg",
+      "footprint": "lib-DEMO5",
+      "pads": [
+        [
+          "1",
+          "VIN"
+        ],
+        [
+          "2",
+          "GND"
+        ],
+        [
+          "3",
+          "VOUT"
+        ],
+        [
+          "4",
+          "FB"
+        ],
+        [
+          "5",
+          "EN_F"
+        ]
+      ]
+    },
+    {
+      "ref": "R1",
+      "code": "R20000",
+      "footprint": "lib-0603",
+      "pads": [
+        [
+          "1",
+          "VOUT"
+        ],
+        [
+          "2",
+          "FB"
+        ]
+      ]
+    },
+    {
+      "ref": "R2",
+      "code": "R10000",
+      "footprint": "lib-0603",
+      "pads": [
+        [
+          "1",
+          "FB"
+        ],
+        [
+          "2",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "ref": "R3",
+      "code": "R10000",
+      "footprint": "lib-0603",
+      "pads": [
+        [
+          "1",
+          "EN"
+        ],
+        [
+          "2",
+          "EN_F"
+        ]
+      ]
+    },
+    {
+      "ref": "C1",
+      "code": "C1",
+      "footprint": "lib-0603",
+      "pads": [
+        [
+          "1",
+          "EN_F"
+        ],
+        [
+          "2",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "ref": "D1",
+      "code": "D5",
+      "footprint": "lib-SMA",
+      "pads": [
+        [
+          "1",
+          "VIN"
+        ],
+        [
+          "2",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "ref": "J1",
+      "code": "Host",
+      "footprint": "external",
+      "pads": [
+        [
+          "1",
+          "VIN"
+        ],
+        [
+          "2",
+          "GND"
+        ],
+        [
+          "3",
+          "VOUT"
+        ],
+        [
+          "4",
+          "EN"
+        ]
+      ]
+    }
+  ]
+}

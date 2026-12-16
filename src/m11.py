@@ -233,6 +233,9 @@ def checked_source(root, item):
 
 
 def verify(folder, manifest, state):
+    from s13 import guard as check_transfer
+    if check_transfer(state) != manifest.get("S13"):
+        raise ValueError("S13 回归与交付记录不符")
     from s12 import release as variant_release
     variant = variant_release(state)
     if variant != manifest.get("S12") or variant and (
@@ -295,6 +298,10 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
     handoff = gate(state, record, kind)
     from s12 import release as variant_release
     variant = variant_release(state,record)
+    from s13 import guard as check_transfer
+    transfer = check_transfer(state)
+    if transfer and transfer["version"] != record["version"]:
+        raise ValueError("S13 目标版与发布版本不符")
     if not selection:
         return {"status": "未选任何产物", "files": [], "handoff": "M12", "design_digest": lineage(state)}
     version = record["version"]
@@ -459,6 +466,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         }
         if variant:
             manifest["S12"] = variant
+        if transfer:
+            manifest["S13"] = transfer
         if safety:
             manifest["S1"] = safety
         if emc:

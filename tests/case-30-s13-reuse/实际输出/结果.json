@@ -1,0 +1,117 @@
+{
+  "scope": "模拟 CLI 及局部网表，M09 合成几何、S10 解析估算及 M11 临时报告，未验证真实工程",
+  "components": 6,
+  "ports": 4,
+  "source_grade": "参考级",
+  "changes": [
+    {
+      "ref": "R1",
+      "kind": "divider",
+      "basis": "Demo Reg p.3",
+      "formula": "R上=R下×(V目标/Vref−1)，R下=10000 Ω，Vref=1 V",
+      "unit": "ohm",
+      "ideal": 23000.0,
+      "old": 20000,
+      "selected": 23000,
+      "target": 3.3,
+      "actual": 3.3,
+      "metric": "V",
+      "error_pct": 0.0,
+      "rationale": "在同封装可供应备选中取目标偏差最小值",
+      "before": "R20000",
+      "after": "R23000",
+      "target_ref": "R11"
+    },
+    {
+      "ref": "C1",
+      "kind": "filter_C",
+      "basis": "Demo GPIO p.4",
+      "formula": "一阶 RC，fc=1/(2πRC)，固定 10000 Ω",
+      "unit": "nF",
+      "ideal": 1.989436788648692,
+      "old": 1,
+      "selected": 2,
+      "target": 8000,
+      "actual": 7957.7471545947665,
+      "metric": "Hz",
+      "error_pct": 0.5281605675654166,
+      "rationale": "在同封装可供应备选中取目标偏差最小值",
+      "before": "C1",
+      "after": "C2",
+      "target_ref": "C11"
+    },
+    {
+      "ref": "D1",
+      "kind": "protection",
+      "basis": "Demo pulse p.6 / Demo D12 p.2",
+      "formula": "VRWM > 12.5 V，IPP ≥ 4 A，VC < 20 V",
+      "rationale": "同封装及脉冲波形内选钳位上界最低的合格件",
+      "headroom_v": 3,
+      "standoff_margin_v": 0.5,
+      "pulse_margin_a": 2,
+      "before": "D5",
+      "after": "D12",
+      "target_ref": "D11"
+    }
+  ],
+  "margins": {
+    "+12V": {
+      "供电下限余量 V": 7.5,
+      "供电上限余量 V": 2.5
+    },
+    "PWR_ON": {
+      "高电平余量 V": 0.8,
+      "低电平余量 V": 0.4,
+      "输入耐压余量 V": 1.4
+    }
+  },
+  "regression": {
+    "id": "1d96795052e81f5dfdf6b9410a4ac3751e8450e0f9f31d49791ba649a59df309",
+    "asset_id": "5e720c88abd7d8d931b5582357bc4824a300785cdf0d8fb357e1ef5188c465d3",
+    "version": "v0.1",
+    "binding": "703398ff47078b9ec6cddb519d8dbab190f4d6825c47d4aab10e30659f21f192",
+    "grade": "参考级",
+    "checks": 1,
+    "metrics": {
+      "envelope_mm2": 69.7,
+      "fill_pct": 30.13
+    }
+  },
+  "thermal": {
+    "rise_c": 25.0,
+    "junction_c": 85.0,
+    "margin_c": 40.0
+  },
+  "blocked": [
+    "方案摘要失效",
+    "源快照变化",
+    "遗漏支路",
+    "分离器件未指定",
+    "内部网络冲突",
+    "位号冲突",
+    "控制电平不足",
+    "接口协议变化",
+    "电源越限",
+    "反馈网络错接",
+    "滤波无可选值",
+    "钳位裕量不足",
+    "脉冲条件不同",
+    "禁布区占满",
+    "分区超出异形板框",
+    "分区重叠",
+    "移植错脚",
+    "摆位越区",
+    "资产标签被篡改",
+    "发布缺回归",
+    "ERC 非零",
+    "DRC 非零",
+    "布局变化",
+    "回归丢失",
+    "擅自升级",
+    "热裕量不足",
+    "移植前套用源板记录",
+    "旧板证据",
+    "仿真冒充实测",
+    "缺测量值"
+  ]
+}

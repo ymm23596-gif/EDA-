@@ -1,0 +1,127 @@
+{
+  "s13_id": "1d96795052e81f5dfdf6b9410a4ac3751e8450e0f9f31d49791ba649a59df309",
+  "revision": "v0.1",
+  "board": "B",
+  "project": "Sim-New",
+  "data_kind": "fixture",
+  "components": {
+    "D11": {
+      "ref": "D11",
+      "code": "D12",
+      "package": "SMA",
+      "mpn": "Demo-D12",
+      "editor_ref": "mock/D12",
+      "pins": {
+        "1": {
+          "net": "+12V",
+          "nc": false
+        },
+        "2": {
+          "net": "GND",
+          "nc": false
+        }
+      }
+    },
+    "U11": {
+      "ref": "U11",
+      "code": "Reg",
+      "package": "DEMO5",
+      "mpn": "Demo-Reg",
+      "editor_ref": "mock/Reg",
+      "pins": {
+        "1": {
+          "net": "+12V",
+          "nc": false
+        },
+        "2": {
+          "net": "GND",
+          "nc": false
+        },
+        "3": {
+          "net": "+3V3",
+          "nc": false
+        },
+        "4": {
+          "net": "AUX_FB",
+          "nc": false
+        },
+        "5": {
+          "net": "AUX_EN_F",
+          "nc": false
+        }
+      }
+    },
+    "R13": {
+      "ref": "R13",
+      "code": "R10000",
+      "package": "0603",
+      "mpn": "Demo-R10000",
+      "editor_ref": "mock/R10000",
+      "pins": {
+        "1": {
+          "net": "PWR_ON",
+          "nc": false
+        },
+        "2": {
+          "net": "AUX_EN_F",
+          "nc": false
+        }
+      },
+      "resistance": "10000ohm"
+    },
+    "C11": {
+      "ref": "C11",
+      "code": "C2",
+      "package": "0603",
+      "mpn": "Demo-C2",
+      "editor_ref": "mock/C2",
+      "pins": {
+        "1": {
+          "net": "AUX_EN_F",
+          "nc": false
+        },
+        "2": {
+          "net": "GND",
+          "nc": false
+        }
+      },
+      "capacitance": "2nF"
+    },
+    "R12": {
+      "ref": "R12",
+      "code": "R10000",
+      "package": "0603",
+      "mpn": "Demo-R10000",
+      "editor_ref": "mock/R10000",
+      "pins": {
+        "1": {
+          "net": "AUX_FB",
+          "nc": false
+        },
+        "2": {
+          "net": "GND",
+          "nc": false
+        }
+      },
+      "resistance": "10000ohm"
+    },
+    "R11": {
+      "ref": "R11",
+      "code": "R23000",
+      "package": "0603",
+      "mpn": "Demo-R23000",
+      "editor_ref": "mock/R23000",
+      "pins": {
+        "1": {
+          "net": "+3V3",
+          "nc": false
+        },
+        "2": {
+          "net": "AUX_FB",
+          "nc": false
+        }
+      },
+      "resistance": "23000ohm"
+    }
+  }
+}

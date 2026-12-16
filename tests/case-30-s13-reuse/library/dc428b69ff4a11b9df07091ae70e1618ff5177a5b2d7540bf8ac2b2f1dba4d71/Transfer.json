@@ -1,0 +1,628 @@
+{
+  "data_kind": "fixture",
+  "asset_id": "5e720c88abd7d8d931b5582357bc4824a300785cdf0d8fb357e1ef5188c465d3",
+  "source_grade": "参考级",
+  "host_digest": "0d24b3f001d9f250085b28b38c08ef5caf08638f87428bcdd2a18b9a325822e5",
+  "grade": "参考级",
+  "name": "稳压及使能保护",
+  "target": {
+    "board": "B",
+    "project": "Sim-New",
+    "version": "v0.1",
+    "requirements_baseline": [
+      "REQ-1"
+    ],
+    "ports": {
+      "VIN": {
+        "net": "+12V",
+        "kind": "supply",
+        "range_v": [
+          11.5,
+          12.5
+        ],
+        "basis": "Demo REQ-1",
+        "network_kind": "power"
+      },
+      "GND": {
+        "net": "GND",
+        "kind": "ground",
+        "basis": "Demo REQ-1",
+        "network_kind": "ground"
+      },
+      "EN": {
+        "net": "PWR_ON",
+        "kind": "control",
+        "protocol": "GPIO",
+        "active": "high",
+        "voh_min": 2.8,
+        "vol_max": 0.4,
+        "max_v": 3.6,
+        "basis": "Demo REQ-1",
+        "network_kind": "signal"
+      },
+      "VOUT": {
+        "net": "+3V3",
+        "kind": "output",
+        "target_v": 3.3,
+        "basis": "Demo REQ-1",
+        "network_kind": "power"
+      }
+    },
+    "conditions": {
+      "C1": {
+        "cutoff_hz": 8000
+      },
+      "D1": {
+        "waveform": "Demo-P",
+        "limit_v": 20,
+        "pulse_a": 4,
+        "basis": "Demo pulse p.6"
+      }
+    },
+    "refs": {
+      "U1": "U11",
+      "R1": "R11",
+      "R2": "R12",
+      "R3": "R13",
+      "C1": "C11",
+      "D1": "D11"
+    },
+    "existing_refs": [
+      "J2"
+    ],
+    "existing_nets": [
+      "+12V",
+      "GND",
+      "PWR_ON",
+      "+3V3"
+    ],
+    "namespace": "AUX",
+    "internal_networks": {
+      "FB": {
+        "kind": "signal"
+      },
+      "EN_F": {
+        "kind": "signal"
+      }
+    },
+    "outline": [
+      [
+        0,
+        0
+      ],
+      [
+        29,
+        0
+      ],
+      [
+        29,
+        10
+      ],
+      [
+        23,
+        10
+      ],
+      [
+        23,
+        19
+      ],
+      [
+        0,
+        19
+      ]
+    ],
+    "occupied": [
+      [
+        1.5,
+        8,
+        4.5,
+        12
+      ]
+    ],
+    "holes": [
+      {
+        "center": [
+          12,
+          4
+        ],
+        "diameter_mm": 2
+      }
+    ],
+    "keepouts": [
+      [
+        14,
+        6,
+        16,
+        11
+      ]
+    ],
+    "zones": {
+      "输入保护": [
+        0,
+        0,
+        8,
+        19
+      ],
+      "开关电源": [
+        8,
+        0,
+        23,
+        19
+      ]
+    },
+    "anchor": [
+      11,
+      9
+    ],
+    "gap_mm": 0.35,
+    "step_mm": 0.5,
+    "zones_by_ref": {
+      "U1": "开关电源",
+      "R1": "开关电源",
+      "R2": "开关电源",
+      "R3": "开关电源",
+      "C1": "开关电源",
+      "D1": "输入保护"
+    },
+    "placement_order": [
+      "U1",
+      "R1",
+      "R2",
+      "R3",
+      "C1",
+      "D1"
+    ]
+  },
+  "components": {
+    "D11": {
+      "code": "D12",
+      "mpn": "Demo-D12",
+      "package": "SMA",
+      "footprint": "lib-SMA",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "tvs",
+      "lifecycle": "active",
+      "datasheet": "Demo D12 p.2",
+      "library_ref": "mock/D12",
+      "supply_ref": "fixture",
+      "waveform": "Demo-P",
+      "polarity": "uni",
+      "standoff_v": 13,
+      "rated_a": 6,
+      "clamp_v": 17,
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "zone": "输入保护"
+    },
+    "U11": {
+      "code": "Reg",
+      "mpn": "Demo-Reg",
+      "package": "DEMO5",
+      "footprint": "lib-DEMO5",
+      "body_mm": [
+        3,
+        3
+      ],
+      "pads": {
+        "1": [
+          -1,
+          -0.8
+        ],
+        "2": [
+          -1,
+          0.8
+        ],
+        "3": [
+          1,
+          -0.8
+        ],
+        "4": [
+          1,
+          0.8
+        ],
+        "5": [
+          0,
+          0
+        ]
+      },
+      "role": "ldo",
+      "lifecycle": "active",
+      "datasheet": "Demo Reg p.2",
+      "library_ref": "mock/Reg",
+      "supply_ref": "fixture",
+      "params": {
+        "vref_v": 1
+      },
+      "pins": {
+        "1": "+12V",
+        "2": "GND",
+        "3": "+3V3",
+        "4": "AUX_FB",
+        "5": "AUX_EN_F"
+      },
+      "zone": "开关电源"
+    },
+    "R13": {
+      "code": "R10000",
+      "mpn": "Demo-R10000",
+      "package": "0603",
+      "footprint": "lib-0603",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "passive",
+      "lifecycle": "active",
+      "datasheet": "Demo R10000 p.2",
+      "library_ref": "mock/R10000",
+      "supply_ref": "fixture",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "PWR_ON",
+        "2": "AUX_EN_F"
+      },
+      "zone": "开关电源"
+    },
+    "C11": {
+      "code": "C2",
+      "mpn": "Demo-C2",
+      "package": "0603",
+      "footprint": "lib-0603",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "passive",
+      "lifecycle": "active",
+      "datasheet": "Demo C2 p.2",
+      "library_ref": "mock/C2",
+      "supply_ref": "fixture",
+      "value": 2,
+      "unit": "nF",
+      "pins": {
+        "1": "AUX_EN_F",
+        "2": "GND"
+      },
+      "zone": "开关电源"
+    },
+    "R12": {
+      "code": "R10000",
+      "mpn": "Demo-R10000",
+      "package": "0603",
+      "footprint": "lib-0603",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "passive",
+      "lifecycle": "active",
+      "datasheet": "Demo R10000 p.2",
+      "library_ref": "mock/R10000",
+      "supply_ref": "fixture",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "AUX_FB",
+        "2": "GND"
+      },
+      "zone": "开关电源"
+    },
+    "R11": {
+      "code": "R23000",
+      "mpn": "Demo-R23000",
+      "package": "0603",
+      "footprint": "lib-0603",
+      "body_mm": [
+        2,
+        1.2
+      ],
+      "pads": {
+        "1": [
+          -0.6,
+          0
+        ],
+        "2": [
+          0.6,
+          0
+        ]
+      },
+      "role": "passive",
+      "lifecycle": "active",
+      "datasheet": "Demo R23000 p.2",
+      "library_ref": "mock/R23000",
+      "supply_ref": "fixture",
+      "value": 23000,
+      "unit": "ohm",
+      "pins": {
+        "1": "+3V3",
+        "2": "AUX_FB"
+      },
+      "zone": "开关电源"
+    }
+  },
+  "net_map": {
+    "VIN": "+12V",
+    "GND": "GND",
+    "EN": "PWR_ON",
+    "VOUT": "+3V3",
+    "EN_F": "AUX_EN_F",
+    "FB": "AUX_FB"
+  },
+  "layout": {
+    "U11": {
+      "zone": "开关电源",
+      "role": "ldo",
+      "body": [
+        9.5,
+        7.5,
+        12.5,
+        10.5
+      ],
+      "package": "DEMO5",
+      "pads": {
+        "1": [
+          10.0,
+          8.2
+        ],
+        "2": [
+          10.0,
+          9.8
+        ],
+        "3": [
+          12.0,
+          8.2
+        ],
+        "4": [
+          12.0,
+          9.8
+        ],
+        "5": [
+          11.0,
+          9.0
+        ]
+      },
+      "center": [
+        11.0,
+        9.0
+      ]
+    },
+    "R11": {
+      "zone": "开关电源",
+      "role": "passive",
+      "body": [
+        10.0,
+        10.9,
+        12.0,
+        12.1
+      ],
+      "package": "0603",
+      "pads": {
+        "1": [
+          10.4,
+          11.5
+        ],
+        "2": [
+          11.6,
+          11.5
+        ]
+      },
+      "center": [
+        11.0,
+        11.5
+      ]
+    },
+    "R12": {
+      "zone": "开关电源",
+      "role": "passive",
+      "body": [
+        12.5,
+        11.4,
+        14.5,
+        12.6
+      ],
+      "package": "0603",
+      "pads": {
+        "1": [
+          12.9,
+          12.0
+        ],
+        "2": [
+          14.1,
+          12.0
+        ]
+      },
+      "center": [
+        13.5,
+        12.0
+      ]
+    },
+    "R13": {
+      "zone": "开关电源",
+      "role": "passive",
+      "body": [
+        8.5,
+        5.9,
+        10.5,
+        7.1
+      ],
+      "package": "0603",
+      "pads": {
+        "1": [
+          8.9,
+          6.5
+        ],
+        "2": [
+          10.1,
+          6.5
+        ]
+      },
+      "center": [
+        9.5,
+        6.5
+      ]
+    },
+    "C11": {
+      "zone": "开关电源",
+      "role": "passive",
+      "body": [
+        10.0,
+        12.9,
+        12.0,
+        14.1
+      ],
+      "package": "0603",
+      "pads": {
+        "1": [
+          10.4,
+          13.5
+        ],
+        "2": [
+          11.6,
+          13.5
+        ]
+      },
+      "center": [
+        11.0,
+        13.5
+      ]
+    },
+    "D11": {
+      "zone": "输入保护",
+      "role": "tvs",
+      "body": [
+        6.0,
+        9.9,
+        8.0,
+        11.1
+      ],
+      "package": "SMA",
+      "pads": {
+        "1": [
+          6.4,
+          10.5
+        ],
+        "2": [
+          7.6,
+          10.5
+        ]
+      },
+      "center": [
+        7.0,
+        10.5
+      ]
+    }
+  },
+  "metrics": {
+    "envelope_mm2": 69.7,
+    "fill_pct": 30.13
+  },
+  "margins": {
+    "+12V": {
+      "供电下限余量 V": 7.5,
+      "供电上限余量 V": 2.5
+    },
+    "PWR_ON": {
+      "高电平余量 V": 0.8,
+      "低电平余量 V": 0.4,
+      "输入耐压余量 V": 1.4
+    }
+  },
+  "calculations": [
+    {
+      "ref": "R1",
+      "kind": "divider",
+      "basis": "Demo Reg p.3",
+      "formula": "R上=R下×(V目标/Vref−1)，R下=10000 Ω，Vref=1 V",
+      "unit": "ohm",
+      "ideal": 23000.0,
+      "old": 20000,
+      "selected": 23000,
+      "target": 3.3,
+      "actual": 3.3,
+      "metric": "V",
+      "error_pct": 0.0,
+      "rationale": "在同封装可供应备选中取目标偏差最小值",
+      "before": "R20000",
+      "after": "R23000",
+      "target_ref": "R11"
+    },
+    {
+      "ref": "C1",
+      "kind": "filter_C",
+      "basis": "Demo GPIO p.4",
+      "formula": "一阶 RC，fc=1/(2πRC)，固定 10000 Ω",
+      "unit": "nF",
+      "ideal": 1.989436788648692,
+      "old": 1,
+      "selected": 2,
+      "target": 8000,
+      "actual": 7957.7471545947665,
+      "metric": "Hz",
+      "error_pct": 0.5281605675654166,
+      "rationale": "在同封装可供应备选中取目标偏差最小值",
+      "before": "C1",
+      "after": "C2",
+      "target_ref": "C11"
+    },
+    {
+      "ref": "D1",
+      "kind": "protection",
+      "basis": "Demo pulse p.6 / Demo D12 p.2",
+      "formula": "VRWM > 12.5 V，IPP ≥ 4 A，VC < 20 V",
+      "rationale": "同封装及脉冲波形内选钳位上界最低的合格件",
+      "headroom_v": 3,
+      "standoff_margin_v": 0.5,
+      "pulse_margin_a": 2,
+      "before": "D5",
+      "after": "D12",
+      "target_ref": "D11"
+    }
+  ],
+  "id": "1d96795052e81f5dfdf6b9410a4ac3751e8450e0f9f31d49791ba649a59df309"
+}

@@ -180,6 +180,7 @@ def assess(context, plan, evidence, now):
         "datasheets_read": manuals, "library_checks": trace, "issues": issues,
         "handoff": {"M04": summaries, "M05": rules,
                     **({"S12": selected["S12"]} if selected.get("S12") else {}),
+                    **({"S13": selected["S13"]} if selected.get("S13") else {}),
                     **({"S11": libraries} if libraries else {}),
                     **({"S8": supply_baseline(selected, plan)} if selected.get("S8") else {})} if ready else None,
     }
