@@ -303,6 +303,12 @@ node --check src/m13_openclaw/index.js
 
 运行 `python -B -X utf8 tests/case-26-s9-agents/run.py`。预期拦截 9 类无效请求、暂停 3 类异常，临时技能升级到 v2。模拟结果和实际接入条件见[集成报告](docs/报告/S9-GA多智能体与Skill沉淀专项包集成.md)。
 
+## S10 跨手册语义与安全裕量审查
+
+[S10 原文](modules/S10.md)已接入 M09 和交付流程。实际 L2/L3 工程在 M09 清零后自动审查。随时可用 `python -B -X utf8 src/s10.py projects/review.json --report` 只读核查。参见[参数表说明](tests/case-27-s10-margins/输入说明.md)和[集成报告](docs/报告/S10-跨手册语义与安全裕量审查包集成.md)。
+
+运行 `python -B -X utf8 tests/case-27-s10-margins/run.py`。预期正常组 10 行通过，[越限组](tests/case-27-s10-margins/实际输出/越限-安全裕量审查单.md)列出 15 条缺陷与 2 条风险，缺资料组暂停放行。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

@@ -109,6 +109,9 @@ def verify_package(result, state):
         raise ValueError("DRC 状态已失效")
     manifest = result["release"]
     state.update(finishing=result["finishing"], drc_review=result["drc_review"])
+    if state["drc_review"]["data_kind"] == "project":
+        from s10 import guard as margin_guard
+        margin_guard(state)
     if manifest.get("folder"):
         folder = (ROOT / manifest["folder"]).resolve()
         if not folder.is_relative_to(ROOT):
@@ -258,6 +261,16 @@ def pipeline(args, folder, progress=print):
         emc = {"geometry": emc_guard(state, 6, layout),
                "wires": emc_guard(state, 7, files["wires"]["routing"], layout)}
         base = digest([base, state.get("s1"), state.get("s2"), emc])
+    if editor:
+        from s10 import required, assess as audit_margins, binding
+        record = files["build"]["review"].get("s10")
+        if required(state) or record is not None:
+            margin = audit_margins(state, record or {})
+            if not margin["ready"]:
+                from s10 import report
+                (folder / "S10.md").write_text(report(margin), encoding="utf8")
+                raise ValueError("S10 预审未通过，见流水线目录 S10.md")
+            base = digest([base, binding(state, {})])
     plan_id = digest([base, files, engine])
     if editor and args.confirm_write != plan_id:
         replace_json(

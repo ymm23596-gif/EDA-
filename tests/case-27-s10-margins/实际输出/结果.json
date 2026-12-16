@@ -1,0 +1,561 @@
+{
+  "scope": "合成手册和网表",
+  "正常": {
+    "data_kind": "fixture",
+    "ready": true,
+    "counts": {
+      "缺陷": 0,
+      "风险": 0,
+      "缺失": 0
+    },
+    "findings": [],
+    "checks": [
+      {
+        "location": "on · EN_B · U1.2 / U2.2",
+        "evidence": "U1 Demo-PART-U1 R1 p.2 PGOOD→EN / U2 Demo-PART-U2 R1 p.2 PGOOD→EN",
+        "values": {
+          "from": "A",
+          "to": "B",
+          "min_ms": 1,
+          "max_ms": 4
+        }
+      },
+      {
+        "location": "off · EN_B · U1.2 / U2.2",
+        "evidence": "U1 Demo-PART-U1 R1 p.3 Shutdown / U2 Demo-PART-U2 R1 p.3 Shutdown",
+        "values": {
+          "from": "B",
+          "to": "A",
+          "min_ms": 1,
+          "max_ms": 3
+        }
+      },
+      {
+        "location": "io · CMD · U1.4 / U2.4",
+        "evidence": "U1 Demo-PART-U1 R1 p.4 DC limits / U2 Demo-PART-U2 R1 p.4 DC limits",
+        "values": {
+          "high_margin_v": 0.3999999999999999,
+          "low_margin_v": 0.39999999999999997,
+          "peak_margin_v": 0.30000000000000027
+        }
+      },
+      {
+        "location": "i2c · SCL · U1.3 / U2.3",
+        "evidence": "U1 Demo-PART-U1 R1 p.5 SCL timing / U2 Demo-PART-U2 R1 p.5 SCL timing",
+        "values": {
+          "min_ohm": 966.6666666666666,
+          "max_ohm": 3540.6585624926233,
+          "effective_ohm": 2350.0
+        }
+      },
+      {
+        "location": "spi · SCK · U1.6 / U2.6",
+        "evidence": "U1 Demo-PART-U1 R1 p.6 SCK source / U2 Demo-PART-U2 R1 p.6 SCK source",
+        "values": {
+          "source_ohm": 51
+        }
+      },
+      {
+        "location": "can · CANH · U1.7 / U2.7",
+        "evidence": "U1 Demo-PART-U1 R1 p.7 CANH/L pair / U2 Demo-PART-U2 R1 p.7 CANH/L pair",
+        "values": {
+          "ends": {
+            "left": 120,
+            "right": 120
+          }
+        }
+      },
+      {
+        "location": "irq · IRQ · U1.5 / U2.5",
+        "evidence": "U1 Demo-PART-U1 R1 p.8 IRQ polarity / U2 Demo-PART-U2 R1 p.8 IRQ polarity",
+        "values": {
+          "trigger": "falling"
+        }
+      },
+      {
+        "location": "bias · B · C1.1 / U2.1",
+        "evidence": "C1 Demo-PART-C1 R1 p.9 DC Bias at 3.3 V / U2 Demo-PART-U2 R1 p.9 DC Bias at 3.3 V",
+        "values": {
+          "effective_uf": 6.0,
+          "margin_uf": 1.0
+        }
+      },
+      {
+        "location": "soa · SW · Q1.2",
+        "evidence": "Q1 Demo-PART-Q1 R1 p.10 Single-pulse SOA and temperature derating",
+        "values": {
+          "points": [
+            {
+              "point": 1,
+              "limit_a": 3.5999999999999996,
+              "margin_a": 1.5999999999999996
+            },
+            {
+              "point": 2,
+              "limit_a": 2.4,
+              "margin_a": 0.3999999999999999
+            }
+          ]
+        }
+      },
+      {
+        "location": "thermal · A · Q1.1 / U1.1",
+        "evidence": "Q1 Demo-PART-Q1 R1 p.11 Thermal limit / U1 Demo-PART-U1 R1 p.11 Thermal limit",
+        "values": {
+          "rise_c": 60.0,
+          "junction_c": 105.0,
+          "margin_c": 20.0
+        }
+      }
+    ],
+    "feasible_ms": {
+      "on": {
+        "A": 0,
+        "B": 1
+      },
+      "off": {
+        "B": 0,
+        "A": 1
+      }
+    },
+    "not_applicable": {},
+    "excluded_pins": {
+      "C1.2": "参考地",
+      "Q1.3": "参考地"
+    }
+  },
+  "越限": {
+    "data_kind": "fixture",
+    "ready": false,
+    "counts": {
+      "缺陷": 15,
+      "风险": 2,
+      "缺失": 0
+    },
+    "findings": [
+      {
+        "severity": "缺陷",
+        "location": "io · CMD · U1.4 / U2.4",
+        "symptom": "直连高低电平 2.8/0.3 V，峰值 5 V 与接收端不兼容",
+        "evidence": "U1 Demo-PART-U1 R1 p.4 DC limits / U2 Demo-PART-U2 R1 p.4 DC limits",
+        "patch": "加入电平转换或更换驱动，保证 VOH≥2.4 V、VOL≤0.7 V、峰值≤3.6 V"
+      },
+      {
+        "severity": "缺陷",
+        "location": "io · CMD · U1.4 / U2.4",
+        "symptom": "高阻期间输入悬浮",
+        "evidence": "U1 Demo-PART-U1 R1 p.4 DC limits / U2 Demo-PART-U2 R1 p.4 DC limits",
+        "patch": "按默认电平配置 10000 Ω 下拉并复核漏电流"
+      },
+      {
+        "severity": "缺陷",
+        "location": "i2c · SCL · U1.3 / U2.3",
+        "symptom": "并联上拉 4700.0 Ω，超出允许窗口",
+        "evidence": "U1 Demo-PART-U1 R1 p.5 SCL timing / U2 Demo-PART-U2 R1 p.5 SCL timing",
+        "patch": "调整支路，使等效阻值位于 966.67～3540.66 Ω，计入阻值偏差"
+      },
+      {
+        "severity": "缺陷",
+        "location": "i2c · SCL · U1.3 / U2.3",
+        "symptom": "从机拉伸 500 µs 超过主机容限",
+        "evidence": "U1 Demo-PART-U1 R1 p.5 SCL timing / U2 Demo-PART-U2 R1 p.5 SCL timing",
+        "patch": "启用时钟拉伸并设置超时至少 500 µs，或更换兼容主机"
+      },
+      {
+        "severity": "风险",
+        "location": "spi · SCK · U1.6 / U2.6",
+        "symptom": "源端合计 18 Ω 与 50 Ω 走线不匹配",
+        "evidence": "U1 Demo-PART-U1 R1 p.6 SCK source / U2 Demo-PART-U2 R1 p.6 SCK source",
+        "patch": "源端串阻调整为约 32 Ω，复核边沿与反射"
+      },
+      {
+        "severity": "缺陷",
+        "location": "can · CANH · U1.7 / U2.7",
+        "symptom": "线型总线端接 {'left': 120} 与线缆不符",
+        "evidence": "U1 Demo-PART-U1 R1 p.7 CANH/L pair / U2 Demo-PART-U2 R1 p.7 CANH/L pair",
+        "patch": "仅在两物理末端各放 120±5 Ω 等效端接"
+      },
+      {
+        "severity": "缺陷",
+        "location": "irq · IRQ · U1.5 / U2.5",
+        "symptom": "输出要求 falling，接收端配置 rising",
+        "evidence": "U1 Demo-PART-U1 R1 p.8 IRQ polarity / U2 Demo-PART-U2 R1 p.8 IRQ polarity",
+        "patch": "将接收端触发改为 falling 并复核清中断时序"
+      },
+      {
+        "severity": "缺陷",
+        "location": "irq · IRQ · U1.5 / U2.5",
+        "symptom": "共享中断存在推挽冲突",
+        "evidence": "U1 Demo-PART-U1 R1 p.8 IRQ polarity / U2 Demo-PART-U2 R1 p.8 IRQ polarity",
+        "patch": "分配独立输入或全部改为开漏并核对外部上拉"
+      },
+      {
+        "severity": "缺陷",
+        "location": "bias · B · C1.1 / U2.1",
+        "symptom": "偏压下有效容量 2.82 µF 小于 5 µF",
+        "evidence": "C1 Demo-PART-C1 R1 p.9 DC Bias at 3.3 V / U2 Demo-PART-U2 R1 p.9 DC Bias at 3.3 V",
+        "patch": "按相同系数需标称至少 8.333 µF，换型后按新曲线复算"
+      },
+      {
+        "severity": "缺陷",
+        "location": "soa · SW · Q1.2",
+        "symptom": "点 2，single，10 V、50 µs、85 ℃ 下 3 A 超界",
+        "evidence": "Q1 Demo-PART-Q1 R1 p.10 Single-pulse SOA and temperature derating",
+        "patch": "该点限流至低于 2.4 A，或选同条件降额后 SOA 大于 3 A 的器件"
+      },
+      {
+        "severity": "风险",
+        "location": "thermal · A · Q1.1 / U1.1",
+        "symptom": "估算结温 117 ℃，剩余 8 ℃，要求 15 ℃",
+        "evidence": "Q1 Demo-PART-Q1 R1 p.11 Thermal limit / U1 Demo-PART-U1 R1 p.11 Thermal limit",
+        "patch": "将损耗降至 1.625 W 以下或降低热阻"
+      },
+      {
+        "severity": "缺陷",
+        "location": "on · EN_B · U1.2 / U2.2",
+        "symptom": "on B→A 间隔 -2 ms 越限",
+        "evidence": "U1 Demo-PART-U1 R1 p.2 PGOOD→EN / U2 Demo-PART-U2 R1 p.2 PGOOD→EN",
+        "patch": "修改 EN 延迟或放电路径，使间隔处于 1～4 ms 并重解全板时序"
+      },
+      {
+        "severity": "缺陷",
+        "location": "on · EN_B · U1.2 / U2.2",
+        "symptom": "使能依赖死锁 B → A → B",
+        "evidence": "U1 Demo-PART-U1 R1 p.2 PGOOD→EN / U2 Demo-PART-U2 R1 p.2 PGOOD→EN",
+        "patch": "解除 B 对环内 A 的硬依赖，改用独立时序源并复算延迟窗口"
+      },
+      {
+        "severity": "缺陷",
+        "location": "on · EN_B · U1.2 / U2.2",
+        "symptom": "使能依赖死锁 B → A → B",
+        "evidence": "U1 Demo-PART-U1 R1 p.2 PGOOD→EN / U2 Demo-PART-U2 R1 p.2 PGOOD→EN",
+        "patch": "解除 A 对环内 B 的硬依赖，改用独立时序源并复算延迟窗口"
+      },
+      {
+        "severity": "缺陷",
+        "location": "on · EN_B · U1.2 / U2.2",
+        "symptom": "on 跨手册时序窗口无联合解",
+        "evidence": "U1 Demo-PART-U1 R1 p.2 PGOOD→EN / U2 Demo-PART-U2 R1 p.2 PGOOD→EN",
+        "patch": "核对 B→A 的 1～4 ms 窗口，更换不兼容的时序器或调整依赖后重算"
+      },
+      {
+        "severity": "缺陷",
+        "location": "on · EN_B · U1.2 / U2.2",
+        "symptom": "on 跨手册时序窗口无联合解",
+        "evidence": "U1 Demo-PART-U1 R1 p.2 PGOOD→EN / U2 Demo-PART-U2 R1 p.2 PGOOD→EN",
+        "patch": "核对 A→B 的 1～4 ms 窗口，更换不兼容的时序器或调整依赖后重算"
+      },
+      {
+        "severity": "缺陷",
+        "location": "off · EN_B · U1.2 / U2.2",
+        "symptom": "off B→A 间隔 4 ms 越限",
+        "evidence": "U1 Demo-PART-U1 R1 p.3 Shutdown / U2 Demo-PART-U2 R1 p.3 Shutdown",
+        "patch": "修改 EN 延迟或放电路径，使间隔处于 1～3 ms 并重解全板时序"
+      }
+    ],
+    "checks": [
+      {
+        "location": "on · EN_B · U1.2 / U2.2",
+        "evidence": "U1 Demo-PART-U1 R1 p.2 PGOOD→EN / U2 Demo-PART-U2 R1 p.2 PGOOD→EN",
+        "values": {
+          "from": "A",
+          "to": "B",
+          "min_ms": 1,
+          "max_ms": 4
+        }
+      },
+      {
+        "location": "off · EN_B · U1.2 / U2.2",
+        "evidence": "U1 Demo-PART-U1 R1 p.3 Shutdown / U2 Demo-PART-U2 R1 p.3 Shutdown",
+        "values": {
+          "from": "B",
+          "to": "A",
+          "min_ms": 1,
+          "max_ms": 3
+        }
+      },
+      {
+        "location": "io · CMD · U1.4 / U2.4",
+        "evidence": "U1 Demo-PART-U1 R1 p.4 DC limits / U2 Demo-PART-U2 R1 p.4 DC limits",
+        "values": {
+          "high_margin_v": 0.3999999999999999,
+          "low_margin_v": 0.39999999999999997,
+          "peak_margin_v": -1.4
+        }
+      },
+      {
+        "location": "i2c · SCL · U1.3 / U2.3",
+        "evidence": "U1 Demo-PART-U1 R1 p.5 SCL timing / U2 Demo-PART-U2 R1 p.5 SCL timing",
+        "values": {
+          "min_ohm": 966.6666666666666,
+          "max_ohm": 3540.6585624926233,
+          "effective_ohm": 4700.0
+        }
+      },
+      {
+        "location": "spi · SCK · U1.6 / U2.6",
+        "evidence": "U1 Demo-PART-U1 R1 p.6 SCK source / U2 Demo-PART-U2 R1 p.6 SCK source",
+        "values": {
+          "source_ohm": 18
+        }
+      },
+      {
+        "location": "can · CANH · U1.7 / U2.7",
+        "evidence": "U1 Demo-PART-U1 R1 p.7 CANH/L pair / U2 Demo-PART-U2 R1 p.7 CANH/L pair",
+        "values": {
+          "ends": {
+            "left": 120
+          }
+        }
+      },
+      {
+        "location": "irq · IRQ · U1.5 / U2.5",
+        "evidence": "U1 Demo-PART-U1 R1 p.8 IRQ polarity / U2 Demo-PART-U2 R1 p.8 IRQ polarity",
+        "values": {
+          "trigger": "falling"
+        }
+      },
+      {
+        "location": "bias · B · C1.1 / U2.1",
+        "evidence": "C1 Demo-PART-C1 R1 p.9 DC Bias at 3.3 V / U2 Demo-PART-U2 R1 p.9 DC Bias at 3.3 V",
+        "values": {
+          "effective_uf": 2.82,
+          "margin_uf": -2.18
+        }
+      },
+      {
+        "location": "soa · SW · Q1.2",
+        "evidence": "Q1 Demo-PART-Q1 R1 p.10 Single-pulse SOA and temperature derating",
+        "values": {
+          "points": [
+            {
+              "point": 1,
+              "limit_a": 3.5999999999999996,
+              "margin_a": 1.5999999999999996
+            },
+            {
+              "point": 2,
+              "limit_a": 2.4,
+              "margin_a": -0.6000000000000001
+            }
+          ]
+        }
+      },
+      {
+        "location": "thermal · A · Q1.1 / U1.1",
+        "evidence": "Q1 Demo-PART-Q1 R1 p.11 Thermal limit / U1 Demo-PART-U1 R1 p.11 Thermal limit",
+        "values": {
+          "rise_c": 72.0,
+          "junction_c": 117.0,
+          "margin_c": 8.0
+        }
+      },
+      {
+        "location": "on · EN_B · U1.2 / U2.2",
+        "evidence": "U1 Demo-PART-U1 R1 p.2 PGOOD→EN / U2 Demo-PART-U2 R1 p.2 PGOOD→EN",
+        "values": {
+          "from": "B",
+          "to": "A",
+          "min_ms": 1,
+          "max_ms": 4
+        }
+      }
+    ],
+    "feasible_ms": {
+      "off": {
+        "B": 0,
+        "A": 1
+      }
+    },
+    "not_applicable": {},
+    "excluded_pins": {
+      "C1.2": "参考地",
+      "Q1.3": "参考地"
+    }
+  },
+  "缺资料": {
+    "data_kind": "fixture",
+    "ready": false,
+    "counts": {
+      "缺陷": 0,
+      "风险": 0,
+      "缺失": 13
+    },
+    "findings": [
+      {
+        "severity": "缺失",
+        "location": "on · EN_B · U1.2 / U2.2",
+        "symptom": "参数或依据无法核实，U1 手册或版本与 M03 不符",
+        "evidence": "待补手册页码及图表名",
+        "patch": "按 M04 位号与网络补齐本行输入，核对手册版本、页码及工作点"
+      },
+      {
+        "severity": "缺失",
+        "location": "off · EN_B · U1.2 / U2.2",
+        "symptom": "参数或依据无法核实，'page'",
+        "evidence": "待补手册页码及图表名",
+        "patch": "按 M04 位号与网络补齐本行输入，核对手册版本、页码及工作点"
+      },
+      {
+        "severity": "缺失",
+        "location": "i2c",
+        "symptom": "未覆盖审查类别",
+        "evidence": "缺少受控手册依据",
+        "patch": "补充检查行或提供不适用依据"
+      },
+      {
+        "severity": "缺失",
+        "location": "off",
+        "symptom": "未覆盖审查类别",
+        "evidence": "缺少受控手册依据",
+        "patch": "补充检查行或提供不适用依据"
+      },
+      {
+        "severity": "缺失",
+        "location": "on",
+        "symptom": "未覆盖审查类别",
+        "evidence": "缺少受控手册依据",
+        "patch": "补充检查行或提供不适用依据"
+      },
+      {
+        "severity": "缺失",
+        "location": "U1.2 · EN_B",
+        "symptom": "该引脚未纳入审查",
+        "evidence": "缺少受控手册依据",
+        "patch": "补齐手册约束或说明引脚不适用原因"
+      },
+      {
+        "severity": "缺失",
+        "location": "U1.3 · SCL",
+        "symptom": "该引脚未纳入审查",
+        "evidence": "缺少受控手册依据",
+        "patch": "补齐手册约束或说明引脚不适用原因"
+      },
+      {
+        "severity": "缺失",
+        "location": "U2.2 · EN_B",
+        "symptom": "该引脚未纳入审查",
+        "evidence": "缺少受控手册依据",
+        "patch": "补齐手册约束或说明引脚不适用原因"
+      },
+      {
+        "severity": "缺失",
+        "location": "U2.3 · SCL",
+        "symptom": "该引脚未纳入审查",
+        "evidence": "缺少受控手册依据",
+        "patch": "补齐手册约束或说明引脚不适用原因"
+      },
+      {
+        "severity": "缺失",
+        "location": "on · A",
+        "symptom": "电源事件未纳入联合约束",
+        "evidence": "缺少受控手册依据",
+        "patch": "补充该轨对应的时序行"
+      },
+      {
+        "severity": "缺失",
+        "location": "on · B",
+        "symptom": "电源事件未纳入联合约束",
+        "evidence": "缺少受控手册依据",
+        "patch": "补充该轨对应的时序行"
+      },
+      {
+        "severity": "缺失",
+        "location": "off · A",
+        "symptom": "电源事件未纳入联合约束",
+        "evidence": "缺少受控手册依据",
+        "patch": "补充该轨对应的时序行"
+      },
+      {
+        "severity": "缺失",
+        "location": "off · B",
+        "symptom": "电源事件未纳入联合约束",
+        "evidence": "缺少受控手册依据",
+        "patch": "补充该轨对应的时序行"
+      }
+    ],
+    "checks": [
+      {
+        "location": "io · CMD · U1.4 / U2.4",
+        "evidence": "U1 Demo-PART-U1 R1 p.4 DC limits / U2 Demo-PART-U2 R1 p.4 DC limits",
+        "values": {
+          "high_margin_v": 0.3999999999999999,
+          "low_margin_v": 0.39999999999999997,
+          "peak_margin_v": 0.30000000000000027
+        }
+      },
+      {
+        "location": "spi · SCK · U1.6 / U2.6",
+        "evidence": "U1 Demo-PART-U1 R1 p.6 SCK source / U2 Demo-PART-U2 R1 p.6 SCK source",
+        "values": {
+          "source_ohm": 51
+        }
+      },
+      {
+        "location": "can · CANH · U1.7 / U2.7",
+        "evidence": "U1 Demo-PART-U1 R1 p.7 CANH/L pair / U2 Demo-PART-U2 R1 p.7 CANH/L pair",
+        "values": {
+          "ends": {
+            "left": 120,
+            "right": 120
+          }
+        }
+      },
+      {
+        "location": "irq · IRQ · U1.5 / U2.5",
+        "evidence": "U1 Demo-PART-U1 R1 p.8 IRQ polarity / U2 Demo-PART-U2 R1 p.8 IRQ polarity",
+        "values": {
+          "trigger": "falling"
+        }
+      },
+      {
+        "location": "bias · B · C1.1 / U2.1",
+        "evidence": "C1 Demo-PART-C1 R1 p.9 DC Bias at 3.3 V / U2 Demo-PART-U2 R1 p.9 DC Bias at 3.3 V",
+        "values": {
+          "effective_uf": 6.0,
+          "margin_uf": 1.0
+        }
+      },
+      {
+        "location": "soa · SW · Q1.2",
+        "evidence": "Q1 Demo-PART-Q1 R1 p.10 Single-pulse SOA and temperature derating",
+        "values": {
+          "points": [
+            {
+              "point": 1,
+              "limit_a": 3.5999999999999996,
+              "margin_a": 1.5999999999999996
+            },
+            {
+              "point": 2,
+              "limit_a": 2.4,
+              "margin_a": 0.3999999999999999
+            }
+          ]
+        }
+      },
+      {
+        "location": "thermal · A · Q1.1 / U1.1",
+        "evidence": "Q1 Demo-PART-Q1 R1 p.11 Thermal limit / U1 Demo-PART-U1 R1 p.11 Thermal limit",
+        "values": {
+          "rise_c": 60.0,
+          "junction_c": 105.0,
+          "margin_c": 20.0
+        }
+      }
+    ],
+    "feasible_ms": {},
+    "not_applicable": {},
+    "excluded_pins": {
+      "C1.2": "参考地",
+      "Q1.3": "参考地"
+    }
+  },
+  "拦截": [
+    "L2/L3 缺资料",
+    "L1 主动审查未过",
+    "原理图变更",
+    "板版次变更",
+    "空选交付"
+  ]
+}

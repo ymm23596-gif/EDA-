@@ -234,6 +234,9 @@ def checked_source(root, item):
 
 def verify(folder, manifest, state):
     if manifest["data_kind"] == "project":
+        from s10 import guard as margin_guard
+        if manifest["production"].get("S10") != margin_guard(state):
+            raise ValueError("S10 审查与交付记录不一致")
         from s1 import verify_release
         verify_release(state, manifest)
         from s2 import release as emc_release
@@ -278,6 +281,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
     ):
         raise ValueError("导出选择无效")
     from s1 import guard
+    from s10 import guard as margin_guard
+    margin = margin_guard(state) if kind == "project" else None
     safety = guard(state, 11, record) if kind == "project" else None
     from s2 import release as emc_release
     emc = emc_release(state) if kind == "project" else None
@@ -297,6 +302,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         raise ValueError("验收案例记录须在仓库 tests 下")
     level = state["rigor_level"]
     context = evidence(record, level, handoff["production"])
+    if margin:
+        context["S10"] = margin
     from s8 import release as supply_release
     supply = supply_release(state, record)
     if supply:
@@ -596,6 +603,8 @@ def main():
         if not eligible(review):
             print("等待实际工程 M09 清零")
             return
+        from s10 import guard as margin_guard
+        margin_guard(state)
         selected = choose({})
         if selected is not None:
             choice = {

@@ -163,6 +163,8 @@ def main():
         review = state["drc_review"]
         parent = ROOT / "exports/enclosure"
         if eligible(review):
+            from s10 import guard as margin_guard
+            margin_guard(state)
             if record and record.get("choice") != "不需要":
                 from s1 import guard
                 guard(state, 10, record)

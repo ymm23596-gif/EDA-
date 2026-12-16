@@ -1,0 +1,80 @@
+{
+  "rigor_level": "L2",
+  "requirements_baseline": [
+    "REQ-S10"
+  ],
+  "manual_review": {
+    "data_kind": "fixture",
+    "review_ready": true,
+    "datasheets_read": [
+      {
+        "code": "PART-U1",
+        "revision": "R1",
+        "ref": "Demo-PART-U1"
+      },
+      {
+        "code": "PART-U2",
+        "revision": "R1",
+        "ref": "Demo-PART-U2"
+      },
+      {
+        "code": "PART-C1",
+        "revision": "R1",
+        "ref": "Demo-PART-C1"
+      },
+      {
+        "code": "PART-Q1",
+        "revision": "R1",
+        "ref": "Demo-PART-Q1"
+      }
+    ],
+    "required": [
+      "PART-U1",
+      "PART-U2",
+      "PART-C1",
+      "PART-Q1"
+    ]
+  },
+  "schematic": {
+    "data_kind": "fixture",
+    "review_ready": true,
+    "fingerprint": "DEMO-04",
+    "handoff": {
+      "pin_nets": {
+        "U1": {
+          "1": "A",
+          "2": "EN_B",
+          "3": "SCL",
+          "4": "CMD",
+          "5": "IRQ",
+          "6": "SCK",
+          "7": "CANH"
+        },
+        "U2": {
+          "1": "B",
+          "2": "EN_B",
+          "3": "SCL",
+          "4": "CMD",
+          "5": "IRQ",
+          "6": "SCK",
+          "7": "CANH"
+        },
+        "C1": {
+          "1": "B",
+          "2": "GND"
+        },
+        "Q1": {
+          "1": "A",
+          "2": "SW",
+          "3": "GND"
+        }
+      },
+      "part_codes": {
+        "U1": "PART-U1",
+        "U2": "PART-U2",
+        "C1": "PART-C1",
+        "Q1": "PART-Q1"
+      }
+    }
+  }
+}

@@ -229,6 +229,8 @@ def main():
     if not eligible(state["drc_review"]):
         print("等待实际工程完成 M09 与 M11")
         return
+    from s10 import guard as margin_guard
+    margin = None if args.example else margin_guard(state)
     manifest = released(state, args.example)
     if args.finalize:
         if state["closeout"]["design_digest"] != lineage(state):
@@ -253,7 +255,14 @@ def main():
         or record["version"] != manifest["version"]
     ):
         raise ValueError("复盘输入与交付范围或版本不符")
+    if margin:
+        record["triggered"] = sorted(set(record.get("triggered", [])) | {"S10"})
+        record.setdefault("matrix", {})["S10"] = {
+            "scenario": "M09 后跨手册审查", "before": 0, "after": len(margin["checks"]),
+            "unit": "本轮已核对约束行", "unmet": margin["findings"]}
     result = report(state, record, manifest)
+    if margin:
+        result["report"] += f"\n## S10 安全裕量审查\n\n已复核 {len(margin['checks'])} 项，审查记录 {margin['digest']}。\n"
     if record.get("stable") or record.get("approve_upgrade") or state.get("s9"):
         from s9 import evaluation
         ga = evaluation(state)

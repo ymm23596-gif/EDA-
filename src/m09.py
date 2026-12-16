@@ -276,7 +276,7 @@ def assess(u, r, engine, erc, *, root=ROOT, final_check=None, remember=None, tea
             **({"S6": s["S6"]} if s.get("S6") else {}),
             "M12": {"risks": risks, "finish_digest": s["finish_digest"]},
             "next": ["M10", "M11"],
-            "optional_review": "S10" if s["rigor_level"] != "L1" else None,
+            "required_review": "S10" if s["rigor_level"] != "L1" else None,
         }
         if ready
         else None,
@@ -313,6 +313,12 @@ def report(out):
     for issue in out["issues"]:
         lines.append("- 待处理　" + issue)
     if out["review_ready"]:
+        if out["handoff"].get("S10"):
+            from s10 import report as margin_report
+            margin = out["handoff"]["S10"]
+            lines += ["", margin_report(margin)]
+            if not margin["ready"]:
+                return "\n".join(lines)
         offer=out["handoff"]["M10"]
         lines.extend(["",offer["question"],"、".join(offer["options"])])
     return "\n".join(lines)
@@ -361,6 +367,8 @@ def project_review(state, u, r, args, teach=False):
         if native_check(args.client, args.schematic_session, r["schematic"]) or not current() or revision_sources() != sealed:
             raise ValueError("清零与封存之间工程发生变化")
         out["handoff"]["M11"] = {"sources": sealed, "pages": [{"uuid": p["uuid"]} for p in pages]}
+        from s10 import attach
+        attach(state, out, r.get("s10"), ROOT / "docs/报告/S10")
     return out
 
 
@@ -417,7 +425,7 @@ def main():
             tmp.write("\n")
         os.replace(tmp.name, statepath)
     print(report(out) if args.report else json.dumps(out, ensure_ascii=False, indent=2))
-    return 0 if out["review_ready"] else 2
+    return 0 if out["review_ready"] and out["handoff"].get("S10", {}).get("ready", True) else 2
 
 
 if __name__ == "__main__":

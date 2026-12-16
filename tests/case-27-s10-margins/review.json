@@ -1,0 +1,359 @@
+{
+  "data_kind": "fixture",
+  "fingerprint": "DEMO-04",
+  "rows": [
+    {
+      "kind": "on",
+      "net": "EN_B",
+      "pins": [
+        "U1.2",
+        "U2.2"
+      ],
+      "sources": {
+        "U1": {
+          "code": "PART-U1",
+          "document": "Demo-PART-U1",
+          "revision": "R1",
+          "page": 2,
+          "section": "PGOOD→EN"
+        },
+        "U2": {
+          "code": "PART-U2",
+          "document": "Demo-PART-U2",
+          "revision": "R1",
+          "page": 2,
+          "section": "PGOOD→EN"
+        }
+      },
+      "from": "A",
+      "to": "B",
+      "min_ms": 1,
+      "max_ms": 4,
+      "requires_good": true
+    },
+    {
+      "kind": "off",
+      "net": "EN_B",
+      "pins": [
+        "U1.2",
+        "U2.2"
+      ],
+      "sources": {
+        "U1": {
+          "code": "PART-U1",
+          "document": "Demo-PART-U1",
+          "revision": "R1",
+          "page": 3,
+          "section": "Shutdown"
+        },
+        "U2": {
+          "code": "PART-U2",
+          "document": "Demo-PART-U2",
+          "revision": "R1",
+          "page": 3,
+          "section": "Shutdown"
+        }
+      },
+      "from": "B",
+      "to": "A",
+      "min_ms": 1,
+      "max_ms": 3,
+      "requires_good": false
+    },
+    {
+      "kind": "io",
+      "net": "CMD",
+      "pins": [
+        "U1.4",
+        "U2.4"
+      ],
+      "sources": {
+        "U1": {
+          "code": "PART-U1",
+          "document": "Demo-PART-U1",
+          "revision": "R1",
+          "page": 4,
+          "section": "DC limits"
+        },
+        "U2": {
+          "code": "PART-U2",
+          "document": "Demo-PART-U2",
+          "revision": "R1",
+          "page": 4,
+          "section": "DC limits"
+        }
+      },
+      "voh_min": 2.8,
+      "vol_max": 0.3,
+      "peak_v": 3.3,
+      "vih_min": 2.4,
+      "vil_max": 0.7,
+      "input_max": 3.6,
+      "high_z": true,
+      "bias": "down",
+      "default_pull": "下拉",
+      "bias_ohm": 10000
+    },
+    {
+      "kind": "i2c",
+      "net": "SCL",
+      "pins": [
+        "U1.3",
+        "U2.3"
+      ],
+      "sources": {
+        "U1": {
+          "code": "PART-U1",
+          "document": "Demo-PART-U1",
+          "revision": "R1",
+          "page": 5,
+          "section": "SCL timing"
+        },
+        "U2": {
+          "code": "PART-U2",
+          "document": "Demo-PART-U2",
+          "revision": "R1",
+          "page": 5,
+          "section": "SCL timing"
+        }
+      },
+      "vdd_v": 3.3,
+      "vol_v": 0.4,
+      "iol_ma": 3,
+      "rise_ns": 300,
+      "bus_pf": 100,
+      "pullups_ohm": [
+        4700,
+        4700
+      ],
+      "stretch_us": 100,
+      "master_timeout_us": 200
+    },
+    {
+      "kind": "spi",
+      "net": "SCK",
+      "pins": [
+        "U1.6",
+        "U2.6"
+      ],
+      "sources": {
+        "U1": {
+          "code": "PART-U1",
+          "document": "Demo-PART-U1",
+          "revision": "R1",
+          "page": 6,
+          "section": "SCK source"
+        },
+        "U2": {
+          "code": "PART-U2",
+          "document": "Demo-PART-U2",
+          "revision": "R1",
+          "page": 6,
+          "section": "SCK source"
+        }
+      },
+      "z0_ohm": 50,
+      "tolerance_ohm": 5,
+      "driver_ohm": 18,
+      "series_ohm": 33
+    },
+    {
+      "kind": "can",
+      "net": "CANH",
+      "pins": [
+        "U1.7",
+        "U2.7"
+      ],
+      "sources": {
+        "U1": {
+          "code": "PART-U1",
+          "document": "Demo-PART-U1",
+          "revision": "R1",
+          "page": 7,
+          "section": "CANH/L pair"
+        },
+        "U2": {
+          "code": "PART-U2",
+          "document": "Demo-PART-U2",
+          "revision": "R1",
+          "page": 7,
+          "section": "CANH/L pair"
+        }
+      },
+      "z0_ohm": 120,
+      "tolerance_ohm": 5,
+      "terminations_ohm": {
+        "left": 120,
+        "right": 120
+      }
+    },
+    {
+      "kind": "irq",
+      "net": "IRQ",
+      "pins": [
+        "U1.5",
+        "U2.5"
+      ],
+      "sources": {
+        "U1": {
+          "code": "PART-U1",
+          "document": "Demo-PART-U1",
+          "revision": "R1",
+          "page": 8,
+          "section": "IRQ polarity"
+        },
+        "U2": {
+          "code": "PART-U2",
+          "document": "Demo-PART-U2",
+          "revision": "R1",
+          "page": 8,
+          "section": "IRQ polarity"
+        }
+      },
+      "signal": "falling",
+      "configured": "falling",
+      "shared": true,
+      "all_open_drain": true
+    },
+    {
+      "kind": "bias",
+      "net": "B",
+      "pins": [
+        "C1.1",
+        "U2.1"
+      ],
+      "sources": {
+        "C1": {
+          "code": "PART-C1",
+          "document": "Demo-PART-C1",
+          "revision": "R1",
+          "page": 9,
+          "section": "DC Bias at 3.3 V"
+        },
+        "U2": {
+          "code": "PART-U2",
+          "document": "Demo-PART-U2",
+          "revision": "R1",
+          "page": 9,
+          "section": "DC Bias at 3.3 V"
+        }
+      },
+      "bias_v": 3.3,
+      "curve_v_factor": [
+        [
+          0,
+          1
+        ],
+        [
+          3.3,
+          0.6
+        ]
+      ],
+      "nominal_uf": 10,
+      "min_uf": 5
+    },
+    {
+      "kind": "soa",
+      "net": "SW",
+      "pins": [
+        "Q1.2"
+      ],
+      "sources": {
+        "Q1": {
+          "code": "PART-Q1",
+          "document": "Demo-PART-Q1",
+          "revision": "R1",
+          "page": 10,
+          "section": "Single-pulse SOA and temperature derating"
+        }
+      },
+      "curves": [
+        {
+          "mode": "single",
+          "pulse_us": 50,
+          "vds_id": [
+            [
+              5,
+              6
+            ],
+            [
+              10,
+              4
+            ]
+          ],
+          "case_c_factor": [
+            [
+              25,
+              1
+            ],
+            [
+              85,
+              0.6
+            ]
+          ]
+        }
+      ],
+      "points": [
+        {
+          "mode": "single",
+          "pulse_us": 50,
+          "case_c": 85,
+          "vds_v": 5,
+          "id_a": 2
+        },
+        {
+          "mode": "single",
+          "pulse_us": 50,
+          "case_c": 85,
+          "vds_v": 10,
+          "id_a": 2
+        }
+      ]
+    },
+    {
+      "kind": "thermal",
+      "net": "A",
+      "pins": [
+        "Q1.1",
+        "U1.1"
+      ],
+      "sources": {
+        "Q1": {
+          "code": "PART-Q1",
+          "document": "Demo-PART-Q1",
+          "revision": "R1",
+          "page": 11,
+          "section": "Thermal limit"
+        },
+        "U1": {
+          "code": "PART-U1",
+          "document": "Demo-PART-U1",
+          "revision": "R1",
+          "page": 11,
+          "section": "Thermal limit"
+        }
+      },
+      "loss_w": 1.5,
+      "theta_ja": 40,
+      "ambient_c": 45,
+      "tj_max_c": 125,
+      "reserve_c": 15,
+      "board_matched": true
+    }
+  ],
+  "times_ms": {
+    "on": {
+      "A": 0,
+      "B": 2
+    },
+    "off": {
+      "B": 0,
+      "A": 2
+    }
+  },
+  "excluded_pins": {
+    "C1.2": "参考地",
+    "Q1.3": "参考地"
+  },
+  "not_applicable": {}
+}

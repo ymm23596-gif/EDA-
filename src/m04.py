@@ -421,7 +421,7 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             if set(topics) & {"industrial", "poe"} and drawing.get("isolation") is not True:
                 raise ValueError("S6 工业隔离或 PoE 须声明 isolation 并执行 S1")
             result["S6_before_stack"] = topics
-        if any("mcu" in note for note in manual["handoff"]["M04"].values()):
+        if kind == "project" or any("mcu" in note for note in manual["handoff"]["M04"].values()):
             result["handoff"]["part_codes"] = {ref: c["code"] for ref, c in components.items()}
     return result
 
