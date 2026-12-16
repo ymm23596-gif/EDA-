@@ -297,6 +297,12 @@ node --check src/m13_openclaw/index.js
 
 [S8 原文](modules/S8.md)已接入物料选型、发布和收尾流程。试产与量产分开判定，量产检查同版 FAI、供应链准备度和 8D 关闭记录。运行 `python -B -X utf8 tests/case-25-s8-supply/run.py` 复核[案例 25](tests/case-25-s8-supply/输入说明.md)。详见[集成报告](docs/报告/S8-量产与供应链包集成.md)。
 
+## S9 GA 多智能体与 Skill 沉淀
+
+[S9 原文](modules/S9.md)已接入 M01 启动检查、M13 微信确认、M14 流水线与 M12 复盘。授权的本地 GA 通过[结构化任务单](tests/case-26-s9-agents/输入说明.md)复核 M04、回读 M05 或调用 M14。[Hermes 接入技能](skills/pcbagent-integration-hermes/SKILL.md)说明了入口与权限。
+
+运行 `python -B -X utf8 tests/case-26-s9-agents/run.py`。预期拦截 9 类无效请求、暂停 3 类异常，临时技能升级到 v2。模拟结果和实际接入条件见[集成报告](docs/报告/S9-GA多智能体与Skill沉淀专项包集成.md)。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

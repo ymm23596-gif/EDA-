@@ -55,7 +55,8 @@ def upgrade(root, record, result):
         if current.exists()
         else {"version": 0, "rules": [], "checks": [], "log": []}
     )
-    checks = list(dict.fromkeys(old["checks"] + result["evolution"]["issues"]))
+    blacklist = [row["content"] for row in knowledge(root, "list", "blacklist")]
+    checks = list(dict.fromkeys(old["checks"] + result["evolution"]["issues"] + blacklist))
     rules = old["rules"].copy()
     if record.get("approve_upgrade") is True:
         for rule in record.get("stable", []):
@@ -88,6 +89,21 @@ def upgrade(root, record, result):
         or read_json(backups / "latest.json") != old
     ):
         replace_json(backups / "latest.json", old)
+    snapshot = folder / "versions" / f"v{version}.json"
+    if snapshot.exists() and read_json(snapshot) != new:
+        raise ValueError("已有同号技能版本，保留现场待核对")
+    replace_json(snapshot, new)
+    entry = folder / "SKILL.md"
+    if not entry.exists():
+        with entry.open("x", encoding="utf8") as f:
+            f.write("""---
+name: pcb-skill
+description: 在 EDA 智绘大师开工和复盘时核对本工程的已批准经验与历史错误。
+---
+
+读取同目录 current.json，播报 version。按每条 rules 的 scope 核对 lesson，逐条检查 checks。
+只通过 M12 审核更新。保留 backups 中的基线和上版，按 versions 查看每版的变更记录。
+""")
     replace_json(current, new)
     return version
 

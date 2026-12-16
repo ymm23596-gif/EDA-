@@ -400,6 +400,8 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             "next_module": "M15" if drawing.get("deep_power") else "M05",
             "board": drawing["board"],
             "schematic_uuid": drawing["uuid"],
+            **({"page_info": [{"uuid": p["uuid"], "name": p["name"]} for p in drawing["pages"]]}
+               if kind == "project" else {}),
             "proposal_id": manual["proposal_id"],
             "rigor_level": context["rigor_level"],
             "process": plan["process"],

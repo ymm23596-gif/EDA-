@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M01～M17 和 S1～S8，等待 S9 正文",
+  "stage": "参赛工具已集成 M01～M17 和 S1～S9，等待 S10 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M17 和 S1～S8 已集成，S9～S13 共 5 个位置待正文"
+      "status": "M01～M17 和 S1～S9 已集成，S10～S13 共 4 个位置待正文"
     },
     {
       "paths": [
@@ -303,6 +303,16 @@
         "docs/报告/S8-量产与供应链包集成.md"
       ],
       "status": "S8 量产与供应链包工具集成，真实工程未启动"
+    },
+    {
+      "paths": [
+        "modules/S9.md",
+        "src/s9.py",
+        "skills/pcbagent-integration-hermes/",
+        "tests/case-26-s9-agents/",
+        "docs/报告/S9-GA多智能体与Skill沉淀专项包集成.md"
+      ],
+      "status": "S9 任务单、共享写锁与技能版本管理已集成，外部服务待联调"
     }
   ],
   "runtime": {
@@ -413,7 +423,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-14T20:13:52+08:00",
+  "updated_at": "2026-12-16T08:52:31+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -440,12 +450,12 @@
     ]
   },
   "module_delivery": {
-    "module": "S8",
-    "scope": "量产与供应链包工具集成",
-    "report": "docs/报告/S8-量产与供应链包集成.md",
+    "module": "S9",
+    "scope": "GA 多智能体与 Skill 沉淀专项包工具集成",
+    "report": "docs/报告/S9-GA多智能体与Skill沉淀专项包集成.md",
     "hardware_run_complete": false,
-    "next": "S9",
-    "status": "合成案例通过，工厂与首件待核验"
+    "next": "S10",
+    "status": "合成案例通过，未接入真实 GA、微信或硬件工程"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -772,5 +782,12 @@
     "evidence": "tests/case-25-s8-supply/实际输出/结果.json",
     "complete": true,
     "actual_production": false
+  },
+  "s9_tool_fixture": {
+    "data_kind": "fixture",
+    "evidence": "tests/case-26-s9-agents/实际输出/结果.json",
+    "complete": true,
+    "actual_ga": false,
+    "actual_wechat": false
   }
 }

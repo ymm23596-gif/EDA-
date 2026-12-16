@@ -44,6 +44,21 @@ def writer(directory):
         lock.rmdir()
 
 
+@contextmanager
+def write_session(directory=LOCAL):
+    """独立入口持锁，M13 串行子命令只沿用其父进程的有效租约。"""
+    directory.mkdir(parents=True, exist_ok=True)
+    owner = Path(os.environ.get("EDA_SHARED_LOCK") or directory) / "writer.lock/owner"
+    delegated = os.environ.get("EDA_M13_OWNER")
+    if delegated:
+        if not owner.is_file() or not hmac.compare_digest(owner.read_text(encoding="ascii"), delegated):
+            raise ValueError("受托写会话失效")
+        yield
+    else:
+        with writer(directory):
+            yield
+
+
 def stage_context(root, module):
     state = read_json(root / ".eda-master/state.json")
     notes = (root / ".eda-master/handoff.md").read_text(encoding="utf8")
@@ -58,6 +73,16 @@ def plan(root):
     stages = []
     for stage in record["stages"]:
         module = stage["module"]
+        if "s9_ticket" in stage:
+            from s9 import prepare
+            if len(record["stages"]) != 1 or set(stage) != {"module", "s9_ticket"}:
+                raise ValueError("S9 按单模块逐单确认，不可附带额外参数")
+            ticket, _, info = prepare(root, stage["s9_ticket"])
+            if ticket["module"] != module or ticket["channel"] != "clawbot":
+                raise ValueError("S9 模块或通道与任务单不符")
+            stages.append({"module": module, "action": "S9 " + info["operation"] + " " + ticket["id"],
+                           "s9_ticket": stage["s9_ticket"], "phase": info["approval"], "cache": False})
+            continue
         if (
             not re.fullmatch(r"M(?:0[1-9]|1[0-2]|14)", module)
             or stage["action"] not in ACTIONS

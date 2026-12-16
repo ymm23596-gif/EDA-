@@ -422,7 +422,9 @@ def main():
 
 if __name__ == "__main__":
     try:
-        sys.exit(main())
+        from m13_runtime import write_session
+        with write_session():
+            sys.exit(main())
     except (
         OSError,
         ValueError,

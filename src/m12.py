@@ -24,7 +24,7 @@ def inventory(root):
     for name in modules:
         p = root / "modules" / (name + ".md")
         content = p.read_text(encoding="utf8") if p.exists() else ""
-        if "◆完成判据" not in content:
+        if "◆完成判据" not in content and not (name.startswith("S") and "◆触发" in content):
             result[name] = "待正文，收到后核对接口、门禁和异常路径"
         elif not (root / "src" / (name.lower() + ".py")).exists():
             result[name] = "已收正文，核对实现入口"
@@ -254,6 +254,16 @@ def main():
     ):
         raise ValueError("复盘输入与交付范围或版本不符")
     result = report(state, record, manifest)
+    if record.get("stable") or record.get("approve_upgrade") or state.get("s9"):
+        from s9 import evaluation
+        ga = evaluation(state)
+        if ga:
+            result["evolution"]["evaluation"]["S9"] = ga
+            result["report"] += "\n## S9 多模型任务评测\n\n" + table(
+                ["任务", "厂商", "GA", "模型", "状态", "切换合规率", "调用成功率", "ERC", "DRC", "人工干预", "估算 token"],
+                [[r[k] if r[k] is not None else "无数据" for k in
+                  ("id", "vendor", "agent", "model", "status", "compliance", "success_rate",
+                   "erc_rounds", "drc_rounds", "interventions", "tokens")] for r in ga])
     supply = manifest.get("production", {}).get("S8")
     if supply:
         result["report"] += ("\n## S8 供应链审核\n\n" + supply["phase"]
@@ -336,7 +346,10 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        from m13_runtime import write_session
+        from contextlib import nullcontext
+        with nullcontext() if "--audit" in sys.argv[1:] else write_session():
+            main()
     except (
         OSError,
         KeyError,

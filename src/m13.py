@@ -103,6 +103,14 @@ def execute(root, stamp, progress):
             with store(local) as data:
                 if data.get("paused"):
                     return "已暂停"
+            if "s9_ticket" in stage:
+                from s9 import run_locked
+                task = run_locked(root, stage["s9_ticket"], stage["phase"], progress, "clawbot")
+                if not task["result"]["verified"]:
+                    return "S9 暂停，详见工程内任务报告。" + " / ".join(task["result"]["options"])
+                with store(local) as data:
+                    data["status"] = module + " 已回读"
+                continue
             subprocess.run(
                 [
                     sys.executable,

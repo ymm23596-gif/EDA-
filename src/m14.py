@@ -2,11 +2,9 @@
 
 import argparse
 import json
-import os
 import subprocess
 import sys
 import time
-from contextlib import nullcontext
 from pathlib import Path
 
 import m06
@@ -17,7 +15,7 @@ import m11
 from m02 import ROOT, read_json
 from m10 import digest, eligible, file_digest
 from m12_archive import replace_json
-from m13_runtime import LOCAL, writer
+from m13_runtime import LOCAL, write_session
 from m14_author import SEED, declaration, generate
 from m14_eda import Editor, operations, transaction
 
@@ -479,12 +477,7 @@ def main():
         if args.example
         else ROOT / ".eda-master/local/m14" / args.script.stem
     )
-    LOCAL.mkdir(parents=True, exist_ok=True)
-    owner = Path(os.environ.get("EDA_SHARED_LOCK") or LOCAL) / "writer.lock/owner"
-    delegated = owner.is_file() and owner.read_text(encoding="ascii") == os.environ.get(
-        "EDA_M13_OWNER"
-    )
-    with nullcontext() if delegated else writer(LOCAL):
+    with write_session():
         result = pipeline(args, folder, lambda text: print(text, flush=True))
     return 0 if result["complete"] else 2
 

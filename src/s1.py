@@ -470,7 +470,9 @@ def main():
             ),
             "不得静默关闭已启用的安规范围",
         )
-        save_state(state, updated)
+        from m13_runtime import write_session
+        with write_session():
+            save_state(state, updated)
     else:
         print(
             json.dumps(

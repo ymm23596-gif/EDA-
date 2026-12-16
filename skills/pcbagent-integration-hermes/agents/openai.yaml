@@ -1,0 +1,4 @@
+interface:
+  display_name: "EDA 智绘大师 · Hermes 接入"
+  short_description: "把 Hermes 任务交给本地 GA，核对写锁、回读和交接结果"
+  default_prompt: "使用 $pcbagent-integration-hermes 检查本地 S9 任务单和已授权范围。"

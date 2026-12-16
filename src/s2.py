@@ -460,7 +460,9 @@ def main():
                     set(state.get("active_special_packs", [])) | {"S2"}
                 ),
             )
-            save_state(state, new)
+            from m13_runtime import write_session
+            with write_session():
+                save_state(state, new)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if not result["ready"]:
         raise SystemExit(2)

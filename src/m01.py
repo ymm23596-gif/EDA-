@@ -1,6 +1,7 @@
 """M01 的本地入口。状态读自仓库，个人条目仅保存在本机。"""
 
 import argparse
+from contextvars import ContextVar
 from contextlib import closing
 import json
 from pathlib import Path
@@ -11,6 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = ("knowledge", "dna", "blacklist")
+CLI_AUDIT = ContextVar("cli_audit", default=None)
 
 
 def knowledge(root, action, kind, item_id=None, content=None):
@@ -69,6 +71,8 @@ def status(root):
             release_status = "设计已变更，旧产物失效"
     skill_path = root / "skills/pcb-skill/current.json"
     skill = json.loads(skill_path.read_text(encoding="utf8")) if skill_path.exists() else {}
+    from s9 import scope
+    ga = scope(state)
     checks = [item["content"] for item in knowledge(root, "list", "blacklist")]
     final_id = None
     if state.get("final_commit_ref") and (root / ".git").exists():
@@ -82,6 +86,8 @@ def status(root):
         **({"S7": security} if security["mode"] != "未触发" else {}),
         "final_commit": final_id,
         "pcb_skill": {"version": skill.get("version", 0), "rules": skill.get("rules", [])},
+        "startup": f"已加载 pcb-skill v{skill.get('version', 0)}，前置检查已挂载。",
+        **({"S9": ga} if ga else {}),
         "preflight": list(dict.fromkeys(seeds + checks + skill.get("checks", []) + state.get("s8_rules", []))),
         "design_dna": knowledge(root, "list", "dna"),
         "rigor_level": state["rigor_level"],
@@ -96,6 +102,16 @@ def status(root):
 
 
 def query(client, *args):
+    audit = CLI_AUDIT.get()
+    if audit is None:
+        return _query(client, *args)
+    event = audit(client, args)
+    value = _query(client, *args)
+    event["ok"] = True
+    return value
+
+
+def _query(client, *args):
     proc = subprocess.run([client, *args], capture_output=True, timeout=30,
                           encoding="utf-8-sig", errors="strict", check=True)
     reply = json.loads(proc.stdout)
@@ -136,9 +152,14 @@ def main():
         result = status(ROOT)
     elif args.command == "doctor":
         result = probe(args.client)
-    else:
+    elif args.action == "list":
         result = knowledge(ROOT, args.action, args.kind, getattr(args, "id", None),
                            getattr(args, "content", None))
+    else:
+        from m13_runtime import write_session
+        with write_session():
+            result = knowledge(ROOT, args.action, args.kind, getattr(args, "id", None),
+                               getattr(args, "content", None))
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if args.command == "doctor" and not result["connected"]:
         return 2

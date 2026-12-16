@@ -2,6 +2,7 @@
 .local/
 .eda-master/local/
 projects/s7-local/
+projects/ga-local/
 skills/pcb-skill/
 .eda-master/*.lock
 .eda-master/tmp/

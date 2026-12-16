@@ -682,7 +682,9 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        from m13_runtime import write_session
+        with write_session():
+            main()
     except (
         KeyError,
         IndexError,

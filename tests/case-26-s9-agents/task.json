@@ -1,0 +1,17 @@
+{
+  "id": "demo",
+  "module": "M05",
+  "operation": "readback",
+  "agent": "Qwen Code",
+  "model": "SIM-model",
+  "vendor": "SIM",
+  "goal": "核对同一 PCB 的两次网表、叠层与规则快照",
+  "inputs": {"session": "S"},
+  "gates": ["session", "signature", "readback"],
+  "criteria": "same_snapshot",
+  "commands": ["doctor", "session list", "doc api", "invoke"],
+  "entry": "pcbagent.integration.hermes",
+  "channel": "local",
+  "interventions": 0,
+  "usage": [5, 8]
+}
