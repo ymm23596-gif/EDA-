@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from controller import read_json as read_json
 from m01 import query
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,17 +44,6 @@ def library_search(client, session, keyword, offset):
                                "footprint": (device.get("footprint") or {}).get("displayTitle")})
     return {"keyword": keyword, "offset": offset, "total": sum(g["total"] for g in groups),
             "candidates": candidates, "scope": "模糊命中，须核对型号、料号、封装与手册"}
-
-
-def read_json(path):
-    def unique_keys(items):
-        result = {}
-        for key, value in items:
-            if key in result:
-                raise ValueError(f"重复的字段或引脚号：{key}")
-            result[key] = value
-        return result
-    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
 
 
 def number(value, label, integer=False, minimum=0):

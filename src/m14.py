@@ -7,6 +7,9 @@ import sys
 import time
 from pathlib import Path
 
+from controller import engine_digest
+from copy import deepcopy
+
 import m06
 import m07
 import m08
@@ -35,12 +38,6 @@ KEYS = (
     "cli_probe",
 )
 VERSION = "1.0"
-
-
-def engine_digest(root):
-    """专项包和模块正文与主流程共同决定缓存是否可复用。"""
-    sources = [*(root / "src").glob("*.py"), *(root / "modules").glob("*.md")]
-    return digest({p.relative_to(root).as_posix():p.read_text(encoding="utf8") for p in sources})
 
 
 def input_data(board, stage):
@@ -183,7 +180,7 @@ def pipeline(args, folder, progress=print):
     if (original["schematic"]["handoff"]["next_module"] == "M15"
             and original.get("power_review") != original["pcb_preflight"]["handoff"]["M06"]["power_review"]):
         raise ValueError("M15 复核已变更，请重新执行 M05")
-    state = original.copy()
+    state = deepcopy(original)
     upstream = {k: state[k] for k in KEYS}
     generated = generate(board, upstream)
     engine = engine_digest(ROOT)

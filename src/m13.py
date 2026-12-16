@@ -1,6 +1,7 @@
 """M13 无桌面运行入口。每个工程仅由一个受托执行器写入。"""
 
 import argparse
+import controller
 import json
 import os
 import platform
@@ -258,7 +259,7 @@ def main():
     elif args.action == "bridge":
         service()
     elif args.action == "channel":
-        print(command(json.load(sys.stdin), config()))
+        print(command(controller.loads(sys.stdin.read()), config()))
     elif args.action == "capture":
         print(
             json.dumps(

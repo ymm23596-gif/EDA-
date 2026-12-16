@@ -1,6 +1,7 @@
 """M13 本地执行边界、阶段快照及通道状态机。"""
 
 import hmac
+import controller
 import json
 import os
 import re
@@ -67,6 +68,7 @@ def stage_context(root, module):
 
 
 def plan(root):
+    engine = controller.engine_digest(root)
     record = read_json(root / ".eda-master/local/m13/plan.json")
     if not record["stages"] or not record["version"]:
         raise ValueError("未配置任务及版本")
@@ -132,7 +134,8 @@ def plan(root):
         )
         if stage["action"] == "只读检查" and not readonly:
             raise ValueError("仅开放明确的只读审查缓存")
-        phase = digest([record["version"], stage, inputs, file_digest(script)])
+        phase = digest([record["version"], stage, inputs, file_digest(script), engine,
+                        controller.audit_digest(root) if readonly else None])
         stages.append(
             {
                 "module": module,
@@ -165,7 +168,7 @@ def store(local):
         )
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT body FROM control WHERE id=1").fetchone()
-        data = json.loads(row[0]) if row else {"status": "空闲", "cache": {}}
+        data = controller.loads(row[0]) if row else {"status": "空闲", "cache": {}}
         yield data
         db.execute("INSERT OR REPLACE INTO control VALUES (1,?)", (json.dumps(data),))
 

@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T20:11:31+08:00",
+  "updated_at": "2026-12-16T20:27:42+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -924,5 +924,16 @@
     "pdf": "浏览器打印 · 内部跳转，无书签树",
     "default_enabled": false,
     "real_project_exported": false
+  },
+  "controller_upgrade": {
+    "baseline": "a2bb7d4",
+    "hardware_run_complete": false,
+    "changes": [
+      {
+        "scope": "00 主控与模块覆盖",
+        "evidence": "tests/case-36-m00-controller/实际输出/结果.json"
+      }
+    ],
+    "version": "v0.3.0"
   }
 }

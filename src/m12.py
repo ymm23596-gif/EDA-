@@ -1,6 +1,7 @@
 """M12 收尾、分级复盘、归档和参赛检查。"""
 
 import argparse
+import controller
 import json
 import re
 import subprocess
@@ -19,7 +20,7 @@ SAMPLE = ROOT / "tests/case-11-m11-release/实际输出/v0.1-8b22e83f45b7/Manife
 
 
 def inventory(root):
-    modules = [f"M{n:02}" for n in range(1, 19)] + [f"S{n}" for n in range(1, 14)]
+    modules = [*controller.MODULES, *controller.PACKS]
     result = {}
     for name in modules:
         p = root / "modules" / (name + ".md")
@@ -61,7 +62,7 @@ def public_repo(repo):
             check=True,
             timeout=15,
         )
-        data = json.loads(response.stdout)
+        data = controller.loads(response.stdout)
         return (
             data["full_name"].casefold() == repo.casefold()
             and data["private"] is False
@@ -107,7 +108,6 @@ def case_materials(folder):
 def audit(root, online=False):
     readme_file = root / "README.md"
     readme = readme_file.read_text(encoding="utf8") if readme_file.is_file() else ""
-    controllers = [root / name for name in ("AGENTS.md", "GEMINI.md")]
     cases = [p.name for p in sorted((root / "tests").glob("case-*")) if case_materials(p)]
     links = video_links(readme)
     modules = inventory(root)
@@ -119,8 +119,8 @@ def audit(root, online=False):
         if match:
             commits.setdefault(match[3], []).append(match[1] + " " + match[2])
     checks = {
-        "主控双入口": all(p.is_file() and p.stat().st_size for p in controllers)
-        and file_digest(controllers[0]) == file_digest(controllers[1]),
+        "主控双入口": controller.master_ok(root),
+        "主控与各模块案例覆盖": not controller.coverage(cases),
         "README 与完整话题": TOPIC in readme,
         "目标验收表": (root / "docs/验收表.md").is_file(),
         "三例以上": len(cases) >= 3,
@@ -141,6 +141,7 @@ def audit(root, online=False):
     return {
         "checks": checks,
         "cases": cases,
+        "coverage_gaps": controller.coverage(cases),
         "commits": commits,
         "video": links,
         "competition_ready": all(checks.values()),
@@ -161,6 +162,7 @@ def inspection(data):
                 for k, v in data["checks"].items()
             ],
         ),
+        "案例缺失或重复 " + "、".join(data["coverage_gaps"]) if data.get("coverage_gaps") else "",
         "案例材料缺项为 " + "、".join(data["incomplete_cases"])
         if data.get("incomplete_cases")
         else "",

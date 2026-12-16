@@ -1,5 +1,6 @@
 """K20。所有几何计算使用毫米，检查显式声明的扇出与原生读回交接。"""
 
+import controller
 import json
 import math
 from itertools import combinations
@@ -334,7 +335,7 @@ def manufacture(state, record):
 
 
 def example():
-    data = json.loads((CASE / "input.json").read_text(encoding="utf8"))
+    data = controller.loads((CASE / "input.json").read_text(encoding="utf8"))
     plans = plan(data["source"], data["pcb"])
     combined = {**data["source"], **data["pcb"], "S3": plans, "parts": data["parts"]}
     rows = routing(combined, data["routes"])

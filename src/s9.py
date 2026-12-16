@@ -10,6 +10,7 @@ from types import SimpleNamespace
 
 import m01
 from m02 import ROOT, read_json, text_value
+from controller import engine_digest
 from m10 import digest, file_digest
 from m12_archive import replace_json
 from m13_runtime import writer
@@ -105,7 +106,7 @@ def prepare(root, name):
             require(re.fullmatch("[a-f0-9]{64}", inputs[k]), "缺 M14 独立确认")
     skill = root / "skills/pcb-skill/current.json"
     skill_data = read_json(skill) if skill.exists() else {}
-    engine = {p.name: file_digest(p) for p in sorted((root / "src").glob("*.py"))}
+    engine = engine_digest(root)
     stamp = digest([ticket, state, handoff, files, skill_data, engine])
     return ticket, state, {"approval": stamp, "module": module, "operation": ticket["operation"],
                            "goal": ticket["goal"], "agent": ticket["agent"], "inputs": sorted(files),

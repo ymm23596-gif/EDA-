@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import controller
 import json
 from pathlib import Path
 import sqlite3
@@ -205,7 +206,7 @@ def recall(root, mpn):
     matches = []
     for row in knowledge(root, "list", "knowledge"):
         try:
-            entry = json.loads(row["content"])
+            entry = controller.loads(row["content"])
         except ValueError:
             continue
         if isinstance(entry, dict) and entry.get("module") == "M03" and entry.get("mpn") == mpn:

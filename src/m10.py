@@ -22,7 +22,9 @@ def eligible(review):
     return bool(
         review.get("review_ready") is True
         and review.get("confirmation") == "DRC 0错误确认"
-        and review.get("drc_count") == 0
+        and type(review.get("drc_count")) is int
+        and review["drc_count"] == 0
+        and isinstance(history, list)
         and history
         and history[-1] == []
         and erc.get("violations") == []

@@ -3,6 +3,7 @@
 import argparse
 from contextvars import ContextVar
 from contextlib import closing
+import controller
 import json
 from pathlib import Path
 import sqlite3
@@ -52,10 +53,10 @@ def knowledge(root, action, kind, item_id=None, content=None):
 
 
 def status(root):
-    state = json.loads((root / ".eda-master/state.json").read_text(encoding="utf-8-sig"))
+    state = controller.loads((root / ".eda-master/state.json").read_text(encoding="utf-8-sig"))
     handoff = (root / ".eda-master/handoff.md").read_text(encoding="utf-8-sig")
-    controller = (root / "AGENTS.md").read_text(encoding="utf-8-sig")
-    seed_line = next((s for s in controller.splitlines() if s.startswith("■错误黑名单种子")), None)
+    master_text = (root / "AGENTS.md").read_text(encoding="utf-8-sig")
+    seed_line = next((s for s in master_text.splitlines() if s.startswith("■错误黑名单种子")), None)
     if not seed_line or not handoff.strip():
         raise ValueError("交接备忘或主控黑名单缺失")
     seeds = seed_line.split("：", 1)[1].split("。", 1)[0].split("/")
@@ -70,7 +71,7 @@ def status(root):
         if release["design_digest"] != lineage(state):
             release_status = "设计已变更，旧产物失效"
     skill_path = root / "skills/pcb-skill/current.json"
-    skill = json.loads(skill_path.read_text(encoding="utf8")) if skill_path.exists() else {}
+    skill = controller.loads(skill_path.read_text(encoding="utf8")) if skill_path.exists() else {}
     from s9 import scope
     ga = scope(state)
     checks = [item["content"] for item in knowledge(root, "list", "blacklist")]
@@ -81,6 +82,7 @@ def status(root):
         if ref.returncode == 0:
             final_id = ref.stdout.strip()
     return {
+        "controller": controller.overview(root),
         "stage": state["stage"],
         "workflow": state.get("workflow"),
         **({"S1": safety} if safety else {}),
@@ -115,7 +117,7 @@ def query(client, *args):
 def _query(client, *args):
     proc = subprocess.run([client, *args], capture_output=True, timeout=30,
                           encoding="utf-8-sig", errors="strict", check=True)
-    reply = json.loads(proc.stdout)
+    reply = controller.loads(proc.stdout)
     if reply.get("ok") is not True:
         raise ValueError("EDA CLI 调用失败：" + args[0])
     return reply["value"]

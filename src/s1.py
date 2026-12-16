@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import controller
 import json
 import math
 from pathlib import Path
@@ -412,7 +413,7 @@ def load_profile(path):
     require(
         path.is_relative_to((ROOT / "projects").resolve()), "安规表必须位于 projects 内"
     )
-    p = json.loads(path.read_text(encoding="utf-8-sig"))
+    p = controller.loads(path.read_text(encoding="utf-8-sig"))
     require(p["data_kind"] == "project", "模拟记录禁止工程使用")
     return p
 
@@ -425,7 +426,7 @@ def main():
     parser.add_argument("--stage", type=int, default=11, choices=range(4, 12))
     args = parser.parse_args()
     if args.example:
-        profile = json.loads((CASE / "safety.json").read_text(encoding="utf8"))
+        profile = controller.loads((CASE / "safety.json").read_text(encoding="utf8"))
         require(profile["data_kind"] == "fixture", "案例来源错误")
         print(json.dumps(assess(profile, args.stage), ensure_ascii=False, indent=2))
         return

@@ -1,6 +1,7 @@
 """S2 · K19 设计预检，独立于实验室 EMC 结论。"""
 
 import argparse
+import controller
 import json
 import re
 from pathlib import Path
@@ -369,7 +370,7 @@ def baseline(state):
 
 
 def load(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    return controller.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def profile(state):

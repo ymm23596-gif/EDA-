@@ -2,6 +2,8 @@
 
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
+import controller
 import os
 import subprocess
 import sys
@@ -27,9 +29,11 @@ def run_case(folder, env, timeout):
             return (
                 f"退出码 {proc.returncode} " + (proc.stderr or proc.stdout).strip()[-600:]
             ).strip()
-        result = json.loads(proc.stdout)
+        result = controller.loads(proc.stdout)
         if not isinstance(result, dict) or not result:
             return "需要非空 JSON 对象"
+        if any(result.get(key) is False for key in ("ok", "passed", "success")):
+            return "案例明确报告失败"
     except subprocess.TimeoutExpired:
         return f"超过 {timeout} 秒"
     except (OSError, ValueError) as exc:
@@ -40,12 +44,29 @@ def run_case(folder, env, timeout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--timeout", type=int, default=180, help="每个案例的秒数上限")
+    parser.add_argument("--jobs", type=int, default=1, choices=range(1, 9), help="并发进程上限")
+    parser.add_argument(
+        "--modules",
+        nargs="+",
+        type=str.upper,
+        choices=controller.CASES,
+        help="定向回归，同时运行公共集成案例",
+    )
+    parser.add_argument(
+        "--report", action="store_true", help="在 .eda-master/local 下记录本轮耗时和结果"
+    )
     args = parser.parse_args()
     if args.timeout < 1:
         parser.error("超时应为正整数")
     cases = sorted(d for d in (ROOT / "tests").glob("case-*") if d.is_dir())
-    if not cases:
-        raise SystemExit("未找到工具案例")
+    gaps = controller.coverage(p.name for p in cases if (p / "run.py").is_file())
+    if gaps or not controller.master_ok(ROOT):
+        raise SystemExit(
+            "主控或案例基线不完整，请核对 " + "、".join(gaps or ["AGENTS.md", "GEMINI.md"])
+        )
+    if args.modules:
+        prefixes = tuple("case-%02d-" % controller.CASES[k] for k in [*args.modules, "M00"])
+        cases = [p for p in cases if p.name.startswith(prefixes) or p.name in controller.INTEGRATION]
     local = ROOT / ".eda-master/local"
     local.mkdir(parents=True, exist_ok=True)
     paths = [ROOT / ".local" / name for name in ("m10-deps", "m06-deps")]
@@ -55,17 +76,46 @@ def main():
     env["PYTHONPATH"] = os.pathsep.join(
         [str(p) for p in paths if p.is_dir()] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
     )
-    failed = []
     start = time.monotonic()
-    for folder in cases:
+    engine = controller.engine_digest(ROOT)
+
+    def execute(folder):
+        when = time.monotonic()
         with TemporaryDirectory(dir=local) as tmp:
-            env.update(TEMP=tmp, TMP=tmp, TMPDIR=tmp)
-            error = run_case(folder, env, args.timeout)
-        if error is not None:
-            failed.append(folder.name)
-            print("失败", folder.name, error, flush=True)
-        else:
-            print("通过", folder.name, flush=True)
+            error = run_case(folder, dict(env, TEMP=tmp, TMP=tmp, TMPDIR=tmp), args.timeout)
+        print("失败" if error else "通过", folder.name, error or "", flush=True)
+        return {
+            "case": folder.name,
+            "passed": error is None,
+            "ms": round((time.monotonic() - when) * 1000),
+        }
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        results = list(pool.map(execute, cases))
+    failed = [r["case"] for r in results if not r["passed"]]
+    unchanged = controller.engine_digest(ROOT) == engine
+    if args.report:
+        from tempfile import NamedTemporaryFile
+
+        with NamedTemporaryFile(dir=local, mode="w", encoding="utf8", delete=False) as f:
+            json.dump(
+                {
+                    "engine": engine,
+                    "unchanged": unchanged,
+                    "scope": args.modules or "full",
+                    "jobs": args.jobs,
+                    "elapsed_ms": round((time.monotonic() - start) * 1000),
+                    "passed": unchanged and not failed,
+                    "results": results,
+                },
+                f,
+                indent=2,
+            )
+        Path(f.name).replace(
+            local / ("checkup-selected.json" if args.modules else "checkup-full.json")
+        )
+    if not unchanged:
+        raise SystemExit("回归期间主控或工具发生变化，本轮结果失效")
     print(
         f"工具回归通过 {len(cases) - len(failed)}/{len(cases)}，耗时 {time.monotonic() - start:.1f} 秒。"
     )
