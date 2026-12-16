@@ -429,8 +429,11 @@ def main():
         if state != read_json(statepath):
             raise ValueError("检查期间工程状态变化，需重读")
         from workflow import advance, persist
-        persist(ROOT, state, advance(state, 9, out))
+        updated = advance(state, 9, out)
+        persist(ROOT, state, updated)
     print(report(out) if args.report else json.dumps(out, ensure_ascii=False, indent=2))
+    if not args.example:
+        return 0 if updated["workflow"]["ready"] else 2
     return 0 if out["review_ready"] and out["handoff"].get("S10", {}).get("ready", True) else 2
 
 

@@ -111,13 +111,29 @@ def advance(previous, n, result):
 
         if not eligible(item):
             raise ValueError("DRC 证据不全")
-        successor = item["handoff"].get("next", "M10 或 M11")
-        if successor == "S10":
+        from s10 import guard
+
+        try:
+            guard(dict(previous, drc_review=item))
+        except ValueError:
             ready = False
-            successor = "M09 复核 S10"
+        targets = item["handoff"].get("next", ["M10", "M11"])
+        if isinstance(targets, str):
+            targets = [targets]
+        if not ready or "S10" in targets:
+            ready, successor = False, "S10"
+        else:
+            successor = " 或 ".join(targets)
+    if n == 9 and not ready and successor != "S10":
+        successor = "M09"
     state = deepcopy(previous)
     if state.get(STAGES[n]) == item:
-        return state
+        current = state.get("workflow") or {}
+        if n != 9 or (current.get("ready") is ready and current.get("next") == successor):
+            return state
+        # 旧版看板可能把 S10 待审显示为通过。修正显示时保留有效交付记录。
+        if ready:
+            return describe(state, "M09", item, ready, successor)
     invalidate_after(state, n)
     state[STAGES[n]] = item
     if n == 3:
@@ -126,7 +142,7 @@ def advance(previous, n, result):
 
 
 def describe(state, module, item, ready, successor):
-    if not ready:
+    if not ready and successor != "S10":
         successor = module
     summary = f"{module} " + ("检查通过" if ready else "未放行") + f"，下一步 {successor}"
     state.update(

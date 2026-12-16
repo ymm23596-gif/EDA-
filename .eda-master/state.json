@@ -503,7 +503,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T17:06:21+08:00",
+  "updated_at": "2026-12-16T17:13:03+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -900,9 +900,9 @@
     "actual_board_test": false
   },
   "tool_upgrade": {
-    "version": "v0.2.4",
+    "version": "v0.2.5",
     "baseline": "a83e05b",
-    "scope": "增加一键回归，M12 核对主控和全部专项提交、案例材料、视频链接与仓库身份",
+    "scope": "桌面联调、工程交接与文档来源、全量回归、发布自检、S10 放行状态",
     "hardware_run_complete": false,
     "report": "docs/报告/工具升级与全量回归.md",
     "regression_command": "python -B -X utf8 src/checkup.py"

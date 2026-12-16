@@ -16,6 +16,7 @@ import m03
 import m04
 import m14
 import s7
+import s10
 import workflow
 from m02 import read_json
 
@@ -88,11 +89,35 @@ def run():
             upstream = prior[workflow.STAGES[n - 1]][key]
             reject(f"M{n:02} 旧指纹", lambda n=n, r=r, key=key: save(n, dict(r, **{key: "old"})))
             r[key] = upstream
+            if n == 9:
+
+                def check_margin(handoff):
+                    result = workflow.advance(prior, 9, dict(r, handoff=handoff))
+                    assert result["drc_review"]["review_ready"] is True
+                    assert result["workflow"]["ready"] is False
+                    assert result["workflow"]["next"] == "S10"
+                    assert "未放行" in result["stage"]
+
+                check_margin(r["handoff"])
+                check_margin(dict(r["handoff"], next=["S10"], S10={"ready": False}))
+                margin = dict(
+                    ready=True,
+                    data_kind="project",
+                    checks=["模拟审查"],
+                    findings=[],
+                    binding=s10.binding(prior, r),
+                )
+                check_margin(dict(r["handoff"], S10=dict(margin, digest="stale")))
+                r["handoff"]["S10"] = dict(margin, digest=s10.digest(margin))
             prior = save(n, r)
+        assert prior["workflow"]["ready"] and prior["workflow"]["next"] == "M10 或 M11"
         assert prior["drc_review"]["review_ready"]
+        stale = dict(prior, workflow={"ready": False, "next": "S10"})
+        assert workflow.advance(stale, 9, r)["workflow"]["ready"]
+        assert workflow.describe({}, "M15", {}, False, "M05")["workflow"]["next"] == "M15"
         original = path.read_bytes(), hand.read_bytes()
-        workflow.record(root,prior,3,y)
-        assert read_json(path)==prior
+        workflow.record(root, prior, 3, y)
+        assert read_json(path) == prior
         assert (path.read_bytes(), hand.read_bytes()) == original
         invalid = dict(y, review_ready=False, issues=["模拟缺资料"], handoff=None)
         real = os.replace
@@ -145,6 +170,7 @@ def run():
     return {
         "scope": "隔离状态机，M02～M04 合成输入与模拟 ERC，M05～M09 只测交接",
         "stages": 8,
+        "S10": "缺失、待审、摘要失效均暂停，同版模拟审查通过后继续",
         "backups": 9,
         "blocked": blocked,
         "example_blocks": 7,
