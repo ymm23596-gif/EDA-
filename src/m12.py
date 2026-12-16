@@ -19,7 +19,7 @@ SAMPLE = ROOT / "tests/case-11-m11-release/实际输出/v0.1-8b22e83f45b7/Manife
 
 
 def inventory(root):
-    modules = [f"M{n:02}" for n in range(1, 18)] + [f"S{n}" for n in range(1, 14)]
+    modules = [f"M{n:02}" for n in range(1, 19)] + [f"S{n}" for n in range(1, 14)]
     result = {}
     for name in modules:
         p = root / "modules" / (name + ".md")

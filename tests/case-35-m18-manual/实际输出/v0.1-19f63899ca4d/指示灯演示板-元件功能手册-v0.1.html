@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>指示灯演示板-元件功能手册-v0.1</title><style>
+*{box-sizing:border-box}body{margin:0;color:#142f43;background:#f1f5f7;font:15px/1.65 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+nav{position:fixed;left:0;top:0;height:100vh;width:265px;overflow:auto;background:#102f43;color:white;padding:22px}
+nav a{display:block;color:#e9fcff;text-decoration:none;padding:4px 0}nav a:hover,nav a:focus{color:#67e7cd;text-decoration:underline}
+nav .l1{font-weight:bold;border-top:1px solid #426577;margin-top:10px;padding-top:12px}nav .l2{padding-left:13px;color:#80ddca}nav .l3{padding-left:27px}
+main{margin-left:265px;max-width:1020px;padding:32px}header,section,article,aside{padding:22px 28px;margin:0 0 18px;background:white;border:1px solid #dae5ea}
+header{border-top:5px solid #00776c}strong{font-size:26px}h1,h2,h3,p{margin:5px 0 10px}h1{font-size:25px}h2{font-size:20px}h3{font-size:17px}
+a,small,b{color:#006b64}small{font-size:13px}em{color:#884917;font-style:normal}aside{border-left:4px solid #da963e}
+table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{padding:6px 9px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe6e8}th{width:22%;background:#eff6f6}
+.loc{font-size:13px;background:#f1f7f7;padding:9px 12px}summary{cursor:pointer}input{accent-color:#00776c}
+#easy:checked~main .pro,#pro:checked~main .easy{display:none}input,label{position:relative;left:290px;top:14px;cursor:pointer}
+@media(max-width:650px){nav{width:135px;padding:9px;font-size:12px}main{margin-left:135px;padding:22px 6px}section,article,header,aside{padding:9px}input,label{left:139px}}
+@page{size:A4;margin:16mm 15mm;@bottom-center{content:counter(page);font-size:9pt}}
+.mast,.brief{display:none}
+h3{font-size:23px;color:#006b64}
+.trail{font-size:12px;color:#466070;border-top:2px solid #008376;padding-top:8px}
+.pro>p,.easy>p{margin:10px 0 3px;border-left:3px solid #008376;padding-left:8px}
+nav .note{color:#ffcd86}
+@media print{
+.mast{display:block;padding:8mm 0 4mm;border-top:4pt solid #00776c}
+.mast strong{font-size:21pt}
+nav{font-size:11pt}nav .l1{border-top:1px solid #bdd7d6!important;padding-top:8pt!important}
+header{display:none}
+.large .long,.large .trail,.large .domain .loc,.large .index .loc{display:none}
+.large .index h2,.large .index h3,.large .index small,.large .brief{display:inline;font-size:8pt;margin:0 4pt 0 0}
+.large .index th,.large .index td{font-size:7.8pt;padding:0.2pt 2pt;line-height:1.12}
+.large .domain{padding:0}
+.large .domain h1{font-size:13pt;margin:0}
+.large .domain small{font-size:9pt}
+.large .index th{width:auto}
+.large .domain .brief{display:block;margin:0 0 3pt}
+.large .index .brief{display:inline}
+.large .index .band{background:#e9f6f3;padding:2pt}
+.large .index .band h2{font-size:10pt}
+body{font-size:10pt;background:white;line-height:1.42}nav{position:static;color:#142f43;background:white;width:auto;height:auto;overflow:visible;padding:0;break-after:page}
+nav a,nav .l2{color:#006b64;line-height:1.35;padding-top:1px;padding-bottom:1px}nav .l1{border:none;margin-top:6px}
+main{margin:0;padding:0;max-width:none}header,section,article,aside{margin:0;padding:3mm 0;border:0}article,.large .domain{break-before:page}
+.compact section .loc br{display:none}
+.compact section .loc b:not(:first-child){margin-left:10pt}
+.compact section p{margin:2pt 0}
+.compact article{padding:1mm 0}
+.compact article th,.compact article td{padding:1.5pt 4pt}
+.compact .identity tr{display:inline}
+.compact .identity th,.compact .identity td{display:inline-block;width:auto}
+.compact .identity table,.compact .identity tbody{display:block}
+.compact .identity{margin:3pt 0}
+aside{break-inside:avoid;border-top:2pt solid #a66526}
+.compact .domain,.compact .branch{padding:1mm 0;break-inside:avoid}
+.compact .domain h1,.compact .branch h2{display:inline;font-size:11pt;margin-right:6pt}
+.compact .loc{padding:3pt 5pt;margin:2pt 0;font-size:8.3pt}
+.compact section+article{break-before:auto}
+.compact article{break-inside:avoid}
+.compact article+section{break-before:page}
+article h3{display:inline;font-size:16pt;margin-right:12pt}
+.trail{margin:0 0 3pt}
+.large article .trail{display:block}
+.large article{font-size:9.3pt;line-height:1.3}
+.large article th,.large article td{padding:1.5pt 4pt}
+.large .index h3,.large .index small{line-height:1.05;font-size:7.6pt}
+.large .domain .index .brief{display:inline}
+h1{font-size:16pt}h2,h3,strong{font-size:13pt}small,.loc{font-size:9pt}th,td{padding:2.1pt 5pt}tr{break-inside:avoid}
+input,label{display:none}main .pro,main .easy{display:block!important}nav,header,section,article,aside{overflow:visible}
+nav{display:block}body{display:block}nav .note{color:#884917}
+}
+</style><body><nav><div class="mast"><strong>指示灯演示板-元件功能手册-v0.1</strong><p>2026-12-16T11:05:00+00:00 · 合成案例 · 3 个位号</p><p>合成案例 · 器件、手册和工况仅用于演示。入门版与工程师版共用同一份网表。打印时包含两版。</p><p>BOM 是元件清单，封装指器件外形和焊点布局。引脚是器件接线端，网名标识相连的导线，对端是同一导线另一头的器件和接线端。箭头表示连接关系，不代表电流方向。可选仅为分级，最终由设计者决定。</p></div><p>本手册仅为说明文档，不构成装配指令</p><p class="note">浏览器打印版保留内部跳转，无书签树。</p><b style="color:inherit">目录</b><a class="l1" href="#d0">接口电路</a><a class="l2" href="#b0-0">指示灯输入</a><a class="l3" href="#c0">J1</a><a class="l1" href="#d1">指示电路</a><a class="l2" href="#b1-0">状态灯支路</a><a class="l3" href="#c1">R14</a><a class="l3" href="#c2">LED1</a><a href="#pending">待确认清单</a></nav><input id="easy" type="radio" name="view" checked><label for="easy">入门版</label> <input id="pro" type="radio" name="view"><label for="pro">工程师版</label><main class="compact"><header><strong>指示灯演示板-元件功能手册-v0.1</strong><p><em>本手册仅为说明文档，不构成装配指令</em></p><p>2026-12-16T11:05:00+00:00 · 合成案例 · 3 个位号</p><p>合成案例 · 器件、手册和工况仅用于演示。入门版与工程师版共用同一份网表。打印时包含两版。</p><p>BOM 是元件清单，封装指器件外形和焊点布局。引脚是器件接线端，网名标识相连的导线，对端是同一导线另一头的器件和接线端。箭头表示连接关系，不代表电流方向。可选仅为分级，最终由设计者决定。</p></header><section class="domain"><h1 id="d0">接口电路</h1><small>名称来源 · 图框</small><p class="loc"><b>页码与位置</b>　第 1 页 / 左下、第 2 页 / 右上<br><b>图框</b>　该页未设图框、指示电路<br><b>跨页</b>　分布 第 1 页 / 左下 + 第 2 页 / 右上（跨页）<br><b>器件级</b>　J1 · 第 1 页 / 左下，图上坐标 (25, 178)；R14 · 第 2 页 / 右上，与 LED1 相邻</p><p>跨域 · <a href="#c1">R14</a>　主模块 指示电路</p></section><section class="branch"><h2 id="b0-0">指示灯输入</h2><small>名称来源 · 图框</small><p class="loc"><b>页码与位置</b>　第 1 页 / 左下<br><b>图框</b>　该页未设图框<br><b>跨页</b>　分布 第 1 页 / 左下（同页）<br><b>器件级</b>　J1 · 第 1 页 / 左下，图上坐标 (25, 178)</p></section><article data-primary="J1"><p class="trail">接口电路　/　指示灯输入</p><h3 id="c0">J1</h3><small>名称来源 · 网表</small><p class="loc"><b>页码与位置</b>　第 1 页 / 左下<br><b>图框</b>　该页未设图框<br><b>跨页</b>　分布 第 1 页 / 左下（同页）<br><b>器件级</b>　J1 · 第 1 页 / 左下，图上坐标 (25, 178)</p><div class="identity"><table><tr><th>位号</th><td>J1</td></tr><tr><th>型号</th><td>DEMO-PORT</td></tr><tr><th>封装</th><td>HDR-2</td></tr><tr><th>BOM 行数量</th><td>1</td></tr><tr><th>该行位号</th><td>J1</td></tr></table></div><table><tr><th>所属支路</th><td>R14.1 (PC13) → J1 → LED1.K (GND)</td></tr><tr><th>引脚与网络</th><td>1 → PC13 → R14.1；2 → GND → LED1.K</td></tr><tr><th>重要性</th><td>待确认 · 失去该功能</td></tr></table><div class="easy"><p><b>入门版</b></p><table><tr><th>本板作用</th><td>J1 把外部信号接到板上。 第 1 脚接控制信号。 第 2 脚让电流回到电源。</td></tr><tr><th>不装 · 功能</th><td>外部信号无法进入回路</td></tr><tr><th>不装 · 调试</th><td>无法通过灯的亮灭观察输入变化。</td></tr><tr><th>不装 · 量产测试</th><td>点灯检查无法得到预期亮度。</td></tr></table></div><div class="pro"><p><b>工程师版</b></p><table><tr><th>本板作用</th><td>J1 是本回路的输入接口。 1 脚引入 PC13。 2 脚接 GND，形成返回路径。</td></tr><tr><th>不装 · 功能</th><td>外部信号无法进入回路</td></tr><tr><th>不装 · 调试</th><td>无法通过灯的亮灭观察输入变化。</td></tr><tr><th>不装 · 量产测试</th><td>点灯检查无法得到预期亮度。</td></tr><tr><th>计算依据</th><td>示例输入为 3.3 V，1 脚相对 2 脚测量。</td></tr><tr><th>手册页码</th><td>案例虚构手册第 2 页，仅用于演示</td></tr></table></div><table><tr><th>可替换</th><td>有条件</td></tr><tr><th>型号与注意事项</th><td>DEMO-PORT-B，须核对引脚顺序及间距。</td></tr><tr><th>证据</th><td>网表 J1.1 = PC13、J1.2 = GND</td></tr><tr><th>待确认</th><td>示例未提供外部输入负载条件；请核对接线、极性、外部负载、参数及断开影响</td></tr></table></article><section class="domain"><h1 id="d1">指示电路</h1><small>名称来源 · 图框</small><p class="loc"><b>页码与位置</b>　第 2 页 / 右上<br><b>图框</b>　指示电路<br><b>跨页</b>　分布 第 2 页 / 右上（同页）<br><b>器件级</b>　R14 · 第 2 页 / 右上，与 LED1 相邻；LED1 · 第 2 页 / 右上，与 R14 相邻</p></section><section class="branch"><h2 id="b1-0">状态灯支路</h2><small>名称来源 · 图框</small><p class="loc"><b>页码与位置</b>　第 2 页 / 右上<br><b>图框</b>　指示电路<br><b>跨页</b>　分布 第 2 页 / 右上（同页）<br><b>器件级</b>　R14 · 第 2 页 / 右上，与 LED1 相邻；LED1 · 第 2 页 / 右上，与 R14 相邻</p></section><article data-primary="R14"><p class="trail">指示电路　/　状态灯支路</p><h3 id="c1">R14</h3><small>名称来源 · 网表</small><p class="loc"><b>页码与位置</b>　第 2 页 / 右上<br><b>图框</b>　指示电路<br><b>跨页</b>　分布 第 2 页 / 右上（同页）<br><b>器件级</b>　R14 · 第 2 页 / 右上，与 LED1 相邻</p><p>跨域 · 主模块 指示电路　另见 接口电路</p><div class="identity"><table><tr><th>位号</th><td>R14</td></tr><tr><th>型号</th><td>1kΩ</td></tr><tr><th>封装</th><td>0603</td></tr><tr><th>BOM 行数量</th><td>1</td></tr><tr><th>该行位号</th><td>R14</td></tr></table></div><table><tr><th>所属支路</th><td>J1.1 (PC13) → R14 → LED1.A (灯正极)</td></tr><tr><th>引脚与网络</th><td>1 → PC13 → J1.1；2 → 灯正极 → LED1.A</td></tr><tr><th>重要性</th><td>可选 · 失去该功能（状态指示，本产品不要求此功能）</td></tr></table><div class="easy"><p><b>入门版</b></p><table><tr><th>本板作用</th><td>R14 限制流过灯的电流。 它让一部分电压落在电阻两端。 同样电压下，电阻越大，流过的电流越小。</td></tr><tr><th>不装 · 功能</th><td>回路断开，灯不亮</td></tr><tr><th>不装 · 调试</th><td>无法通过灯的亮灭观察输入变化。</td></tr><tr><th>不装 · 量产测试</th><td>点灯检查无法得到预期亮度。</td></tr></table></div><div class="pro"><p><b>工程师版</b></p><table><tr><th>本板作用</th><td>R14 与 LED1 串联限流。 PC13 高电平时，电阻承担输入与灯正向电压之差。 电流估算忽略输出内阻。</td></tr><tr><th>不装 · 功能</th><td>回路断开，灯不亮</td></tr><tr><th>不装 · 调试</th><td>无法通过灯的亮灭观察输入变化。</td></tr><tr><th>不装 · 量产测试</th><td>点灯检查无法得到预期亮度。</td></tr><tr><th>计算依据</th><td>示例条件 U = 3.3 V，灯压降 2.0 V。I = (3.3 − 2.0) / 1000 = 1.3 mA。</td></tr><tr><th>手册页码</th><td>案例虚构手册第 2 页，仅用于演示</td></tr></table></div><table><tr><th>可替换</th><td>有条件</td></tr><tr><th>型号与注意事项</th><td>DEMO-R1K，须核对阻值、封装和功率。</td></tr><tr><th>证据</th><td>网表 R14.1 = PC13、R14.2 = 灯正极</td></tr><tr><th>待确认</th><td>无已知待确认项</td></tr></table></article><article data-primary="LED1"><p class="trail">指示电路　/　状态灯支路</p><h3 id="c2">LED1</h3><small>名称来源 · 网表</small><p class="loc"><b>页码与位置</b>　第 2 页 / 右上<br><b>图框</b>　指示电路<br><b>跨页</b>　分布 第 2 页 / 右上（同页）<br><b>器件级</b>　LED1 · 第 2 页 / 右上，与 R14 相邻</p><div class="identity"><table><tr><th>位号</th><td>LED1</td></tr><tr><th>型号</th><td>DEMO-RED</td></tr><tr><th>封装</th><td>LED-0603</td></tr><tr><th>BOM 行数量</th><td>1</td></tr><tr><th>该行位号</th><td>LED1</td></tr></table></div><table><tr><th>所属支路</th><td>R14.2 (灯正极) → LED1 → J1.2 (GND)</td></tr><tr><th>引脚与网络</th><td>A → 灯正极 → R14.2；K → GND → J1.2</td></tr><tr><th>重要性</th><td>可选 · 失去该功能（状态指示，本产品不要求此功能）</td></tr></table><div class="easy"><p><b>入门版</b></p><table><tr><th>本板作用</th><td>LED1 用亮灭显示输入状态。 它是通电后能发光的二极管，电流有方向。 电流从 A 脚流向 K 脚时发光。</td></tr><tr><th>不装 · 功能</th><td>失去光学指示</td></tr><tr><th>不装 · 调试</th><td>无法通过灯的亮灭观察输入变化。</td></tr><tr><th>不装 · 量产测试</th><td>点灯检查无法得到预期亮度。</td></tr></table></div><div class="pro"><p><b>工程师版</b></p><table><tr><th>本板作用</th><td>LED1 是状态指示负载。 阳极 A 经 R14 接 PC13。 阴极 K 回到 GND。</td></tr><tr><th>不装 · 功能</th><td>失去光学指示</td></tr><tr><th>不装 · 调试</th><td>无法通过灯的亮灭观察输入变化。</td></tr><tr><th>不装 · 量产测试</th><td>点灯检查无法得到预期亮度。</td></tr><tr><th>计算依据</th><td>示例正向压降 2.0 V，在 1.3 mA 下功率约 2.6 mW。</td></tr><tr><th>手册页码</th><td>案例虚构手册第 2 页，仅用于演示</td></tr></table></div><table><tr><th>可替换</th><td>有条件</td></tr><tr><th>型号与注意事项</th><td>DEMO-RED-B，须核对极性、亮度和压降。</td></tr><tr><th>证据</th><td>网表 LED1.A = 灯正极、LED1.K = GND</td></tr><tr><th>待确认</th><td>无已知待确认项</td></tr></table></article><aside id="pending"><strong>待确认清单</strong><p>J1 · 示例未提供外部输入负载条件</p><p>J1 · 请核对接线、极性、外部负载、参数及断开影响</p></aside></main></body></html>

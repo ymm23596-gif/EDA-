@@ -24,15 +24,23 @@ async function check(){
 await check();
 const file=await eda.pcb_ManufactureData[a.method](...a.params);
 if (!file || !file.size) throw Error("未取得导出文件");
+let netlist=null,reason=null;
+if(a.withNetlist) {
+ await check();
+ try {
+  netlist=await eda.pcb_Net.getNetlist("Protel2");
+  if(typeof netlist!=="string" || !netlist.trim()) reason="网表为空";
+ } catch (e) {reason="网表读取失败："+String(e.message||e).slice(0,180);}
+}
 const bytes=new Uint8Array(await file.arrayBuffer());
 let blocks=[];
 for(let i=0;i<bytes.length;i+=24576) blocks.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))));
 await check();
-return {data:blocks.join(""),size:bytes.length};
+return {data:blocks.join(""),size:bytes.length,netlist,reason};
 """
 
 
-def native_file(session, uuid, key, record):
+def native_file(session, uuid, key, record, *, capture=None):
     method, params, _ = METHODS[key]
     signature = query(
         "lceda-pro",
@@ -58,6 +66,15 @@ def native_file(session, uuid, key, record):
             {"show": False},
             pages,
         ]
+    together = capture is not None and key == "bom"
+    if together:
+        try:
+            doc = query("lceda-pro","doc","api","--class-name","PCB_Net","--method-name","getNetlist")
+            if doc["returns"]["type"]!="string" or doc["params"][0]["enumValues"]["PROTEL2"]!="Protel2":
+                raise ValueError("网表格式发生变化")
+        except Exception as exc:
+            capture["reason"]="无法确认 Protel2 网表接口 · "+type(exc).__name__
+            together=False
     reply = query(
         "lceda-pro",
         "invoke",
@@ -68,11 +85,13 @@ def native_file(session, uuid, key, record):
         "--code",
         READ,
         "--args",
-        json.dumps({"uuid": uuid, "method": method, "params": params}),
+        json.dumps({"uuid": uuid, "method": method, "params": params, "withNetlist": together}),
     )
     data = base64.b64decode(reply["data"], validate=True)
     if len(data) != reply["size"]:
         raise ValueError("CLI 导出长度不符")
+    if together:
+        capture.update(netlist=reply.get("netlist"),reason=reply.get("reason"))
     return data
 
 

@@ -1,0 +1,193 @@
+{
+  "project": "指示灯演示板",
+  "version": "v0.1",
+  "bom": "Designator,Model,Footprint,Quantity\nJ1,DEMO-PORT,HDR-2,1\nR14,1kΩ,0603,1\nLED1,DEMO-RED,LED-0603,1\n",
+  "netlist": "[\nR14\n0603\n1k\n]\n(\nPC13\nJ1-1\nR14-1\n)\n(\n灯正极\nR14-2\nLED1-A\n)\n(\nGND\nLED1-K\nJ1-2\n)\n",
+  "timestamp": "2026-12-16 · 合成案例",
+  "manual": {
+    "enabled": true,
+    "pages": [
+      {
+        "index": 1,
+        "name": "接口",
+        "frame": [
+          0,
+          0,
+          300,
+          210
+        ],
+        "modules": {},
+        "components": [
+          {
+            "ref": "J1",
+            "box": [
+              15,
+              170,
+              35,
+              186
+            ],
+            "text": "接口电路",
+            "branch": "指示灯输入"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "name": "输出",
+        "frame": [
+          0,
+          0,
+          300,
+          210
+        ],
+        "modules": {
+          "指示电路": {
+            "box": [
+              100,
+              0,
+              298,
+              140
+            ]
+          }
+        },
+        "components": [
+          {
+            "ref": "R14",
+            "box": [
+              218,
+              32,
+              236,
+              46
+            ],
+            "branch": "状态灯支路"
+          },
+          {
+            "ref": "LED1",
+            "box": [
+              256,
+              36,
+              273,
+              51
+            ],
+            "branch": "状态灯支路"
+          }
+        ]
+      }
+    ],
+    "notes": {
+      "J1": {
+        "easy": {
+          "role": [
+            "J1 把外部信号接到板上。",
+            "第 1 脚接控制信号。",
+            "第 2 脚让电流回到电源。"
+          ],
+          "function": "外部信号无法进入回路",
+          "debug": "无法通过灯的亮灭观察输入变化。",
+          "test": "点灯检查无法得到预期亮度。"
+        },
+        "pro": {
+          "role": [
+            "J1 是本回路的输入接口。",
+            "1 脚引入 PC13。",
+            "2 脚接 GND，形成返回路径。"
+          ],
+          "page": "案例虚构手册第 2 页，仅用于演示",
+          "basis": "示例输入为 3.3 V，1 脚相对 2 脚测量。",
+          "function": "外部信号无法进入回路",
+          "debug": "无法通过灯的亮灭观察输入变化。",
+          "test": "点灯检查无法得到预期亮度。"
+        },
+        "effect": "失去该功能",
+        "works": true,
+        "required": false,
+        "feature": "状态指示",
+        "wiring": true,
+        "polarity": true,
+        "parameters": true,
+        "load": false,
+        "replace": "有条件",
+        "limits": "DEMO-PORT-B，须核对引脚顺序及间距。",
+        "pending": [
+          "示例未提供外部输入负载条件"
+        ]
+      },
+      "R14": {
+        "easy": {
+          "role": [
+            "R14 限制流过灯的电流。",
+            "它让一部分电压落在电阻两端。",
+            "同样电压下，电阻越大，流过的电流越小。"
+          ],
+          "function": "回路断开，灯不亮",
+          "debug": "无法通过灯的亮灭观察输入变化。",
+          "test": "点灯检查无法得到预期亮度。"
+        },
+        "pro": {
+          "role": [
+            "R14 与 LED1 串联限流。",
+            "PC13 高电平时，电阻承担输入与灯正向电压之差。",
+            "电流估算忽略输出内阻。"
+          ],
+          "page": "案例虚构手册第 2 页，仅用于演示",
+          "basis": "示例条件 U = 3.3 V，灯压降 2.0 V。I = (3.3 − 2.0) / 1000 = 1.3 mA。",
+          "function": "回路断开，灯不亮",
+          "debug": "无法通过灯的亮灭观察输入变化。",
+          "test": "点灯检查无法得到预期亮度。"
+        },
+        "effect": "失去该功能",
+        "works": true,
+        "required": false,
+        "feature": "状态指示",
+        "wiring": true,
+        "polarity": true,
+        "parameters": true,
+        "load": true,
+        "replace": "有条件",
+        "limits": "DEMO-R1K，须核对阻值、封装和功率。",
+        "pending": []
+      },
+      "LED1": {
+        "easy": {
+          "role": [
+            "LED1 用亮灭显示输入状态。",
+            "它是通电后能发光的二极管，电流有方向。",
+            "电流从 A 脚流向 K 脚时发光。"
+          ],
+          "function": "失去光学指示",
+          "debug": "无法通过灯的亮灭观察输入变化。",
+          "test": "点灯检查无法得到预期亮度。"
+        },
+        "pro": {
+          "role": [
+            "LED1 是状态指示负载。",
+            "阳极 A 经 R14 接 PC13。",
+            "阴极 K 回到 GND。"
+          ],
+          "page": "案例虚构手册第 2 页，仅用于演示",
+          "basis": "示例正向压降 2.0 V，在 1.3 mA 下功率约 2.6 mW。",
+          "function": "失去光学指示",
+          "debug": "无法通过灯的亮灭观察输入变化。",
+          "test": "点灯检查无法得到预期亮度。"
+        },
+        "effect": "失去该功能",
+        "works": true,
+        "required": false,
+        "feature": "状态指示",
+        "wiring": true,
+        "polarity": true,
+        "parameters": true,
+        "load": true,
+        "replace": "有条件",
+        "limits": "DEMO-RED-B，须核对极性、亮度和压降。",
+        "pending": []
+      }
+    },
+    "facts_digest": "782553785275086fd36d79e7ba83514282071a58155beb9d4d4d4b75a7c9edc0",
+    "cross": {
+      "R14": [
+        "接口电路"
+      ]
+    }
+  }
+}

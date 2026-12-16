@@ -74,7 +74,7 @@ def run():
     reject(
         "发布后改版", lambda: released(dict(state, layout={"revision": "old"}), True)
     )
-    assert len(inventory(ROOT)) == 30
+    assert len(inventory(ROOT)) == 31
     with TemporaryDirectory(dir=CASE) as temp:
         root = Path(temp)
         for name in (
@@ -114,7 +114,7 @@ def run():
         "data_kind": "fixture",
         "分级": "L1/L2/L3 通过",
         "拒绝": rejected,
-        "自检模块数": 30,
+        "自检模块数": len(inventory(ROOT)),
         "可选模板": len(TEMPLATES),
         "升级": "0 → 1 → 2，重试无重复，保留基线与最近版本",
         "评测": result["evolution"],

@@ -238,9 +238,15 @@ def verify(folder, manifest, state):
         raise ValueError("S13 回归与交付记录不符")
     from s12 import release as variant_release
     variant = variant_release(state)
+    manual_names=set(manifest.get("M18",{}).get("files",[]))
+    if manual_names:
+        if not {"bom","gerber"}<=set(manifest["selections"]) or not manual_names <= {f["name"] for f in manifest["files"]} or any(
+            not re.fullmatch(r'[^<>:"/\\|?*\x00-\x1f]+-元件功能手册-'+re.escape(manifest["version"])+r"\.(html|pdf)",n)
+            for n in manual_names):
+            raise ValueError("M18 交付物与发布清单不符")
     if variant != manifest.get("S12") or variant and (
         manifest["version"] != variant["version"] or any(
-            not row["name"].startswith(variant["variant"]+"_"+variant["version"]+"_") for row in manifest["files"])):
+            row["name"] not in manual_names and not row["name"].startswith(variant["variant"]+"_"+variant["version"]+"_") for row in manifest["files"])):
         raise ValueError("S12 发布文件与变体不一致")
     if manifest["data_kind"] == "project":
         from s10 import guard as margin_guard
@@ -278,7 +284,7 @@ def jsonfile(path, value):
     )
 
 
-def publish(state, record, parent, kind, fetch, recheck, stamp=None):
+def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=None, ask_manual=None, model=None):
     selection = record["selections"]
     extras = record.get("other", {})
     if (
@@ -347,6 +353,13 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
         ):
             raise ValueError("需求追溯与同版原理图的 REQ 或位号不符")
     recheck()
+    # 先完成两份制造数据的获取和校验再询问。把回答纳入发布标识，防止复用不同选择的旧包。
+    cached = {}
+    if {"bom","gerber"} <= set(selection) and ask_manual and "enabled" not in (record.get("manual") or {}):
+        for item in ("bom","gerber"):
+            cached[item]=checked_data(item,fetch(item))
+        if ask_manual():
+            record=dict(record,manual=dict(record.get("manual") or {},enabled=True))
     fingerprint = lineage(state)
     release_id = digest({"record": record, "design": fingerprint, "schema": 1})
     folder = parent / (version + "-" + release_id[:12])
@@ -379,7 +392,7 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
                         else ROOT / "exports/enclosure",
                         item,
                     )
-            elif kind == "fixture" and key in METHODS:
+            elif kind == "fixture" and key in METHODS and key not in cached:
                 fetch(key)
         recheck()
         return old
@@ -405,9 +418,13 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
                 name, (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
             )
 
+        bom_data=None
         for key in selection:
             if key in METHODS:
-                write(METHODS[key][2], checked_data(key, fetch(key)))
+                data=cached[key] if key in cached else checked_data(key, fetch(key))
+                write(METHODS[key][2], data)
+                if key=="bom":
+                    bom_data=data
             elif key == "impedance":
                 document("Impedance.json", handoff["production"])
             elif key == "shell":
@@ -478,6 +495,21 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
             manifest["firmware_contract"] = record["firmware_contract"]
         if level == "L3":
             manifest["icd"] = record["icd"]
+        if {"bom","gerber"} <= set(selection):
+            import m18
+            opts=record.get("manual") or {}
+            if opts.get("enabled") is True:
+                captured=capture or {}
+                sch=(state.get("schematic") or {}).get("handoff") or {}
+                if captured.get("reason") or not captured.get("netlist"):
+                    manifest["M18"]={"status":"跳过","reason":captured.get("reason") or "未取得与 BOM 同批的网表"}
+                else:
+                    settings=dict(opts)
+                    if sch.get("manual_pages"):
+                        settings["pages"]=sch["manual_pages"]
+                    name=record.get("project") or sch.get("manual_project") or state.get("project_name")
+                    manifest["M18"]=m18.export(staging,name,version,bom_data,captured["netlist"],
+                                               settings,stamp=timestamp+(" · 合成案例" if kind=="fixture" else ""),model=model)
         if "report" in selection:
             names = sorted(
                 [p.name for p in staging.iterdir()]
@@ -580,6 +612,8 @@ def main():
     p.add_argument("record", type=Path, nargs="?")
     p.add_argument("--example", action="store_true")
     p.add_argument("--panel", action="store_true")
+    p.add_argument("--manual", action=argparse.BooleanOptionalAction, default=None,
+                   help="已确认在 BOM 与 Gerber 导出后附加元件功能手册，默认否")
     p.add_argument("--check", action="store_true")
     p.add_argument("--publish", action="store_true")
     p.add_argument("--session")
@@ -600,6 +634,8 @@ def main():
     if args.check or args.publish:
         if args.example:
             record = read_json(args.record or CASE / "request.json")
+            if args.manual is not None:
+                record["manual"]=dict(record.get("manual") or {},enabled=args.manual)
             token = digest({"record": record, "design": lineage(state), "schema": 1})
             folder = parent / (record["version"] + "-" + token[:12])
             manifest = read_json(folder / "Manifest.json")
@@ -663,6 +699,8 @@ def main():
             print(json.dumps(choice, ensure_ascii=False))
         return
     record = read_json(args.record or CASE / "request.json")
+    if args.manual is not None:
+        record["manual"]=dict(record.get("manual") or {},enabled=args.manual)
     gate(state, record, kind)
     if not args.example and "selections" not in record:
         saved = state.get("release_selection", {})
@@ -671,7 +709,8 @@ def main():
             record["pcb_uuid"],
         ):
             record["selections"] = saved["selections"]
-    if args.panel or "selections" not in record:
+    use_panel = args.panel or "selections" not in record
+    if use_panel:
         selected = choose(
             {k: v.get("label", k) for k, v in record.get("other", {}).items()}
         )
@@ -680,6 +719,7 @@ def main():
             return
         record["selections"] = selected
 
+    capture={}
     def fetch(key):
         if args.example:
             item = record["native_files"][key]
@@ -689,7 +729,11 @@ def main():
             ):
                 raise ValueError("模拟导出来源混版")
             return checked_source(CASE, item)
+        if key=="bom" and "gerber" in record["selections"] and (record.get("manual") or {}).get("enabled") is not False:
+            return native_file(args.session, record["pcb_uuid"], key, record, capture=capture)
         return native_file(args.session, record["pcb_uuid"], key, record)
+
+    from m18 import ask
 
     out = publish(
         state,
@@ -699,6 +743,7 @@ def main():
         fetch,
         recheck,
         record.get("fixture_timestamp") if args.example else None,
+        capture=capture,ask_manual=None if args.example else lambda: ask(use_panel),
     )
     if not args.example:
         if out.get("folder"):
@@ -715,6 +760,8 @@ def main():
                     "video",
                 )
             }
+            if "M18" in out:
+                receipt["M18"]=out["M18"]
             receipt.update(
                 status="已导出",
                 manifest_sha256=file_digest(ROOT / out["folder"] / "Manifest.json"),

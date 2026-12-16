@@ -1,0 +1,4 @@
+﻿Designator,Model,Footprint,Quantity
+J1,DEMO-PORT,HDR-2,1
+R14,1kΩ,0603,1
+LED1,DEMO-RED,LED-0603,1
