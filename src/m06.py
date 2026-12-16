@@ -429,7 +429,8 @@ def main():
     parser.add_argument("--dxf", type=Path)
     parser.add_argument("--layer", default="OUTLINE")
     parser.add_argument("--map", action="store_true", help="将布局分区图以 SVG 输出到标准输出")
-    args = parser.parse_args()
+    from workflow import arguments, record as record_stage
+    args = arguments(parser)
     anchors = None
     if args.example:
         if args.session or args.snapshot:
@@ -473,6 +474,8 @@ def main():
     result = assess(upstream, layout, board, anchors)
     if not args.example and emc:
         result["S2"] = emc
+    if args.record_state:
+        record_stage(ROOT, state, 6, result)
     if args.map:
         from m06_map import render
         print(render(layout, result))

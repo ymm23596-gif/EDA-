@@ -370,7 +370,8 @@ def main():
     parser.add_argument("--session", help="本任务的活动 CLI 会话 ID")
     parser.add_argument("--client", default="lceda-pro")
     parser.add_argument("--snapshot", action="store_true", help="读取原生数据与指纹，供整理检查记录")
-    args = parser.parse_args()
+    from workflow import arguments, record as record_stage
+    args = arguments(parser)
     state = read_json(ROOT / ".eda-master/state.json")
     power = {}
     snapshot = None
@@ -412,6 +413,8 @@ def main():
         reasons = triggers(dict(state, pcb_preflight=result))
         if reasons:
             result["S2_before_layout"] = reasons
+    if args.record_state:
+        record_stage(ROOT, state, 5, result)
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return 0 if result["review_ready"] else 2
 

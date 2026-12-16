@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 from m02 import ROOT, read_json
@@ -235,12 +236,16 @@ def main():
             sch["review_ready"] and sch["handoff"]["next_module"] in ("M05", "M15"),
             "等待 M04",
         )
+        from workflow import describe, invalidate_after, persist
+        original = deepcopy(state)
+        invalidate_after(state,4)
         sch["handoff"]["next_module"] = "M15"
         state["power_review"] = {
             "review_ready": False,
             "fingerprint": sch["fingerprint"],
         }
-        replace_json(path, state)
+        describe(state,"M15",state["power_review"],False,"M15")
+        persist(ROOT,original,state)
     plan = read_json(file)
     result = assess(state, plan, None if state["rigor_level"] == "L1" else discover())
     out = (
@@ -259,8 +264,9 @@ def main():
     if args.example:
         replace_json(out / "state.json", {"power_review": summary})
     else:
-        state["power_review"] = summary
-        replace_json(path, state)
+        updated = dict(state,power_review=summary)
+        describe(updated,"M15",summary,summary["review_ready"],"M05")
+        persist(ROOT,state,updated)
     print(summary["report"], summary["issues"])
     return 0 if result["review_ready"] else 2
 

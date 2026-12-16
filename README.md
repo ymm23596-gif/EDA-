@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-17 个流程模块和 13 个专项包均已接入工具，共有 [31 个工具案例](docs/验收表.md)。验证范围随案例列出。
+17 个流程模块和 13 个专项包均已接入工具，共有 [32 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)和 [M17 首板故障联合诊断](modules/M17.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
@@ -58,6 +58,12 @@ status 返回当前阶段、首个案例设置、交接和黑名单。doctor 在
 个人知识保存在本仓库的本机忽略目录。用 `python src/m01.py knowledge add knowledge "条目内容"` 新增，`knowledge list knowledge` 列出，`knowledge edit knowledge 编号 "新内容"` 修改，`knowledge delete knowledge 编号` 删除。后三条均接在 `python src/m01.py` 后。分类可选 `knowledge`（知识）、`dna`（设计偏好）、`blacklist`（新增黑名单）。
 
 [案例 01](tests/case-01-m01-startup/输入说明.md) 的预期结果为成功恢复交接、读取主控黑名单、三类条目增删改查通过，跨类别操作和空文本被拒绝。案例在独立数据上运行。[目标验收表](docs/验收表.md)
+
+## 工程交接和重跑
+
+实际板卡的需求已确认并写入 M01 后，可在 M02～M08 的完整检查命令后追加 `--record`，例如 `python -B -X utf8 src/m02.py projects/plan.json --record`。M09 继续自动登记。省略该选项保留 M02～M08 原有行为。示例、查库和快照不能写入工程状态。
+
+登记只接受本次检查生成的结果。程序持写锁重新核对版本，保存变更前的状态和交接到忽略目录 `.eda-master/local/checkpoints/`。通过后可从 `src/m01.py status` 查看下一步。上游结果变化时旧的下游结论和发布状态失效，已交付文件保留。正常返回未通过时登记待处理结果，参数错误、会话中断等异常不会冒充新的检查结论。参见[案例 32](tests/case-32-workflow/输入说明.md)。
 
 ## M02 方案卡与器件库
 

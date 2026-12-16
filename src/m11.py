@@ -537,6 +537,10 @@ def save_state(old, new):
             sync(new, read_json(path))
         else:
             new["module_results"] = {**new["module_results"], "M16": dict(prior, complete=False)}
+    if new.get("workflow") and new["workflow"] != old.get("workflow"):
+        from workflow import persist
+        persist(ROOT,old,new)
+        return
     with NamedTemporaryFile(
         "w", encoding="utf8", dir=STATE.parent, delete=False
     ) as tmp:

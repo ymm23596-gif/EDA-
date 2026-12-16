@@ -37,6 +37,12 @@ KEYS = (
 VERSION = "1.0"
 
 
+def engine_digest(root):
+    """专项包和模块正文与主流程共同决定缓存是否可复用。"""
+    sources = [*(root / "src").glob("*.py"), *(root / "modules").glob("*.md")]
+    return digest({p.relative_to(root).as_posix():p.read_text(encoding="utf8") for p in sources})
+
+
 def input_data(board, stage):
     data = {}
     for name in STAGES[stage]:
@@ -180,9 +186,7 @@ def pipeline(args, folder, progress=print):
     state = original.copy()
     upstream = {k: state[k] for k in KEYS}
     generated = generate(board, upstream)
-    engine = digest(
-        [p.read_text(encoding="utf8") for p in sorted((ROOT / "src").glob("m*.py"))]
-    )
+    engine = engine_digest(ROOT)
     base = digest([VERSION, script_id, upstream, SEED])
     checklist = generated["auto_nc"]
     approval = digest([base, checklist])
@@ -295,7 +299,8 @@ def pipeline(args, folder, progress=print):
         )
         start = time.perf_counter()
         progress(stage + " 开始")
-        if declaration(script)[1] != script_id or data != input_data(board, stage):
+        if (declaration(script)[1] != script_id or data != input_data(board, stage)
+                or engine_digest(ROOT) != engine):
             raise ValueError("执行期间输入发生变化")
         if editor and read_json(m11.STATE) != original:
             raise ValueError("并发工程状态变化")
@@ -458,7 +463,9 @@ def pipeline(args, folder, progress=print):
     (folder / "Report.md").write_text("\n".join(lines) + "\n", encoding="utf8", newline="\n")
     replace_json(folder / "state.json", summary)
     if editor:
+        from workflow import describe
         state["pipeline"] = summary
+        describe(state,"M14",summary,True,summary["next"])
         m11.save_state(original, state)
     return summary
 

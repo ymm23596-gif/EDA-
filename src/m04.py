@@ -432,7 +432,11 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             if set(topics) & {"industrial", "poe"} and drawing.get("isolation") is not True:
                 raise ValueError("S6 工业隔离或 PoE 须声明 isolation 并执行 S1")
             result["S6_before_stack"] = topics
+        programmable = any("mcu" in note for note in manual["handoff"]["M04"].values()) or any(
+            p.get("programmable") is True or str(p.get("category") or p.get("role")).strip().upper()
+            in {"MCU", "FPGA", "CPLD", "SOC", "主控", "单片机"} for p in plan["parts"])
         if kind == "project" or manual["handoff"].get("S13") or any("mcu" in note for note in manual["handoff"]["M04"].values()):
+            result["handoff"]["programmable"] = programmable
             result["handoff"]["part_codes"] = {ref: c["code"] for ref, c in components.items()}
     return result
 
@@ -443,7 +447,8 @@ def main():
     parser.add_argument("--example", action="store_true")
     parser.add_argument("--session", help="工程 CLI 会话 ID")
     parser.add_argument("--client", default="lceda-pro")
-    args = parser.parse_args()
+    from workflow import arguments, record as record_stage
+    args = arguments(parser)
     context = read_json(ROOT / ".eda-master/state.json")
     if not args.example and context["manual_review"].get("review_ready") is not True:
         print(json.dumps({"stage": "等待 M03 工程放行", "review_ready": False,
@@ -465,6 +470,8 @@ def main():
         from s1 import guard
         guard(context, 4, drawing)
     result = evaluate(context, plan, evidence, drawing, now, args.session, args.client)
+    if args.record_state:
+        record_stage(ROOT, context, 4, result)
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return 0 if result["review_ready"] else 2
 

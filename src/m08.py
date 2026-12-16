@@ -454,7 +454,8 @@ def main():
     parser.add_argument("--table", action="store_true")
     parser.add_argument("--session")
     parser.add_argument("--client", default="lceda-pro")
-    args = parser.parse_args()
+    from workflow import arguments, record as record_stage
+    args = arguments(parser)
     snap = None
     if args.example:
         u = read_json(args.example)
@@ -512,6 +513,8 @@ def main():
         from s1 import guard
         guard(state, 8, record)
     result = assess(u, record, snap, read_json(args.before) if args.before else None)
+    if args.record_state:
+        record_stage(ROOT, state, 8, result)
     print(
         report(result)
         if args.table

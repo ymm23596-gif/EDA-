@@ -297,7 +297,8 @@ def main():
     parser.add_argument("--snapshot", action="store_true")
     parser.add_argument("--table", action="store_true", help="输出 Markdown 布线量化对标表")
     parser.add_argument("--k14", action="store_true", help="查看用户提供的 K14 起点值")
-    args = parser.parse_args()
+    from workflow import arguments, record as record_stage
+    args = arguments(parser)
     if args.k14:
         body = (ROOT / "modules/M07.md").read_text(encoding="utf-8-sig")
         print(next(line for line in body.splitlines() if line.startswith("13.K14")))
@@ -355,6 +356,8 @@ def main():
     result = assess(upstream, record, snap)
     if not args.example and emc:
         result["S2"] = emc
+    if args.record_state:
+        record_stage(ROOT, state, 7, result)
     print(
         report(result)
         if args.table

@@ -222,7 +222,8 @@ def main():
     modes.add_argument("--recall", metavar="MPN", help="按完整型号调取已存手册要点")
     modes.add_argument("--pdf", type=Path, help="本地 PDF 手册")
     parser.add_argument("--pages", type=int, nargs="+", help="待核读的 PDF 物理页码，从 1 开始")
-    args = parser.parse_args()
+    from workflow import arguments, record as record_stage
+    args = arguments(parser)
     if args.pdf:
         if not args.pages:
             parser.error("请用 --pages 指定要核读的页码")
@@ -252,6 +253,8 @@ def main():
             raise ValueError("项目输入必须对应状态中已确认的 M02 版本")
         now = datetime.now(timezone.utc)
     result = assess(context, plan, evidence, now)
+    if args.record_state:
+        record_stage(ROOT, context, 3, result)
     store_notes(ROOT, result, evidence["records"])
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["review_ready"] else 2

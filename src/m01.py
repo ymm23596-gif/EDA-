@@ -82,6 +82,7 @@ def status(root):
             final_id = ref.stdout.strip()
     return {
         "stage": state["stage"],
+        "workflow": state.get("workflow"),
         **({"S1": safety} if safety else {}),
         **({"S7": security} if security["mode"] != "未触发" else {}),
         "final_commit": final_id,

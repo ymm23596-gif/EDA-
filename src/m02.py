@@ -337,7 +337,8 @@ def main():
     parser.add_argument("--client", default="lceda-pro")
     parser.add_argument("--session", help="本任务已打开的 CLI 会话 ID")
     parser.add_argument("--offset", type=int, default=0)
-    args = parser.parse_args()
+    from workflow import arguments, record as record_stage
+    args = arguments(parser)
     if args.library is not None:
         if not args.session or args.example or args.plan:
             parser.error("查库需提供 --session，并与方案复核分开运行")
@@ -363,6 +364,8 @@ def main():
         now = datetime.now(timezone.utc)
     result = review(context, plan, now)
     result["data_kind"] = plan["data_kind"]
+    if args.record_state:
+        record_stage(ROOT, context, 2, result)
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return 0 if result["review_ready"] else 2
 

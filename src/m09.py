@@ -3,14 +3,12 @@
 import argparse
 import hashlib
 import json
-import os
 import sqlite3
 import subprocess
 import sys
 from contextlib import closing
 from copy import deepcopy
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 from shapely.affinity import translate
 
@@ -430,11 +428,8 @@ def main():
         out = project_review(state, u, r, args, teach)
         if state != read_json(statepath):
             raise ValueError("检查期间工程状态变化，需重读")
-        state["drc_review"] = out
-        with NamedTemporaryFile(mode="w", encoding="utf8", dir=statepath.parent, delete=False) as tmp:
-            json.dump(state, tmp, ensure_ascii=False, indent=2)
-            tmp.write("\n")
-        os.replace(tmp.name, statepath)
+        from workflow import advance, persist
+        persist(ROOT, state, advance(state, 9, out))
     print(report(out) if args.report else json.dumps(out, ensure_ascii=False, indent=2))
     return 0 if out["review_ready"] and out["handoff"].get("S10", {}).get("ready", True) else 2
 

@@ -46,7 +46,8 @@ def triggers(state, contract=None):
     visit(state.get("requirements_baseline"))
     visit(state.get("product_scope"))
     sch = (state.get("schematic") or {}).get("handoff") or {}
-    if sch.get("part_codes") or (contract or {}).get("bsp"):
+    # 新交接显式标出可编程器件，旧档缺字段时沿用保守判定。
+    if sch.get("programmable", bool(sch.get("part_codes"))) or (contract or {}).get("bsp"):
         active.add("programmable")
     return sorted(active)
 
