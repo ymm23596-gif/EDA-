@@ -3,6 +3,7 @@
 import csv
 import itertools
 import math
+import re
 
 from m02 import ROOT
 from m10 import file_digest
@@ -27,6 +28,7 @@ def file_for(item, base):
     require(
         path.is_relative_to(base.resolve())
         and path.is_relative_to(ROOT)
+        and not any(part.lower().endswith((".eprj3", ".epcb2", ".esch2")) for part in path.parts)
         and path.is_file()
         and path.stat().st_size
         and file_digest(path) == item["sha256"],
@@ -40,16 +42,14 @@ def safety(state, case, kind):
     require(
         (s.get("complete") is True or (kind == "project" and s.get("offline_only") is True))
         and s.get("data_kind") == kind
-        and all(
-            text(case.get(k)) and case[k] == s.get(k)
-            for k in ("sample", "version", "domain")
-        )
+        and all(text(case.get(k)) and case[k] == s.get(k) for k in ("sample", "version", "domain"))
         and text(s.get("record")),
         "等待同版样机 S7 安全放行",
     )
     require(case["domain"] in ("低压", "市电", "高压"), "电压类别不明")
     if kind == "project":
         from s7 import verify_sample
+
         verify_sample(state, case["sample"], case["version"], offline=True)
         require(s.get("evidence"), "等待 S7 安全记录")
         file_for(s["evidence"], ROOT / "projects")
@@ -61,6 +61,35 @@ def safety(state, case, kind):
     return s
 
 
+def verify_source(review, source, uuid, finish_digest, base):
+    sha = source.get("source_sha256")
+    require(text(sha) and re.fullmatch("[a-f0-9]{64}", sha), "缺少有效的文档源指纹")
+    if review is not None:
+        sealed = (review.get("handoff") or {}).get("M11", {}).get("sources", {})
+        require(
+            review["data_kind"] == "project"
+            and review["review_ready"] is True
+            and review["pcb_uuid"] == uuid
+            and review["finish_digest"] == finish_digest
+            and sha == sealed.get(uuid),
+            "缺少同板、同版的 M09 原生文档源指纹",
+        )
+        return
+    from m02 import read_json
+    from s13_source import verify_capture
+
+    require(source.get("capture"), "无 M09 封存记录，需提供 CLI 采集快照")
+    identity = verify_capture(read_json(file_for(source["capture"], base)))
+    require(
+        identity["pcb"] == uuid
+        and identity["source_sha256"] == sha
+        and text(source.get("project_uuid"))
+        and identity["project"] == source["project_uuid"]
+        and identity["version"] == source["version"],
+        "采集快照与工程版本不符",
+    )
+
+
 def project(state, case, base, kind):
     source = case["engineering"]
     sch = state["schematic"]
@@ -68,10 +97,7 @@ def project(state, case, base, kind):
     finish = state["finishing"]
     layout = routing["handoff"]["M08"]
     require(
-        all(
-            x["data_kind"] == kind and x["review_ready"] is True
-            for x in (sch, routing, finish)
-        ),
+        all(x["data_kind"] == kind and x["review_ready"] is True for x in (sch, routing, finish)),
         "原理图或 PCB 交接未就绪",
     )
     require(
@@ -81,14 +107,15 @@ def project(state, case, base, kind):
         == layout["routing_digest"]
         == finish["routing_digest"]
         and layout["pcb_uuid"] == source["pcb_uuid"]
-        and state["rigor_level"]
-        == layout["rigor_level"]
-        == sch["handoff"]["rigor_level"],
+        and state["rigor_level"] == layout["rigor_level"] == sch["handoff"]["rigor_level"],
         "工程指纹或级别不符",
     )
     if kind == "project":
-        path = file_for(source, base)
-        require(path.suffix.lower() == ".eprj3", "缺少原始 .eprj3")
+        if state.get("drc_review") is None:
+            require(source.get("version") == case["version"], "样机与快照版本不符")
+        verify_source(
+            state.get("drc_review"), source, layout["pcb_uuid"], finish["finish_digest"], base
+        )
         pcb = state["pcb_preflight"]
         require(
             pcb["fingerprint"] == sch["fingerprint"]
@@ -105,10 +132,7 @@ def project(state, case, base, kind):
     route = layout["routes"][net]
     pads = {p["ref"] + "." + p["pin"]: p["xy"] for p in route["pads"]}
     expected = {
-        ref + "." + pin
-        for ref, values in pins.items()
-        for pin, name in values.items()
-        if name == net
+        ref + "." + pin for ref, values in pins.items() for pin, name in values.items() if name == net
     }
     site = case["site"]
     require(
@@ -151,14 +175,10 @@ def project(state, case, base, kind):
 def measurement(item, base):
     metric = item["metric"]
     require(
-        all(
-            text(item[k]) for k in ("condition", "instrument", "basis", "unit", "site")
-        ),
+        all(text(item[k]) for k in ("condition", "instrument", "basis", "unit", "site")),
         "测点、工况或仪器不明",
     )
-    require(
-        metric in ("frequency", "vpp", "min", "max", "mean", "reading"), "读数类型未知"
-    )
+    require(metric in ("frequency", "vpp", "min", "max", "mean", "reading"), "读数类型未知")
     if metric == "reading":
         require(text(item["record"]), "缺读数出处")
         actual = number(item["value"])
@@ -170,10 +190,7 @@ def measurement(item, base):
         )
         with path.open(encoding="utf-8-sig", newline="") as stream:
             rows = csv.DictReader(stream)
-            pairs = [
-                (number(float(row["time_s"])), number(float(row["value"])))
-                for row in rows
-            ]
+            pairs = [(number(float(row["time_s"])), number(float(row["value"]))) for row in rows]
         require(
             len(pairs) >= 3 and all(b[0] > a[0] for a, b in itertools.pairwise(pairs)),
             "波形采样时序无效",
@@ -181,12 +198,8 @@ def measurement(item, base):
         vals = [v for _, v in pairs]
         if metric == "frequency":
             threshold = number(item["threshold"])
-            rising = [
-                b[0] for a, b in itertools.pairwise(pairs) if a[1] < threshold <= b[1]
-            ]
-            require(
-                item["unit"] == "Hz" and len(rising) >= 3, "频率单位或有效上升沿不足"
-            )
+            rising = [b[0] for a, b in itertools.pairwise(pairs) if a[1] < threshold <= b[1]]
+            require(item["unit"] == "Hz" and len(rising) >= 3, "频率单位或有效上升沿不足")
             actual = (len(rising) - 1) / (rising[-1] - rising[0])
         else:
             actual = {
@@ -205,8 +218,7 @@ def photo(item, base, kind):
         item["clear"] is True
         and text(item["reviewer"])
         and all(
-            item[k] in ("正常", "异常", "未知")
-            for k in ("solder", "orientation", "burn", "presence")
+            item[k] in ("正常", "异常", "未知") for k in ("solder", "orientation", "burn", "presence")
         ),
         "需清晰板照与逐项复核",
     )

@@ -5,6 +5,52 @@ import json
 
 from m01 import query
 
+ACTIVE = """
+const a=__CLI__.args;
+async function guard(){
+ const pcb=await eda.dmt_Pcb.getCurrentPcbInfo();
+ const doc=await eda.dmt_SelectControl.getCurrentDocumentInfo();
+ if(!a.project || pcb?.parentProjectUuid!==a.project || pcb?.uuid!==a.uuid ||
+    doc?.uuid!==a.uuid) throw Error("当前工程、板或活动文档不符");
+}
+await guard();
+const source=await eda.sys_FileManager.getDocumentSource();
+await guard();
+if(typeof source!=="string" || !source.length) throw Error("无法取得 PCB 文档源");
+return source;
+"""
+
+
+def active_source(client, session, project, uuid):
+    """只通过官方 CLI 读取已经激活的目标板，不切换标签或打开工程文件。"""
+    from m05_eda import check_session
+
+    check_session(client, session, uuid)
+    for cls, method in (
+        ("DMT_Pcb", "getCurrentPcbInfo"),
+        ("DMT_SelectControl", "getCurrentDocumentInfo"),
+        ("SYS_FileManager", "getDocumentSource"),
+    ):
+        doc = query(client, "doc", "api", "--class-name", cls, "--method-name", method)
+        if not doc.get("returns") or any(p["required"] for p in doc["params"]):
+            raise ValueError("请复核文档源接口 " + cls + "." + method)
+    source = query(
+        client,
+        "invoke",
+        "--session",
+        session,
+        "--timeout",
+        "25000",
+        "--code",
+        ACTIVE,
+        "--args",
+        json.dumps({"project": project, "uuid": uuid}),
+    )
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError("文档源为空")
+    return source.encode("utf8")
+
+
 SOURCE = """
 const a=__CLI__.args, ctl=eda.dmt_EditorControl;
 const current=async ()=>(await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid;
@@ -13,7 +59,7 @@ if (!original || !a.allowed.includes(original)) throw Error("活动文档不属�
 async function activate(uuid){
  const tab=await ctl.openDocument(uuid);
  if(!tab) throw Error("打开图页失败");
- await ctl.waitForDocumentReady(tab,8000);
+ if(!await ctl.waitForDocumentReady(tab,8000)) throw Error("等待文档就绪超时");
  if(await current()!==uuid) throw Error("目标图页未就绪");
 }
 try {
@@ -33,9 +79,7 @@ def sources(client, pcb_session, sch_session, uuid, pages):
         raise ValueError("原理图页集合无效")
     result = {}
     for target in [uuid, *sorted(ids)]:
-        session, allowed = (
-            (pcb_session, [uuid]) if target == uuid else (sch_session, ids)
-        )
+        session, allowed = (pcb_session, [uuid]) if target == uuid else (sch_session, ids)
         source = query(
             client,
             "invoke",

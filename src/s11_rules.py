@@ -3,15 +3,15 @@ import argparse
 from copy import deepcopy
 import json
 from pathlib import Path
-import shutil
+import hashlib
 import subprocess
 from tempfile import TemporaryDirectory
-import time
 
 import m01
 from m02 import read_json, ROOT
 from m05_eda import readback
 from m10 import digest, file_digest
+from m11_source import active_source
 from m13_runtime import write_session
 from s11 import local, need, positive
 
@@ -22,7 +22,8 @@ WRITE = """
 const pcb=eda.dmt_Pcb, drc=eda.pcb_Drc;
 const guard=async()=>{
  const board=await pcb.getCurrentPcbInfo();
- if(board?.uuid!==a.uuid || board.parentProjectUuid!==a.project) throw Error("PCB 身份改变");
+ const doc=await eda.dmt_SelectControl.getCurrentDocumentInfo();
+ if(doc?.uuid!==a.uuid || board?.uuid!==a.uuid || board.parentProjectUuid!==a.project) throw Error("PCB 身份改变");
 };
 const normalize=o=>Array.isArray(o)?o.map(normalize):o && typeof o==="object"?
  Object.fromEntries(Object.keys(o).sort().map(k=>[k,normalize(o[k])])):o;
@@ -119,15 +120,15 @@ def process(state, request, session, approval=None, *, folder=None):
          and sch["handoff"]["proposal_id"] == state["selection"]["confirmed_id"]
          and request["fingerprint"] == sch["fingerprint"] and project.strip() and uuid.strip(),
          "需 M04 同版工程及确认的选型")
-    pcb = local(request["pcb_file"],"project")
-    need(pcb.suffix.lower()==".epcb2" and pcb.parent.name.lower()=="pcb"
-         and pcb.parent.parent.suffix.lower()==".eprj3" and pcb.stem==uuid, "仅支持项目内可核对 UUID 的 .eprj3/pcb 文件")
+    def snapshot():
+        return active_source(CLIENT,session,project,uuid)
     signatures()
     before = readback(CLIENT,session,uuid)["readback"]
     rules = before["rules"]
     config = target(libraries,rules["config"],request["mappings"])
     after = dict(rules,config=config)
-    original = file_digest(pcb)
+    raw = snapshot()
+    original = hashlib.sha256(raw).hexdigest()
     token = digest([state,request,session,before,original,file_digest(Path(__file__))])
     if not approval:
         return {"approval":token,"target":uuid,"changes":request["mappings"],
@@ -135,26 +136,24 @@ def process(state, request, session, approval=None, *, folder=None):
     need(approval==token, "确认过期，请重新预览")
     backup = directory/token
     backup.mkdir(parents=True,exist_ok=False)
-    shutil.copyfile(pcb,backup/"before.epcb2")
+    (backup/"before.source").write_bytes(raw)
     (backup/"before.json").write_text(json.dumps(before,ensure_ascii=False),encoding="utf8")
-    need(original==file_digest(backup/"before.epcb2")==file_digest(pcb), "备份期间工程变更")
+    need(original==file_digest(backup/"before.source") and raw==snapshot(), "备份期间工程变更")
     payload = dict(uuid=uuid,project=project,before=rules,after=after)
     try:
         result = invoke(backup,session,payload)
         need(result.get("saved") is True and type(result.get("passed")) is bool,
              "编辑器未确认保存，"+str(result.get("reason","回读缺失")))
-        for _ in range(20):
-            if after==rules or file_digest(pcb)!=original:
-                break
-            time.sleep(.15)
-        need(after==rules or file_digest(pcb)!=original, "磁盘文件未更新")
+        updated = snapshot()
+        need(after==rules or updated!=raw, "原生文档源未更新")
         read = readback(CLIENT,session,uuid)
         need(read["readback"] == dict(before,rules=after), "完整回读不符")
+        need(updated==snapshot(),"回读期间文档源有变化")
         receipt = dict(kind="project",fingerprint=sch["fingerprint"],pcb_uuid=uuid,
                        libraries=digest(libraries),rules=digest(read["readback"]["rules"]),
                        net_rules=digest(read["readback"]["netRules"]),
                        mappings=request["mappings"],verified=True,drc_passed=result["passed"],
-                       disk_digest=file_digest(pcb))
+                       source_sha256=hashlib.sha256(updated).hexdigest())
         verify(sch,uuid,receipt,read)
         (backup/"receipt.json").write_text(json.dumps(receipt,ensure_ascii=False),encoding="utf8")
         return receipt
@@ -164,7 +163,7 @@ def process(state, request, session, approval=None, *, folder=None):
             if after!=rules and now == dict(before,rules=after):
                 undo = invoke(backup,session,dict(payload,before=after,after=rules))
                 need(undo.get("saved") is True,"回滚保存失败")
-            need(readback(CLIENT,session,uuid)["readback"]==before and file_digest(pcb)==original,
+            need(readback(CLIENT,session,uuid)["readback"]==before and snapshot()==raw,
                  "备份与当前状态不一致")
         except Exception as restore:
             raise ValueError(f"S11 停止，回滚待人工核实，备份 {backup.name}。{restore}") from exc

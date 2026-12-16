@@ -367,6 +367,12 @@
         "tests/case-32-workflow/"
       ],
       "status": "补齐 M02～M09 工程交接、失败回退和 M14 缓存失效检查"
+    },
+    {
+      "paths": [
+        "tests/case-33-cli-source/"
+      ],
+      "status": "S11 改用 CLI 备份，S13 双读采集并绑定快照，M17 拦截异版证据"
     }
   ],
   "runtime": {
@@ -491,7 +497,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T16:52:06+08:00",
+  "updated_at": "2026-12-16T17:01:17+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -888,9 +894,9 @@
     "actual_board_test": false
   },
   "tool_upgrade": {
-    "version": "v0.2.2",
+    "version": "v0.2.3",
     "baseline": "a83e05b",
-    "scope": "补齐 M02～M09 工程交接、失败回退和 M14 缓存失效检查",
+    "scope": "S11 改用 CLI 备份，S13 双读采集并绑定快照，M17 拦截异版证据",
     "hardware_run_complete": false
   }
 }

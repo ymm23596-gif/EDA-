@@ -24,6 +24,7 @@ def need(ok, message):
 def local(path, kind):
     root = ROOT / {"project": "projects", "fixture": "tests"}[kind]
     path = (ROOT / path).resolve()
+    need(not any(part.lower().endswith((".eprj3", ".epcb2", ".esch2")) for part in path.parts), "请通过 CLI 读取原生工程")
     need(path.is_relative_to(root) and path.is_file(), "输入须为对应目录内的文件")
     return path
 

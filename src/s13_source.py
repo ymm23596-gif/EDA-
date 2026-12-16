@@ -1,11 +1,14 @@
 """从指定的历史工程 PCB 只读采集，保留所有外部连接，按网络边界切分。"""
 
+import hashlib
 import json
+import re
 
 from m01 import query
 from m02 import ROOT, read_json, text_value
 from m05_eda import check_session
 from m10 import digest, file_digest
+from m11_source import active_source
 from s12 import number
 
 
@@ -17,6 +20,10 @@ def need(ok, reason):
 def local(name, kind):
     area = ROOT / {"fixture": "tests", "project": "projects"}[kind]
     path = (ROOT / name).resolve()
+    need(
+        not any(part.lower().endswith((".eprj3", ".epcb2", ".esch2")) for part in path.parts),
+        "请通过 CLI 读取原生工程",
+    )
     need(path.is_relative_to(area) and path.is_file(), "文件不存在或越出许可目录")
     return path
 
@@ -47,13 +54,14 @@ return rows;
 
 
 def capture(source, session, client="lceda-pro"):
-    pcb = evidence(source, "project")
+    def fingerprint():
+        return hashlib.sha256(
+            active_source(client, session, source["project"], source["pcb"])
+        ).hexdigest()
+
     need(
-        pcb.parent.name.lower() == "pcb"
-        and pcb.parent.parent.suffix.lower() == ".eprj3"
-        and pcb.suffix.lower() == ".epcb2"
-        and pcb.stem == source["pcb"],
-        "工程目录或 PCB 标识不符",
+        all(text_value(source[k]) for k in ("project", "pcb", "version", "origin", "reuse_basis")),
+        "工程标识、版本、出处及复用依据须齐全",
     )
     check_session(client, session, source["pcb"])
     methods = {
@@ -90,11 +98,17 @@ def capture(source, session, client="lceda-pro"):
             json.dumps({k: source[k] for k in ("project", "pcb")}),
         )
 
+    original = fingerprint()
     rows = collect()
-    need(
-        rows and rows == collect() and file_digest(pcb) == source["sha256"], "采集期间源工程发生变化"
-    )
-    return {"data_kind": "project", "source": source, "rows": rows}
+    need(rows and rows == collect() and fingerprint() == original, "采集期间源工程发生变化")
+    identity = {k: source[k] for k in ("project", "pcb", "origin", "version", "reuse_basis")}
+    identity["source_sha256"] = original
+    return {
+        "data_kind": "project",
+        "source": identity,
+        "rows": rows,
+        "capture_digest": digest([identity, rows]),
+    }
 
 
 def validate_bench(record, kind, binding, version, scope):
@@ -120,6 +134,18 @@ def validate_bench(record, kind, binding, version, scope):
     return row
 
 
+def verify_capture(snap):
+    source = snap["source"]
+    need(
+        snap["data_kind"] == "project"
+        and snap["rows"]
+        and re.fullmatch("[0-9a-f]{64}", source.get("source_sha256") or "")
+        and snap.get("capture_digest") == digest([source, snap["rows"]]),
+        "缺少同版 CLI 来源指纹，请重新采集历史工程",
+    )
+    return source
+
+
 def extract(req):
     kind = req["data_kind"]
     if "asset_ref" in req:
@@ -139,13 +165,7 @@ def extract(req):
         "采集类型、来源或复用依据缺失",
     )
     if kind == "project":
-        pcb = evidence(source, kind)
-        need(
-            pcb.parent.parent.suffix.lower() == ".eprj3"
-            and pcb.parent.name.lower() == "pcb"
-            and pcb.name == source["pcb"] + ".epcb2",
-            "快照与工程不符",
-        )
+        verify_capture(snap)
     rows, nets = {}, {}
     for item in snap["rows"]:
         ref = item["ref"]

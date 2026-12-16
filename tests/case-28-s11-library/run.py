@@ -21,6 +21,7 @@ ENGINE = """
 const input=JSON.parse(require('fs').readFileSync(0,'utf8'));
 let current=input.current, saves=0;
 const eda={
+ dmt_SelectControl:{getCurrentDocumentInfo:async()=>({uuid:'demo'})},
  dmt_Pcb:{getCurrentPcbInfo:async()=>({uuid:'demo',parentProjectUuid:'project'})},
  pcb_Drc:{
   getCurrentRuleConfiguration:async()=>current,
@@ -116,11 +117,8 @@ def run():
     reject("缺少映射", lambda:rules.target({"X":info},current["rules"]["config"],maps[:-1]))
     with TemporaryDirectory(dir=CASE) as temp:
         root = Path(temp)
-        pcb = root/"Test.eprj3/pcb/demo.epcb2"
-        pcb.parent.mkdir(parents=True)
-
-        def save():
-            pcb.write_text(json.dumps(current["rules"]),encoding="utf8")
+        def snapshot(*args):
+            return json.dumps(current["rules"],sort_keys=True).encode("utf8")
 
         def read(*args):
             return {"readback":deepcopy(current)}
@@ -136,12 +134,10 @@ def run():
                 input=json.dumps(dict(current=current["rules"],fail=fail)),encoding="utf8",capture_output=True,timeout=10)
             output = json.loads(proc.stdout)
             current["rules"] = output["current"]
-            save()
             assert output["saves"] == (2 if fail else 1)
             return output["result"]
 
-        with patch.object(rules,"local",return_value=pcb),patch.object(rules,"readback",read),patch("m01.query",cli):
-            save()
+        with patch.object(rules,"active_source",snapshot),patch.object(rules,"readback",read),patch("m01.query",cli):
             token = rules.process(state,req,"S")["approval"]
             reject("确认失效",lambda:rules.process(state,req,"S","wrong",folder=root))
             fail=True
@@ -150,6 +146,7 @@ def run():
             fail=False
             receipt = rules.process(state,req,"S",token,folder=root/"ok")
             assert receipt["verified"] and receipt["drc_passed"]
+            assert (root/"ok"/token/"before.source").is_file() and receipt["source_sha256"]
             assert current["rules"]["config"]==dict(sim=model["rules"],unchanged=True)
             current["rules"]["config"]["sim"]["diff_ohm"]=99
             reject("DRC 规则漂移",lambda:rules.verify(sch,"demo",receipt,read()))
