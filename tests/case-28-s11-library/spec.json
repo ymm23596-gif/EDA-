@@ -1,0 +1,18 @@
+{
+  "data_kind": "fixture",
+  "mpn": "Demo101",
+  "package": "TEST-QFP100-EP",
+  "revision": "A",
+  "pdf": "tests/case-28-s11-library/output/pdf/Demo101.pdf",
+  "sha256": "d968e8fc9a8ceed832336a6972f902da71e31d79d0d389d92711fb03c0be0520",
+  "count": 101,
+  "af_columns": ["AF0", "AF1"],
+  "tables": [{"page":1}, {"page":2}, {"page":3}, {"page":4}],
+  "ipc": {"toe":0.25, "heel":0.15, "side":0, "fabrication":0.05, "placement":0.05},
+  "clearance": 0.15,
+  "thermal": {
+    "windows":[4,4], "web":0.35, "min_cover":0.55, "max_cover":0.65,
+    "vias":[3,3], "drill":0.25, "ring":0.16, "filled_capped":true
+  },
+  "not_applicable": {}
+}

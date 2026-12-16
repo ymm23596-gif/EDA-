@@ -406,6 +406,7 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             "rigor_level": context["rigor_level"],
             "process": plan["process"],
             **({"S8": manual["handoff"]["S8"]} if manual["handoff"].get("S8") else {}),
+            **({"S11": manual["handoff"]["S11"]} if manual["handoff"].get("S11") else {}),
             "pin_nets": {ref: {number: pin.get("net") for number, pin in item["pins"].items()}
                          for ref, item in components.items()},
             "pages": {p["name"]: list(p["modules"]) for p in drawing["pages"]},

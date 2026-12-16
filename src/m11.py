@@ -524,6 +524,12 @@ def live(state, session, sch_session):
     from m11_source import sources
 
     review = state["drc_review"]
+    if state["schematic"]["handoff"].get("S11"):
+        from m05_eda import readback
+        from s11_rules import verify
+        uuid = review["pcb_uuid"]
+        verify(state["schematic"], uuid, state["pcb_preflight"]["handoff"].get("S11"),
+               readback("lceda-pro", session, uuid))
     sealed = (review.get("handoff") or {}).get("M11")
     if not sealed or not session or not sch_session:
         raise ValueError("请提供原理图及 PCB 会话，并重新运行 M09 取得当前版文档指纹")

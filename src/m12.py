@@ -260,6 +260,13 @@ def main():
         record.setdefault("matrix", {})["S10"] = {
             "scenario": "M09 后跨手册审查", "before": 0, "after": len(margin["checks"]),
             "unit": "本轮已核对约束行", "unmet": margin["findings"]}
+    libraries = state.get("schematic", {}).get("handoff", {}).get("S11", {})
+    if libraries:
+        record["triggered"] = sorted(set(record.get("triggered", [])) | {"S11"})
+        record.setdefault("matrix", {})["S11"] = {
+            "scenario": "复杂器件建库与原生规则复核", "before": 0,
+            "after": sum(len(lib["pins"]) for lib in libraries.values()),
+            "unit": "三方核对脚数", "unmet": []}
     result = report(state, record, manifest)
     if margin:
         result["report"] += f"\n## S10 安全裕量审查\n\n已复核 {len(margin['checks'])} 项，审查记录 {margin['digest']}。\n"

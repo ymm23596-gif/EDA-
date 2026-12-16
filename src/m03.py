@@ -129,7 +129,8 @@ def assess(context, plan, evidence, now):
     if extra:
         issues.append("存在选型外的研读记录：" + "、".join(sorted(extra)))
     teaching = "边教边做" in context["collaboration_mode"]
-    trace, manuals, summaries, rules = {}, [], {}, []
+    from s11 import required as needs_factory, reconcile
+    trace, manuals, summaries, rules, libraries = {}, [], {}, [], {}
     for part in plan["parts"]:
         code = part["code"]
         level = "必读" if code in required else reading_level(part)
@@ -147,6 +148,12 @@ def assess(context, plan, evidence, now):
         if not library_ok:
             issues.append(f"{code} 库校验未通过，核对引脚 {'、'.join(failed)}，修正入库后重新验证")
         errors = []
+        if needs_factory(part) or "s11" in record:
+            try:
+                libraries[code] = reconcile(part, record, plan["data_kind"])
+            except (KeyError, ValueError, OSError, TypeError, AttributeError, ArithmeticError, IndexError) as exc:
+                errors.append(f"S11 待复核，禁止入库。{exc}")
+                trace[code]["ok"] = False
         if code in required:
             manual = check_manual(part, record, teaching, errors)
             if identity_ok and not errors:
@@ -172,6 +179,7 @@ def assess(context, plan, evidence, now):
         "required": sorted(required), "completed": len(manuals),
         "datasheets_read": manuals, "library_checks": trace, "issues": issues,
         "handoff": {"M04": summaries, "M05": rules,
+                    **({"S11": libraries} if libraries else {}),
                     **({"S8": supply_baseline(selected, plan)} if selected.get("S8") else {})} if ready else None,
     }
 

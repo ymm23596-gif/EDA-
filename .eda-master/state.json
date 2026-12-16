@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M01～M17 和 S1～S10，等待 S11 正文",
+  "stage": "参赛工具已集成 M01～M17 和 S1～S11，等待 S12 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M17 和 S1～S10 已集成，S11～S13 共 3 个位置待正文"
+      "status": "M01～M17 和 S1～S11 已集成，S12～S13 共 2 个位置待正文"
     },
     {
       "paths": [
@@ -323,6 +323,17 @@
         "docs/报告/S10-跨手册语义与安全裕量审查包集成.md"
       ],
       "status": "S10 安全裕量审查已集成，待真实工程验证"
+    },
+    {
+      "paths": [
+        "modules/S11.md",
+        "src/s11.py",
+        "src/s11_export.py",
+        "src/s11_rules.py",
+        "tests/case-28-s11-library/",
+        "docs/报告/S11-复杂芯片建库与规则提取工厂包集成.md"
+      ],
+      "status": "S11 复杂芯片建库与规则提取工具已集成，原生入库和写回待验证"
     }
   ],
   "runtime": {
@@ -419,6 +430,19 @@
         "verified": "ARM 与 RISC-V 合成 BSP 交叉编译，未链接",
         "flash": "未执行",
         "readback": "未执行"
+      },
+      "s11": {
+        "doctor_connected": true,
+        "version_match": true,
+        "methods_checked": [
+          "PCB_Drc.overwriteCurrentRuleConfiguration",
+          "PCB_Drc.getCurrentRuleConfiguration",
+          "PCB_Drc.getNetRules",
+          "PCB_Drc.check",
+          "PCB_Document.save",
+          "SYS_FileManager.importLibrary"
+        ],
+        "scope": "核对本机接口签名，未在用户会话写入。规则字段与实际 DRC 触发仍需工程验证。"
       }
     },
     "evidence": "docs/报告/M01-启动模块集成.md",
@@ -433,7 +457,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T09:14:28+08:00",
+  "updated_at": "2026-12-16T09:58:18+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -460,12 +484,12 @@
     ]
   },
   "module_delivery": {
-    "module": "S10",
-    "scope": "跨手册语义与安全裕量审查包工具集成",
-    "report": "docs/报告/S10-跨手册语义与安全裕量审查包集成.md",
+    "module": "S11",
+    "scope": "复杂芯片建库与规则提取工厂包工具集成",
+    "report": "docs/报告/S11-复杂芯片建库与规则提取工厂包集成.md",
     "hardware_run_complete": false,
-    "next": "S11",
-    "status": "合成案例通过，未核验真实板卡和器件手册"
+    "next": "S12",
+    "status": "合成 PDF 与模拟写回通过，未改真实库及工程"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -805,5 +829,12 @@
     "evidence": "tests/case-27-s10-margins/实际输出/结果.json",
     "complete": true,
     "actual_board": false
+  },
+  "s11_tool_fixture": {
+    "data_kind": "fixture",
+    "evidence": "tests/case-28-s11-library/实际输出/结果.json",
+    "complete": true,
+    "actual_library_import": false,
+    "actual_rule_write": false
   }
 }

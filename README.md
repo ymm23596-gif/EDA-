@@ -309,6 +309,12 @@ node --check src/m13_openclaw/index.js
 
 运行 `python -B -X utf8 tests/case-27-s10-margins/run.py`。预期正常组 10 行通过，[越限组](tests/case-27-s10-margins/实际输出/越限-安全裕量审查单.md)列出 15 条缺陷与 2 条风险，缺资料组暂停放行。
 
+## S11 复杂芯片建库与规则提取
+
+[S11 原文](modules/S11.md)已接入 M03。按[案例说明](tests/case-28-s11-library/输入说明.md)准备 PDF 与字段映射，复核图示后生成分框符号、焊盘、钢网、热孔坐标和抽检表。M05 起按实际 PCB 核对原生规则。支持范围及写回步骤见[集成报告](docs/报告/S11-复杂芯片建库与规则提取工厂包集成.md)。
+
+运行 `python -B -X utf8 tests/case-28-s11-library/run.py`。预期三方各 101 脚、16 个钢网开窗、9 个热孔，拦截 15 类异常。测试使用虚构手册和模拟编辑器。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

@@ -141,6 +141,7 @@ def check_critical(layout, bodies, board, source, review):
                     or not bodies[ref].covers(Point(pad)) or not bodies[target].covers(Point(anchor))):
                 review.flag(ref, "去耦焊盘坐标或连接网络不符", "K7.4")
             limit = 2 if part.get("size") == "0402" else layout["limits"]["decoupling_mm"]
+            limit = min(limit, source.get("S11", {}).get(target, {}).get("decouple_mm", limit))
             review.distance(f"{ref}/{target}.{target_pin}", "去耦贴脚", Point(pad).distance(Point(anchor)),
                             limit, "<")
         if role == "crystal":
@@ -317,6 +318,11 @@ def assess(upstream, layout, board=None, anchors=None):
         raise ValueError("M05 尚未放行")
     source = upstream["handoff"]["M06"]
     routing = upstream["handoff"]["M07"]
+    for ref, rule in source.get("S11", {}).items():
+        if "decouple_mm" in rule and not any(
+            p["role"] == "decoupling" and p["target"][0] == ref for p in layout["parts"].values()
+        ):
+            raise ValueError("S11 "+ref+" 缺少去耦定位记录")
     level = source["rigor_level"]
     if (level not in ("L1", "L2", "L3") or kind not in ("fixture", "project")
             or kind != layout["data_kind"] or not text_value(layout["revision"])

@@ -147,6 +147,9 @@ def assess(upstream, record, snap=None):
     expected = {v for pins in s["pin_nets"].values() for v in pins.values() if v}
     if not expected or expected != set(routes) or set(nets) != expected:
         raise ValueError("网络清单与 M06 不符")
+    if s.get("S11"):
+        from s11 import check_arrays
+        check_arrays(s, routes)
     fingerprint = digest(upstream, record)
     issues, risks = [], list(s["risks"])
     order = record["order"]

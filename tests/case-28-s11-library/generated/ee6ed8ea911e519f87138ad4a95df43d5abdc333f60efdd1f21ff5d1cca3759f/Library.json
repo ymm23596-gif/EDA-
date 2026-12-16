@@ -1,0 +1,3759 @@
+{
+  "mpn": "Demo101",
+  "package": "TEST-QFP100-EP",
+  "revision": "A",
+  "data": {
+    "pins": {
+      "1": {
+        "name": "VDD1",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "L",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.1 表1 行2"
+      },
+      "2": {
+        "name": "AIN2",
+        "type": "input",
+        "group": "ANALOG",
+        "default": "ADC",
+        "remap": "none",
+        "side": "L",
+        "index": 1,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.1 表1 行3"
+      },
+      "3": {
+        "name": "P3",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 2,
+        "af": {
+          "AF0": "UART3",
+          "AF1": "TIM3"
+        },
+        "source": "p.1 表1 行4"
+      },
+      "4": {
+        "name": "P4",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 3,
+        "af": {
+          "AF0": "UART4",
+          "AF1": "TIM4"
+        },
+        "source": "p.1 表1 行5"
+      },
+      "5": {
+        "name": "P5",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 4,
+        "af": {
+          "AF0": "UART5",
+          "AF1": "TIM5"
+        },
+        "source": "p.1 表1 行6"
+      },
+      "6": {
+        "name": "P6",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 5,
+        "af": {
+          "AF0": "UART6",
+          "AF1": "TIM6"
+        },
+        "source": "p.1 表1 行7"
+      },
+      "7": {
+        "name": "P7",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 6,
+        "af": {
+          "AF0": "UART7",
+          "AF1": "TIM7"
+        },
+        "source": "p.1 表1 行8"
+      },
+      "8": {
+        "name": "P8",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 7,
+        "af": {
+          "AF0": "UART8",
+          "AF1": "TIM8"
+        },
+        "source": "p.1 表1 行9"
+      },
+      "9": {
+        "name": "P9",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 8,
+        "af": {
+          "AF0": "UART9",
+          "AF1": "TIM9"
+        },
+        "source": "p.1 表1 行10"
+      },
+      "10": {
+        "name": "P10",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 9,
+        "af": {
+          "AF0": "UART10",
+          "AF1": "TIM10"
+        },
+        "source": "p.1 表1 行11"
+      },
+      "11": {
+        "name": "P11",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 10,
+        "af": {
+          "AF0": "UART11",
+          "AF1": "TIM11"
+        },
+        "source": "p.1 表1 行12"
+      },
+      "12": {
+        "name": "P12",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 11,
+        "af": {
+          "AF0": "UART12",
+          "AF1": "TIM12"
+        },
+        "source": "p.1 表1 行13"
+      },
+      "13": {
+        "name": "P13",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 12,
+        "af": {
+          "AF0": "UART13",
+          "AF1": "TIM13"
+        },
+        "source": "p.1 表1 行14"
+      },
+      "14": {
+        "name": "P14",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 13,
+        "af": {
+          "AF0": "UART14",
+          "AF1": "TIM14"
+        },
+        "source": "p.1 表1 行15"
+      },
+      "15": {
+        "name": "P15",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 14,
+        "af": {
+          "AF0": "UART15",
+          "AF1": "TIM15"
+        },
+        "source": "p.1 表1 行16"
+      },
+      "16": {
+        "name": "P16",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 15,
+        "af": {
+          "AF0": "UART16",
+          "AF1": "TIM16"
+        },
+        "source": "p.1 表1 行17"
+      },
+      "17": {
+        "name": "P17",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 16,
+        "af": {
+          "AF0": "UART17",
+          "AF1": "TIM17"
+        },
+        "source": "p.1 表1 行18"
+      },
+      "18": {
+        "name": "P18",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 17,
+        "af": {
+          "AF0": "UART18",
+          "AF1": "TIM18"
+        },
+        "source": "p.1 表1 行19"
+      },
+      "19": {
+        "name": "P19",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 18,
+        "af": {
+          "AF0": "UART19",
+          "AF1": "TIM19"
+        },
+        "source": "p.1 表1 行20"
+      },
+      "20": {
+        "name": "P20",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 19,
+        "af": {
+          "AF0": "UART20",
+          "AF1": "TIM20"
+        },
+        "source": "p.1 表1 行21"
+      },
+      "21": {
+        "name": "P21",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 20,
+        "af": {
+          "AF0": "UART21",
+          "AF1": "TIM21"
+        },
+        "source": "p.1 表1 行22"
+      },
+      "22": {
+        "name": "P22",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 21,
+        "af": {
+          "AF0": "UART22",
+          "AF1": "TIM22"
+        },
+        "source": "p.1 表1 行23"
+      },
+      "23": {
+        "name": "P23",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 22,
+        "af": {
+          "AF0": "UART23",
+          "AF1": "TIM23"
+        },
+        "source": "p.1 表1 行24"
+      },
+      "24": {
+        "name": "P24",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 23,
+        "af": {
+          "AF0": "UART24",
+          "AF1": "TIM24"
+        },
+        "source": "p.1 表1 行25"
+      },
+      "25": {
+        "name": "P25",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 24,
+        "af": {
+          "AF0": "UART25",
+          "AF1": "TIM25"
+        },
+        "source": "p.1 表1 行26"
+      },
+      "26": {
+        "name": "VDD26",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "B",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.1 表1 行27"
+      },
+      "27": {
+        "name": "AIN27",
+        "type": "input",
+        "group": "ANALOG",
+        "default": "ADC",
+        "remap": "none",
+        "side": "B",
+        "index": 1,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.1 表1 行28"
+      },
+      "28": {
+        "name": "P28",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 2,
+        "af": {
+          "AF0": "UART28",
+          "AF1": "TIM28"
+        },
+        "source": "p.1 表1 行29"
+      },
+      "29": {
+        "name": "P29",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 3,
+        "af": {
+          "AF0": "UART29",
+          "AF1": "TIM29"
+        },
+        "source": "p.1 表1 行30"
+      },
+      "30": {
+        "name": "P30",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 4,
+        "af": {
+          "AF0": "UART30",
+          "AF1": "TIM30"
+        },
+        "source": "p.1 表1 行31"
+      },
+      "31": {
+        "name": "P31",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 5,
+        "af": {
+          "AF0": "UART31",
+          "AF1": "TIM31"
+        },
+        "source": "p.1 表1 行32"
+      },
+      "32": {
+        "name": "P32",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 6,
+        "af": {
+          "AF0": "UART32",
+          "AF1": "TIM32"
+        },
+        "source": "p.1 表1 行33"
+      },
+      "33": {
+        "name": "P33",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 7,
+        "af": {
+          "AF0": "UART33",
+          "AF1": "TIM33"
+        },
+        "source": "p.1 表1 行34"
+      },
+      "34": {
+        "name": "P34",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 8,
+        "af": {
+          "AF0": "UART34",
+          "AF1": "TIM34"
+        },
+        "source": "p.1 表1 行35"
+      },
+      "35": {
+        "name": "P35",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 9,
+        "af": {
+          "AF0": "UART35",
+          "AF1": "TIM35"
+        },
+        "source": "p.2 表1 行2"
+      },
+      "36": {
+        "name": "P36",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 10,
+        "af": {
+          "AF0": "UART36",
+          "AF1": "TIM36"
+        },
+        "source": "p.2 表1 行3"
+      },
+      "37": {
+        "name": "P37",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 11,
+        "af": {
+          "AF0": "UART37",
+          "AF1": "TIM37"
+        },
+        "source": "p.2 表1 行4"
+      },
+      "38": {
+        "name": "P38",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 12,
+        "af": {
+          "AF0": "UART38",
+          "AF1": "TIM38"
+        },
+        "source": "p.2 表1 行5"
+      },
+      "39": {
+        "name": "P39",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 13,
+        "af": {
+          "AF0": "UART39",
+          "AF1": "TIM39"
+        },
+        "source": "p.2 表1 行6"
+      },
+      "40": {
+        "name": "P40",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 14,
+        "af": {
+          "AF0": "UART40",
+          "AF1": "TIM40"
+        },
+        "source": "p.2 表1 行7"
+      },
+      "41": {
+        "name": "P41",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 15,
+        "af": {
+          "AF0": "UART41",
+          "AF1": "TIM41"
+        },
+        "source": "p.2 表1 行8"
+      },
+      "42": {
+        "name": "P42",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 16,
+        "af": {
+          "AF0": "UART42",
+          "AF1": "TIM42"
+        },
+        "source": "p.2 表1 行9"
+      },
+      "43": {
+        "name": "P43",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 17,
+        "af": {
+          "AF0": "UART43",
+          "AF1": "TIM43"
+        },
+        "source": "p.2 表1 行10"
+      },
+      "44": {
+        "name": "P44",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 18,
+        "af": {
+          "AF0": "UART44",
+          "AF1": "TIM44"
+        },
+        "source": "p.2 表1 行11"
+      },
+      "45": {
+        "name": "P45",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 19,
+        "af": {
+          "AF0": "UART45",
+          "AF1": "TIM45"
+        },
+        "source": "p.2 表1 行12"
+      },
+      "46": {
+        "name": "P46",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 20,
+        "af": {
+          "AF0": "UART46",
+          "AF1": "TIM46"
+        },
+        "source": "p.2 表1 行13"
+      },
+      "47": {
+        "name": "P47",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 21,
+        "af": {
+          "AF0": "UART47",
+          "AF1": "TIM47"
+        },
+        "source": "p.2 表1 行14"
+      },
+      "48": {
+        "name": "P48",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 22,
+        "af": {
+          "AF0": "UART48",
+          "AF1": "TIM48"
+        },
+        "source": "p.2 表1 行15"
+      },
+      "49": {
+        "name": "P49",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 23,
+        "af": {
+          "AF0": "UART49",
+          "AF1": "TIM49"
+        },
+        "source": "p.2 表1 行16"
+      },
+      "50": {
+        "name": "P50",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 24,
+        "af": {
+          "AF0": "UART50",
+          "AF1": "TIM50"
+        },
+        "source": "p.2 表1 行17"
+      },
+      "51": {
+        "name": "VDD51",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "R",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.2 表1 行18"
+      },
+      "52": {
+        "name": "AIN52",
+        "type": "input",
+        "group": "ANALOG",
+        "default": "ADC",
+        "remap": "none",
+        "side": "R",
+        "index": 1,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.2 表1 行19"
+      },
+      "53": {
+        "name": "P53",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 2,
+        "af": {
+          "AF0": "UART53",
+          "AF1": "TIM53"
+        },
+        "source": "p.2 表1 行20"
+      },
+      "54": {
+        "name": "P54",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 3,
+        "af": {
+          "AF0": "UART54",
+          "AF1": "TIM54"
+        },
+        "source": "p.2 表1 行21"
+      },
+      "55": {
+        "name": "P55",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 4,
+        "af": {
+          "AF0": "UART55",
+          "AF1": "TIM55"
+        },
+        "source": "p.2 表1 行22"
+      },
+      "56": {
+        "name": "P56",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 5,
+        "af": {
+          "AF0": "UART56",
+          "AF1": "TIM56"
+        },
+        "source": "p.2 表1 行23"
+      },
+      "57": {
+        "name": "P57",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 6,
+        "af": {
+          "AF0": "UART57",
+          "AF1": "TIM57"
+        },
+        "source": "p.2 表1 行24"
+      },
+      "58": {
+        "name": "P58",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 7,
+        "af": {
+          "AF0": "UART58",
+          "AF1": "TIM58"
+        },
+        "source": "p.2 表1 行25"
+      },
+      "59": {
+        "name": "P59",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 8,
+        "af": {
+          "AF0": "UART59",
+          "AF1": "TIM59"
+        },
+        "source": "p.2 表1 行26"
+      },
+      "60": {
+        "name": "P60",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 9,
+        "af": {
+          "AF0": "UART60",
+          "AF1": "TIM60"
+        },
+        "source": "p.2 表1 行27"
+      },
+      "61": {
+        "name": "P61",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 10,
+        "af": {
+          "AF0": "UART61",
+          "AF1": "TIM61"
+        },
+        "source": "p.2 表1 行28"
+      },
+      "62": {
+        "name": "P62",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 11,
+        "af": {
+          "AF0": "UART62",
+          "AF1": "TIM62"
+        },
+        "source": "p.2 表1 行29"
+      },
+      "63": {
+        "name": "P63",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 12,
+        "af": {
+          "AF0": "UART63",
+          "AF1": "TIM63"
+        },
+        "source": "p.2 表1 行30"
+      },
+      "64": {
+        "name": "P64",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 13,
+        "af": {
+          "AF0": "UART64",
+          "AF1": "TIM64"
+        },
+        "source": "p.2 表1 行31"
+      },
+      "65": {
+        "name": "P65",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 14,
+        "af": {
+          "AF0": "UART65",
+          "AF1": "TIM65"
+        },
+        "source": "p.2 表1 行32"
+      },
+      "66": {
+        "name": "P66",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 15,
+        "af": {
+          "AF0": "UART66",
+          "AF1": "TIM66"
+        },
+        "source": "p.2 表1 行33"
+      },
+      "67": {
+        "name": "P67",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 16,
+        "af": {
+          "AF0": "UART67",
+          "AF1": "TIM67"
+        },
+        "source": "p.2 表1 行34"
+      },
+      "68": {
+        "name": "P68",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 17,
+        "af": {
+          "AF0": "UART68",
+          "AF1": "TIM68"
+        },
+        "source": "p.2 表1 行35"
+      },
+      "69": {
+        "name": "P69",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 18,
+        "af": {
+          "AF0": "UART69",
+          "AF1": "TIM69"
+        },
+        "source": "p.3 表1 行2"
+      },
+      "70": {
+        "name": "P70",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 19,
+        "af": {
+          "AF0": "UART70",
+          "AF1": "TIM70"
+        },
+        "source": "p.3 表1 行3"
+      },
+      "71": {
+        "name": "P71",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 20,
+        "af": {
+          "AF0": "UART71",
+          "AF1": "TIM71"
+        },
+        "source": "p.3 表1 行4"
+      },
+      "72": {
+        "name": "P72",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 21,
+        "af": {
+          "AF0": "UART72",
+          "AF1": "TIM72"
+        },
+        "source": "p.3 表1 行5"
+      },
+      "73": {
+        "name": "P73",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 22,
+        "af": {
+          "AF0": "UART73",
+          "AF1": "TIM73"
+        },
+        "source": "p.3 表1 行6"
+      },
+      "74": {
+        "name": "P74",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 23,
+        "af": {
+          "AF0": "UART74",
+          "AF1": "TIM74"
+        },
+        "source": "p.3 表1 行7"
+      },
+      "75": {
+        "name": "P75",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 24,
+        "af": {
+          "AF0": "UART75",
+          "AF1": "TIM75"
+        },
+        "source": "p.3 表1 行8"
+      },
+      "76": {
+        "name": "VDD76",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "T",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.3 表1 行9"
+      },
+      "77": {
+        "name": "AIN77",
+        "type": "input",
+        "group": "ANALOG",
+        "default": "ADC",
+        "remap": "none",
+        "side": "T",
+        "index": 1,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.3 表1 行10"
+      },
+      "78": {
+        "name": "P78",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 2,
+        "af": {
+          "AF0": "UART78",
+          "AF1": "TIM78"
+        },
+        "source": "p.3 表1 行11"
+      },
+      "79": {
+        "name": "P79",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 3,
+        "af": {
+          "AF0": "UART79",
+          "AF1": "TIM79"
+        },
+        "source": "p.3 表1 行12"
+      },
+      "80": {
+        "name": "P80",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 4,
+        "af": {
+          "AF0": "UART80",
+          "AF1": "TIM80"
+        },
+        "source": "p.3 表1 行13"
+      },
+      "81": {
+        "name": "P81",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 5,
+        "af": {
+          "AF0": "UART81",
+          "AF1": "TIM81"
+        },
+        "source": "p.3 表1 行14"
+      },
+      "82": {
+        "name": "P82",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 6,
+        "af": {
+          "AF0": "UART82",
+          "AF1": "TIM82"
+        },
+        "source": "p.3 表1 行15"
+      },
+      "83": {
+        "name": "P83",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 7,
+        "af": {
+          "AF0": "UART83",
+          "AF1": "TIM83"
+        },
+        "source": "p.3 表1 行16"
+      },
+      "84": {
+        "name": "P84",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 8,
+        "af": {
+          "AF0": "UART84",
+          "AF1": "TIM84"
+        },
+        "source": "p.3 表1 行17"
+      },
+      "85": {
+        "name": "P85",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 9,
+        "af": {
+          "AF0": "UART85",
+          "AF1": "TIM85"
+        },
+        "source": "p.3 表1 行18"
+      },
+      "86": {
+        "name": "P86",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 10,
+        "af": {
+          "AF0": "UART86",
+          "AF1": "TIM86"
+        },
+        "source": "p.3 表1 行19"
+      },
+      "87": {
+        "name": "P87",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 11,
+        "af": {
+          "AF0": "UART87",
+          "AF1": "TIM87"
+        },
+        "source": "p.3 表1 行20"
+      },
+      "88": {
+        "name": "P88",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 12,
+        "af": {
+          "AF0": "UART88",
+          "AF1": "TIM88"
+        },
+        "source": "p.3 表1 行21"
+      },
+      "89": {
+        "name": "P89",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 13,
+        "af": {
+          "AF0": "UART89",
+          "AF1": "TIM89"
+        },
+        "source": "p.3 表1 行22"
+      },
+      "90": {
+        "name": "P90",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 14,
+        "af": {
+          "AF0": "UART90",
+          "AF1": "TIM90"
+        },
+        "source": "p.3 表1 行23"
+      },
+      "91": {
+        "name": "P91",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 15,
+        "af": {
+          "AF0": "UART91",
+          "AF1": "TIM91"
+        },
+        "source": "p.3 表1 行24"
+      },
+      "92": {
+        "name": "P92",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 16,
+        "af": {
+          "AF0": "UART92",
+          "AF1": "TIM92"
+        },
+        "source": "p.3 表1 行25"
+      },
+      "93": {
+        "name": "P93",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 17,
+        "af": {
+          "AF0": "UART93",
+          "AF1": "TIM93"
+        },
+        "source": "p.3 表1 行26"
+      },
+      "94": {
+        "name": "P94",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 18,
+        "af": {
+          "AF0": "UART94",
+          "AF1": "TIM94"
+        },
+        "source": "p.3 表1 行27"
+      },
+      "95": {
+        "name": "P95",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 19,
+        "af": {
+          "AF0": "UART95",
+          "AF1": "TIM95"
+        },
+        "source": "p.3 表1 行28"
+      },
+      "96": {
+        "name": "P96",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 20,
+        "af": {
+          "AF0": "UART96",
+          "AF1": "TIM96"
+        },
+        "source": "p.3 表1 行29"
+      },
+      "97": {
+        "name": "P97",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 21,
+        "af": {
+          "AF0": "UART97",
+          "AF1": "TIM97"
+        },
+        "source": "p.3 表1 行30"
+      },
+      "98": {
+        "name": "P98",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 22,
+        "af": {
+          "AF0": "UART98",
+          "AF1": "TIM98"
+        },
+        "source": "p.3 表1 行31"
+      },
+      "99": {
+        "name": "P99",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 23,
+        "af": {
+          "AF0": "UART99",
+          "AF1": "TIM99"
+        },
+        "source": "p.3 表1 行32"
+      },
+      "100": {
+        "name": "P100",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 24,
+        "af": {
+          "AF0": "UART100",
+          "AF1": "TIM100"
+        },
+        "source": "p.3 表1 行33"
+      },
+      "101": {
+        "name": "EP",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "EP",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.3 表1 行34"
+      }
+    },
+    "dimensions": {
+      "Lmin": 15.8,
+      "Lmax": 16.2,
+      "Smin": 14.1,
+      "Smax": 14.3,
+      "Wmin": 0.17,
+      "Wmax": 0.23,
+      "pitch": 0.5,
+      "EPx": 6.0,
+      "EPy": 6.0,
+      "decouple_mm": 1.6,
+      "diff_ohm": 90.0,
+      "thermal_vias": 9.0
+    },
+    "locations": {
+      "Lmin": "p.4 表1 行2",
+      "Lmax": "p.4 表1 行3",
+      "Smin": "p.4 表1 行4",
+      "Smax": "p.4 表1 行5",
+      "Wmin": "p.4 表1 行6",
+      "Wmax": "p.4 表1 行7",
+      "pitch": "p.4 表1 行8",
+      "EPx": "p.4 表1 行9",
+      "EPy": "p.4 表1 行10",
+      "decouple_mm": "p.4 表1 行11",
+      "diff_ohm": "p.4 表1 行12",
+      "thermal_vias": "p.4 表1 行13"
+    },
+    "sha256": "d968e8fc9a8ceed832336a6972f902da71e31d79d0d389d92711fb03c0be0520"
+  },
+  "symbol": {
+    "POWER": {
+      "1": {
+        "name": "VDD1",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "L",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.1 表1 行2"
+      },
+      "26": {
+        "name": "VDD26",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "B",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.1 表1 行27"
+      },
+      "51": {
+        "name": "VDD51",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "R",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.2 表1 行18"
+      },
+      "76": {
+        "name": "VDD76",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "T",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.3 表1 行9"
+      },
+      "101": {
+        "name": "EP",
+        "type": "power_in",
+        "group": "POWER",
+        "default": "fixed",
+        "remap": "none",
+        "side": "EP",
+        "index": 0,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.3 表1 行34"
+      }
+    },
+    "IO": {
+      "3": {
+        "name": "P3",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 2,
+        "af": {
+          "AF0": "UART3",
+          "AF1": "TIM3"
+        },
+        "source": "p.1 表1 行4"
+      },
+      "4": {
+        "name": "P4",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 3,
+        "af": {
+          "AF0": "UART4",
+          "AF1": "TIM4"
+        },
+        "source": "p.1 表1 行5"
+      },
+      "5": {
+        "name": "P5",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 4,
+        "af": {
+          "AF0": "UART5",
+          "AF1": "TIM5"
+        },
+        "source": "p.1 表1 行6"
+      },
+      "6": {
+        "name": "P6",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 5,
+        "af": {
+          "AF0": "UART6",
+          "AF1": "TIM6"
+        },
+        "source": "p.1 表1 行7"
+      },
+      "7": {
+        "name": "P7",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 6,
+        "af": {
+          "AF0": "UART7",
+          "AF1": "TIM7"
+        },
+        "source": "p.1 表1 行8"
+      },
+      "8": {
+        "name": "P8",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 7,
+        "af": {
+          "AF0": "UART8",
+          "AF1": "TIM8"
+        },
+        "source": "p.1 表1 行9"
+      },
+      "9": {
+        "name": "P9",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 8,
+        "af": {
+          "AF0": "UART9",
+          "AF1": "TIM9"
+        },
+        "source": "p.1 表1 行10"
+      },
+      "10": {
+        "name": "P10",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 9,
+        "af": {
+          "AF0": "UART10",
+          "AF1": "TIM10"
+        },
+        "source": "p.1 表1 行11"
+      },
+      "11": {
+        "name": "P11",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 10,
+        "af": {
+          "AF0": "UART11",
+          "AF1": "TIM11"
+        },
+        "source": "p.1 表1 行12"
+      },
+      "12": {
+        "name": "P12",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 11,
+        "af": {
+          "AF0": "UART12",
+          "AF1": "TIM12"
+        },
+        "source": "p.1 表1 行13"
+      },
+      "13": {
+        "name": "P13",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 12,
+        "af": {
+          "AF0": "UART13",
+          "AF1": "TIM13"
+        },
+        "source": "p.1 表1 行14"
+      },
+      "14": {
+        "name": "P14",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 13,
+        "af": {
+          "AF0": "UART14",
+          "AF1": "TIM14"
+        },
+        "source": "p.1 表1 行15"
+      },
+      "15": {
+        "name": "P15",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 14,
+        "af": {
+          "AF0": "UART15",
+          "AF1": "TIM15"
+        },
+        "source": "p.1 表1 行16"
+      },
+      "16": {
+        "name": "P16",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 15,
+        "af": {
+          "AF0": "UART16",
+          "AF1": "TIM16"
+        },
+        "source": "p.1 表1 行17"
+      },
+      "17": {
+        "name": "P17",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 16,
+        "af": {
+          "AF0": "UART17",
+          "AF1": "TIM17"
+        },
+        "source": "p.1 表1 行18"
+      },
+      "18": {
+        "name": "P18",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 17,
+        "af": {
+          "AF0": "UART18",
+          "AF1": "TIM18"
+        },
+        "source": "p.1 表1 行19"
+      },
+      "19": {
+        "name": "P19",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 18,
+        "af": {
+          "AF0": "UART19",
+          "AF1": "TIM19"
+        },
+        "source": "p.1 表1 行20"
+      },
+      "20": {
+        "name": "P20",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 19,
+        "af": {
+          "AF0": "UART20",
+          "AF1": "TIM20"
+        },
+        "source": "p.1 表1 行21"
+      },
+      "21": {
+        "name": "P21",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 20,
+        "af": {
+          "AF0": "UART21",
+          "AF1": "TIM21"
+        },
+        "source": "p.1 表1 行22"
+      },
+      "22": {
+        "name": "P22",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 21,
+        "af": {
+          "AF0": "UART22",
+          "AF1": "TIM22"
+        },
+        "source": "p.1 表1 行23"
+      },
+      "23": {
+        "name": "P23",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 22,
+        "af": {
+          "AF0": "UART23",
+          "AF1": "TIM23"
+        },
+        "source": "p.1 表1 行24"
+      },
+      "24": {
+        "name": "P24",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 23,
+        "af": {
+          "AF0": "UART24",
+          "AF1": "TIM24"
+        },
+        "source": "p.1 表1 行25"
+      },
+      "25": {
+        "name": "P25",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "L",
+        "index": 24,
+        "af": {
+          "AF0": "UART25",
+          "AF1": "TIM25"
+        },
+        "source": "p.1 表1 行26"
+      },
+      "28": {
+        "name": "P28",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 2,
+        "af": {
+          "AF0": "UART28",
+          "AF1": "TIM28"
+        },
+        "source": "p.1 表1 行29"
+      },
+      "29": {
+        "name": "P29",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 3,
+        "af": {
+          "AF0": "UART29",
+          "AF1": "TIM29"
+        },
+        "source": "p.1 表1 行30"
+      },
+      "30": {
+        "name": "P30",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 4,
+        "af": {
+          "AF0": "UART30",
+          "AF1": "TIM30"
+        },
+        "source": "p.1 表1 行31"
+      },
+      "31": {
+        "name": "P31",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 5,
+        "af": {
+          "AF0": "UART31",
+          "AF1": "TIM31"
+        },
+        "source": "p.1 表1 行32"
+      },
+      "32": {
+        "name": "P32",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 6,
+        "af": {
+          "AF0": "UART32",
+          "AF1": "TIM32"
+        },
+        "source": "p.1 表1 行33"
+      },
+      "33": {
+        "name": "P33",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 7,
+        "af": {
+          "AF0": "UART33",
+          "AF1": "TIM33"
+        },
+        "source": "p.1 表1 行34"
+      },
+      "34": {
+        "name": "P34",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 8,
+        "af": {
+          "AF0": "UART34",
+          "AF1": "TIM34"
+        },
+        "source": "p.1 表1 行35"
+      },
+      "35": {
+        "name": "P35",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 9,
+        "af": {
+          "AF0": "UART35",
+          "AF1": "TIM35"
+        },
+        "source": "p.2 表1 行2"
+      },
+      "36": {
+        "name": "P36",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 10,
+        "af": {
+          "AF0": "UART36",
+          "AF1": "TIM36"
+        },
+        "source": "p.2 表1 行3"
+      },
+      "37": {
+        "name": "P37",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 11,
+        "af": {
+          "AF0": "UART37",
+          "AF1": "TIM37"
+        },
+        "source": "p.2 表1 行4"
+      },
+      "38": {
+        "name": "P38",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 12,
+        "af": {
+          "AF0": "UART38",
+          "AF1": "TIM38"
+        },
+        "source": "p.2 表1 行5"
+      },
+      "39": {
+        "name": "P39",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 13,
+        "af": {
+          "AF0": "UART39",
+          "AF1": "TIM39"
+        },
+        "source": "p.2 表1 行6"
+      },
+      "40": {
+        "name": "P40",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 14,
+        "af": {
+          "AF0": "UART40",
+          "AF1": "TIM40"
+        },
+        "source": "p.2 表1 行7"
+      },
+      "41": {
+        "name": "P41",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 15,
+        "af": {
+          "AF0": "UART41",
+          "AF1": "TIM41"
+        },
+        "source": "p.2 表1 行8"
+      },
+      "42": {
+        "name": "P42",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 16,
+        "af": {
+          "AF0": "UART42",
+          "AF1": "TIM42"
+        },
+        "source": "p.2 表1 行9"
+      },
+      "43": {
+        "name": "P43",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 17,
+        "af": {
+          "AF0": "UART43",
+          "AF1": "TIM43"
+        },
+        "source": "p.2 表1 行10"
+      },
+      "44": {
+        "name": "P44",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 18,
+        "af": {
+          "AF0": "UART44",
+          "AF1": "TIM44"
+        },
+        "source": "p.2 表1 行11"
+      },
+      "45": {
+        "name": "P45",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 19,
+        "af": {
+          "AF0": "UART45",
+          "AF1": "TIM45"
+        },
+        "source": "p.2 表1 行12"
+      },
+      "46": {
+        "name": "P46",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 20,
+        "af": {
+          "AF0": "UART46",
+          "AF1": "TIM46"
+        },
+        "source": "p.2 表1 行13"
+      },
+      "47": {
+        "name": "P47",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 21,
+        "af": {
+          "AF0": "UART47",
+          "AF1": "TIM47"
+        },
+        "source": "p.2 表1 行14"
+      },
+      "48": {
+        "name": "P48",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 22,
+        "af": {
+          "AF0": "UART48",
+          "AF1": "TIM48"
+        },
+        "source": "p.2 表1 行15"
+      },
+      "49": {
+        "name": "P49",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 23,
+        "af": {
+          "AF0": "UART49",
+          "AF1": "TIM49"
+        },
+        "source": "p.2 表1 行16"
+      },
+      "50": {
+        "name": "P50",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "B",
+        "index": 24,
+        "af": {
+          "AF0": "UART50",
+          "AF1": "TIM50"
+        },
+        "source": "p.2 表1 行17"
+      },
+      "53": {
+        "name": "P53",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 2,
+        "af": {
+          "AF0": "UART53",
+          "AF1": "TIM53"
+        },
+        "source": "p.2 表1 行20"
+      },
+      "54": {
+        "name": "P54",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 3,
+        "af": {
+          "AF0": "UART54",
+          "AF1": "TIM54"
+        },
+        "source": "p.2 表1 行21"
+      },
+      "55": {
+        "name": "P55",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 4,
+        "af": {
+          "AF0": "UART55",
+          "AF1": "TIM55"
+        },
+        "source": "p.2 表1 行22"
+      },
+      "56": {
+        "name": "P56",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 5,
+        "af": {
+          "AF0": "UART56",
+          "AF1": "TIM56"
+        },
+        "source": "p.2 表1 行23"
+      },
+      "57": {
+        "name": "P57",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 6,
+        "af": {
+          "AF0": "UART57",
+          "AF1": "TIM57"
+        },
+        "source": "p.2 表1 行24"
+      },
+      "58": {
+        "name": "P58",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 7,
+        "af": {
+          "AF0": "UART58",
+          "AF1": "TIM58"
+        },
+        "source": "p.2 表1 行25"
+      },
+      "59": {
+        "name": "P59",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 8,
+        "af": {
+          "AF0": "UART59",
+          "AF1": "TIM59"
+        },
+        "source": "p.2 表1 行26"
+      },
+      "60": {
+        "name": "P60",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 9,
+        "af": {
+          "AF0": "UART60",
+          "AF1": "TIM60"
+        },
+        "source": "p.2 表1 行27"
+      },
+      "61": {
+        "name": "P61",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 10,
+        "af": {
+          "AF0": "UART61",
+          "AF1": "TIM61"
+        },
+        "source": "p.2 表1 行28"
+      },
+      "62": {
+        "name": "P62",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 11,
+        "af": {
+          "AF0": "UART62",
+          "AF1": "TIM62"
+        },
+        "source": "p.2 表1 行29"
+      },
+      "63": {
+        "name": "P63",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 12,
+        "af": {
+          "AF0": "UART63",
+          "AF1": "TIM63"
+        },
+        "source": "p.2 表1 行30"
+      },
+      "64": {
+        "name": "P64",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 13,
+        "af": {
+          "AF0": "UART64",
+          "AF1": "TIM64"
+        },
+        "source": "p.2 表1 行31"
+      },
+      "65": {
+        "name": "P65",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 14,
+        "af": {
+          "AF0": "UART65",
+          "AF1": "TIM65"
+        },
+        "source": "p.2 表1 行32"
+      },
+      "66": {
+        "name": "P66",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 15,
+        "af": {
+          "AF0": "UART66",
+          "AF1": "TIM66"
+        },
+        "source": "p.2 表1 行33"
+      },
+      "67": {
+        "name": "P67",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 16,
+        "af": {
+          "AF0": "UART67",
+          "AF1": "TIM67"
+        },
+        "source": "p.2 表1 行34"
+      },
+      "68": {
+        "name": "P68",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 17,
+        "af": {
+          "AF0": "UART68",
+          "AF1": "TIM68"
+        },
+        "source": "p.2 表1 行35"
+      },
+      "69": {
+        "name": "P69",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 18,
+        "af": {
+          "AF0": "UART69",
+          "AF1": "TIM69"
+        },
+        "source": "p.3 表1 行2"
+      },
+      "70": {
+        "name": "P70",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 19,
+        "af": {
+          "AF0": "UART70",
+          "AF1": "TIM70"
+        },
+        "source": "p.3 表1 行3"
+      },
+      "71": {
+        "name": "P71",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 20,
+        "af": {
+          "AF0": "UART71",
+          "AF1": "TIM71"
+        },
+        "source": "p.3 表1 行4"
+      },
+      "72": {
+        "name": "P72",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 21,
+        "af": {
+          "AF0": "UART72",
+          "AF1": "TIM72"
+        },
+        "source": "p.3 表1 行5"
+      },
+      "73": {
+        "name": "P73",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 22,
+        "af": {
+          "AF0": "UART73",
+          "AF1": "TIM73"
+        },
+        "source": "p.3 表1 行6"
+      },
+      "74": {
+        "name": "P74",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 23,
+        "af": {
+          "AF0": "UART74",
+          "AF1": "TIM74"
+        },
+        "source": "p.3 表1 行7"
+      },
+      "75": {
+        "name": "P75",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "R",
+        "index": 24,
+        "af": {
+          "AF0": "UART75",
+          "AF1": "TIM75"
+        },
+        "source": "p.3 表1 行8"
+      },
+      "78": {
+        "name": "P78",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 2,
+        "af": {
+          "AF0": "UART78",
+          "AF1": "TIM78"
+        },
+        "source": "p.3 表1 行11"
+      },
+      "79": {
+        "name": "P79",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 3,
+        "af": {
+          "AF0": "UART79",
+          "AF1": "TIM79"
+        },
+        "source": "p.3 表1 行12"
+      },
+      "80": {
+        "name": "P80",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 4,
+        "af": {
+          "AF0": "UART80",
+          "AF1": "TIM80"
+        },
+        "source": "p.3 表1 行13"
+      },
+      "81": {
+        "name": "P81",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 5,
+        "af": {
+          "AF0": "UART81",
+          "AF1": "TIM81"
+        },
+        "source": "p.3 表1 行14"
+      },
+      "82": {
+        "name": "P82",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 6,
+        "af": {
+          "AF0": "UART82",
+          "AF1": "TIM82"
+        },
+        "source": "p.3 表1 行15"
+      },
+      "83": {
+        "name": "P83",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 7,
+        "af": {
+          "AF0": "UART83",
+          "AF1": "TIM83"
+        },
+        "source": "p.3 表1 行16"
+      },
+      "84": {
+        "name": "P84",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 8,
+        "af": {
+          "AF0": "UART84",
+          "AF1": "TIM84"
+        },
+        "source": "p.3 表1 行17"
+      },
+      "85": {
+        "name": "P85",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 9,
+        "af": {
+          "AF0": "UART85",
+          "AF1": "TIM85"
+        },
+        "source": "p.3 表1 行18"
+      },
+      "86": {
+        "name": "P86",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 10,
+        "af": {
+          "AF0": "UART86",
+          "AF1": "TIM86"
+        },
+        "source": "p.3 表1 行19"
+      },
+      "87": {
+        "name": "P87",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 11,
+        "af": {
+          "AF0": "UART87",
+          "AF1": "TIM87"
+        },
+        "source": "p.3 表1 行20"
+      },
+      "88": {
+        "name": "P88",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 12,
+        "af": {
+          "AF0": "UART88",
+          "AF1": "TIM88"
+        },
+        "source": "p.3 表1 行21"
+      },
+      "89": {
+        "name": "P89",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 13,
+        "af": {
+          "AF0": "UART89",
+          "AF1": "TIM89"
+        },
+        "source": "p.3 表1 行22"
+      },
+      "90": {
+        "name": "P90",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 14,
+        "af": {
+          "AF0": "UART90",
+          "AF1": "TIM90"
+        },
+        "source": "p.3 表1 行23"
+      },
+      "91": {
+        "name": "P91",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 15,
+        "af": {
+          "AF0": "UART91",
+          "AF1": "TIM91"
+        },
+        "source": "p.3 表1 行24"
+      },
+      "92": {
+        "name": "P92",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 16,
+        "af": {
+          "AF0": "UART92",
+          "AF1": "TIM92"
+        },
+        "source": "p.3 表1 行25"
+      },
+      "93": {
+        "name": "P93",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 17,
+        "af": {
+          "AF0": "UART93",
+          "AF1": "TIM93"
+        },
+        "source": "p.3 表1 行26"
+      },
+      "94": {
+        "name": "P94",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 18,
+        "af": {
+          "AF0": "UART94",
+          "AF1": "TIM94"
+        },
+        "source": "p.3 表1 行27"
+      },
+      "95": {
+        "name": "P95",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 19,
+        "af": {
+          "AF0": "UART95",
+          "AF1": "TIM95"
+        },
+        "source": "p.3 表1 行28"
+      },
+      "96": {
+        "name": "P96",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 20,
+        "af": {
+          "AF0": "UART96",
+          "AF1": "TIM96"
+        },
+        "source": "p.3 表1 行29"
+      },
+      "97": {
+        "name": "P97",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 21,
+        "af": {
+          "AF0": "UART97",
+          "AF1": "TIM97"
+        },
+        "source": "p.3 表1 行30"
+      },
+      "98": {
+        "name": "P98",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 22,
+        "af": {
+          "AF0": "UART98",
+          "AF1": "TIM98"
+        },
+        "source": "p.3 表1 行31"
+      },
+      "99": {
+        "name": "P99",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 23,
+        "af": {
+          "AF0": "UART99",
+          "AF1": "TIM99"
+        },
+        "source": "p.3 表1 行32"
+      },
+      "100": {
+        "name": "P100",
+        "type": "bidirectional",
+        "group": "IO",
+        "default": "GPIO",
+        "remap": "MAP=1",
+        "side": "T",
+        "index": 24,
+        "af": {
+          "AF0": "UART100",
+          "AF1": "TIM100"
+        },
+        "source": "p.3 表1 行33"
+      }
+    },
+    "ANALOG": {
+      "2": {
+        "name": "AIN2",
+        "type": "input",
+        "group": "ANALOG",
+        "default": "ADC",
+        "remap": "none",
+        "side": "L",
+        "index": 1,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.1 表1 行3"
+      },
+      "27": {
+        "name": "AIN27",
+        "type": "input",
+        "group": "ANALOG",
+        "default": "ADC",
+        "remap": "none",
+        "side": "B",
+        "index": 1,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.1 表1 行28"
+      },
+      "52": {
+        "name": "AIN52",
+        "type": "input",
+        "group": "ANALOG",
+        "default": "ADC",
+        "remap": "none",
+        "side": "R",
+        "index": 1,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.2 表1 行19"
+      },
+      "77": {
+        "name": "AIN77",
+        "type": "input",
+        "group": "ANALOG",
+        "default": "ADC",
+        "remap": "none",
+        "side": "T",
+        "index": 1,
+        "af": {
+          "AF0": "-",
+          "AF1": "-"
+        },
+        "source": "p.3 表1 行10"
+      }
+    }
+  },
+  "footprint": {
+    "pads": {
+      "1": {
+        "x": -7.623517471468958,
+        "y": -6.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "2": {
+        "x": -7.623517471468958,
+        "y": -5.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "3": {
+        "x": -7.623517471468958,
+        "y": -5.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "4": {
+        "x": -7.623517471468958,
+        "y": -4.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "5": {
+        "x": -7.623517471468958,
+        "y": -4.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "6": {
+        "x": -7.623517471468958,
+        "y": -3.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "7": {
+        "x": -7.623517471468958,
+        "y": -3.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "8": {
+        "x": -7.623517471468958,
+        "y": -2.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "9": {
+        "x": -7.623517471468958,
+        "y": -2.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "10": {
+        "x": -7.623517471468958,
+        "y": -1.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "11": {
+        "x": -7.623517471468958,
+        "y": -1.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "12": {
+        "x": -7.623517471468958,
+        "y": -0.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "13": {
+        "x": -7.623517471468958,
+        "y": 0.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "14": {
+        "x": -7.623517471468958,
+        "y": 0.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "15": {
+        "x": -7.623517471468958,
+        "y": 1.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "16": {
+        "x": -7.623517471468958,
+        "y": 1.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "17": {
+        "x": -7.623517471468958,
+        "y": 2.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "18": {
+        "x": -7.623517471468958,
+        "y": 2.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "19": {
+        "x": -7.623517471468958,
+        "y": 3.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "20": {
+        "x": -7.623517471468958,
+        "y": 3.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "21": {
+        "x": -7.623517471468958,
+        "y": 4.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "22": {
+        "x": -7.623517471468958,
+        "y": 4.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "23": {
+        "x": -7.623517471468958,
+        "y": 5.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "24": {
+        "x": -7.623517471468958,
+        "y": 5.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "25": {
+        "x": -7.623517471468958,
+        "y": 6.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "26": {
+        "x": -6.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "27": {
+        "x": -5.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "28": {
+        "x": -5.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "29": {
+        "x": -4.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "30": {
+        "x": -4.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "31": {
+        "x": -3.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "32": {
+        "x": -3.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "33": {
+        "x": -2.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "34": {
+        "x": -2.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "35": {
+        "x": -1.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "36": {
+        "x": -1.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "37": {
+        "x": -0.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "38": {
+        "x": 0.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "39": {
+        "x": 0.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "40": {
+        "x": 1.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "41": {
+        "x": 1.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "42": {
+        "x": 2.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "43": {
+        "x": 2.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "44": {
+        "x": 3.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "45": {
+        "x": 3.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "46": {
+        "x": 4.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "47": {
+        "x": 4.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "48": {
+        "x": 5.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "49": {
+        "x": 5.5,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "50": {
+        "x": 6.0,
+        "y": 7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "51": {
+        "x": 7.623517471468958,
+        "y": 6.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "52": {
+        "x": 7.623517471468958,
+        "y": 5.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "53": {
+        "x": 7.623517471468958,
+        "y": 5.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "54": {
+        "x": 7.623517471468958,
+        "y": 4.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "55": {
+        "x": 7.623517471468958,
+        "y": 4.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "56": {
+        "x": 7.623517471468958,
+        "y": 3.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "57": {
+        "x": 7.623517471468958,
+        "y": 3.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "58": {
+        "x": 7.623517471468958,
+        "y": 2.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "59": {
+        "x": 7.623517471468958,
+        "y": 2.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "60": {
+        "x": 7.623517471468958,
+        "y": 1.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "61": {
+        "x": 7.623517471468958,
+        "y": 1.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "62": {
+        "x": 7.623517471468958,
+        "y": 0.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "63": {
+        "x": 7.623517471468958,
+        "y": -0.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "64": {
+        "x": 7.623517471468958,
+        "y": -0.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "65": {
+        "x": 7.623517471468958,
+        "y": -1.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "66": {
+        "x": 7.623517471468958,
+        "y": -1.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "67": {
+        "x": 7.623517471468958,
+        "y": -2.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "68": {
+        "x": 7.623517471468958,
+        "y": -2.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "69": {
+        "x": 7.623517471468958,
+        "y": -3.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "70": {
+        "x": 7.623517471468958,
+        "y": -3.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "71": {
+        "x": 7.623517471468958,
+        "y": -4.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "72": {
+        "x": 7.623517471468958,
+        "y": -4.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "73": {
+        "x": 7.623517471468958,
+        "y": -5.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "74": {
+        "x": 7.623517471468958,
+        "y": -5.5,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "75": {
+        "x": 7.623517471468958,
+        "y": -6.0,
+        "w": 1.459166977293882,
+        "h": 0.26273618495495704,
+        "thermal": false
+      },
+      "76": {
+        "x": 6.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "77": {
+        "x": 5.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "78": {
+        "x": 5.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "79": {
+        "x": 4.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "80": {
+        "x": 4.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "81": {
+        "x": 3.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "82": {
+        "x": 3.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "83": {
+        "x": 2.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "84": {
+        "x": 2.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "85": {
+        "x": 1.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "86": {
+        "x": 1.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "87": {
+        "x": 0.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "88": {
+        "x": -0.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "89": {
+        "x": -0.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "90": {
+        "x": -1.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "91": {
+        "x": -1.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "92": {
+        "x": -2.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "93": {
+        "x": -2.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "94": {
+        "x": -3.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "95": {
+        "x": -3.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "96": {
+        "x": -4.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "97": {
+        "x": -4.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "98": {
+        "x": -5.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "99": {
+        "x": -5.5,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "100": {
+        "x": -6.0,
+        "y": -7.623517471468958,
+        "w": 0.26273618495495704,
+        "h": 1.459166977293882,
+        "thermal": false
+      },
+      "101": {
+        "x": 0,
+        "y": 0,
+        "w": 6.0,
+        "h": 6.0,
+        "thermal": true
+      }
+    },
+    "windows": [
+      {
+        "x": -2.25,
+        "y": -2.25,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": -0.75,
+        "y": -2.25,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": 0.75,
+        "y": -2.25,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": 2.25,
+        "y": -2.25,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": -2.25,
+        "y": -0.75,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": -0.75,
+        "y": -0.75,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": 0.75,
+        "y": -0.75,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": 2.25,
+        "y": -0.75,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": -2.25,
+        "y": 0.75,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": -0.75,
+        "y": 0.75,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": 0.75,
+        "y": 0.75,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": 2.25,
+        "y": 0.75,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": -2.25,
+        "y": 2.25,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": -0.75,
+        "y": 2.25,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": 0.75,
+        "y": 2.25,
+        "w": 1.15,
+        "h": 1.15
+      },
+      {
+        "x": 2.25,
+        "y": 2.25,
+        "w": 1.15,
+        "h": 1.15
+      }
+    ],
+    "vias": [
+      {
+        "x": -2.0,
+        "y": -2.0,
+        "drill": 0.25,
+        "diameter": 0.5700000000000001,
+        "pad": "101"
+      },
+      {
+        "x": 0.0,
+        "y": -2.0,
+        "drill": 0.25,
+        "diameter": 0.5700000000000001,
+        "pad": "101"
+      },
+      {
+        "x": 2.0,
+        "y": -2.0,
+        "drill": 0.25,
+        "diameter": 0.5700000000000001,
+        "pad": "101"
+      },
+      {
+        "x": -2.0,
+        "y": 0.0,
+        "drill": 0.25,
+        "diameter": 0.5700000000000001,
+        "pad": "101"
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "drill": 0.25,
+        "diameter": 0.5700000000000001,
+        "pad": "101"
+      },
+      {
+        "x": 2.0,
+        "y": 0.0,
+        "drill": 0.25,
+        "diameter": 0.5700000000000001,
+        "pad": "101"
+      },
+      {
+        "x": -2.0,
+        "y": 2.0,
+        "drill": 0.25,
+        "diameter": 0.5700000000000001,
+        "pad": "101"
+      },
+      {
+        "x": 0.0,
+        "y": 2.0,
+        "drill": 0.25,
+        "diameter": 0.5700000000000001,
+        "pad": "101"
+      },
+      {
+        "x": 2.0,
+        "y": 2.0,
+        "drill": 0.25,
+        "diameter": 0.5700000000000001,
+        "pad": "101"
+      }
+    ],
+    "land": {
+      "Zmax": 16.7062019202318,
+      "Gmin": 13.787867965644034,
+      "Xmax": 0.26273618495495704
+    }
+  },
+  "rules": {
+    "decouple_mm": 1.6,
+    "diff_ohm": 90.0,
+    "thermal_vias": 9.0
+  },
+  "spec": "24bb98a071f58e7fa609444014bdb610670119f49fa4b6df8c21acf3f2a9bb3b"
+}

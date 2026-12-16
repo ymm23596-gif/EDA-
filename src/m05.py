@@ -312,6 +312,9 @@ def assess(schematic, pcb, power=None, snapshot=None):
     issues = []
     if kind == "project" and (not snapshot or pcb.get("readback_sha256") != snapshot["sha256"]):
         issues.append("原生 PCB 回读缺失或指纹变化，须复核导入网表、叠层和规则")
+    if source.get("S11"):
+        from s11_rules import verify
+        verify(schematic, pcb["pcb_uuid"], pcb.get("s11"), snapshot)
     check_import(schematic, pcb, issues)
     from s3 import plan
     s3 = plan(source, pcb)
@@ -331,15 +334,21 @@ def assess(schematic, pcb, power=None, snapshot=None):
     check_rules(pcb, source, issues)
     check_vias(pcb, source, issues, s5)
     estimates = impedance(pcb, source, fast, issues)
+    if source.get("S11"):
+        from s11 import board_limits
+        library_limits = board_limits(source, estimates)
     handoff = None
     if not issues:
         handoff = {
+            **({"S11": pcb["s11"]} if source.get("S11") else {}),
             "M06": {"board": source["board"], "stack": pcb["stack"], "outline": pcb["outline"],
+                    **({"S11": library_limits} if source.get("S11") else {}),
                     "pcb_uuid": pcb["pcb_uuid"], "rigor_level": source["rigor_level"],
                     "pin_nets": source["pin_nets"], "networks": source["networks"],
                     "timing": pcb["timing"], "power_review": power if source["next_module"] == "M15" else None,
                     "placement_rules": source["placement_rules"], "packages": source["packages"]},
-            "M07": {**({"S3": s3} if s3 else {}), **({"S4": s4} if s4 else {}),
+            "M07": {**({"S11": library_limits} if source.get("S11") else {}),
+                    **({"S3": s3} if s3 else {}), **({"S4": s4} if s4 else {}),
                     **({"S5": s5} if s5 else {}),
                     **({"S6": s6} if s6 else {}),
                     "rules": pcb["rules"], "vias": pcb["vias"], "impedance": estimates,

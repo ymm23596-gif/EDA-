@@ -330,6 +330,11 @@ def project_review(state, u, r, args, teach=False):
     s = gate(u, r)
     routing = state["routing"]
     sch = state["schematic"]
+    if sch["handoff"].get("S11"):
+        from m05_eda import readback
+        from s11_rules import verify
+        verify(sch, s["pcb_uuid"], state["pcb_preflight"]["handoff"].get("S11"),
+               readback(args.client, args.session, s["pcb_uuid"]))
     if (
         not all(
             x.get("review_ready") is True and x.get("data_kind") == "project" for x in (routing, sch)
