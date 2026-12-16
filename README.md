@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [36 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 13 个专项包均已接入工具，共有 [37 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
@@ -17,6 +17,8 @@ M11 同时导出 BOM 和 Gerber 后会询问是否附带手册，默认否。选
 [打开示例 PDF](tests/case-35-m18-manual/实际输出/v0.1-19f63899ca4d/指示灯演示板-元件功能手册-v0.1.pdf) · [下载后离线打开 HTML](tests/case-35-m18-manual/实际输出/v0.1-19f63899ca4d/指示灯演示板-元件功能手册-v0.1.html) · [接入和数据格式](docs/报告/M18-元件功能手册集成.md) · [案例 35](tests/case-35-m18-manual/输入说明.md)
 
 ## 一键回归与发布检查
+
+M14 的 `release` 输入沿用 M11 的 `manual.enabled`。没有预选时，交互终端在 BOM、Gerber 都取得后询问，非交互环境默认关闭。手册被跳过时，先核对流水线报告，修正输入后重跑。如要重新读取未变的输入，可用 M11 直接重试。
 
 可用 `python -B -X utf8 src/checkup.py --jobs 4 --report` 并行回归。加 `--modules M14 M18 S9` 可只跑指定模块及公共检查。两种结果分别保存到 `.eda-master/local/checkup-full.json` 和 `checkup-selected.json`。`m01.py status` 的 `controller` 字段显示主控原文核验、规则指纹和案例缺口。
 

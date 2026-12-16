@@ -8,7 +8,13 @@ import subprocess
 MODULES = {f"M{n:02}": n if n < 18 else 35 for n in range(1, 19)}
 PACKS = {f"S{n}": n + 17 for n in range(1, 14)}
 CASES = {**MODULES, **PACKS, "M00": 36}
-INTEGRATION = ("case-31-eda-doctor", "case-32-workflow", "case-33-cli-source", "case-34-checkup")
+INTEGRATION = (
+    "case-31-eda-doctor",
+    "case-32-workflow",
+    "case-33-cli-source",
+    "case-34-checkup",
+    "case-37-release-manual",
+)
 MASTER_SHA256 = "328afc8125c546b7fec61ad4d5c937609247223769130c9d029ac0afa4b32d8f"
 
 

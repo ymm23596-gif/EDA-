@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from m02 import ROOT, read_json
-from m10 import eligible, file_digest
+from m10 import eligible
 from m11 import STATE, TOPIC, fixture, lineage, live, save_state, verify
 from m11_git import git
 from m12_archive import archive
@@ -189,19 +189,12 @@ def released(state, example):
             }
         if receipt["status"] != "已导出":
             raise ValueError("等待 M11 发布")
-        path = (ROOT / receipt["folder"] / "Manifest.json").resolve()
-        if (
-            not path.is_relative_to((ROOT / "exports/release").resolve())
-            or file_digest(path) != receipt["manifest_sha256"]
-        ):
-            raise ValueError("M11 清单已变化")
-    manifest = read_json(path)
-    verify(path.parent, manifest, state)
-    if not example:
-        if manifest["data_kind"] != "project" or any(
-            receipt[k] != manifest[k] for k in ("files", "version", "timestamp", "tag")
-        ):
-            raise ValueError("M11 登记与发布包不符")
+        from m11 import check_receipt
+        manifest = check_receipt(ROOT, receipt, state)
+    if example:
+        manifest = read_json(path)
+        verify(path.parent, manifest, state)
+    else:
         if (
             git("rev-parse", "--short", "refs/tags/" + manifest["tag"])
             != receipt["baseline_commit"]

@@ -1,6 +1,7 @@
 """M11 按选项发布同一版工程文件。"""
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -232,7 +233,67 @@ def checked_source(root, item):
     return path.read_bytes()
 
 
+def fetch_native(session, uuid, key, record, capture):
+    manual = record.get("manual") or {}
+    if key == "bom" and "gerber" in record["selections"] and manual.get("enabled") is not False:
+        return native_file(session, uuid, key, record, capture=capture)
+    return native_file(session, uuid, key, record)
+
+
+def receipt_for(manifest):
+    if not manifest.get("folder"):
+        return manifest
+    keys = ("folder", "tag", "timestamp", "version", "files", "design_digest", "handoff", "video")
+    receipt = {k: manifest[k] for k in keys}
+    if "M18" in manifest:
+        receipt["M18"] = manifest["M18"]
+    receipt.update(status="已导出", manifest_sha256=file_digest(ROOT / manifest["folder"] / "Manifest.json"))
+    return receipt
+
+
+def check_receipt(root, receipt, state):
+    base = (root / "exports/release").resolve()
+    folder = (root / receipt["folder"]).resolve()
+    index = folder / "Manifest.json"
+    if (not base.is_relative_to(root.resolve()) or not folder.is_relative_to(base)
+            or index.is_symlink() or file_digest(index) != receipt["manifest_sha256"]):
+        raise ValueError("M11 清单位置或校验值不符")
+    manifest = read_json(index)
+    verify(folder, manifest, state)
+    if (manifest["data_kind"] != "project" or manifest.get("M18") != receipt.get("M18")
+            or any(manifest[k] != receipt[k] for k in
+                   ("folder", "tag", "timestamp", "version", "files", "design_digest", "handoff", "video"))):
+        raise ValueError("M11 登记与发布包不符")
+    return manifest
+
+
 def verify(folder, manifest, state):
+    rows = manifest["files"]
+    if (not rows or len({row["name"].casefold() for row in rows}) != len(rows)
+            or manifest["pcb_uuid"] != state["drc_review"]["pcb_uuid"]
+            or manifest["data_kind"] != state["drc_review"]["data_kind"]
+            or manifest["tag"] != manifest["version"] + "-M11"):
+        raise ValueError("发布包为空、文件重名或工程身份不符")
+    for row in rows:
+        name = row["name"]
+        path = folder / name
+        if (not name or name.casefold() == "manifest.json" or any(c in name for c in "/\\:")
+                or path.is_symlink() or not path.is_file() or path.resolve().parent != folder.resolve()
+                or type(row.get("bytes")) is not int or path.stat().st_size != row["bytes"]):
+            raise ValueError("非法交付路径或文件长度变化")
+    manual = manifest.get("M18", {})
+    docs = manual.get("files", [])
+    if "M18" in manifest:
+        if not {"bom","gerber"} <= set(manifest["selections"]):
+            raise ValueError("M18 缺少同批制造资料")
+        if manual.get("status") == "跳过":
+            if docs or not manual.get("reason"):
+                raise ValueError("M18 跳过记录不完整")
+        elif (manual.get("status") not in ("双版本", "离线版") or not docs
+              or not docs[0].endswith(".html") or docs not in ([docs[0]], [docs[0], docs[0][:-5]+".pdf"])):
+            raise ValueError("M18 主文件缺失或附件不匹配")
+    if {r["name"] for r in rows if "-元件功能手册-" in r["name"]} != set(docs):
+        raise ValueError("M18 附件登记不一致")
     from s13 import guard as check_transfer
     if check_transfer(state) != manifest.get("S13"):
         raise ValueError("S13 回归与交付记录不符")
@@ -285,6 +346,9 @@ def jsonfile(path, value):
 
 
 def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=None, ask_manual=None, model=None):
+    if "manual" in record and (not isinstance(record["manual"],dict)
+            or type(record["manual"].get("enabled",False)) is not bool):
+        raise ValueError("M18 选择须明确为布尔值")
     selection = record["selections"]
     extras = record.get("other", {})
     if (
@@ -361,7 +425,16 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
         if ask_manual():
             record=dict(record,manual=dict(record.get("manual") or {},enabled=True))
     fingerprint = lineage(state)
-    release_id = digest({"record": record, "design": fingerprint, "schema": 1})
+    identity = {"record": record, "design": fingerprint, "schema": 1}
+    if {"bom","gerber"} <= set(selection) and (record.get("manual") or {}).get("enabled") is True:
+        # 对同版网表暂时不可用后恢复的情形，允许重试，不复用已跳过手册的旧包。
+        for key in ("bom", "gerber"):
+            if key not in cached:
+                cached[key] = checked_data(key, fetch(key))
+        if capture is not None:
+            identity["manual_batch"] = [digest(capture), *(hashlib.sha256(cached[k]).hexdigest()
+                                                          for k in ("bom","gerber"))]
+    release_id = digest(identity)
     folder = parent / (version + "-" + release_id[:12])
     if variant:
         folder = parent / variant["variant"] / folder.name
@@ -608,7 +681,7 @@ def live(state, session, sch_session):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("record", type=Path, nargs="?")
     p.add_argument("--example", action="store_true")
     p.add_argument("--panel", action="store_true")
@@ -643,17 +716,13 @@ def main():
             receipt = state.get("release", {})
             if receipt.get("status") != "已导出":
                 raise ValueError("当前没有可发布的有效交付包")
-            folder = (ROOT / receipt["folder"]).resolve()
-            if (
-                not folder.is_relative_to(parent.resolve())
-                or file_digest(folder / "Manifest.json") != receipt["manifest_sha256"]
-            ):
-                raise ValueError("清单位置或校验值不符")
-            manifest = read_json(folder / "Manifest.json")
         try:
-            verify(folder, manifest, state)
+            if args.example:
+                verify(folder, manifest, state)
+            else:
+                manifest = check_receipt(ROOT, receipt, state)
             recheck()
-        except ValueError:
+        except (ValueError, OSError, KeyError, TypeError):
             if not args.example:
                 save_state(
                     state, dict(state, release=dict(receipt, status="待重新核验"))
@@ -729,9 +798,7 @@ def main():
             ):
                 raise ValueError("模拟导出来源混版")
             return checked_source(CASE, item)
-        if key=="bom" and "gerber" in record["selections"] and (record.get("manual") or {}).get("enabled") is not False:
-            return native_file(args.session, record["pcb_uuid"], key, record, capture=capture)
-        return native_file(args.session, record["pcb_uuid"], key, record)
+        return fetch_native(args.session, record["pcb_uuid"], key, record, capture)
 
     from m18 import ask
 
@@ -743,31 +810,10 @@ def main():
         fetch,
         recheck,
         record.get("fixture_timestamp") if args.example else None,
-        capture=capture,ask_manual=None if args.example else lambda: ask(use_panel),
+        capture=None if args.example else capture,ask_manual=None if args.example else lambda: ask(use_panel),
     )
     if not args.example:
-        if out.get("folder"):
-            receipt = {
-                k: out[k]
-                for k in (
-                    "folder",
-                    "tag",
-                    "timestamp",
-                    "version",
-                    "files",
-                    "design_digest",
-                    "handoff",
-                    "video",
-                )
-            }
-            if "M18" in out:
-                receipt["M18"]=out["M18"]
-            receipt.update(
-                status="已导出",
-                manifest_sha256=file_digest(ROOT / out["folder"] / "Manifest.json"),
-            )
-        else:
-            receipt = out
+        receipt = receipt_for(out)
         from s8 import remember
         updated = dict(state, release=receipt)
         remember(updated, out)

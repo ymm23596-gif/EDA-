@@ -70,6 +70,12 @@ def status(root):
         from m11 import lineage
         if release["design_digest"] != lineage(state):
             release_status = "设计已变更，旧产物失效"
+        elif release_status == "已导出":
+            from m11 import check_receipt
+            try:
+                check_receipt(root, release, state)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                release_status = "发布包或登记不一致，待重新核验"
     skill_path = root / "skills/pcb-skill/current.json"
     skill = controller.loads(skill_path.read_text(encoding="utf8")) if skill_path.exists() else {}
     from s9 import scope

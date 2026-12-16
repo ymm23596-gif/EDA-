@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T20:27:42+08:00",
+  "updated_at": "2026-12-16T20:33:28+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -932,8 +932,12 @@
       {
         "scope": "00 主控与模块覆盖",
         "evidence": "tests/case-36-m00-controller/实际输出/结果.json"
+      },
+      {
+        "scope": "M14 与 M11、M18 交付联动",
+        "evidence": "tests/case-37-release-manual/实际输出/结果.json"
       }
     ],
-    "version": "v0.3.0"
+    "version": "v0.3.1"
   }
 }

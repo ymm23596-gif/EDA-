@@ -85,10 +85,13 @@ def build(state, args, data, folder):
     ):
         raise ValueError("M11 等待同版导出勾选")
 
+    capture = {}
+    from m18 import ask
+
     def fetch(key):
         if not native:
             raise ValueError("本例仅演示阻抗表与报告，禁止伪造制造文件")
-        return m11.native_file(args.session, source["pcb_uuid"], key, request)
+        return m11.fetch_native(args.session, source["pcb_uuid"], key, request, capture)
 
     def recheck():
         if native:
@@ -103,6 +106,8 @@ def build(state, args, data, folder):
         fetch,
         recheck,
         None if native else "2026-12-14T00:00:00+00:00",
+        capture=capture if native else None,
+        ask_manual=ask if native else None,
     )
     return {"finishing": fin, "drc_review": review, "release": release}
 
@@ -117,26 +122,11 @@ def verify_package(result, state):
         margin_guard(state)
     if manifest.get("folder"):
         folder = (ROOT / manifest["folder"]).resolve()
-        if not folder.is_relative_to(ROOT):
+        base = ROOT / "exports/release" if manifest["data_kind"] == "project" else ROOT
+        if not folder.is_relative_to(base.resolve()) or not folder.is_relative_to(ROOT):
             raise ValueError("交付目录越界")
         m11.verify(folder, manifest, state)
-        receipt = {
-            k: manifest[k]
-            for k in (
-                "folder",
-                "tag",
-                "timestamp",
-                "version",
-                "files",
-                "design_digest",
-                "handoff",
-                "video",
-            )
-        }
-        receipt.update(
-            status="已导出", manifest_sha256=file_digest(folder / "Manifest.json")
-        )
-        state["release"] = receipt
+        state["release"] = m11.receipt_for(manifest)
         from s8 import remember
         remember(state, manifest)
     elif (
@@ -184,7 +174,11 @@ def pipeline(args, folder, progress=print):
     upstream = {k: state[k] for k in KEYS}
     generated = generate(board, upstream)
     engine = engine_digest(ROOT)
+    context = {k: original[k] for k in ("active_special_packs", "triggered_modules", "safety_scope",
+               "emc_scope", "product_scope", "s7_product", "s8_rules", "power_review") if k in original}
     base = digest([VERSION, script_id, upstream, SEED])
+    if not args.example:
+        base = digest([base, context, engine])
     checklist = generated["auto_nc"]
     approval = digest([base, checklist])
     folder.mkdir(parents=True, exist_ok=True)
@@ -415,8 +409,12 @@ def pipeline(args, folder, progress=print):
             }
         )
         progress(stage + (" 缓存复用" if cached else " 完成"))
+    if engine_digest(ROOT) != engine or declaration(script)[1] != script_id or any(
+            data != input_data(board, stage) for stage, data in files.items()):
+        raise ValueError("流水线结束前输入或规则变化，请重新确认")
     summary = {
         "complete": True,
+        "engine": engine,
         "version": board["version"],
         "data_kind": kind,
         "cache": checkpoints,
@@ -426,6 +424,8 @@ def pipeline(args, folder, progress=print):
         "manifest": state["release"].get("folder"),
         "next": "M11" if state["release"]["files"] else "M12",
     }
+    if "M18" in state["release"]:
+        summary["M18"] = state["release"]["M18"]
     lines = [
         "# 流水线报告 · " + board["version"],
         "",
@@ -457,6 +457,10 @@ def pipeline(args, folder, progress=print):
             "交付目录 " + str(summary["manifest"] or "用户空选"),
         ]
     )
+    if "M18" in summary:
+        manual = summary["M18"]
+        lines.append("元件功能手册 " + manual["status"] + " " +
+                     (manual.get("reason") or "、".join(manual.get("files", []))))
     (folder / "Report.md").write_text("\n".join(lines) + "\n", encoding="utf8", newline="\n")
     replace_json(folder / "state.json", summary)
     if editor:
@@ -468,7 +472,7 @@ def pipeline(args, folder, progress=print):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("script", type=Path, nargs="?")
     parser.add_argument("--example", action="store_true")
     parser.add_argument("--full", action="store_true")
