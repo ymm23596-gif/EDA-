@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [38 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 13 个专项包均已接入工具，共有 [39 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
@@ -19,6 +19,8 @@ M11 同时导出 BOM 和 Gerber 后会询问是否附带手册，默认否。选
 [打开示例 PDF](tests/case-35-m18-manual/实际输出/v0.1-19f63899ca4d/指示灯演示板-元件功能手册-v0.1.pdf) · [下载后离线打开 HTML](tests/case-35-m18-manual/实际输出/v0.1-19f63899ca4d/指示灯演示板-元件功能手册-v0.1.html) · [接入和数据格式](docs/报告/M18-元件功能手册集成.md) · [案例 35](tests/case-35-m18-manual/输入说明.md)
 
 ## 一键回归与发布检查
+
+**M02 离线预筛**　从 [CDFER 数据源](https://github.com/CDFER/jlcpcb-parts-database) 将 Basic and Preferred Parts CSV 保存到 `.local/parts.csv`，运行 `python -B -X utf8 src/m02.py --catalog .local/parts.csv --lookup C14663 --needed 20 --package 0603`。也可将 `--lookup` 和后续参数换成方案 JSON 文件路径。结果保留原始时间与同料号多条记录，不会代替实时库存、MOQ、AVL 或手册核对。
 
 [本轮优化与验证报告](docs/报告/主控与模块联动优化.md)列出 00 主控、M01～M18 和 S1～S13 的检查范围、使用方式与待验证项。
 

@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T20:40:35+08:00",
+  "updated_at": "2026-12-16T21:25:22+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -949,5 +949,16 @@
       "selected_passed": 10,
       "engine": "e1f3847fbf605b67e7495bd883ecca415fdc5853e185253c3fe821ef2dc2fc77"
     }
+  },
+  "opensource_upgrade": {
+    "baseline": "5bd49ca",
+    "hardware_run_complete": false,
+    "changes": [
+      {
+        "scope": "M02 离线零件预筛",
+        "evidence": "tests/case-39-catalog/实际输出/结果.json"
+      }
+    ],
+    "version": "v0.4.0"
   }
 }

@@ -323,12 +323,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", nargs="?", type=Path)
     parser.add_argument("--example", action="store_true", help="使用标记为 fixture 的独立样例上下文")
+    parser.add_argument("--catalog", type=Path, help="CDFER 基础库及优选料 CSV，独立离线预检")
+    parser.add_argument("--lookup", help="精确查找 C 编号或厂商型号")
+    parser.add_argument("--needed", type=int, help="离线预检所需总数")
+    parser.add_argument("--package", help="对照目标封装")
     parser.add_argument("--library", metavar="KEYWORD", help="查询编辑器内置系统库")
     parser.add_argument("--client", default="lceda-pro")
     parser.add_argument("--session", help="本任务已打开的 CLI 会话 ID")
     parser.add_argument("--offset", type=int, default=0)
     from workflow import arguments, record as record_stage
     args = arguments(parser)
+    if args.catalog is not None:
+        from m02_catalog import screen
+        if (args.example or args.record_state or args.library is not None or args.session
+                or (args.plan is None)==(args.lookup is None)
+                or (args.plan and (args.package is not None or args.needed is not None))):
+            parser.error("离线筛查单独使用，选择 --lookup 或方案文件，不能写入工程")
+        plan = read_json(args.plan) if args.plan else None
+        print(json.dumps(screen(args.catalog,plan,args.lookup,args.needed,args.package),ensure_ascii=False,indent=2))
+        return 0
+    if args.lookup is not None or args.needed is not None or args.package is not None:
+        parser.error("请提供 --catalog 零件 CSV")
     if args.library is not None:
         if not args.session or args.example or args.plan:
             parser.error("查库需提供 --session，并与方案复核分开运行")
