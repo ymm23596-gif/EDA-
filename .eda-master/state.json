@@ -373,6 +373,12 @@
         "tests/case-33-cli-source/"
       ],
       "status": "S11 改用 CLI 备份，S13 双读采集并绑定快照，M17 拦截异版证据"
+    },
+    {
+      "paths": [
+        "tests/case-34-checkup/"
+      ],
+      "status": "增加一键回归，M12 核对主控和全部专项提交、案例材料、视频链接与仓库身份"
     }
   ],
   "runtime": {
@@ -497,7 +503,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T17:01:17+08:00",
+  "updated_at": "2026-12-16T17:06:21+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -894,9 +900,11 @@
     "actual_board_test": false
   },
   "tool_upgrade": {
-    "version": "v0.2.3",
+    "version": "v0.2.4",
     "baseline": "a83e05b",
-    "scope": "S11 改用 CLI 备份，S13 双读采集并绑定快照，M17 拦截异版证据",
-    "hardware_run_complete": false
+    "scope": "增加一键回归，M12 核对主控和全部专项提交、案例材料、视频链接与仓库身份",
+    "hardware_run_complete": false,
+    "report": "docs/报告/工具升级与全量回归.md",
+    "regression_command": "python -B -X utf8 src/checkup.py"
   }
 }

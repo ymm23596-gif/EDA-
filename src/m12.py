@@ -26,42 +26,109 @@ def inventory(root):
         content = p.read_text(encoding="utf8") if p.exists() else ""
         if "◆完成判据" not in content and not (name.startswith("S") and "◆触发" in content):
             result[name] = "待正文，收到后核对接口、门禁和异常路径"
-        elif not (root / "src" / (name.lower() + ".py")).exists():
+        elif (
+            not (entry := root / "src" / (name.lower() + ".py")).is_file()
+            or not entry.read_text(encoding="utf8").strip()
+        ):
             result[name] = "已收正文，核对实现入口"
         else:
             result[name] = "已有入口，需按实际工程复核"
     return result
 
 
-def audit(root, online=False):
-    readme = (root / "README.md").read_text(encoding="utf8")
-    cases = [
-        p.name
-        for p in sorted((root / "tests").glob("case-*"))
-        if all(
-            (p / f).is_file()
-            for f in ("输入说明.md", "预期结果.md", "run.py", "实际输出/结果.json")
+def video_links(readme):
+    section = re.search(r"(?ms)^## 演示视频[ \t]*\n(.*?)(?=^## |\Z)", readme)
+    if not section:
+        return []
+    pattern = r"(?:\[(?:演示视频|观看演示|视频链接)\]\(|^(?:演示视频链接|视频链接)[：:]\s*)(https?://[^\s)\]<>]+)"
+    return re.findall(pattern, section[1], re.M)
+
+
+def public_repo(repo):
+    """匿名核对 GitHub 所有者和仓库名。超时或限流表示尚未验证。"""
+    try:
+        response = subprocess.run(
+            [
+                "curl",
+                "-q",
+                "--silent",
+                "--fail",
+                "--max-time",
+                "12",
+                "https://api.github.com/repos/" + repo,
+            ],
+            capture_output=True,
+            check=True,
+            timeout=15,
         )
-    ]
-    video = readme.partition("## 演示视频")[2].split("\n## ", 1)[0]
-    links = re.findall(r"https?://[^\s)\]>]+", video)
+        data = json.loads(response.stdout)
+        return (
+            data["full_name"].casefold() == repo.casefold()
+            and data["private"] is False
+            and data["visibility"] == "public"
+        )
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
+def remote_matches(root, url):
+    check_origin(url)
+    try:
+        result = subprocess.run(
+            [
+                "git",
+                "ls-remote",
+                "--exit-code",
+                git("remote", "get-url", "--push", "origin"),
+                "refs/heads/main",
+            ],
+            cwd=root,
+            capture_output=True,
+            check=True,
+            timeout=25,
+            encoding="utf8",
+        )
+        return result.stdout.split() == [git("rev-parse", "HEAD"), "refs/heads/main"]
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def case_materials(folder):
+    files = ("输入说明.md", "预期结果.md", "run.py", "实际输出/结果.json")
+    if not all((folder / f).is_file() and (folder / f).stat().st_size for f in files):
+        return False
+    try:
+        report = read_json(folder / files[-1])
+    except (OSError, ValueError):
+        return False
+    return isinstance(report, dict) and bool(report)
+
+
+def audit(root, online=False):
+    readme_file = root / "README.md"
+    readme = readme_file.read_text(encoding="utf8") if readme_file.is_file() else ""
+    controllers = [root / name for name in ("AGENTS.md", "GEMINI.md")]
+    cases = [p.name for p in sorted((root / "tests").glob("case-*")) if case_materials(p)]
+    links = video_links(readme)
+    modules = inventory(root)
+    folders = sorted(p.name for p in (root / "tests").glob("case-*") if p.is_dir())
     history = git("log", "--reverse", "--format=%h %cs %s").splitlines()
     commits = {}
     for line in history:
-        match = re.match(r"([a-f0-9]+) (\S+) (M\d\d)·", line)
+        match = re.match(r"([a-f0-9]+) (\S+) (M\d\d|S\d{1,2})·", line)
         if match:
             commits.setdefault(match[3], []).append(match[1] + " " + match[2])
     checks = {
-        "主控双入口": file_digest(root / "AGENTS.md")
-        == file_digest(root / "GEMINI.md"),
+        "主控双入口": all(p.is_file() and p.stat().st_size for p in controllers)
+        and file_digest(controllers[0]) == file_digest(controllers[1]),
         "README 与完整话题": TOPIC in readme,
         "目标验收表": (root / "docs/验收表.md").is_file(),
         "三例以上": len(cases) >= 3,
         "拍摄脚本": (root / "docs/视频脚本.md").is_file(),
         "演示视频链接": bool(links),
-        "逐模块提交": "M00" in commits and all(
-            path.stem.upper() in commits for path in (root / "src").glob("m[0-9][0-9].py")
-        ),
+        "逐模块提交": {"M00", *modules} <= commits.keys(),
+        "模块正文与程序入口": all(v.startswith("已有入口") for v in modules.values()),
+        "案例材料完整": bool(cases) and cases == folders,
         "仓库匿名访问": None,
         "远端与本地一致": None,
     }
@@ -69,34 +136,16 @@ def audit(root, online=False):
         url = read_json(root / ".eda-master/state.json")["repo_url"]
         if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+", url):
             raise ValueError("仓库地址无效")
-        response = subprocess.run(
-            [
-                "curl",
-                "-q",
-                "--silent",
-                "--max-time",
-                "15",
-                "--output",
-                "NUL" if sys.platform == "win32" else "/dev/null",
-                "--write-out",
-                "%{http_code}",
-                url,
-            ],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        checks["仓库匿名访问"] = response.stdout == "200"
-        check_origin(url)
-        ref = git("ls-remote", "--exit-code", "origin", "refs/heads/main")
-        checks["远端与本地一致"] = ref.split()[0] == git("rev-parse", "HEAD")
+        checks["仓库匿名访问"] = public_repo(url.removeprefix("https://github.com/"))
+        checks["远端与本地一致"] = remote_matches(root, url)
     return {
         "checks": checks,
         "cases": cases,
         "commits": commits,
         "video": links,
         "competition_ready": all(checks.values()),
-        "modules": inventory(root),
+        "modules": modules,
+        "incomplete_cases": sorted(set(folders) - set(cases)),
     }
 
 
@@ -112,9 +161,12 @@ def inspection(data):
                 for k, v in data["checks"].items()
             ],
         ),
+        "案例材料缺项为 " + "、".join(data["incomplete_cases"])
+        if data.get("incomplete_cases")
+        else "",
         "主控纪律需对照任务日志检查模块切换、提示和确认。CLI 断连时保留人工接力记录，重连后核对工程快照。状态看板需与未决风险和发布指纹对照。Git 记录应逐项核对远端提交与标签，视频须由本人录制并回填链接。建议逐项确认后再更新规则。",
     ]
-    return "\n\n".join(lines) + "\n"
+    return "\n\n".join(filter(None, lines)) + "\n"
 
 
 def released(state, example):
