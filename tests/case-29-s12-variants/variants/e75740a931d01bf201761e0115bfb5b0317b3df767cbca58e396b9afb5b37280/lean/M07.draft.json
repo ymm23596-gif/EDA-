@@ -1,0 +1,91 @@
+{
+  "data_kind": "fixture",
+  "routes": {
+    "VIN": {
+      "tracks": [
+        {
+          "a": [
+            5,
+            4
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    },
+    "GND": {
+      "tracks": [
+        {
+          "a": [
+            5,
+            6
+          ],
+          "b": [
+            2,
+            6
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    },
+    "OUT": {
+      "tracks": [
+        {
+          "a": [
+            8,
+            6
+          ],
+          "b": [
+            9,
+            5
+          ],
+          "layer": 1,
+          "width": 0.2
+        },
+        {
+          "a": [
+            9,
+            5
+          ],
+          "b": [
+            14,
+            5
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    },
+    "FB": {
+      "tracks": [
+        {
+          "a": [
+            6,
+            8
+          ],
+          "b": [
+            6,
+            11
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    }
+  },
+  "layout_digest": null,
+  "baseline": {
+    "via_count": 0
+  },
+  "revision": "v1.1",
+  "s12_id": "8b286a3fd659fcc0f7ae5524ee990e5a2076c091fc4fd67ca038e2421fef0829"
+}

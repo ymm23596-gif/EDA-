@@ -1,0 +1,179 @@
+{
+  "project": "Demo12",
+  "board": "Board-A",
+  "revision": "v1.1",
+  "data_kind": "fixture",
+  "proposal_id": null,
+  "pages": [
+    {
+      "title": {
+        "revision": "v1.1"
+      },
+      "components": [
+        {
+          "ref": "U1",
+          "code": "Lean",
+          "mpn": "Demo-Lean",
+          "package": "DEMO-B4",
+          "editor_ref": "Fixture Lean",
+          "pins": {
+            "3": {
+              "net": "VIN",
+              "point": [
+                10,
+                13
+              ]
+            },
+            "1": {
+              "net": "GND",
+              "point": [
+                10,
+                16
+              ]
+            },
+            "4": {
+              "net": "OUT",
+              "point": [
+                10,
+                19
+              ]
+            },
+            "2": {
+              "net": "FB",
+              "point": [
+                10,
+                22
+              ]
+            }
+          }
+        },
+        {
+          "ref": "R1",
+          "code": "R17400",
+          "mpn": "Demo-R17400",
+          "package": "0603",
+          "editor_ref": "Mock library R17400",
+          "pins": {
+            "1": {
+              "net": "OUT",
+              "point": [
+                25,
+                13
+              ]
+            },
+            "2": {
+              "net": "FB",
+              "point": [
+                25,
+                16
+              ]
+            }
+          },
+          "resistance": "17400ohm",
+          "power": null
+        },
+        {
+          "ref": "R2",
+          "code": "R10000",
+          "mpn": "Demo-R10000",
+          "package": "0603",
+          "editor_ref": "Mock library R10000",
+          "pins": {
+            "1": {
+              "net": "FB",
+              "point": [
+                40,
+                13
+              ]
+            },
+            "2": {
+              "net": "GND",
+              "point": [
+                40,
+                16
+              ]
+            }
+          },
+          "resistance": "10000ohm"
+        },
+        {
+          "ref": "R3",
+          "code": "R10000",
+          "mpn": "Demo-R10000",
+          "package": "0603",
+          "editor_ref": "Mock library R10000",
+          "pins": {
+            "1": {
+              "net": "OUT",
+              "point": [
+                55,
+                13
+              ]
+            },
+            "2": {
+              "net": "FB",
+              "point": [
+                55,
+                16
+              ]
+            }
+          },
+          "resistance": "10000ohm"
+        },
+        {
+          "ref": "C1",
+          "code": "C2",
+          "mpn": "Demo-C2",
+          "package": "0603",
+          "editor_ref": "Mock library C2",
+          "pins": {
+            "1": {
+              "net": "FB",
+              "point": [
+                70,
+                13
+              ]
+            },
+            "2": {
+              "net": "GND",
+              "point": [
+                70,
+                16
+              ]
+            }
+          },
+          "capacitance": "2nF",
+          "voltage": null
+        },
+        {
+          "ref": "R4",
+          "code": "R11",
+          "mpn": "Demo-R11",
+          "package": "0603",
+          "editor_ref": "Mock library R11",
+          "pins": {
+            "1": {
+              "net": "OUT",
+              "point": [
+                85,
+                13
+              ]
+            },
+            "2": {
+              "net": "GND",
+              "point": [
+                85,
+                16
+              ]
+            }
+          },
+          "resistance": "11ohm"
+        }
+      ]
+    }
+  ],
+  "s12_id": "8b286a3fd659fcc0f7ae5524ee990e5a2076c091fc4fd67ca038e2421fef0829",
+  "previous_revision": "v1.0",
+  "major_change": true,
+  "change_ref": "S12/8b286a3fd659fcc0f7ae5524ee990e5a2076c091fc4fd67ca038e2421fef0829"
+}

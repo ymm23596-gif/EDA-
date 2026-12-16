@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 M01～M17 和 S1～S11，等待 S12 正文",
+  "stage": "参赛工具已集成 M01～M17 和 S1～S12，等待 S13 正文",
   "active_module": null,
   "active_special_packs": [],
   "module_source": "用户在对话中逐个发送",
@@ -33,7 +33,7 @@
       "paths": [
         "modules/"
       ],
-      "status": "M01～M17 和 S1～S11 已集成，S12～S13 共 2 个位置待正文"
+      "status": "M01～M17 和 S1～S12 已集成，S13 待正文"
     },
     {
       "paths": [
@@ -334,6 +334,16 @@
         "docs/报告/S11-复杂芯片建库与规则提取工厂包集成.md"
       ],
       "status": "S11 复杂芯片建库与规则提取工具已集成，原生入库和写回待验证"
+    },
+    {
+      "paths": [
+        "modules/S12.md",
+        "src/s12.py",
+        "src/s12_routes.py",
+        "tests/case-29-s12-variants/",
+        "docs/报告/S12-断供替代与多变体重构包集成.md"
+      ],
+      "status": "S12 已集成，三版合成数据通过工具测试，原生改版和实板验证待开展"
     }
   ],
   "runtime": {
@@ -457,7 +467,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T09:58:18+08:00",
+  "updated_at": "2026-12-16T14:25:57+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -484,12 +494,12 @@
     ]
   },
   "module_delivery": {
-    "module": "S11",
-    "scope": "复杂芯片建库与规则提取工厂包工具集成",
-    "report": "docs/报告/S11-复杂芯片建库与规则提取工厂包集成.md",
+    "module": "S12",
+    "scope": "断供替代与多变体重构包工具集成",
+    "report": "docs/报告/S12-断供替代与多变体重构包集成.md",
     "hardware_run_complete": false,
-    "next": "S12",
-    "status": "合成 PDF 与模拟写回通过，未改真实库及工程"
+    "next": "S13",
+    "status": "已验证草稿生成和模拟回归隔离，未操作真实工程"
   },
   "knowledge_sources": {
     "personal_store": ".eda-master/local/knowledge.sqlite3",
@@ -836,5 +846,13 @@
     "complete": true,
     "actual_library_import": false,
     "actual_rule_write": false
+  },
+  "s12_tool_fixture": {
+    "data_kind": "fixture",
+    "evidence": "tests/case-29-s12-variants/实际输出/结果.json",
+    "complete": true,
+    "actual_component_swap": false,
+    "actual_erc_drc": false,
+    "actual_board_test": false
   }
 }

@@ -231,6 +231,8 @@ def main():
         return
     from s10 import guard as margin_guard
     margin = None if args.example else margin_guard(state)
+    from s12 import release as variant_release
+    variant = variant_release(state)
     manifest = released(state, args.example)
     if args.finalize:
         if state["closeout"]["design_digest"] != lineage(state):
@@ -267,7 +269,17 @@ def main():
             "scenario": "复杂器件建库与原生规则复核", "before": 0,
             "after": sum(len(lib["pins"]) for lib in libraries.values()),
             "unit": "三方核对脚数", "unmet": []}
+    if variant:
+        record["triggered"] = sorted(set(record.get("triggered", [])) | {"S12"})
+        record.setdefault("matrix", {})["S12"] = {
+            "scenario": variant["variant"]+" · "+variant["status"], "before": 0,
+            "after": len(state["schematic"]["handoff"]["S12"]["pin_map"]),
+            "unit": "对照引脚数", "unmet": ["实板验证另行核实"]}
     result = report(state, record, manifest)
+    if variant:
+        from s12 import report as variant_report
+        key = variant["variant"]
+        result["report"] += "\n"+variant_report({key:state["schematic"]["handoff"]["S12"]},{key:variant})
     if margin:
         result["report"] += f"\n## S10 安全裕量审查\n\n已复核 {len(margin['checks'])} 项，审查记录 {margin['digest']}。\n"
     if record.get("stable") or record.get("approve_upgrade") or state.get("s9"):

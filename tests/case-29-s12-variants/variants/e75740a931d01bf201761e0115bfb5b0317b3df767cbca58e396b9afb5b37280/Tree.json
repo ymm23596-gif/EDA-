@@ -1,0 +1,25 @@
+{
+  "project": "Demo12",
+  "base": "v1.0",
+  "branches": {
+    "lean": {
+      "parent": "v1.0",
+      "version": "v1.1",
+      "id": "8b286a3fd659fcc0f7ae5524ee990e5a2076c091fc4fd67ca038e2421fef0829",
+      "base_digest": "b5bf9225ca9cd0a67271e1c009617f6768f0a86810db2d481586ca71f573ed14"
+    },
+    "local": {
+      "parent": "v1.0",
+      "version": "v1.2",
+      "id": "e918848bd12726481fc7882a027736b4755ef29c94126bd287f445513039e72a",
+      "base_digest": "b5bf9225ca9cd0a67271e1c009617f6768f0a86810db2d481586ca71f573ed14"
+    },
+    "temp": {
+      "parent": "v1.0",
+      "version": "v1.3",
+      "id": "5ecd305609e8825ae0c5ef591f495797c4e89a00653b594540b6a9cee6e0f4f4",
+      "base_digest": "b5bf9225ca9cd0a67271e1c009617f6768f0a86810db2d481586ca71f573ed14"
+    }
+  },
+  "regression": {}
+}

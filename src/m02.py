@@ -199,6 +199,8 @@ def proposal_id(context, plan):
     # 库存刷新本身不改变方案，供应异常仍由独立的检查拦截。
     keys = ("requirements_baseline", "function", "boards", "process", "budgets")
     data = {key: plan.get(key) for key in keys}
+    if plan.get("s12"):
+        data["s12"] = plan["s12"]
     data["rigor_level"] = context["rigor_level"]
     if active(context, plan):
         data["mass_production"] = True
@@ -290,6 +292,15 @@ def review(context, plan, now):
     supply_review = inspect_supply(plan["parts"], bom, issues) if active(context, plan) else None
     if supply_review and supply_review["eol"]:
         notes.append("S8 EOL 物料待复核：" + "、".join(supply_review["eol"]))
+    from s12 import select, TRIGGERS
+    variant = select(plan,context)
+    triggered = (supply_issues or plan.get("upgrade_reason") in TRIGGERS or
+                 any(p.get("lifecycle") in ("停产","EOL") for p in plan["parts"]))
+    if not variant and triggered:
+        notes.append("S12 已触发，请复核替代需求，非同脚位方案需单独重映射并回归")
+    if any(p.get("lifecycle") in ("停产","EOL") for p in plan["parts"]):
+        questions.append({"subject":"S12 停产件处置","options":[
+            "核对供应与替代路径 ⭐","评估同脚位 AVL","评估改版变体","其它"]})
     ledger = {} if level == "L1" else budgets(plan.get("budgets", {}), issues, context["cost_saving_mode"])
     digest = proposal_id(context, plan)
     if not text_value(plan.get("confirmation_ref")) or plan.get("confirmed_id") != digest:
@@ -301,6 +312,7 @@ def review(context, plan, now):
         card["architecture_explanation"] = plan.get("architecture_explanation")
     return {
         "review_ready": not issues and not questions,
+        **({"S12": variant} if variant else {}),
         **({"S8": supply_review} if supply_review else {}),
         "proposal_id": digest, "card": card, "issues": issues, "questions": questions,
         "notes": notes, "handoff": {"process": process, "budgets": ledger,

@@ -233,6 +233,12 @@ def checked_source(root, item):
 
 
 def verify(folder, manifest, state):
+    from s12 import release as variant_release
+    variant = variant_release(state)
+    if variant != manifest.get("S12") or variant and (
+        manifest["version"] != variant["version"] or any(
+            not row["name"].startswith(variant["variant"]+"_"+variant["version"]+"_") for row in manifest["files"])):
+        raise ValueError("S12 发布文件与变体不一致")
     if manifest["data_kind"] == "project":
         from s10 import guard as margin_guard
         if manifest["production"].get("S10") != margin_guard(state):
@@ -287,6 +293,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
     from s2 import release as emc_release
     emc = emc_release(state) if kind == "project" else None
     handoff = gate(state, record, kind)
+    from s12 import release as variant_release
+    variant = variant_release(state,record)
     if not selection:
         return {"status": "未选任何产物", "files": [], "handoff": "M12", "design_digest": lineage(state)}
     version = record["version"]
@@ -335,6 +343,11 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
     fingerprint = lineage(state)
     release_id = digest({"record": record, "design": fingerprint, "schema": 1})
     folder = parent / (version + "-" + release_id[:12])
+    if variant:
+        folder = parent / variant["variant"] / folder.name
+        if not folder.resolve().is_relative_to(parent.resolve()):
+            raise ValueError("S12 变体目录越界")
+        folder.parent.mkdir(parents=True,exist_ok=True)
     parent.mkdir(parents=True, exist_ok=True)
     if folder.exists():
         old = read_json(folder / "Manifest.json")
@@ -366,6 +379,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
     timestamp = stamp or datetime.now(UTC).replace(microsecond=0).isoformat()
     stamp_dt = datetime.fromisoformat(timestamp)
     prefix = version + "_" + stamp_dt.strftime("%Y%m%dT%H%M%SZ") + "_"
+    if variant:
+        prefix = variant["variant"]+"_"+prefix
     with TemporaryDirectory(dir=parent) as tmp:
         staging = Path(tmp) / "package"
         staging.mkdir()
@@ -442,6 +457,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None):
             "folder": folder.relative_to(ROOT).as_posix(),
             "handoff": "M12",
         }
+        if variant:
+            manifest["S12"] = variant
         if safety:
             manifest["S1"] = safety
         if emc:
@@ -611,9 +628,12 @@ def main():
             return
         from s10 import guard as margin_guard
         margin_guard(state)
+        from s12 import release as variant_release
+        variant = variant_release(state)
         selected = choose({})
         if selected is not None:
             choice = {
+                **({"s12_id":variant["id"]} if variant else {}),
                 "selections": selected,
                 "finish_digest": review["finish_digest"],
                 "pcb_uuid": review["pcb_uuid"],
@@ -633,7 +653,7 @@ def main():
     gate(state, record, kind)
     if not args.example and "selections" not in record:
         saved = state.get("release_selection", {})
-        if (saved.get("finish_digest"), saved.get("pcb_uuid")) == (
+        if saved.get("s12_id")==record.get("s12_id") and (saved.get("finish_digest"), saved.get("pcb_uuid")) == (
             record["finish_digest"],
             record["pcb_uuid"],
         ):

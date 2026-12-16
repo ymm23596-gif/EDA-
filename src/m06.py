@@ -318,6 +318,9 @@ def assess(upstream, layout, board=None, anchors=None):
         raise ValueError("M05 尚未放行")
     source = upstream["handoff"]["M06"]
     routing = upstream["handoff"]["M07"]
+    if source.get("S12"):
+        from s12 import layout as check_variant_layout
+        check_variant_layout(source["S12"], layout)
     for ref, rule in source.get("S11", {}).items():
         if "decouple_mm" in rule and not any(
             p["role"] == "decoupling" and p["target"][0] == ref for p in layout["parts"].values()
@@ -395,6 +398,7 @@ def assess(upstream, layout, board=None, anchors=None):
     handoff = None
     if ready:
         handoff = {"M07": {**routing, "pcb_uuid": source["pcb_uuid"], "layout_digest": digest,
+                           **({"S12": source["S12"]} if source.get("S12") else {}),
                            "pin_nets": source["pin_nets"], "networks": source["networks"],
                            "stack": source["stack"], "timing": source["timing"], "rigor_level": level,
                            "parts": {r: {k: p[k] for k in ("pads", "role", "size", "bga") if k in p}

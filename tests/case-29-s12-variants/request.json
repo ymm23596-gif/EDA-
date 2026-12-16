@@ -1,0 +1,1032 @@
+{
+  "data_kind": "fixture",
+  "project": "Demo12",
+  "trigger": "停产",
+  "requirements_baseline": [
+    "DEMO-S12"
+  ],
+  "cost_authorized": true,
+  "quote_basis": "同批次、同数量、虚构单价",
+  "base": {
+    "version": "v1.0",
+    "board": "Board-A",
+    "outline": [
+      [
+        0,
+        0
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        22,
+        16
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "holes": [
+      {
+        "center": [
+          18,
+          12
+        ],
+        "diameter_mm": 2
+      }
+    ],
+    "region": [
+      7,
+      2,
+      15,
+      9
+    ],
+    "keepouts": [
+      [
+        11,
+        8,
+        12,
+        9
+      ]
+    ],
+    "clearance_mm": 0.25,
+    "locked_nets": [
+      "VIN",
+      "GND",
+      "FB"
+    ],
+    "bom": {
+      "U1": "Base",
+      "R1": "R20000",
+      "R2": "R10000",
+      "R3": "R10000",
+      "C1": "C1",
+      "R4": "R11"
+    },
+    "pin_nets": {
+      "U1": {
+        "1": "VIN",
+        "2": "GND",
+        "3": "OUT",
+        "4": "FB"
+      },
+      "R1": {
+        "1": "OUT",
+        "2": "FB"
+      },
+      "R2": {
+        "1": "FB",
+        "2": "GND"
+      },
+      "R3": {
+        "1": "OUT",
+        "2": "FB"
+      },
+      "C1": {
+        "1": "FB",
+        "2": "GND"
+      },
+      "R4": {
+        "1": "OUT",
+        "2": "GND"
+      }
+    },
+    "positions": {
+      "U1": [
+        6,
+        6,
+        1,
+        0
+      ],
+      "R1": [
+        15,
+        5,
+        1,
+        0
+      ],
+      "R2": [
+        6,
+        12,
+        1,
+        0
+      ],
+      "R3": [
+        16,
+        5,
+        1,
+        0
+      ],
+      "C1": [
+        8,
+        12,
+        1,
+        0
+      ],
+      "R4": [
+        17,
+        5,
+        1,
+        0
+      ]
+    },
+    "routes": {
+      "VIN": {
+        "tracks": [
+          {
+            "a": [
+              5,
+              4
+            ],
+            "b": [
+              2,
+              4
+            ],
+            "layer": 1,
+            "width": 0.2
+          }
+        ],
+        "vias": []
+      },
+      "GND": {
+        "tracks": [
+          {
+            "a": [
+              5,
+              6
+            ],
+            "b": [
+              2,
+              6
+            ],
+            "layer": 1,
+            "width": 0.2
+          }
+        ],
+        "vias": []
+      },
+      "OUT": {
+        "tracks": [
+          {
+            "a": [
+              8,
+              5
+            ],
+            "b": [
+              14,
+              5
+            ],
+            "layer": 1,
+            "width": 0.2
+          }
+        ],
+        "vias": []
+      },
+      "FB": {
+        "tracks": [
+          {
+            "a": [
+              6,
+              8
+            ],
+            "b": [
+              6,
+              11
+            ],
+            "layer": 1,
+            "width": 0.2
+          }
+        ],
+        "vias": []
+      }
+    }
+  },
+  "catalog": {
+    "Base": {
+      "code": "Base",
+      "mpn": "Demo-Base",
+      "package": "Demo-A4",
+      "origin": "XX",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -20,
+        85
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 4,
+      "lifecycle": "EOL",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-Base p.3",
+      "pins": {
+        "1": {
+          "name": "VIN",
+          "type": "power_in",
+          "role": "VIN",
+          "xy": [
+            5,
+            4
+          ]
+        },
+        "2": {
+          "name": "GND",
+          "type": "power_in",
+          "role": "GND",
+          "xy": [
+            5,
+            6
+          ]
+        },
+        "3": {
+          "name": "OUT",
+          "type": "output",
+          "role": "OUT",
+          "xy": [
+            8,
+            5
+          ]
+        },
+        "4": {
+          "name": "FB",
+          "type": "input",
+          "role": "FB",
+          "xy": [
+            6,
+            8
+          ]
+        }
+      },
+      "functions": [
+        "regulator",
+        "driver"
+      ],
+      "params": {
+        "vref_v": 1.1,
+        "driver_ohm": 2,
+        "drive_v": 5,
+        "peak_a": 0.8,
+        "vin_max_v": 16
+      },
+      "mechanical_ref": "Synthetic pin drawing",
+      "library_ref": "Fixture Base"
+    },
+    "Lean": {
+      "code": "Lean",
+      "mpn": "Demo-Lean",
+      "package": "Demo-B4",
+      "origin": "XX",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -20,
+        85
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 2,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-Lean p.3",
+      "pins": {
+        "1": {
+          "name": "GND",
+          "type": "power_in",
+          "role": "GND",
+          "xy": [
+            5,
+            6
+          ]
+        },
+        "2": {
+          "name": "FB",
+          "type": "input",
+          "role": "FB",
+          "xy": [
+            6,
+            8
+          ]
+        },
+        "3": {
+          "name": "VIN",
+          "type": "power_in",
+          "role": "VIN",
+          "xy": [
+            5,
+            4
+          ]
+        },
+        "4": {
+          "name": "OUT",
+          "type": "output",
+          "role": "OUT",
+          "xy": [
+            8,
+            6
+          ]
+        }
+      },
+      "functions": [
+        "regulator",
+        "driver"
+      ],
+      "params": {
+        "vref_v": 1.2,
+        "driver_ohm": 2,
+        "drive_v": 5,
+        "peak_a": 0.8,
+        "vin_max_v": 16
+      },
+      "mechanical_ref": "Synthetic pin drawing",
+      "library_ref": "Fixture Lean"
+    },
+    "Local": {
+      "code": "Local",
+      "mpn": "Demo-Local",
+      "package": "Demo-B4",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -20,
+        85
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 3,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-Local p.3",
+      "pins": {
+        "1": {
+          "name": "GND",
+          "type": "power_in",
+          "role": "GND",
+          "xy": [
+            5,
+            6
+          ]
+        },
+        "2": {
+          "name": "FB",
+          "type": "input",
+          "role": "FB",
+          "xy": [
+            6,
+            8
+          ]
+        },
+        "3": {
+          "name": "VIN",
+          "type": "power_in",
+          "role": "VIN",
+          "xy": [
+            5,
+            4
+          ]
+        },
+        "4": {
+          "name": "OUT",
+          "type": "output",
+          "role": "OUT",
+          "xy": [
+            8,
+            4
+          ]
+        }
+      },
+      "functions": [
+        "regulator",
+        "driver"
+      ],
+      "params": {
+        "vref_v": 1.25,
+        "driver_ohm": 3,
+        "drive_v": 5,
+        "peak_a": 0.8,
+        "vin_max_v": 16
+      },
+      "mechanical_ref": "Synthetic pin drawing",
+      "library_ref": "Fixture Local"
+    },
+    "Temp": {
+      "code": "Temp",
+      "mpn": "Demo-Temp",
+      "package": "Demo-B4",
+      "origin": "XX",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A",
+        "Demo-W"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 5,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-Temp p.3",
+      "pins": {
+        "1": {
+          "name": "GND",
+          "type": "power_in",
+          "role": "GND",
+          "xy": [
+            5,
+            6
+          ]
+        },
+        "2": {
+          "name": "FB",
+          "type": "input",
+          "role": "FB",
+          "xy": [
+            6,
+            8
+          ]
+        },
+        "3": {
+          "name": "VIN",
+          "type": "power_in",
+          "role": "VIN",
+          "xy": [
+            5,
+            4
+          ]
+        },
+        "4": {
+          "name": "OUT",
+          "type": "output",
+          "role": "OUT",
+          "xy": [
+            8,
+            7
+          ]
+        }
+      },
+      "functions": [
+        "regulator",
+        "driver"
+      ],
+      "params": {
+        "vref_v": 1,
+        "driver_ohm": 4,
+        "drive_v": 5,
+        "peak_a": 0.8,
+        "vin_max_v": 16
+      },
+      "mechanical_ref": "Synthetic pin drawing",
+      "library_ref": "Fixture Temp"
+    },
+    "Bad": {
+      "code": "Bad",
+      "mpn": "Demo-Bad",
+      "package": "Demo-X",
+      "origin": "XX",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -20,
+        85
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 1,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-Bad p.3",
+      "pins": {
+        "1": {
+          "name": "GND",
+          "type": "power_in",
+          "role": "GND",
+          "xy": [
+            5,
+            6
+          ]
+        },
+        "2": {
+          "name": "FB",
+          "type": "input",
+          "role": "FB",
+          "xy": [
+            6,
+            8
+          ]
+        },
+        "3": {
+          "name": "VIN",
+          "type": "power_in",
+          "role": "VIN",
+          "xy": [
+            5,
+            4
+          ]
+        },
+        "4": {
+          "name": "OUT",
+          "type": "output",
+          "role": "OUT",
+          "xy": [
+            8,
+            7
+          ]
+        }
+      },
+      "functions": [
+        "logic"
+      ],
+      "params": {
+        "vref_v": 1,
+        "driver_ohm": 4,
+        "drive_v": 5,
+        "peak_a": 0.1,
+        "vin_max_v": 6
+      },
+      "mechanical_ref": "Synthetic pin drawing",
+      "library_ref": "Fixture Bad"
+    },
+    "R10000": {
+      "code": "R10000",
+      "mpn": "Demo-R10000",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R10000 p.3",
+      "value": 10000,
+      "unit": "ohm",
+      "library_ref": "Mock library R10000"
+    },
+    "R20000": {
+      "code": "R20000",
+      "mpn": "Demo-R20000",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R20000 p.3",
+      "value": 20000,
+      "unit": "ohm",
+      "library_ref": "Mock library R20000"
+    },
+    "R17400": {
+      "code": "R17400",
+      "mpn": "Demo-R17400",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R17400 p.3",
+      "value": 17400,
+      "unit": "ohm",
+      "library_ref": "Mock library R17400"
+    },
+    "R16500": {
+      "code": "R16500",
+      "mpn": "Demo-R16500",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R16500 p.3",
+      "value": 16500,
+      "unit": "ohm",
+      "library_ref": "Mock library R16500"
+    },
+    "R23200": {
+      "code": "R23200",
+      "mpn": "Demo-R23200",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R23200 p.3",
+      "value": 23200,
+      "unit": "ohm",
+      "library_ref": "Mock library R23200"
+    },
+    "R8": {
+      "code": "R8",
+      "mpn": "Demo-R8",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R8 p.3",
+      "value": 8,
+      "unit": "ohm",
+      "library_ref": "Mock library R8"
+    },
+    "R9": {
+      "code": "R9",
+      "mpn": "Demo-R9",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R9 p.3",
+      "value": 9,
+      "unit": "ohm",
+      "library_ref": "Mock library R9"
+    },
+    "R10": {
+      "code": "R10",
+      "mpn": "Demo-R10",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R10 p.3",
+      "value": 10,
+      "unit": "ohm",
+      "library_ref": "Mock library R10"
+    },
+    "R11": {
+      "code": "R11",
+      "mpn": "Demo-R11",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R11 p.3",
+      "value": 11,
+      "unit": "ohm",
+      "library_ref": "Mock library R11"
+    },
+    "C1": {
+      "code": "C1",
+      "mpn": "Demo-C1",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.1,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-C1 p.3",
+      "value": 1,
+      "unit": "nF",
+      "library_ref": "Mock library C1"
+    },
+    "C2": {
+      "code": "C2",
+      "mpn": "Demo-C2",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.1,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-C2 p.3",
+      "value": 2,
+      "unit": "nF",
+      "library_ref": "Mock library C2"
+    },
+    "C3": {
+      "code": "C3",
+      "mpn": "Demo-C3",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.1,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-C3 p.3",
+      "value": 3,
+      "unit": "nF",
+      "library_ref": "Mock library C3"
+    }
+  },
+  "targets": {
+    "U1": {
+      "limits": {
+        "peak_a": [
+          0.4,
+          1.5
+        ],
+        "vin_max_v": [
+          12,
+          30
+        ]
+      },
+      "packages": [
+        "Demo-A4",
+        "Demo-B4"
+      ],
+      "candidates": [
+        "Bad",
+        "Lean",
+        "Local",
+        "Temp"
+      ],
+      "peripherals": [
+        "R1",
+        "C1",
+        "R4"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "lean",
+      "version": "v1.1",
+      "profile": "低成本版",
+      "temp_c": [
+        -20,
+        80
+      ],
+      "qualifications": [
+        "Demo-A"
+      ],
+      "ceiling_cny": 3,
+      "replace": {
+        "U1": "Lean"
+      },
+      "recalculate": [
+        {
+          "kind": "divider",
+          "chip": "U1",
+          "ref": "R1",
+          "fixed": "R2",
+          "target": 3.3,
+          "choices": [
+            "R17400",
+            "R16500",
+            "R23200"
+          ],
+          "max_error_pct": 1,
+          "basis": "Demo-Lean p.3 VREF"
+        },
+        {
+          "kind": "filter_C",
+          "chip": "U1",
+          "ref": "C1",
+          "fixed": "R3",
+          "target": 8000,
+          "choices": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "max_error_pct": 2,
+          "basis": "Demo RC specification"
+        },
+        {
+          "kind": "drive",
+          "chip": "U1",
+          "ref": "R4",
+          "target": 0.4,
+          "choices": [
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "max_error_pct": 8,
+          "basis": "Demo-Lean p.4 drive"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "version": "v1.2",
+      "profile": "全国产替代版",
+      "temp_c": [
+        -20,
+        80
+      ],
+      "qualifications": [
+        "Demo-A"
+      ],
+      "ceiling_cny": 3,
+      "replace": {
+        "U1": "Local"
+      },
+      "recalculate": [
+        {
+          "kind": "divider",
+          "chip": "U1",
+          "ref": "R1",
+          "fixed": "R2",
+          "target": 3.3,
+          "choices": [
+            "R17400",
+            "R16500",
+            "R23200"
+          ],
+          "max_error_pct": 1,
+          "basis": "Demo-Local p.3 VREF"
+        },
+        {
+          "kind": "filter_C",
+          "chip": "U1",
+          "ref": "C1",
+          "fixed": "R3",
+          "target": 8000,
+          "choices": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "max_error_pct": 2,
+          "basis": "Demo RC specification"
+        },
+        {
+          "kind": "drive",
+          "chip": "U1",
+          "ref": "R4",
+          "target": 0.4,
+          "choices": [
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "max_error_pct": 8,
+          "basis": "Demo-Local p.4 drive"
+        }
+      ]
+    },
+    {
+      "id": "temp",
+      "version": "v1.3",
+      "profile": "宽温版",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "qualifications": [
+        "Demo-A"
+      ],
+      "ceiling_cny": 3,
+      "replace": {
+        "U1": "Temp"
+      },
+      "recalculate": [
+        {
+          "kind": "divider",
+          "chip": "U1",
+          "ref": "R1",
+          "fixed": "R2",
+          "target": 3.3,
+          "choices": [
+            "R17400",
+            "R16500",
+            "R23200"
+          ],
+          "max_error_pct": 1,
+          "basis": "Demo-Temp p.3 VREF"
+        },
+        {
+          "kind": "filter_C",
+          "chip": "U1",
+          "ref": "C1",
+          "fixed": "R3",
+          "target": 8000,
+          "choices": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "max_error_pct": 2,
+          "basis": "Demo RC specification"
+        },
+        {
+          "kind": "drive",
+          "chip": "U1",
+          "ref": "R4",
+          "target": 0.4,
+          "choices": [
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ],
+          "max_error_pct": 8,
+          "basis": "Demo-Temp p.4 drive"
+        }
+      ]
+    }
+  ]
+}

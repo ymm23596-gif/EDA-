@@ -1,0 +1,940 @@
+{
+  "project": "Demo12",
+  "parent": "v1.0",
+  "base_digest": "b5bf9225ca9cd0a67271e1c009617f6768f0a86810db2d481586ca71f573ed14",
+  "variant": "local",
+  "version": "v1.2",
+  "profile": "全国产替代版",
+  "status": "参数等同验证",
+  "data_kind": "fixture",
+  "requirements_baseline": [
+    "DEMO-S12"
+  ],
+  "metrics": {
+    "U1": {
+      "before": {
+        "vref_v": 1.1,
+        "driver_ohm": 2,
+        "drive_v": 5,
+        "peak_a": 0.8,
+        "vin_max_v": 16
+      },
+      "after": {
+        "vref_v": 1.25,
+        "driver_ohm": 3,
+        "drive_v": 5,
+        "peak_a": 0.8,
+        "vin_max_v": 16
+      }
+    }
+  },
+  "comparisons": {
+    "U1": {
+      "Bad": [
+        "功能不全",
+        "peak_a 超出需求窗口",
+        "vin_max_v 超出需求窗口",
+        "封装或机械空间未确认"
+      ],
+      "Lean": [],
+      "Local": [],
+      "Temp": []
+    }
+  },
+  "differences": {
+    "U1": {
+      "before": {
+        "code": "Base",
+        "mpn": "Demo-Base",
+        "package": "Demo-A4",
+        "origin": "XX",
+        "origin_ref": "Fixture-origin",
+        "temp_c": [
+          -20,
+          85
+        ],
+        "certifications": [
+          "Demo-A"
+        ],
+        "cert_ref": "Fixture-grade",
+        "unit_cny": 4,
+        "lifecycle": "EOL",
+        "supply_ref": "Fixture-stock",
+        "datasheet": "Demo-Base p.3",
+        "pins": {
+          "1": {
+            "name": "VIN",
+            "type": "power_in",
+            "role": "VIN",
+            "xy": [
+              5,
+              4
+            ]
+          },
+          "2": {
+            "name": "GND",
+            "type": "power_in",
+            "role": "GND",
+            "xy": [
+              5,
+              6
+            ]
+          },
+          "3": {
+            "name": "OUT",
+            "type": "output",
+            "role": "OUT",
+            "xy": [
+              8,
+              5
+            ]
+          },
+          "4": {
+            "name": "FB",
+            "type": "input",
+            "role": "FB",
+            "xy": [
+              6,
+              8
+            ]
+          }
+        },
+        "functions": [
+          "regulator",
+          "driver"
+        ],
+        "params": {
+          "vref_v": 1.1,
+          "driver_ohm": 2,
+          "drive_v": 5,
+          "peak_a": 0.8,
+          "vin_max_v": 16
+        },
+        "mechanical_ref": "Synthetic pin drawing",
+        "library_ref": "Fixture Base"
+      },
+      "after": {
+        "code": "Local",
+        "mpn": "Demo-Local",
+        "package": "Demo-B4",
+        "origin": "CN",
+        "origin_ref": "Fixture-origin",
+        "temp_c": [
+          -20,
+          85
+        ],
+        "certifications": [
+          "Demo-A"
+        ],
+        "cert_ref": "Fixture-grade",
+        "unit_cny": 3,
+        "lifecycle": "active",
+        "supply_ref": "Fixture-stock",
+        "datasheet": "Demo-Local p.3",
+        "pins": {
+          "1": {
+            "name": "GND",
+            "type": "power_in",
+            "role": "GND",
+            "xy": [
+              5,
+              6
+            ]
+          },
+          "2": {
+            "name": "FB",
+            "type": "input",
+            "role": "FB",
+            "xy": [
+              6,
+              8
+            ]
+          },
+          "3": {
+            "name": "VIN",
+            "type": "power_in",
+            "role": "VIN",
+            "xy": [
+              5,
+              4
+            ]
+          },
+          "4": {
+            "name": "OUT",
+            "type": "output",
+            "role": "OUT",
+            "xy": [
+              8,
+              4
+            ]
+          }
+        },
+        "functions": [
+          "regulator",
+          "driver"
+        ],
+        "params": {
+          "vref_v": 1.25,
+          "driver_ohm": 3,
+          "drive_v": 5,
+          "peak_a": 0.8,
+          "vin_max_v": 16
+        },
+        "mechanical_ref": "Synthetic pin drawing",
+        "library_ref": "Fixture Local"
+      },
+      "risks": [
+        "需独立审查与实板回归",
+        "封装变化，复核安装与局部走线"
+      ]
+    },
+    "R1": {
+      "before": {
+        "code": "R20000",
+        "mpn": "Demo-R20000",
+        "package": "0603",
+        "origin": "CN",
+        "origin_ref": "Fixture-origin",
+        "temp_c": [
+          -40,
+          125
+        ],
+        "certifications": [
+          "Demo-A"
+        ],
+        "cert_ref": "Fixture-grade",
+        "unit_cny": 0.05,
+        "lifecycle": "active",
+        "supply_ref": "Fixture-stock",
+        "datasheet": "Demo-R20000 p.3",
+        "value": 20000,
+        "unit": "ohm",
+        "library_ref": "Mock library R20000"
+      },
+      "after": {
+        "code": "R16500",
+        "mpn": "Demo-R16500",
+        "package": "0603",
+        "origin": "CN",
+        "origin_ref": "Fixture-origin",
+        "temp_c": [
+          -40,
+          125
+        ],
+        "certifications": [
+          "Demo-A"
+        ],
+        "cert_ref": "Fixture-grade",
+        "unit_cny": 0.05,
+        "lifecycle": "active",
+        "supply_ref": "Fixture-stock",
+        "datasheet": "Demo-R16500 p.3",
+        "value": 16500,
+        "unit": "ohm",
+        "library_ref": "Mock library R16500"
+      },
+      "risks": [
+        "需独立审查与实板回归"
+      ]
+    },
+    "C1": {
+      "before": {
+        "code": "C1",
+        "mpn": "Demo-C1",
+        "package": "0603",
+        "origin": "CN",
+        "origin_ref": "Fixture-origin",
+        "temp_c": [
+          -40,
+          125
+        ],
+        "certifications": [
+          "Demo-A"
+        ],
+        "cert_ref": "Fixture-grade",
+        "unit_cny": 0.1,
+        "lifecycle": "active",
+        "supply_ref": "Fixture-stock",
+        "datasheet": "Demo-C1 p.3",
+        "value": 1,
+        "unit": "nF",
+        "library_ref": "Mock library C1"
+      },
+      "after": {
+        "code": "C2",
+        "mpn": "Demo-C2",
+        "package": "0603",
+        "origin": "CN",
+        "origin_ref": "Fixture-origin",
+        "temp_c": [
+          -40,
+          125
+        ],
+        "certifications": [
+          "Demo-A"
+        ],
+        "cert_ref": "Fixture-grade",
+        "unit_cny": 0.1,
+        "lifecycle": "active",
+        "supply_ref": "Fixture-stock",
+        "datasheet": "Demo-C2 p.3",
+        "value": 2,
+        "unit": "nF",
+        "library_ref": "Mock library C2"
+      },
+      "risks": [
+        "需独立审查与实板回归"
+      ]
+    },
+    "R4": {
+      "before": {
+        "code": "R11",
+        "mpn": "Demo-R11",
+        "package": "0603",
+        "origin": "CN",
+        "origin_ref": "Fixture-origin",
+        "temp_c": [
+          -40,
+          125
+        ],
+        "certifications": [
+          "Demo-A"
+        ],
+        "cert_ref": "Fixture-grade",
+        "unit_cny": 0.05,
+        "lifecycle": "active",
+        "supply_ref": "Fixture-stock",
+        "datasheet": "Demo-R11 p.3",
+        "value": 11,
+        "unit": "ohm",
+        "library_ref": "Mock library R11"
+      },
+      "after": {
+        "code": "R10",
+        "mpn": "Demo-R10",
+        "package": "0603",
+        "origin": "CN",
+        "origin_ref": "Fixture-origin",
+        "temp_c": [
+          -40,
+          125
+        ],
+        "certifications": [
+          "Demo-A"
+        ],
+        "cert_ref": "Fixture-grade",
+        "unit_cny": 0.05,
+        "lifecycle": "active",
+        "supply_ref": "Fixture-stock",
+        "datasheet": "Demo-R10 p.3",
+        "value": 10,
+        "unit": "ohm",
+        "library_ref": "Mock library R10"
+      },
+      "risks": [
+        "需独立审查与实板回归"
+      ]
+    }
+  },
+  "calculations": [
+    {
+      "ref": "R1",
+      "kind": "divider",
+      "basis": "Demo-Local p.3 VREF",
+      "formula": "R上=R下×(V目标/Vref−1)，R下=10000 Ω，Vref=1.25 V",
+      "unit": "ohm",
+      "ideal": 16399.999999999996,
+      "old": 20000,
+      "selected": 16500,
+      "target": 3.3,
+      "actual": 3.3125,
+      "metric": "V",
+      "error_pct": 0.37878787878788955,
+      "rationale": "在同封装可供应备选中取目标偏差最小值"
+    },
+    {
+      "ref": "C1",
+      "kind": "filter_C",
+      "basis": "Demo RC specification",
+      "formula": "一阶 RC，fc=1/(2πRC)，固定 10000 Ω",
+      "unit": "nF",
+      "ideal": 1.989436788648692,
+      "old": 1,
+      "selected": 2,
+      "target": 8000,
+      "actual": 7957.7471545947665,
+      "metric": "Hz",
+      "error_pct": 0.5281605675654166,
+      "rationale": "在同封装可供应备选中取目标偏差最小值"
+    },
+    {
+      "ref": "R4",
+      "kind": "drive",
+      "basis": "Demo-Local p.4 drive",
+      "formula": "初始峰值近似，R外=V驱动/I上限−R内，V驱动=5 V，R内=3 Ω",
+      "unit": "ohm",
+      "ideal": 9.5,
+      "old": 11,
+      "selected": 10,
+      "target": 0.4,
+      "actual": 0.38461538461538464,
+      "metric": "A",
+      "error_pct": 3.8461538461538436,
+      "rationale": "在同封装可供应备选中取目标偏差最小值，不得超过峰值上限"
+    }
+  ],
+  "pin_map": [
+    {
+      "ref": "U1",
+      "role": "VIN",
+      "old": "1",
+      "new": "3",
+      "net": "VIN",
+      "old_xy": [
+        5,
+        4
+      ],
+      "new_xy": [
+        5,
+        4
+      ]
+    },
+    {
+      "ref": "U1",
+      "role": "GND",
+      "old": "2",
+      "new": "1",
+      "net": "GND",
+      "old_xy": [
+        5,
+        6
+      ],
+      "new_xy": [
+        5,
+        6
+      ]
+    },
+    {
+      "ref": "U1",
+      "role": "OUT",
+      "old": "3",
+      "new": "4",
+      "net": "OUT",
+      "old_xy": [
+        8,
+        5
+      ],
+      "new_xy": [
+        8,
+        4
+      ]
+    },
+    {
+      "ref": "U1",
+      "role": "FB",
+      "old": "4",
+      "new": "2",
+      "net": "FB",
+      "old_xy": [
+        6,
+        8
+      ],
+      "new_xy": [
+        6,
+        8
+      ]
+    }
+  ],
+  "pin_nets": {
+    "U1": {
+      "3": "VIN",
+      "1": "GND",
+      "4": "OUT",
+      "2": "FB"
+    },
+    "R1": {
+      "1": "OUT",
+      "2": "FB"
+    },
+    "R2": {
+      "1": "FB",
+      "2": "GND"
+    },
+    "R3": {
+      "1": "OUT",
+      "2": "FB"
+    },
+    "C1": {
+      "1": "FB",
+      "2": "GND"
+    },
+    "R4": {
+      "1": "OUT",
+      "2": "GND"
+    }
+  },
+  "original_routes": {
+    "VIN": {
+      "tracks": [
+        {
+          "a": [
+            5,
+            4
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    },
+    "GND": {
+      "tracks": [
+        {
+          "a": [
+            5,
+            6
+          ],
+          "b": [
+            2,
+            6
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    },
+    "OUT": {
+      "tracks": [
+        {
+          "a": [
+            8,
+            5
+          ],
+          "b": [
+            14,
+            5
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    },
+    "FB": {
+      "tracks": [
+        {
+          "a": [
+            6,
+            8
+          ],
+          "b": [
+            6,
+            11
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    }
+  },
+  "routes": {
+    "VIN": {
+      "tracks": [
+        {
+          "a": [
+            5,
+            4
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    },
+    "GND": {
+      "tracks": [
+        {
+          "a": [
+            5,
+            6
+          ],
+          "b": [
+            2,
+            6
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    },
+    "OUT": {
+      "tracks": [
+        {
+          "a": [
+            8,
+            4
+          ],
+          "b": [
+            9,
+            5
+          ],
+          "layer": 1,
+          "width": 0.2
+        },
+        {
+          "a": [
+            9,
+            5
+          ],
+          "b": [
+            14,
+            5
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    },
+    "FB": {
+      "tracks": [
+        {
+          "a": [
+            6,
+            8
+          ],
+          "b": [
+            6,
+            11
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "vias": []
+    }
+  },
+  "changes": [
+    {
+      "net": "OUT",
+      "old": {
+        "a": [
+          8,
+          5
+        ],
+        "b": [
+          14,
+          5
+        ],
+        "layer": 1,
+        "width": 0.2
+      },
+      "new": [
+        {
+          "a": [
+            8,
+            4
+          ],
+          "b": [
+            9,
+            5
+          ],
+          "layer": 1,
+          "width": 0.2
+        },
+        {
+          "a": [
+            9,
+            5
+          ],
+          "b": [
+            14,
+            5
+          ],
+          "layer": 1,
+          "width": 0.2
+        }
+      ],
+      "pin": "U1.4",
+      "before_mm": 6.0,
+      "after_mm": 6.414213562373095
+    }
+  ],
+  "outline": [
+    [
+      0,
+      0
+    ],
+    [
+      22,
+      0
+    ],
+    [
+      22,
+      16
+    ],
+    [
+      0,
+      16
+    ]
+  ],
+  "holes": [
+    {
+      "center": [
+        18,
+        12
+      ],
+      "diameter_mm": 2
+    }
+  ],
+  "positions": {
+    "U1": [
+      6,
+      6,
+      1,
+      0
+    ],
+    "R1": [
+      15,
+      5,
+      1,
+      0
+    ],
+    "R2": [
+      6,
+      12,
+      1,
+      0
+    ],
+    "R3": [
+      16,
+      5,
+      1,
+      0
+    ],
+    "C1": [
+      8,
+      12,
+      1,
+      0
+    ],
+    "R4": [
+      17,
+      5,
+      1,
+      0
+    ]
+  },
+  "region": [
+    7,
+    2,
+    15,
+    9
+  ],
+  "board": "Board-A",
+  "cost": {
+    "before": 4.3,
+    "after": 3.3
+  },
+  "parts": {
+    "U1": {
+      "code": "Local",
+      "mpn": "Demo-Local",
+      "package": "Demo-B4",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -20,
+        85
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 3,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-Local p.3",
+      "pins": {
+        "1": {
+          "name": "GND",
+          "type": "power_in",
+          "role": "GND",
+          "xy": [
+            5,
+            6
+          ]
+        },
+        "2": {
+          "name": "FB",
+          "type": "input",
+          "role": "FB",
+          "xy": [
+            6,
+            8
+          ]
+        },
+        "3": {
+          "name": "VIN",
+          "type": "power_in",
+          "role": "VIN",
+          "xy": [
+            5,
+            4
+          ]
+        },
+        "4": {
+          "name": "OUT",
+          "type": "output",
+          "role": "OUT",
+          "xy": [
+            8,
+            4
+          ]
+        }
+      },
+      "functions": [
+        "regulator",
+        "driver"
+      ],
+      "params": {
+        "vref_v": 1.25,
+        "driver_ohm": 3,
+        "drive_v": 5,
+        "peak_a": 0.8,
+        "vin_max_v": 16
+      },
+      "mechanical_ref": "Synthetic pin drawing",
+      "library_ref": "Fixture Local"
+    },
+    "R1": {
+      "code": "R16500",
+      "mpn": "Demo-R16500",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R16500 p.3",
+      "value": 16500,
+      "unit": "ohm",
+      "library_ref": "Mock library R16500"
+    },
+    "R2": {
+      "code": "R10000",
+      "mpn": "Demo-R10000",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R10000 p.3",
+      "value": 10000,
+      "unit": "ohm",
+      "library_ref": "Mock library R10000"
+    },
+    "R3": {
+      "code": "R10000",
+      "mpn": "Demo-R10000",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R10000 p.3",
+      "value": 10000,
+      "unit": "ohm",
+      "library_ref": "Mock library R10000"
+    },
+    "C1": {
+      "code": "C2",
+      "mpn": "Demo-C2",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.1,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-C2 p.3",
+      "value": 2,
+      "unit": "nF",
+      "library_ref": "Mock library C2"
+    },
+    "R4": {
+      "code": "R10",
+      "mpn": "Demo-R10",
+      "package": "0603",
+      "origin": "CN",
+      "origin_ref": "Fixture-origin",
+      "temp_c": [
+        -40,
+        125
+      ],
+      "certifications": [
+        "Demo-A"
+      ],
+      "cert_ref": "Fixture-grade",
+      "unit_cny": 0.05,
+      "lifecycle": "active",
+      "supply_ref": "Fixture-stock",
+      "datasheet": "Demo-R10 p.3",
+      "value": 10,
+      "unit": "ohm",
+      "library_ref": "Mock library R10"
+    }
+  },
+  "qualification": [
+    "Demo-A"
+  ],
+  "temp_c": [
+    -20,
+    80
+  ],
+  "id": "e918848bd12726481fc7882a027736b4755ef29c94126bd287f445513039e72a"
+}

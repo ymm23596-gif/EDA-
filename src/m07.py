@@ -144,6 +144,8 @@ def assess(upstream, record, snap=None):
     if kind == "project":
         verify_native(snap, s, record)
     nets, routes = s["networks"], record["routes"]
+    if s.get("S12") and (routes != s["S12"]["routes"] or record.get("s12_id") != s["S12"]["id"]):
+        raise ValueError("S12 走线与已确认的局部改版不符")
     expected = {v for pins in s["pin_nets"].values() for v in pins.values() if v}
     if not expected or expected != set(routes) or set(nets) != expected:
         raise ValueError("网络清单与 M06 不符")

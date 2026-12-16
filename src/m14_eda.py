@@ -35,6 +35,18 @@ for(const op of a.ops) {
   const c=await api.get(id);
   if(c.getState_X()!==op.x || c.getState_Y()!==op.y ||
      c.getState_Rotation()!==op.rotation || c.getState_Designator()!==op.ref) throw Error("位置回读不符");
+ } else if(op.kind==="reconnect"){
+  const api=eda.pcb_PrimitiveLine;
+  const line=p=>[p.getState_Net(),p.getState_Layer(),p.getState_StartX(),p.getState_StartY(),
+                 p.getState_EndX(),p.getState_EndY(),p.getState_LineWidth()];
+  const same=(a,b)=>a.every((v,i)=>typeof v==="number"?Math.abs(v-b[i])<1e-6:v===b[i]);
+  const matches=(await api.getAll()).filter(p=>same(line(p),op.old));
+  if(matches.length!==1 || matches[0].getState_PrimitiveLock()) throw Error("S12 原末段不唯一或已锁定");
+  const id=matches[0].getState_PrimitiveId();
+  const [net,layer,startX,startY,endX,endY]=op.args;
+  await guard();
+  await api.modify(id,{startX,startY,endX,endY});
+  if(!same(line(await api.get(id)),op.args)) throw Error("S12 末段回读不符");
  } else if(op.kind==="silk"){
   const api=eda.pcb_PrimitiveString;
   const t=await api.get(op.id);
@@ -138,6 +150,8 @@ def operations(editor, stage, data, upstream):
         from m06_eda import positions
 
         old = positions(editor.args.client, editor.args.session, editor.uuid)
+        if upstream["handoff"]["M06"].get("S12") and old!=data["native_positions"]:
+            raise ValueError("S12 原布局位置已变化，禁止全板移动")
         ops = []
         for ref, (x, y, layer, rotation) in data["native_positions"].items():
             if old[ref] != [x, y, layer, rotation]:
@@ -173,6 +187,9 @@ def operations(editor, stage, data, upstream):
 
     base = upstream["handoff"]["M07"]
     current = snapshot(editor.args.client, editor.args.session, base)
+    if base.get("S12"):
+        from s12_routes import native_operations
+        return native_operations(editor,base,data,current)
     cfg = data["registration"]
     layers = cfg["layer_ids"]
     raw = current["data"]

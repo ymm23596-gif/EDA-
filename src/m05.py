@@ -316,6 +316,8 @@ def assess(schematic, pcb, power=None, snapshot=None):
         from s11_rules import verify
         verify(schematic, pcb["pcb_uuid"], pcb.get("s11"), snapshot)
     check_import(schematic, pcb, issues)
+    if source.get("S12") and pcb["sync"]["method"] != "update_from_schematic":
+        issues.append("S12 变体须从同源原理图更新 PCB")
     from s3 import plan
     s3 = plan(source, pcb)
     from s4 import plan as plan_interfaces
@@ -342,6 +344,7 @@ def assess(schematic, pcb, power=None, snapshot=None):
         handoff = {
             **({"S11": pcb["s11"]} if source.get("S11") else {}),
             "M06": {"board": source["board"], "stack": pcb["stack"], "outline": pcb["outline"],
+                    **({"S12": source["S12"]} if source.get("S12") else {}),
                     **({"S11": library_limits} if source.get("S11") else {}),
                     "pcb_uuid": pcb["pcb_uuid"], "rigor_level": source["rigor_level"],
                     "pin_nets": source["pin_nets"], "networks": source["networks"],

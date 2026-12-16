@@ -1,0 +1,180 @@
+{
+  "project": "Demo12",
+  "board": "Board-A",
+  "revision": "v1.2",
+  "data_kind": "fixture",
+  "proposal_id": null,
+  "pages": [
+    {
+      "title": {
+        "revision": "v1.2"
+      },
+      "components": [
+        {
+          "ref": "U1",
+          "code": "Local",
+          "mpn": "Demo-Local",
+          "package": "DEMO-B4",
+          "editor_ref": "Fixture Local",
+          "pins": {
+            "3": {
+              "net": "VIN",
+              "point": [
+                10,
+                13
+              ]
+            },
+            "1": {
+              "net": "GND",
+              "point": [
+                10,
+                16
+              ]
+            },
+            "4": {
+              "net": "OUT",
+              "point": [
+                10,
+                19
+              ]
+            },
+            "2": {
+              "net": "FB",
+              "point": [
+                10,
+                22
+              ]
+            }
+          }
+        },
+        {
+          "ref": "R1",
+          "code": "R16500",
+          "mpn": "Demo-R16500",
+          "package": "0603",
+          "editor_ref": "Mock library R16500",
+          "pins": {
+            "1": {
+              "net": "OUT",
+              "point": [
+                25,
+                13
+              ]
+            },
+            "2": {
+              "net": "FB",
+              "point": [
+                25,
+                16
+              ]
+            }
+          },
+          "resistance": "16500ohm",
+          "power": null
+        },
+        {
+          "ref": "R2",
+          "code": "R10000",
+          "mpn": "Demo-R10000",
+          "package": "0603",
+          "editor_ref": "Mock library R10000",
+          "pins": {
+            "1": {
+              "net": "FB",
+              "point": [
+                40,
+                13
+              ]
+            },
+            "2": {
+              "net": "GND",
+              "point": [
+                40,
+                16
+              ]
+            }
+          },
+          "resistance": "10000ohm"
+        },
+        {
+          "ref": "R3",
+          "code": "R10000",
+          "mpn": "Demo-R10000",
+          "package": "0603",
+          "editor_ref": "Mock library R10000",
+          "pins": {
+            "1": {
+              "net": "OUT",
+              "point": [
+                55,
+                13
+              ]
+            },
+            "2": {
+              "net": "FB",
+              "point": [
+                55,
+                16
+              ]
+            }
+          },
+          "resistance": "10000ohm"
+        },
+        {
+          "ref": "C1",
+          "code": "C2",
+          "mpn": "Demo-C2",
+          "package": "0603",
+          "editor_ref": "Mock library C2",
+          "pins": {
+            "1": {
+              "net": "FB",
+              "point": [
+                70,
+                13
+              ]
+            },
+            "2": {
+              "net": "GND",
+              "point": [
+                70,
+                16
+              ]
+            }
+          },
+          "capacitance": "2nF",
+          "voltage": null
+        },
+        {
+          "ref": "R4",
+          "code": "R10",
+          "mpn": "Demo-R10",
+          "package": "0603",
+          "editor_ref": "Mock library R10",
+          "pins": {
+            "1": {
+              "net": "OUT",
+              "point": [
+                85,
+                13
+              ]
+            },
+            "2": {
+              "net": "GND",
+              "point": [
+                85,
+                16
+              ]
+            }
+          },
+          "resistance": "10ohm",
+          "power": null
+        }
+      ]
+    }
+  ],
+  "s12_id": "e918848bd12726481fc7882a027736b4755ef29c94126bd287f445513039e72a",
+  "previous_revision": "v1.0",
+  "major_change": true,
+  "change_ref": "S12/e918848bd12726481fc7882a027736b4755ef29c94126bd287f445513039e72a"
+}

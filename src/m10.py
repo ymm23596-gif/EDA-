@@ -86,7 +86,8 @@ def build(review, record, parent):
         or set(formats) - {"stl", "3mf", "step"}
     ):
         raise ValueError("导出格式无效")
-    token = digest({"record": record, "generator": 2})
+    variant = review["handoff"].get("S12")
+    token = digest({"record": record, "generator": 2, **({"s12_id":variant["id"]} if variant else {})})
     dest = parent / ("Case" + token[:16])
     expected = {name + "." + fmt for name in ("Base", "Lid") for fmt in formats}
     if dest.exists():
@@ -176,6 +177,8 @@ def main():
             ):
                 raise ValueError("工程版 M08、M09 记录不一致")
             saved = state.get("enclosure", {})
+            if saved.get("s12_id") != (review["handoff"].get("S12") or {}).get("id"):
+                saved = {}
             if (
                 record is None
                 and saved.get("finish_digest") == review["finish_digest"]
@@ -194,6 +197,8 @@ def main():
                     p.error("工程导出需要同版布局文件及 PCB 会话")
                 verify_project(state, review, record, read_json(args.layout), args.session)
     out = build(review, record, parent)
+    if not args.example and (review.get("handoff") or {}).get("S12"):
+        out["s12_id"] = review["handoff"]["S12"]["id"]
     if not args.example and (out["complete"] or out["status"] == "已跳过"):
         if state != read_json(statepath):
             raise ValueError("执行期间状态变化，请重新核对")

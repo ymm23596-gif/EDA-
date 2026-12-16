@@ -315,6 +315,12 @@ node --check src/m13_openclaw/index.js
 
 运行 `python -B -X utf8 tests/case-28-s11-library/run.py`。预期三方各 101 脚、16 个钢网开窗、9 个热孔，拦截 15 类异常。测试使用虚构手册和模拟编辑器。
 
+## S12 断供替代与多变体重构
+
+[S12 原文](modules/S12.md)已接入选型、改版、回归和交付流程。按[案例说明](tests/case-29-s12-variants/输入说明.md)生成同源版本树、ECO 和 M04、M07 草稿。真实工程更换库器件及复核步骤见[集成报告](docs/报告/S12-断供替代与多变体重构包集成.md)。
+
+运行 `python -B -X utf8 tests/case-29-s12-variants/run.py`。预期三个变体分别完成模拟回归，拦截 25 项异常。查看[变体差异与回归](tests/case-29-s12-variants/实际输出/变体差异与回归.md)。案例只使用合成器件和模拟编辑器。
+
 ## 工程文件
 
 模块指令位于 `modules/`，实现脚本位于 `src/`，原生工程位于 `projects/`，经用户选择的导出物位于 `exports/`。各模块的完成报告保存在 `docs/报告/`。

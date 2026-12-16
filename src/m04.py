@@ -396,6 +396,11 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             "NC 叉标记录有意悬空的引脚。需要确定电平的输入仍须按手册连接。",
         ]
     if not issues:
+        if manual["handoff"].get("S12"):
+            from s12 import schematic
+            if drawing.get("s12_id") != manual["handoff"]["S12"]["id"]:
+                raise ValueError("S12 原理图变体与本次选型不符")
+            schematic(manual["handoff"]["S12"],drawing,components)
         result["handoff"] = {
             "next_module": "M15" if drawing.get("deep_power") else "M05",
             "board": drawing["board"],
@@ -407,6 +412,7 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             "process": plan["process"],
             **({"S8": manual["handoff"]["S8"]} if manual["handoff"].get("S8") else {}),
             **({"S11": manual["handoff"]["S11"]} if manual["handoff"].get("S11") else {}),
+            **({"S12": manual["handoff"]["S12"]} if manual["handoff"].get("S12") else {}),
             "pin_nets": {ref: {number: pin.get("net") for number, pin in item["pins"].items()}
                          for ref, item in components.items()},
             "pages": {p["name"]: list(p["modules"]) for p in drawing["pages"]},

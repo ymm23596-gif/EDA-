@@ -1,0 +1,77 @@
+{
+  "scope": "合成局部网表与模拟 M09、编辑器和 M11，未进行实板验证",
+  "regression": {
+    "lean": {
+      "id": "8b286a3fd659fcc0f7ae5524ee990e5a2076c091fc4fd67ca038e2421fef0829",
+      "variant": "lean",
+      "version": "v1.1",
+      "base": "b5bf9225ca9cd0a67271e1c009617f6768f0a86810db2d481586ca71f573ed14",
+      "status": "参数等同验证",
+      "erc": 0,
+      "drc": 0,
+      "metrics": {
+        "coverage_pct": 100,
+        "via_count": 0
+      },
+      "sources": "18ef28b0250b4fddc10a33e3fef760217802832230e094c46ca23534652f8480",
+      "evidence": "1dde1e87d13af79e452c0ce51e9603d1a490a0315841f7086bdb371ae0f1acc3"
+    },
+    "local": {
+      "id": "e918848bd12726481fc7882a027736b4755ef29c94126bd287f445513039e72a",
+      "variant": "local",
+      "version": "v1.2",
+      "base": "b5bf9225ca9cd0a67271e1c009617f6768f0a86810db2d481586ca71f573ed14",
+      "status": "参数等同验证",
+      "erc": 0,
+      "drc": 0,
+      "metrics": {
+        "coverage_pct": 100,
+        "via_count": 0
+      },
+      "sources": "8a1275e9553c619b88ced697ce4327f8007894e77a61b57239f8aba74ea1691e",
+      "evidence": "f1ae48c1a02eb420a1192ac3215936ab7885f6e80c46f949c8d661e0e3b78570"
+    },
+    "temp": {
+      "id": "5ecd305609e8825ae0c5ef591f495797c4e89a00653b594540b6a9cee6e0f4f4",
+      "variant": "temp",
+      "version": "v1.3",
+      "base": "b5bf9225ca9cd0a67271e1c009617f6768f0a86810db2d481586ca71f573ed14",
+      "status": "参数等同验证",
+      "erc": 0,
+      "drc": 0,
+      "metrics": {
+        "coverage_pct": 100,
+        "via_count": 0
+      },
+      "sources": "e619ee8532820fa305d19ec88177a997b4425041535522a30b746190ca5b6c90",
+      "evidence": "95f0c6bee39355cd0dcfc384f24d957639fd032d6c2a0ab840f05a3521267b99"
+    }
+  },
+  "blocked": [
+    "旧版走线变化",
+    "未授权目标压缩",
+    "失效审批",
+    "跨任务授权",
+    "lean错脚",
+    "local错脚",
+    "temp错脚",
+    "跨版本交付",
+    "替换交付文件",
+    "候选不合格",
+    "来源不符",
+    "温区不足",
+    "认证缺失",
+    "重映射歧义",
+    "外围缺项",
+    "驱动超限",
+    "重布越界",
+    "锁定网络",
+    "禁布区冲突",
+    "重复发布版本",
+    "板框改变",
+    "缺独立回归",
+    "回归复用",
+    "erc非零",
+    "drc非零"
+  ]
+}

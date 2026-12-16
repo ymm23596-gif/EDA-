@@ -374,6 +374,9 @@ def project_review(state, u, r, args, teach=False):
         out["handoff"]["M11"] = {"sources": sealed, "pages": [{"uuid": p["uuid"]} for p in pages]}
         from s10 import attach
         attach(state, out, r.get("s10"), ROOT / "docs/报告/S10")
+        if sch["handoff"].get("S12"):
+            from s12 import stamp
+            out["handoff"]["S12"] = stamp(state,out,sch["handoff"]["S12"])
     return out
 
 
