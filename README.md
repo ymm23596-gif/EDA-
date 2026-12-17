@@ -6,6 +6,10 @@
 
 ## 当前进度
 
+[STM32F103C8T6 工程](projects/STM32F103C8T6/STM32F103C8T6/) · [STM32F103ZET6 工程](projects/STM32F103ZET6/STM32F103ZET6/) · [双板检查记录与预览](docs/报告/STM32双板检查.md)
+
+两块四层开发板均已在嘉立创 EDA 专业版完成原理图和 PCB。客户端 ERC、DRC、飞线均为零。下载时请保留完整工程目录。当前为设计评审版，未做实物验证。
+
 [查看 v0.5.0 升级与验证报告（PDF）](docs/报告/EDA-Upgrade-v0.5.0.pdf) · [回归记录核验](tests/case-41-regression/输入说明.md) · [按板数预筛物料](tests/case-42-bom/输入说明.md) · [同批交付复核](tests/case-43-release/输入说明.md)
 
 18 个流程模块和 13 个专项包均已接入工具，共有 [46 个工具案例](docs/验收表.md)。验证范围随案例列出。

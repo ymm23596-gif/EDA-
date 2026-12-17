@@ -1,4 +1,21 @@
 {
+  "physical": {
+    "mask": "green",
+    "outline_mm": [
+      65,
+      45
+    ],
+    "copper": [
+      1,
+      15,
+      16,
+      2
+    ],
+    "thickness_including_mask_mm": 1.59974,
+    "holes": 4,
+    "rebuilt_planes": 2,
+    "silk_labels": 58
+  },
   "chip": "C8T6",
   "connectivity": {
     "components": 35,
@@ -71,5 +88,8 @@
     "PC14": 1,
     "PC15": 2,
     "VDDA": 3
-  }
+  },
+  "erc": 0,
+  "tool": "JLCEDA Pro 4.1.128.eafc08c8",
+  "verification": "reopened"
 }

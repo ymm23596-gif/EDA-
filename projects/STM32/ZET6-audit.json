@@ -1,4 +1,21 @@
 {
+  "physical": {
+    "mask": "green",
+    "outline_mm": [
+      105,
+      94
+    ],
+    "copper": [
+      1,
+      15,
+      16,
+      2
+    ],
+    "thickness_including_mask_mm": 1.59974,
+    "holes": 4,
+    "rebuilt_planes": 2,
+    "silk_labels": 138
+  },
   "chip": "ZET6",
   "connectivity": {
     "components": 49,
@@ -152,5 +169,8 @@
     "PG8": 1,
     "PG9": 1,
     "VDDA": 2
-  }
+  },
+  "erc": 0,
+  "tool": "JLCEDA Pro 4.1.128.eafc08c8",
+  "verification": "reopened"
 }
