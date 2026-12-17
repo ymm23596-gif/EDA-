@@ -358,5 +358,23 @@
       "url": "https://www.lcsc.com/product-detail/C124374.html",
       "checked": "2026-12-17T14:33:40+08:00"
     }
+  },
+  "C124373": {
+    "name": "B-2100S15P-A110",
+    "supplierId": "C124373",
+    "manufacturer": "Ckmtw(灿科盟)",
+    "manufacturerId": "B-2100S15P-A110",
+    "uuid": "3e9f9ace90de438e9085a59e7f3f439e",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "symbolUuid": "ef7a1364e2da4f6ea1ba9d363d9fb7c4",
+    "footprintName": "HDR-TH_15P-P2.54-V-M",
+    "footprintUuid": "cee155b8a233485dad181c81a638e327",
+    "description": "插针结构:1x15P;间距:2.54mm;行距:-;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:15P;额定电流:3A;额定电压:250V;配合针长度:6mm;塑高:2.54mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;",
+    "stock": {
+      "inventory": 2725,
+      "moq": 5,
+      "url": "https://www.lcsc.com/product-detail/C124373.html",
+      "checked": "2026-12-17T14:33:39+08:00"
+    }
   }
 }

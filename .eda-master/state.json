@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "核对 192 个 MCU 端点，保存两板原理图初始还原点，交接 M04",
+  "stage": "双板四页原理图 ERC 清零，517 个端点核对通过，交接 M05",
   "active_module": null,
   "active_special_packs": [
     "S7"
@@ -525,9 +525,9 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T14:40:52+08:00",
+  "updated_at": "2026-12-17T19:18:51+08:00",
   "hardware_case": {
-    "status": "方案确认，准备选型",
+    "status": "双板四页原理图 ERC 清零，517 个端点核对通过，交接 M05",
     "route": "A",
     "subtype": "双开发板",
     "technical_requirements_confirmed": true,
@@ -537,7 +537,23 @@
     "pins": [
       "projects/STM32/C8T6-pins.csv",
       "projects/STM32/ZET6-pins.csv"
-    ]
+    ],
+    "M04": {
+      "C8T6": [
+        35,
+        163,
+        47
+      ],
+      "ZET6": [
+        49,
+        354,
+        124
+      ],
+      "erc": [
+        0,
+        0
+      ]
+    }
   },
   "cost_saving_mode": false,
   "repository_baseline": {
