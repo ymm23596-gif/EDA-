@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T09:14:29+08:00",
+  "updated_at": "2026-12-17T09:22:33+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -1008,8 +1008,12 @@
       {
         "scope": "客户端原生格式与交接",
         "evidence": "tests/case-44-native/实际输出/结果.json"
+      },
+      {
+        "scope": "独立样板实操与装配选页",
+        "evidence": "tests/case-45-client-audit/实际输出/结果.json"
       }
     ],
-    "version": "v0.5.1"
+    "version": "v0.5.2"
   }
 }

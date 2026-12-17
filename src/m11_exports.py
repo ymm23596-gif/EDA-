@@ -40,6 +40,59 @@ return {data:blocks.join(""),size:bytes.length,netlist,reason};
 """
 
 
+def assembly_selection(pages):
+    if not isinstance(pages,list) or not pages:
+        raise ValueError("缺少装配页选项")
+    selected=[]
+    seen=set()
+    for entry in pages:
+        if not isinstance(entry, dict) or type(entry.get("checked")) is not bool:
+            raise ValueError("装配页勾选状态无效")
+        title=entry.get("name")
+        if not isinstance(title,str) or not title.strip() or title in seen:
+            raise ValueError("装配页名称为空或重复")
+        seen.add(title)
+        if entry["checked"]:
+            selected.append(title)
+    if not selected:
+        raise ValueError("没有勾选装配页")
+    return selected
+
+
+def selected_pdf(data,titles):
+    """4.1.128 可能额外输出 BOM、位号或钻孔页。以原生书签定位，禁止猜页序。"""
+    from pypdf import PdfReader,PdfWriter
+    from pypdf.errors import PyPdfError
+    try:
+        def indexed(payload):
+            pdf=PdfReader(io.BytesIO(payload))
+            indices={}
+            for entry in pdf.outline:
+                if isinstance(entry,list) or entry.title in indices:
+                    raise ValueError("装配 PDF 书签层次或名称不明确")
+                indices[entry.title]=pdf.get_destination_page_number(entry)
+            if (len(indices)!=len(pdf.pages) or set(indices.values())!=set(range(len(pdf.pages)))
+                    or not set(titles)<=indices.keys()):
+                raise ValueError("装配 PDF 缺页或无法通过书签确定所选页")
+            return pdf,indices
+        source,indices=indexed(data)
+        if len(titles)==len(indices) and all(indices[t]==i for i,t in enumerate(titles)):
+            return data
+        result=PdfWriter()
+        for i,title in enumerate(titles):
+            result.add_page(source.pages[indices[title]])
+            result.add_outline_item(title,i)
+        stream=io.BytesIO()
+        result.write(stream)
+        output=stream.getvalue()
+        _,order=indexed(output)
+        if order!={title:i for i,title in enumerate(titles)}:
+            raise ValueError("装配图回读未通过")
+        return output
+    except PyPdfError as exc:
+        raise ValueError("装配图 PDF 无法读取") from exc
+
+
 def native_file(session, uuid, key, record, *, capture=None):
     method, params, _ = METHODS[key]
     signature = query(
@@ -59,6 +112,7 @@ def native_file(session, uuid, key, record, *, capture=None):
             raise ValueError(
                 "请在 PCB 导出 PDF 界面确认顶底装配页，将 graphPageConfig 填入 assembly_pages"
             )
+        titles = assembly_selection(pages)
         params = [
             "Assembly",
             "paged",
@@ -92,6 +146,8 @@ def native_file(session, uuid, key, record, *, capture=None):
         raise ValueError("CLI 导出长度不符")
     if together:
         capture.update(netlist=reply.get("netlist"),reason=reply.get("reason"))
+    if key=="assembly":
+        return selected_pdf(data,titles)
     return data
 
 

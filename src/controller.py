@@ -21,6 +21,7 @@ INTEGRATION = (
     "case-42-bom",
     "case-43-release",
     "case-44-native",
+    "case-45-client-audit",
 )
 MASTER_SHA256 = "328afc8125c546b7fec61ad4d5c937609247223769130c9d029ac0afa4b32d8f"
 
