@@ -18,6 +18,7 @@ INTEGRATION = (
     "case-39-catalog",
     "case-40-assembly",
     "case-41-regression",
+    "case-42-bom",
 )
 MASTER_SHA256 = "328afc8125c546b7fec61ad4d5c937609247223769130c9d029ac0afa4b32d8f"
 

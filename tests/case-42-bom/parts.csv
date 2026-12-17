@@ -1,0 +1,4 @@
+lcsc,mfr,package,manufacturer,stock,library_type,preferred,present,fetched_at,Min Order Qty,Attrition Qty,Assembly Process
+101,R-DEMO,0603,Demo,60,base,0,1,1700000000,5,2,SMT
+C101,R-DEMO,0603,Demo,65,expand,1,1,1700000001,80,5,SMT-2
+C102,C-DEMO,0402,Demo,20,base,0,1,1700000000,0,0,SMT

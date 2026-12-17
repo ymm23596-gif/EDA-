@@ -2,14 +2,15 @@
 
 import argparse
 import json
-from concurrent.futures import ThreadPoolExecutor
-import controller
 import os
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+import controller
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,6 +21,7 @@ def run_case(folder, env, timeout):
             [sys.executable, "-B", "-X", "utf8", str(folder / "run.py")],
             cwd=ROOT,
             env=env,
+            check=False,
             capture_output=True,
             encoding="utf8",
             errors="strict",
@@ -72,7 +74,7 @@ def main():
             "主控或案例基线不完整，请核对 " + "、".join(gaps or ["AGENTS.md", "GEMINI.md"])
         )
     if args.modules:
-        prefixes = tuple("case-%02d-" % controller.CASES[k] for k in [*args.modules, "M00"])
+        prefixes = tuple(f"case-{controller.CASES[k]:02d}-" for k in [*args.modules, "M00"])
         cases = [p for p in cases if p.name.startswith(prefixes) or p.name in controller.INTEGRATION]
     local = ROOT / ".eda-master/local"
     local.mkdir(parents=True, exist_ok=True)

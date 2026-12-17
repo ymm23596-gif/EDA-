@@ -3,7 +3,6 @@
 import argparse
 import csv
 import hashlib
-import io
 import json
 import math
 import re
@@ -12,24 +11,22 @@ from pathlib import Path
 
 from controller import loads
 from m18_facts import net_map
+from parts_table import (
+    CODE,
+    FIT,
+    MODEL,
+    PKG,
+    REFS,
+    SKIP,
+    VALUE,
+    add,
+    decode,
+    field,
+    read_bom,
+    table,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
-REFS = ("designator", "reference", "references", "ref", "位号", "元件位号")
-PKG = ("package", "footprint", "封装")
-CODE = (
-    "lcsc",
-    "lcsc part #",
-    "lcsc part",
-    "jlcpcb part #",
-    "supplier part",
-    "supplier part number",
-    "立创商城编号",
-    "供应商编号",
-    "物料编码",
-    "料号",
-)
-MODEL = ("mpn", "manufacturer part", "manufacturer part number", "制造商型号", "型号", "model")
-VALUE = ("value", "val", "值", "comment", "名称", "name")
 SIDE = {
     "top": "F",
     "t": "F",
@@ -47,51 +44,6 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def decode(data):
-    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
-        return data.decode("utf16")
-    try:
-        return data.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        return data.decode("gb18030")
-
-
-def table(data):
-    text = decode(data)
-    if not text.strip() or "\0" in text:
-        raise ValueError("表格为空或编码不明")
-    first = text.splitlines()[0]
-    sep = max(("\t", ",", ";"), key=first.count)
-    reader = csv.reader(io.StringIO(text, newline=""), delimiter=sep, strict=True)
-    header = [s.strip().casefold() for s in next(reader)]
-    if len(header) != len(set(header)) or "" in header:
-        raise ValueError("列名为空或重复")
-    count = 0
-    for row in reader:
-        if not row:
-            continue
-        if len(row) != len(header):
-            raise ValueError(f"第 {reader.line_num} 行列数不一致")
-        count += 1
-        yield dict(zip(header, (cell.strip() for cell in row)))
-    if not count:
-        raise ValueError("表格没有记录")
-
-
-def field(row, keys):
-    return next((row[k] for k in keys if row.get(k)), "")
-
-
-def add(items, ref, item):
-    if (
-        not isinstance(ref, str)
-        or not re.fullmatch(r"[\w.+#/-]{1,96}", ref)
-        or ref.casefold() in items
-    ):
-        raise ValueError(f"无效或重复位号 {ref}")
-    items[ref.casefold()] = dict(item, ref=ref)
-
-
 def number(s, unit=""):
     if type(s) not in (int, float, str):
         raise ValueError("坐标或角度缺失")
@@ -107,24 +59,7 @@ def number(s, unit=""):
 
 
 def read_pair(bom, cpl):
-    parts, placements = {}, {}
-    for r in table(bom):
-        refs = re.split(r"[,，;；、\s]+", field(r, REFS))
-        qty = field(r, ("quantity", "qty", "数量"))
-        if qty and (not qty.isdigit() or int(qty) != len(refs)):
-            raise ValueError("BOM 数量与位号数量不一致 " + str(refs[:4]))
-        for ref in refs:
-            add(
-                parts,
-                ref,
-                {
-                    "value": field(r, VALUE),
-                    "mpn": field(r, MODEL),
-                    "package": field(r, PKG),
-                    "code": field(r, CODE),
-                    "dnp": field(r, ("dnp", "do not populate", "不装", "不贴")),
-                },
-            )
+    parts, placements = read_bom(bom), {}
     for r in table(cpl):
         ref = field(r, REFS)
         side = SIDE.get(
@@ -177,7 +112,9 @@ def read_pair(bom, cpl):
             issues.append("仅坐标表")
         if not p:
             issues.append("仅 BOM")
-        if b.get("dnp", "").casefold() in ("1", "true", "yes", "是", "dnp", "不装", "不贴") and p:
+        if b.get("dnp", "").casefold() not in SKIP | FIT:
+            issues.append("不装标记待确认")
+        if b.get("dnp", "").casefold() in SKIP and p:
             issues.append("不装标记与坐标并存")
         item = {k: v for k, v in p.items()}
         for k, label in [
@@ -238,11 +175,11 @@ def read_ibom(raw):
 def with_nets(snapshot, data):
     text = decode(data)
     pins = net_map(loads(text) if text.lstrip().startswith("{") else text)
-    for ref, table in pins.items():
+    for ref, pin_map in pins.items():
         item = snapshot["rows"].get(ref.casefold())
         if not item or item["ref"] != ref:
             raise ValueError(f"网表与装配位号不一致 {ref}")
-        item["pins"] = table
+        item["pins"] = pin_map
     for item in snapshot["rows"].values():
         if not item.get("pins"):
             item["issues"].append("网表未找到引脚")

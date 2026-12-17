@@ -103,24 +103,8 @@ def csv_bytes(rows):
 
 def checked_data(key, data):
     if key in ("bom", "position"):
-        table = (
-            data.decode("utf-16")
-            if data.startswith(b"\xff\xfe")
-            else data.decode("utf-8-sig")
-        )
-        rows = list(
-            csv.reader(
-                io.StringIO(table),
-                delimiter="\t" if "\t" in table.splitlines()[0] else ",",
-            )
-        )
-        if (
-            len(rows) < 2
-            or len(rows[0]) < 2
-            or any(len(row) != len(rows[0]) for row in rows)
-        ):
-            raise ValueError("表格缺少列或记录")
-        return csv_bytes(rows)
+        from parts_table import records
+        return csv_bytes(records(data))
     if key == "assembly" and (
         not data.startswith(b"%PDF-") or b"%%EOF" not in data[-1024:]
     ):

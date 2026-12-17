@@ -1,53 +1,15 @@
 """M18 只读事实层。只处理本次 BOM、网表和图纸定位摘录，不访问编辑器。"""
 
-import csv
-import io
+from parts_table import bom_groups
 import math
 import re
 from collections import defaultdict
 
 
 def bom_rows(data):
-    text = data.decode("utf16" if data.startswith(b"\xff\xfe") else "utf-8-sig")
-    rows = csv.reader(io.StringIO(text), delimiter="\t" if "\t" in text.splitlines()[0] else ",")
-    header = [s.strip().lower() for s in next(rows)]
-
-    def field(row, names):
-        return next(
-            (row[header.index(n)] for n in names if n in header and row[header.index(n)].strip()), ""
-        )
-
-    for row in rows:
-        if not row:
-            continue
-        if len(row) != len(header):
-            raise ValueError("BOM 列数不一致")
-        label = field(row, ["位号", "designator", "reference", "ref", "references"])
-        refs = list(filter(None, re.split(r"[,，、;；\s]+", label)))
-        if not refs:
-            raise ValueError("BOM 缺少位号")
-        yield dict(
-            refs=refs,
-            label=label,
-            qty=field(row, ["数量", "quantity", "qty"]),
-            model=field(
-                row,
-                [
-                    "型号",
-                    "制造商型号",
-                    "manufacturer part",
-                    "manufacturer part number",
-                    "mpn",
-                    "model",
-                    "value",
-                    "值",
-                    "名称",
-                    "name",
-                    "comment",
-                ],
-            ),
-            package=field(row, ["封装", "footprint", "package"]),
-        )
+    for group in bom_groups(data):
+        yield dict(refs=group["refs"], label=group["label"], qty=group["qty"],
+                   model=group["mpn"] or group["value"], package=group["package"])
 
 
 def net_map(raw):

@@ -324,6 +324,8 @@ def main():
     parser.add_argument("plan", nargs="?", type=Path)
     parser.add_argument("--example", action="store_true", help="使用标记为 fixture 的独立样例上下文")
     parser.add_argument("--catalog", type=Path, help="CDFER 基础库及优选料 CSV，独立离线预检")
+    parser.add_argument("--bom", type=Path, help="按位号合并同料号 BOM 用量")
+    parser.add_argument("--boards", type=int, help="BOM 对应的板数")
     parser.add_argument("--lookup", help="精确查找 C 编号或厂商型号")
     parser.add_argument("--needed", type=int, help="离线预检所需总数")
     parser.add_argument("--package", help="对照目标封装")
@@ -333,6 +335,15 @@ def main():
     parser.add_argument("--offset", type=int, default=0)
     from workflow import arguments, record as record_stage
     args = arguments(parser)
+    if args.bom is not None or args.boards is not None:
+        from m02_catalog import screen_bom
+        if (args.example or args.record_state or args.session is not None or
+            any(x is not None for x in (args.library,args.lookup,args.plan,args.package,args.needed))
+            or not args.catalog or not args.bom or not args.boards or args.boards < 1):
+            parser.error("按板数核对仅使用 --catalog、--bom 和正整数 --boards")
+        result = screen_bom(args.catalog,args.bom.read_bytes(),args.boards)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return 0
     if args.catalog is not None:
         from m02_catalog import screen
         if (args.example or args.record_state or args.library is not None or args.session

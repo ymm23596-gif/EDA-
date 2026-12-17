@@ -37,7 +37,10 @@ def load_catalog(path):
         "Attrition Qty",
         "Assembly Process",
     }
-    columns = reader.fieldnames or []
+    try:
+        columns = reader.fieldnames or []
+    except csv.Error as exc:
+        raise ValueError("零件表表头解析失败") from exc
     if not required.issubset(columns) or len(columns) != len(set(columns)):
         raise ValueError("CDFER CSV 表头缺失或重复")
     groups = defaultdict(list)
@@ -158,3 +161,76 @@ def screen(path, plan=None, query=None, needed=None, package=None):
                 )
             )
     return {"catalog": catalog[2], "items": items, "inventory_verified": False}
+
+
+def screen_bom(path, data, boards):
+    """以明确的料号汇总。未知装配状态单列，每种贴装工艺独立估算。"""
+    from parts_table import FIT, SKIP, read_bom
+
+    if type(boards) is not int or boards < 1:
+        raise ValueError("板数必须为正整数")
+    parts = read_bom(data)
+    catalog = load_catalog(path)
+    groups = defaultdict(list)
+    pending = []
+    excluded = []
+    for part in parts.values():
+        mark = part["dnp"].casefold()
+        key = code(part["code"])
+        if mark in SKIP:
+            excluded.append(part["ref"])
+        elif mark not in FIT or not key:
+            reason = "不装标记待确认" if mark not in FIT else "缺少有效的立创料号"
+            pending.append(dict(part, reason=reason))
+        else:
+            groups[key].append(part)
+
+    items = []
+    for key, rows in sorted(groups.items()):
+        checks = []
+
+        def unique(field, label, rows=rows, checks=checks):
+            found = {p[field]: p[field] for p in rows if p[field]}
+            if len(found) > 1:
+                checks.append(f"同料号{label}冲突")
+                return None
+            if field != "value" and any(not p[field] for p in rows):
+                checks.append(f"部分位号缺少{label}")
+            return next(iter(found.values()), None)
+
+        mpn = unique("mpn", "型号")
+        package = unique("package", "封装")
+        unique("value", "标称值")
+        needed = boards * len(rows)
+        row = search(catalog, key, mpn=mpn, package=package, needed=needed)
+        if not row["candidates"]:
+            checks.append("快照未收录")
+        for item in row["candidates"]:
+            # 快照损耗按每个料号每批一次估算，未知 MOQ 仅提供需求下界。
+            lower = max(needed + item["attrition"], item["snapshot_moq"] or 0)
+            gap = max(0, lower - item["snapshot_stock"])
+            item.update(minimum_estimate=lower, shortfall_lower_bound=gap)
+            if gap and "快照库存不足" not in item["checks"]:
+                item["checks"].append("计入损耗后快照库存不足")
+        items.append(
+            dict(row, per_board=len(rows), refs=[p["ref"] for p in rows], parts=rows, checks=checks)
+        )
+    assigned = sum(len(x) for x in groups.values())
+    return {
+        "catalog": catalog[2],
+        "bom_sha256": hashlib.sha256(data).hexdigest(),
+        "boards": boards,
+        "summary": {
+            "total_refs": len(parts),
+            "grouped_refs": assigned,
+            "grouped_units": assigned * boards,
+            "codes": len(items),
+            "excluded": len(excluded),
+            "pending": len(pending),
+        },
+        "excluded": excluded,
+        "pending": pending,
+        "items": items,
+        "inventory_verified": False,
+        "basis": "只汇总料号与装配状态明确的位号。按每料号每批计一次快照损耗，与 MOQ 取较大值。工艺分列，未知 MOQ 只估下界。冲突项需复核，不可据此下单。",
+    }
