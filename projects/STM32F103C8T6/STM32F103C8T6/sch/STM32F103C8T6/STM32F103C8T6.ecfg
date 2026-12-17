@@ -1,0 +1,2 @@
+{"type":"DOCHEAD","ticket":5}||{"docType":"SCH","client":"chameleon-client","uuid":"240b9c508235f5e1","updateTime":1797488780396,"version":"1797488780396","editVersion":"4.1.128","user":{"uuid":"CONFIG"}}|
+{"type":"META","ticket":5,"id":"META"}||{"title":"STM32F103C8T6","source":"","board":"3e4e5d87c113e90e","zIndex":-1}

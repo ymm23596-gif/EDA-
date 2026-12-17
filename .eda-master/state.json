@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "双板方案及二十种物料核查，卸载 M02，交接 M03",
+  "stage": "核对 192 个 MCU 端点，保存两板原理图初始还原点，交接 M04",
   "active_module": null,
   "active_special_packs": [
     "S7"
@@ -26,7 +26,8 @@
   "datasheets_read": [],
   "pending_risks": [
     "两板设计尚未完成，尚无实板测试。",
-    "调试接口开放，未启用安全启动、密钥注入或量产读保护。"
+    "调试接口开放，未启用安全启动、密钥注入或量产读保护。",
+    "MCU 系统库方向 Undefined，按 ST 定义独立核查连接，不宣称原生 ERC 能检出全部方向冲突。"
   ],
   "project_baseline_commit": "327934a",
   "changelog": "docs/变更日志.md",
@@ -524,7 +525,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T14:38:37+08:00",
+  "updated_at": "2026-12-17T14:40:52+08:00",
   "hardware_case": {
     "status": "方案确认，准备选型",
     "route": "A",
@@ -532,7 +533,11 @@
     "technical_requirements_confirmed": true,
     "motherboard": null,
     "image_identification": null,
-    "selection": "projects/STM32/parts.json"
+    "selection": "projects/STM32/parts.json",
+    "pins": [
+      "projects/STM32/C8T6-pins.csv",
+      "projects/STM32/ZET6-pins.csv"
+    ]
   },
   "cost_saving_mode": false,
   "repository_baseline": {
