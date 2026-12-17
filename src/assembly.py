@@ -285,6 +285,8 @@ def review(current, base=None, xy=0.05, angle=1.0):
                 ]:
                     if old.get(k) != new.get(k):
                         diff.append(label)
+                if old.get("issues") != new.get("issues"):
+                    diff.append("表间核对")
                 if "x" in old and "x" in new:
                     if any(abs(new[a] - old[a]) > xy + 1e-10 for a in ("x", "y")):
                         diff.append("坐标")
@@ -295,7 +297,8 @@ def review(current, base=None, xy=0.05, angle=1.0):
                         diff.append("引脚 " + pin)
             if diff:
                 high = any(
-                    k in ("移除", "板面", "封装", "料号", "不装标记", "型号") or k.startswith("引脚 ")
+                    k in ("移除", "板面", "封装", "料号", "不装标记", "型号", "表间核对")
+                    or k.startswith("引脚 ")
                     for k in diff
                 )
                 changes.append(
@@ -334,36 +337,43 @@ def release_map(bom, position, title):
     return render(snap, report, title), report
 
 
-def verify_map(folder, manifest):
-    meta = manifest.get("assembly_map")
-    if "assembly_map" not in manifest["selections"]:
-        if meta is not None:
-            raise ValueError("未选装配核对图")
-        return
-    if not meta or not {"bom", "position"} <= set(manifest["selections"]):
-        raise ValueError("装配核对图未登记或缺失同版生产资料")
+def verify_map(folder, manifest, prefix):
+    """从发布文件重建对照结果，连同交互页面一起复核。"""
+    from assembly_view import render
+
+    selected = set(manifest["selections"])
+    paired = {"bom", "position"} <= selected
+    want_map = "assembly_map" in selected
     names = {f["name"] for f in manifest["files"]}
-    prefix = meta["prefix"]
-    expected = {prefix + s for s in ("Bom.csv", "Position.csv", "AssemblyMap.html")}
-    if not expected <= names:
-        raise ValueError("装配核对图与发布文件未对应")
+    view = prefix + "AssemblyMap.html"
+    if ("assembly_review" in manifest) != paired:
+        raise ValueError("BOM 与坐标复核记录缺失或多余")
+    if (
+        want_map != ("assembly_map" in manifest)
+        or want_map != (view in names)
+        or (want_map and not paired)
+    ):
+        raise ValueError("装配核对图与交付选择不符")
+    if not paired:
+        return
     snap = read_pair(
         (folder / (prefix + "Bom.csv")).read_bytes(),
         (folder / (prefix + "Position.csv")).read_bytes(),
     )
-    text = (folder / (prefix + "AssemblyMap.html")).read_text(encoding="utf8")
-    m = re.search(r'<script id="payload" type="application/json">(.*?)</script>', text, re.DOTALL)
-    if not m:
-        raise ValueError("装配图缺少结构化数据")
-    payload = loads(m[1])
     report = review(snap)
-    if (
-        meta["report"] != report
-        or payload.get("report") != report
-        or payload.get("items") != list(snap["rows"].values())
-        or payload.get("title") != map_title(manifest)
-    ):
-        raise ValueError("装配图与同批 BOM、坐标或版本不一致")
+
+    # JSON 布尔值与数字不能相互冒充，也不依赖字典的写入顺序。
+    def same(left, right):
+        return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
+
+    if not same(manifest["assembly_review"], report):
+        raise ValueError("物料或坐标与复核记录不一致")
+    if want_map:
+        expected = {"prefix": prefix, "report": report}
+        if not same(manifest["assembly_map"], expected) or (folder / view).read_bytes() != render(
+            snap, report, map_title(manifest)
+        ):
+            raise ValueError("装配页面、数据或版本与本批输入不一致")
 
 
 def map_title(manifest):

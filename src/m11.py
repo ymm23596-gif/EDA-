@@ -342,7 +342,22 @@ def verify(folder, manifest, state):
         ):
             raise ValueError("发布文件被改动或混版")
     from assembly import verify_map
-    verify_map(folder,manifest)
+    selected = manifest["selections"]
+    if not isinstance(selected, list) or len(selected) != len(set(selected)):
+        raise ValueError("交付选项重复或格式错误")
+    prefix = manifest["version"] + "_" + datetime.fromisoformat(manifest["timestamp"]).strftime("%Y%m%dT%H%M%SZ") + "_"
+    if variant:
+        prefix = variant["variant"] + "_" + prefix
+    names = {item["name"] for item in rows}
+    for key, (_, _, suffix) in METHODS.items():
+        name = prefix + suffix
+        if (key in selected) != (name in names):
+            raise ValueError("交付选择与实际文件不一致 " + key)
+        if key in selected:
+            raw = (folder / name).read_bytes()
+            if raw != checked_data(key, raw):
+                raise ValueError("制造文件格式发生变化 " + key)
+    verify_map(folder, manifest, prefix)
 
 
 def jsonfile(path, value):
@@ -442,7 +457,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
         if capture is not None:
             identity["manual_batch"] = [digest(capture), *(hashlib.sha256(cached[k]).hexdigest()
                                                           for k in ("bom","gerber"))]
-    if "assembly_map" in selection:
+    if {"bom","position"} <= set(selection):
+        identity["pair_check"] = 1
         for key in ("bom","position"):
             if key not in cached:
                 cached[key]=checked_data(key,fetch(key))
@@ -596,11 +612,15 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
                     name=record.get("project") or sch.get("manual_project") or state.get("project_name")
                     manifest["M18"]=m18.export(staging,name,version,bom_data,captured["netlist"],
                                                settings,stamp=timestamp+(" · 合成案例" if kind=="fixture" else ""),model=model)
-        if "assembly_map" in selection:
-            from assembly import map_title, release_map
-            view, checks = release_map(cached["bom"],cached["position"],map_title(manifest))
-            write("AssemblyMap.html",view)
-            manifest["assembly_map"]={"prefix":prefix,"report":checks}
+        if {"bom", "position"} <= set(selection):
+            from assembly import map_title, read_pair, review
+            snapshot = read_pair(cached["bom"], cached["position"])
+            checks = review(snapshot)
+            manifest["assembly_review"] = checks
+            if "assembly_map" in selection:
+                from assembly_view import render
+                write("AssemblyMap.html", render(snapshot, checks, map_title(manifest)))
+                manifest["assembly_map"] = {"prefix": prefix, "report": checks}
         if "report" in selection:
             names = sorted(
                 [p.name for p in staging.iterdir()]
@@ -610,6 +630,9 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
                 f"# {version} 交付报告",
                 "",
                 "数据来源：" + kind,
+                *(["", "## BOM 与坐标核对", "",
+                   f"共 {checks['count']} 个位号，{len(checks['pending'])} 个待复核。详见清单 assembly_review。",
+                   checks["scope"]] if "assembly_review" in manifest else []),
                 *(["", "## S8 厂方准备度 · " + supply["phase"],
                    *[name + " · " + " / ".join(info[k] for k in
                      ("capability", "certification", "capacity", "lead_time", "ref"))
@@ -723,7 +746,8 @@ def main():
             if args.manual is not None:
                 record["manual"]=dict(record.get("manual") or {},enabled=args.manual)
             identity = {"record": record, "design": lineage(state), "schema": 1}
-            if "assembly_map" in record["selections"]:
+            if {"bom","position"} <= set(record["selections"]):
+                identity["pair_check"] = 1
                 identity["assembly_batch"] = [
                     hashlib.sha256(checked_data(k,checked_source(CASE,record["native_files"][k]))).hexdigest()
                     for k in ("bom","position")]

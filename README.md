@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [42 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 13 个专项包均已接入工具，共有 [43 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
@@ -15,6 +15,8 @@ S11 规则备份和 S13 资产采集通过官方 CLI 读取活动板文档源。
 ## 装配定位与两版对照
 
 [下载离线交互样例](tests/case-40-assembly/实际输出/Assembly.html) · [接入说明与筛选依据](docs/报告/开源项目接入与验证.md) · [案例 40](tests/case-40-assembly/输入说明.md)
+
+**发布时自动核对**　同时勾选 BOM 和坐标时，M11 会在 `Manifest.json` 的 `assembly_review.pending` 逐位列出差异。只选两表时不额外生成装配图。仅 BOM 的插件、明确不贴或坐标表单列项都需要按工艺判断。改版时表间冲突的出现、变化和消除均进入优先复核。旧版双表包可用 `assembly.py --release` 读取，若缺新核对记录，请重新导出后再按新版验收。制造包检查覆盖命名、格式标识和独立钻孔文件，仍需核对层内容及钻孔位置。
 
 M11 面板勾选 BOM、坐标和交互装配核对图，或在 M14 的发布输入中设置 `"selections": ["bom", "position", "assembly_map"]`。单文件 HTML 支持位号搜索、顶底层筛选和图表联动。下列命令用合成数据复现改版检查，检测到待核项时退出码为 1。输出目录必须是新目录。
 

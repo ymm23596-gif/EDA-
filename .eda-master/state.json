@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T08:42:33+08:00",
+  "updated_at": "2026-12-17T08:46:54+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -981,8 +981,12 @@
       {
         "scope": "M02 批量 BOM 预筛",
         "evidence": "tests/case-42-bom/实际输出/结果.json"
+      },
+      {
+        "scope": "M11 同批发布复核",
+        "evidence": "tests/case-43-release/实际输出/结果.json"
       }
     ],
-    "version": "v0.4.3"
+    "version": "v0.5.0"
   }
 }

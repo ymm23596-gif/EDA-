@@ -111,26 +111,31 @@ def checked_data(key, data):
         raise ValueError("装配图未取得有效 PDF")
     if key == "gerber":
         with ZipFile(io.BytesIO(data)) as z:
-            if z.testzip() is not None:
-                raise ValueError("损坏的制造包")
-            gerber = drill = False
+            paths = set()
+            members = []
             for f in z.infolist():
                 path = PurePosixPath(f.filename)
-                if (
-                    path.is_absolute()
-                    or ".." in path.parts
-                    or not re.fullmatch(r"[A-Za-z0-9_./+-]+", f.filename)
-                ):
-                    raise ValueError("制造包内文件须使用安全英文名称")
-                if f.is_dir():
-                    continue
-                content = z.read(f)
-                gerber |= b"%FS" in content and b"%MO" in content and b"M02*" in content
-                drill |= (
-                    b"M48" in content
-                    and (b"METRIC" in content or b"INCH" in content)
-                    and b"M30" in content
-                )
-            if not (gerber and drill):
-                raise ValueError("制造包缺少 RS-274X 或 Excellon")
+                key = path.as_posix().casefold()
+                if (path.is_absolute() or ".." in path.parts or not path.parts
+                        or not re.fullmatch(r"[A-Za-z0-9_./+-]+", f.filename)
+                        or key in paths or f.flag_bits & 1 or (f.external_attr >> 16) & 0o170000 == 0o120000):
+                    raise ValueError("制造包路径不安全、重名或无法直接读取")
+                paths.add(key)
+                if not f.is_dir():
+                    members.append(f)
+            gerber, drill = set(), set()
+            for f in members:
+                # ZipFile.read 校验 CRC。注释中的标识不计入格式判定。
+                raw = z.read(f)
+                g = re.sub(rb"G0?4[^*]*\*", b"", raw)
+                if (re.search(rb"%FS[^*%]+\*%", g) and re.search(rb"%MO(?:MM|IN)\*%", g)
+                        and g.rstrip().endswith(b"M02*")):
+                    gerber.add(f.filename)
+                d = re.sub(rb";[^\r\n]*", b"", raw).replace(b"\r", b"\n")
+                if (re.search(rb"(?m)^[ \t]*M48[ \t]*$", d)
+                        and re.search(rb"(?m)^[ \t]*(?:METRIC|INCH)\b", d)
+                        and re.search(rb"(?m)^[ \t]*M30[ \t]*$", d)):
+                    drill.add(f.filename)
+            if not gerber or not drill or gerber & drill:
+                raise ValueError("须分别提供可识别的 RS-274X 和 Excellon 文件")
     return data
