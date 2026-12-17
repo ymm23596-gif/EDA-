@@ -25,7 +25,16 @@
     "HSE_OUT": 261.679
   },
   "hse_delta_mil": 0.0,
-  "planes": [],
+  "planes": [
+    [
+      15,
+      "GND"
+    ],
+    [
+      16,
+      "3V3"
+    ]
+  ],
   "per_net_vias": {
     "3V3": 8,
     "BOOT0": 4,

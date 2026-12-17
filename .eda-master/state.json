@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "双板外层布通，晶振两线等长零过孔，原生 DRC 与飞线均清零",
+  "stage": "双板内层地和电源覆铜重建，排针与调试丝印按实脚标注",
   "active_module": null,
   "active_special_packs": [
     "S7"
@@ -525,9 +525,9 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T19:52:03+08:00",
+  "updated_at": "2026-12-17T19:54:46+08:00",
   "hardware_case": {
-    "status": "双板外层布通，晶振两线等长零过孔，原生 DRC 与飞线均清零",
+    "status": "双板内层地和电源覆铜重建，排针与调试丝印按实脚标注",
     "route": "A",
     "subtype": "双开发板",
     "technical_requirements_confirmed": true,
@@ -587,6 +587,17 @@
         "drc": 0
       },
       "pour": "pending"
+    },
+    "M08": {
+      "planes": [
+        "L2 GND",
+        "L3 3V3"
+      ],
+      "pending": [
+        "泪滴接口未检出",
+        "板厂 DFM 与装配验证"
+      ],
+      "checks": "原生 DRC 0，飞线 0"
     }
   },
   "cost_saving_mode": false,

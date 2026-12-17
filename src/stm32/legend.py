@@ -59,7 +59,7 @@ def legend(chip,pads):
         if not key.startswith('J') or key=='J1':continue
         for num,net,x,y,*_ in pp:
             x*=.0254;y*=.0254
-            label={'GND':'G','3V3':'3V','NRST':'RST','PA13':'IO','PA14':'CK',
+            label={'GND':'G','3V3':'3V3','NRST':'RST','PA13':'IO','PA14':'CK',
                    'PA9':'TX','PA10':'RX'}.get(net,net.removeprefix('P'))
             length=(.705*len(label)+.05)*48*.0254
             if key=='J3' and not large:ok=reserve(label,x+1.9,y-.61)
@@ -82,5 +82,10 @@ def legend(chip,pads):
         x,y,_=cfg['places'][key]
         if key.startswith('J') and int(key[1:])>=4:
             x,y=[p*.0254 for p in next(v for v in pads[key] if v[0]=='1')[2:4]]
+        if not large and key in ['J4','J5']:
+            x,y=(5,8.5) if key=='J4' else (60,36.5)
+        if not large and key=='SW1':x,y=53,10
+        if not large and key=='J2':x,y=40.5,34
+        if not large and key=='J1':x,y=2.8,16
         near(key,x,y,True)
     return {'labels':labels,'refs':refs}
