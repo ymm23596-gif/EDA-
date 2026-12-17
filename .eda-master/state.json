@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "原理图导入两块关联 PCB，逐脚核对后备份原始版图",
+  "stage": "核实对称四层物理叠层与设计规则，备份后交接布局",
   "active_module": null,
   "active_special_packs": [
     "S7"
@@ -525,9 +525,9 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T19:22:51+08:00",
+  "updated_at": "2026-12-17T19:26:08+08:00",
   "hardware_case": {
-    "status": "原理图导入两块关联 PCB，逐脚核对后备份原始版图",
+    "status": "核实对称四层物理叠层与设计规则，备份后交接布局",
     "route": "A",
     "subtype": "双开发板",
     "technical_requirements_confirmed": true,
@@ -555,8 +555,18 @@
       ]
     },
     "M05": {
-      "C8T6": 163,
-      "ZET6": 354
+      "copper": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "mm": 1.6,
+      "track_min_mil": 6,
+      "via_mil": [
+        12,
+        25
+      ]
     }
   },
   "cost_saving_mode": false,
