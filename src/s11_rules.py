@@ -11,7 +11,7 @@ import m01
 from m02 import read_json, ROOT
 from m05_eda import readback
 from m10 import digest, file_digest
-from m11_source import active_source
+from m11_source import active_source, source_digest
 from m13_runtime import write_session
 from s11 import local, need, positive
 
@@ -128,7 +128,7 @@ def process(state, request, session, approval=None, *, folder=None):
     config = target(libraries,rules["config"],request["mappings"])
     after = dict(rules,config=config)
     raw = snapshot()
-    original = hashlib.sha256(raw).hexdigest()
+    original = source_digest(raw)
     token = digest([state,request,session,before,original,file_digest(Path(__file__))])
     if not approval:
         return {"approval":token,"target":uuid,"changes":request["mappings"],
@@ -138,22 +138,22 @@ def process(state, request, session, approval=None, *, folder=None):
     backup.mkdir(parents=True,exist_ok=False)
     (backup/"before.source").write_bytes(raw)
     (backup/"before.json").write_text(json.dumps(before,ensure_ascii=False),encoding="utf8")
-    need(original==file_digest(backup/"before.source") and raw==snapshot(), "备份期间工程变更")
+    need(hashlib.sha256(raw).hexdigest()==file_digest(backup/"before.source") and original==source_digest(snapshot()), "备份期间工程变更")
     payload = dict(uuid=uuid,project=project,before=rules,after=after)
     try:
         result = invoke(backup,session,payload)
         need(result.get("saved") is True and type(result.get("passed")) is bool,
              "编辑器未确认保存，"+str(result.get("reason","回读缺失")))
         updated = snapshot()
-        need(after==rules or updated!=raw, "原生文档源未更新")
+        need(after==rules or source_digest(updated)!=original, "原生文档源未更新")
         read = readback(CLIENT,session,uuid)
         need(read["readback"] == dict(before,rules=after), "完整回读不符")
-        need(updated==snapshot(),"回读期间文档源有变化")
+        need(source_digest(updated)==source_digest(snapshot()),"回读期间文档源有变化")
         receipt = dict(kind="project",fingerprint=sch["fingerprint"],pcb_uuid=uuid,
                        libraries=digest(libraries),rules=digest(read["readback"]["rules"]),
                        net_rules=digest(read["readback"]["netRules"]),
                        mappings=request["mappings"],verified=True,drc_passed=result["passed"],
-                       source_sha256=hashlib.sha256(updated).hexdigest())
+                       source_sha256=source_digest(updated))
         verify(sch,uuid,receipt,read)
         (backup/"receipt.json").write_text(json.dumps(receipt,ensure_ascii=False),encoding="utf8")
         return receipt
@@ -163,7 +163,7 @@ def process(state, request, session, approval=None, *, folder=None):
             if after!=rules and now == dict(before,rules=after):
                 undo = invoke(backup,session,dict(payload,before=after,after=rules))
                 need(undo.get("saved") is True,"回滚保存失败")
-            need(readback(CLIENT,session,uuid)["readback"]==before and snapshot()==raw,
+            need(readback(CLIENT,session,uuid)["readback"]==before and source_digest(snapshot())==original,
                  "备份与当前状态不一致")
         except Exception as restore:
             raise ValueError(f"S11 停止，回滚待人工核实，备份 {backup.name}。{restore}") from exc

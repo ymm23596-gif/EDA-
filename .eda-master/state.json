@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T08:50:48+08:00",
+  "updated_at": "2026-12-17T09:14:29+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -1000,5 +1000,16 @@
       "elapsed_ms": 22343,
       "engine": "47ab7379018a1101b7e9e8719be35c773c50ebaba9a5ef1a2a708fa3ebeefacd"
     }
+  },
+  "client_verification": {
+    "baseline": "e1a8940",
+    "hardware_run_complete": false,
+    "changes": [
+      {
+        "scope": "客户端原生格式与交接",
+        "evidence": "tests/case-44-native/实际输出/结果.json"
+      }
+    ],
+    "version": "v0.5.1"
   }
 }

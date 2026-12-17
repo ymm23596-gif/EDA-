@@ -10,6 +10,7 @@ from m01 import query
 from m05_eda import check_session
 from m10 import digest
 from m11 import jsonfile
+from m11_source import source_digest
 
 GUARD = """
 async function guard(){
@@ -17,11 +18,11 @@ async function guard(){
 }
 await guard();
 """
-READ = "return await eda.sys_FileManager.getDocumentSource();"
+READ = "const value=await eda.sys_FileManager.getDocumentSource(); await guard(); return value;"
 RESTORE = """
 if (!await eda.sys_FileManager.setDocumentSource(a.source)) throw Error("还原失败");
 await guard();
-return (await eda.sys_FileManager.getDocumentSource())===a.source;
+return true;
 """
 WRITE = """
 for(const op of a.ops) {
@@ -113,7 +114,7 @@ class Editor:
             raise ValueError("未取得逐项回读")
 
     def restore(self, source):
-        if self.invoke(RESTORE, source=source) is not True or self.read() != source:
+        if self.invoke(RESTORE, source=source) is not True or source_digest(self.read()) != source_digest(source):
             raise ValueError("回滚需人工复核")
 
 
@@ -140,7 +141,12 @@ def transaction(editor, stage, ops):
             raise RuntimeError(
                 "CLI 执行状态未知，停止写入，核实会话后用备份恢复"
             ) from exc
-        if editor.read() != previous:
+        current = editor.read()
+        if isinstance(current, (str, bytes)) and isinstance(previous, (str, bytes)):
+            changed = source_digest(current) != source_digest(previous)
+        else:
+            changed = current != previous
+        if changed:
             editor.restore(previous)
         raise
 

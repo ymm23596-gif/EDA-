@@ -4,6 +4,28 @@ import hashlib
 import json
 
 from m01 import query
+from controller import loads
+
+
+def source_digest(raw):
+    """只消除客户端每次导出重新生成的 DOCHEAD 字段，备份仍用原字节。"""
+    if isinstance(raw, str):
+        raw = raw.encode("utf8")
+    line, sep, rest = raw.partition(b"\n")
+    prefix = b'{"type":"DOCHEAD"}||'
+    if line.startswith(prefix) and sep and rest.strip():
+        text = line.rstrip(b"\r")
+        if text.endswith(b"|"):
+            header = loads(text[len(prefix):-1])
+            if (isinstance(header,dict) and header.get("uuid") and header.get("docType")
+                    and type(header.get("updateTime")) is int
+                    and header.get("version")==str(header["updateTime"])
+                    and isinstance(header.get("client"),str)):
+                for key in ("client","version","updateTime"):
+                    del header[key]
+                raw = prefix + json.dumps(header,sort_keys=True,separators=(",",":")).encode() + b"|\n" + rest
+    return hashlib.sha256(raw).hexdigest()
+
 
 ACTIVE = """
 const a=__CLI__.args;
@@ -80,6 +102,9 @@ def sources(client, pcb_session, sch_session, uuid, pages):
     result = {}
     for target in [uuid, *sorted(ids)]:
         session, allowed = (pcb_session, [uuid]) if target == uuid else (sch_session, ids)
+        if pcb_session == sch_session:
+            # 单窗口中依次激活同板 PCB 与各图页，SOURCE 的 finally 会恢复原标签。
+            allowed = [uuid, *ids]
         source = query(
             client,
             "invoke",
@@ -92,5 +117,5 @@ def sources(client, pcb_session, sch_session, uuid, pages):
             "--args",
             json.dumps({"uuid": target, "allowed": allowed}),
         )
-        result[target] = hashlib.sha256(source.encode("utf8")).hexdigest()
+        result[target] = source_digest(source)
     return result

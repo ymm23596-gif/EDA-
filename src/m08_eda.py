@@ -8,7 +8,9 @@ from m01 import query
 from m07_eda import snapshot as routing_snapshot
 from m07_eda import verify_geometry
 
-READ = """
+from m09_eda import DRC_DETAIL
+
+READ = DRC_DETAIL + """
 const uuid = __CLI__.args.uuid;
 if ((await eda.dmt_Pcb.getCurrentPcbInfo())?.uuid !== uuid) throw Error("PCB 不符");
 const pours = (await eda.pcb_PrimitivePour.getAll()).map(p=>({
@@ -23,7 +25,7 @@ const strings = (await eda.pcb_PrimitiveString.getAll()).map(t=>[
     t.getState_Layer(),t.getState_Text(),t.getState_X(),t.getState_Y(),
     t.getState_FontSize(),t.getState_LineWidth(),t.getState_Mirror()
 ]);
-const violations = await eda.pcb_Drc.check(true,false,true);
+const violations = drcDetails(await eda.pcb_Drc.check(true,false,true));
 if ((await eda.dmt_Pcb.getCurrentPcbInfo())?.uuid !== uuid) throw Error("检查期间切板");
 return {uuid,pours,copper,strings,violations};
 """

@@ -117,7 +117,7 @@ def checked_data(key, data):
                 path = PurePosixPath(f.filename)
                 key = path.as_posix().casefold()
                 if (path.is_absolute() or ".." in path.parts or not path.parts
-                        or not re.fullmatch(r"[A-Za-z0-9_./+-]+", f.filename)
+                        or (f.filename != "PCB下单必读.txt" and not re.fullmatch(r"[A-Za-z0-9_./+-]+", f.filename))
                         or key in paths or f.flag_bits & 1 or (f.external_attr >> 16) & 0o170000 == 0o120000):
                     raise ValueError("制造包路径不安全、重名或无法直接读取")
                 paths.add(key)
@@ -127,6 +127,8 @@ def checked_data(key, data):
             for f in members:
                 # ZipFile.read 校验 CRC。注释中的标识不计入格式判定。
                 raw = z.read(f)
+                if f.filename == "PCB下单必读.txt":
+                    continue
                 g = re.sub(rb"G0?4[^*]*\*", b"", raw)
                 if (re.search(rb"%FS[^*%]+\*%", g) and re.search(rb"%MO(?:MM|IN)\*%", g)
                         and g.rstrip().endswith(b"M02*")):

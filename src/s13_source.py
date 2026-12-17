@@ -1,6 +1,5 @@
 """从指定的历史工程 PCB 只读采集，保留所有外部连接，按网络边界切分。"""
 
-import hashlib
 import json
 import re
 
@@ -8,7 +7,7 @@ from m01 import query
 from m02 import ROOT, read_json, text_value
 from m05_eda import check_session
 from m10 import digest, file_digest
-from m11_source import active_source
+from m11_source import active_source, source_digest
 from s12 import number
 
 
@@ -55,9 +54,7 @@ return rows;
 
 def capture(source, session, client="lceda-pro"):
     def fingerprint():
-        return hashlib.sha256(
-            active_source(client, session, source["project"], source["pcb"])
-        ).hexdigest()
+        return source_digest(active_source(client, session, source["project"], source["pcb"]))
 
     need(
         all(text_value(source[k]) for k in ("project", "pcb", "version", "origin", "reuse_basis")),

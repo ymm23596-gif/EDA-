@@ -163,7 +163,7 @@ def assess(u, r, engine, erc, *, root=ROOT, final_check=None, remember=None, tea
     for errors in rounds:
         for e in errors:
             name = known.get(identifier(e)) or (
-                e.get("rule") or e.get("ruleName") if isinstance(e, dict) else None
+                e.get("errorType") or e.get("rule") or e.get("ruleName") if isinstance(e, dict) else None
             )
             name = name or r.get("diagnoses", {}).get(identifier(e), {}).get("type")
             if text_value(name):

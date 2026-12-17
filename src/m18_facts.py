@@ -46,7 +46,9 @@ def net_map(raw):
                 if net is None:
                     net = s
                 else:
-                    ref, _, pin = s.rpartition("-")
+                    # 嘉立创 Protel2 在端点后还会附上器件型号、引脚、电气类型。
+                    endpoint = s.split(maxsplit=1)[0]
+                    ref, _, pin = endpoint.rpartition("-")
                     put(ref, pin, net)
         if section:
             raise ValueError("网表截断")

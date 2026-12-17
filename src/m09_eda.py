@@ -7,7 +7,28 @@ import re
 from m01 import query
 from m05_eda import check_session
 
-GUARD = """
+DRC_DETAIL = """
+function drcDetails(rows) {
+ if (!Array.isArray(rows)) throw Error("未收到 DRC 数组");
+ const details=[];
+ function visit(row) {
+   if (!row || typeof row!=="object" || Array.isArray(row)) throw Error("DRC 条目异常");
+   if (!("list" in row)) {
+     if (!row.errorType && !row.ruleName && !row.rule) throw Error("未识别 DRC 详情");
+     details.push(row);
+     return;
+   }
+   if (!Array.isArray(row.list) || !row.list.length) throw Error("DRC 分组缺少明细");
+   const start=details.length;
+   row.list.forEach(visit);
+   if ("count" in row && row.count!==details.length-start) throw Error("DRC 分组数量不符");
+ }
+ rows.forEach(visit);
+ return details;
+}
+"""
+
+GUARD = DRC_DETAIL + """
 const a=__CLI__.args;
 async function guard(){
  if ((await eda.dmt_Pcb.getCurrentPcbInfo())?.uuid!==a.uuid) throw Error("PCB 已切换");
@@ -17,7 +38,7 @@ async function scan(){
  const rows=await eda.pcb_Drc.check(true,false,true);
  await guard();
  if(!Array.isArray(rows)) throw Error("未获得详细违规数组");
- return rows;
+ return drcDetails(rows);
 }
 await guard();
 """
