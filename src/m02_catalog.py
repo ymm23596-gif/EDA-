@@ -4,8 +4,8 @@ import csv
 import hashlib
 import io
 import re
-from datetime import datetime, timezone
 from collections import defaultdict
+from datetime import UTC, datetime
 
 SOURCE = "https://cdfer.github.io/jlcpcb-parts-database/jlcpcb-components-basic-preferred.csv"
 
@@ -56,7 +56,7 @@ def load_catalog(path):
             ):
                 raise ValueError("零件行缺少料号、型号或封装")
 
-            def integer(field, minimum=0, maximum=10**15):
+            def integer(field, minimum=0, maximum=10**15, row=row):
                 s = row[field].strip()
                 if not s.isascii() or not s.isdigit() or not minimum <= int(s) <= maximum:
                     raise ValueError(f"{field} 数值无效")
@@ -66,20 +66,20 @@ def load_catalog(path):
             if not library:
                 raise ValueError("无法识别库类型")
             stamp = integer("fetched_at", 1, 253402300799)
-            item = dict(
-                code=key,
-                mpn=row["mfr"],
-                manufacturer=row["manufacturer"],
-                package=row["package"],
-                library=library,
-                preferred=bool(integer("preferred", 0, 1)),
-                listed=bool(integer("present", 0, 1)),
-                snapshot_stock=integer("stock"),
-                captured_utc=datetime.fromtimestamp(stamp, tz=timezone.utc).isoformat(),
-                assembly=row["Assembly Process"],
-                snapshot_moq=integer("Min Order Qty") or None,
-                attrition=integer("Attrition Qty"),
-            )
+            item = {
+                "code": key,
+                "mpn": row["mfr"],
+                "manufacturer": row["manufacturer"],
+                "package": row["package"],
+                "library": library,
+                "preferred": bool(integer("preferred", 0, 1)),
+                "listed": bool(integer("present", 0, 1)),
+                "snapshot_stock": integer("stock"),
+                "captured_utc": datetime.fromtimestamp(stamp, tz=UTC).isoformat(),
+                "assembly": row["Assembly Process"],
+                "snapshot_moq": integer("Min Order Qty") or None,
+                "attrition": integer("Attrition Qty"),
+            }
             if item not in groups[key]:
                 groups[key].append(item)
             models[normalize(item["mpn"])].add(key)
@@ -87,14 +87,14 @@ def load_catalog(path):
         raise ValueError(f"零件表第 {reader.line_num} 行异常，{exc}") from exc
     if not count:
         raise ValueError("零件表为空")
-    summary = dict(
-        source=SOURCE,
-        sha256=hashlib.sha256(data).hexdigest(),
-        rows=count,
-        codes=len(groups),
-        ambiguous_codes=sum(len(v) > 1 for v in groups.values()),
-        notice="离线快照，仅用于候选筛查。未收录不表示缺货，实时库存和 MOQ 仍由 M02、S8 核验。",
-    )
+    summary = {
+        "source": SOURCE,
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "rows": count,
+        "codes": len(groups),
+        "ambiguous_codes": sum(len(v) > 1 for v in groups.values()),
+        "notice": "离线快照，仅用于候选筛查。未收录不表示缺货，实时库存和 MOQ 仍由 M02、S8 核验。",
+    }
     return groups, models, summary
 
 
@@ -128,9 +128,12 @@ def search(catalog, query, *, package=None, needed=None, mpn=None):
     matches.sort(
         key=lambda x: (not x["listed"], x["library"] != "基础库", not x["preferred"], x["code"])
     )
-    return dict(
-        query=query, needed=needed, candidates=matches, status="待核对" if matches else "快照未收录"
-    )
+    return {
+        "query": query,
+        "needed": needed,
+        "candidates": matches,
+        "status": "待核对" if matches else "快照未收录",
+    }
 
 
 def screen(path, plan=None, query=None, needed=None, package=None):

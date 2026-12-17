@@ -13,3 +13,4 @@ projects/firmware/** -text
 tests/case-17-m17-diagnosis/** text eol=lf
 tests/case-30-s13-reuse/** text eol=lf
 tests/case-35-m18-manual/实际输出/v*/** -text
+tests/case-40-assembly/** text eol=lf

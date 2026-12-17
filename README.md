@@ -6,11 +6,22 @@
 
 ## 当前进度
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [39 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 13 个专项包均已接入工具，共有 [40 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 S11 规则备份和 S13 资产采集通过官方 CLI 读取活动板文档源。M17 使用 M09 封存的指纹或同版 CLI 快照。旧版的工程文件路径和摘要无法代替新快照。见[案例 33](tests/case-33-cli-source/输入说明.md)。
+
+## 装配定位与两版对照
+
+[下载离线交互样例](tests/case-40-assembly/实际输出/Assembly.html) · [接入说明与筛选依据](docs/报告/开源项目接入与验证.md) · [案例 40](tests/case-40-assembly/输入说明.md)
+
+M11 面板勾选 BOM、坐标和交互装配核对图，或在 M14 的发布输入中设置 `"selections": ["bom", "position", "assembly_map"]`。单文件 HTML 支持位号搜索、顶底层筛选和图表联动。下列命令用合成数据复现改版检查，检测到待核项时退出码为 1。输出目录必须是新目录。
+
+```powershell
+$d = "tests/case-40-assembly"
+python -B -X utf8 src/assembly.py --bom "$d/after-bom.csv" --cpl "$d/after-cpl.csv" --netlist "$d/after-pins.json" --old-bom "$d/before-bom.csv" --old-cpl "$d/before-cpl.csv" --old-netlist "$d/before-pins.json" --out .local/assembly-demo
+```
 
 ## M18 元件功能手册
 

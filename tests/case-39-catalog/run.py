@@ -1,12 +1,13 @@
-import sys, json
+import json
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from m02_catalog import screen
 from m02 import check_supply
+from m02_catalog import screen
 
 
 def run(p):
@@ -21,10 +22,13 @@ def run(p):
     assert [v["code"] for v in items] == ["C101", "C101", "C102"]
     assert items[-1]["snapshot_moq"] is None and len(items[0]["checks"]) == 3
     assert not screen(p, query="C999")["items"][0]["candidates"]
-    plan = {"boards": 2, "parts": [dict(code="C101", mpn="other", quantity=3, package="other")]}
+    plan = {
+        "boards": 2,
+        "parts": [{"code": "C101", "mpn": "other", "quantity": 3, "package": "other"}],
+    }
     row = screen(p, plan)["items"][0]
     assert row["needed"] == 6 and "型号不一致" in row["candidates"][0]["checks"]
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     assert check_supply({"code": "C101", "supply": items[0]}, 4, now, now)
     for invalid in [
         header,

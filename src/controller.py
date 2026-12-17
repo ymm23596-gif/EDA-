@@ -16,6 +16,7 @@ INTEGRATION = (
     "case-37-release-manual",
     "case-38-state-guard",
     "case-39-catalog",
+    "case-40-assembly",
 )
 MASTER_SHA256 = "328afc8125c546b7fec61ad4d5c937609247223769130c9d029ac0afa4b32d8f"
 

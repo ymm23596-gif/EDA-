@@ -1,6 +1,7 @@
 """M11 按选项发布同一版工程文件。"""
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -19,6 +20,7 @@ OPTIONS = {
     "bom": "BOM表",
     "gerber": "Gerber（含钻孔）",
     "position": "坐标文件",
+    "assembly_map": "交互装配核对图（需同时勾选 BOM 与坐标）",
     "shell": "3D打印文件",
     "impedance": "阻抗控制表",
     "report": "交付报告",
@@ -65,6 +67,9 @@ def choose(other):
                 )
                 return
             selected[key].set(True)
+        if selected["assembly_map"].get() and not (selected["bom"].get() and selected["position"].get()):
+            messagebox.showwarning("装配核对", "请同时勾选 BOM 和坐标文件，或取消装配核对图。",parent=win)
+            return
         answer = [key for key, var in selected.items() if var.get()]
         win.destroy()
 
@@ -336,6 +341,8 @@ def verify(folder, manifest, state):
             or item["timestamp"] != manifest["timestamp"]
         ):
             raise ValueError("发布文件被改动或混版")
+    from assembly import verify_map
+    verify_map(folder,manifest)
 
 
 def jsonfile(path, value):
@@ -358,6 +365,8 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
         or set(selection) - OPTIONS.keys() - extras.keys()
     ):
         raise ValueError("导出选择无效")
+    if "assembly_map" in selection and not {"bom","position"} <= set(selection):
+        raise ValueError("装配核对图仅在同时选择 BOM 和坐标文件时可用")
     from s1 import guard
     from s10 import guard as margin_guard
     margin = margin_guard(state) if kind == "project" else None
@@ -433,6 +442,11 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
         if capture is not None:
             identity["manual_batch"] = [digest(capture), *(hashlib.sha256(cached[k]).hexdigest()
                                                           for k in ("bom","gerber"))]
+    if "assembly_map" in selection:
+        for key in ("bom","position"):
+            if key not in cached:
+                cached[key]=checked_data(key,fetch(key))
+        identity["assembly_batch"]=[hashlib.sha256(cached[k]).hexdigest() for k in ("bom","position")]
     release_id = digest(identity)
     folder = parent / (version + "-" + release_id[:12])
     if variant:
@@ -582,6 +596,11 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
                     name=record.get("project") or sch.get("manual_project") or state.get("project_name")
                     manifest["M18"]=m18.export(staging,name,version,bom_data,captured["netlist"],
                                                settings,stamp=timestamp+(" · 合成案例" if kind=="fixture" else ""),model=model)
+        if "assembly_map" in selection:
+            from assembly import map_title, release_map
+            view, checks = release_map(cached["bom"],cached["position"],map_title(manifest))
+            write("AssemblyMap.html",view)
+            manifest["assembly_map"]={"prefix":prefix,"report":checks}
         if "report" in selection:
             names = sorted(
                 [p.name for p in staging.iterdir()]
@@ -703,7 +722,12 @@ def main():
             record = read_json(args.record or CASE / "request.json")
             if args.manual is not None:
                 record["manual"]=dict(record.get("manual") or {},enabled=args.manual)
-            token = digest({"record": record, "design": lineage(state), "schema": 1})
+            identity = {"record": record, "design": lineage(state), "schema": 1}
+            if "assembly_map" in record["selections"]:
+                identity["assembly_batch"] = [
+                    hashlib.sha256(checked_data(k,checked_source(CASE,record["native_files"][k]))).hexdigest()
+                    for k in ("bom","position")]
+            token = digest(identity)
             folder = parent / (record["version"] + "-" + token[:12])
             manifest = read_json(folder / "Manifest.json")
         else:
@@ -828,6 +852,7 @@ if __name__ == "__main__":
         OSError,
         RuntimeError,
         BadZipFile,
+        csv.Error,
         subprocess.SubprocessError,
     ) as exc:
         print("M11：" + str(exc), file=sys.stderr)

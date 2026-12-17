@@ -59,7 +59,8 @@ def run():
         chosen = make()
         assert len(chosen["files"]) == 3 and make() == chosen
         all_result = make(dict(r, selections=list(OPTIONS)))
-        assert len(all_result["files"]) == 12
+        assert len(all_result["files"]) == 13
+        assert all_result["assembly_map"]["report"]["count"] == 1
         assert all(
             x["timestamp"] == chosen["timestamp"] and x["version"] == r["version"]
             for x in all_result["files"]
@@ -171,7 +172,7 @@ def run():
     return {
         "空选文件数": 0,
         "默认文件数": 3,
-        "全选文件数": 12,
+        "全选文件数": 13,
         "版本": r["version"],
         "标签": r["version"] + "-M11",
         "Git交付": git_result,

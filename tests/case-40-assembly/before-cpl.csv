@@ -1,0 +1,8 @@
+Designator,Mid X,Mid Y,Rotation,Layer
+R1,31.50,15,359.5,top
+R2,31.50,10,0,top
+C1,14,22,0,top
+LED1,38,15,90,top
+U1,20,15,0,top
+J1,4,15,180,top
+SW1,9,5,0,bottom

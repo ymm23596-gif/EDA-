@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-16T21:25:22+08:00",
+  "updated_at": "2026-12-17T08:22:11+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -957,8 +957,17 @@
       {
         "scope": "M02 离线零件预筛",
         "evidence": "tests/case-39-catalog/实际输出/结果.json"
+      },
+      {
+        "scope": "M11 交互装配与改版对照",
+        "evidence": "tests/case-40-assembly/实际输出/结果.json"
       }
     ],
-    "version": "v0.4.0"
+    "version": "v0.4.1",
+    "report": "docs/报告/开源项目接入与验证.md",
+    "regression": {
+      "full_passed": 40,
+      "engine": "a98ff53fd1d311a1505272abe3b7607e4e736c03c5d7b7cdf2b54439fb2214da"
+    }
   }
 }

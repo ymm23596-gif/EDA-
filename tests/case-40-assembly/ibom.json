@@ -1,0 +1,54 @@
+{
+  "spec_version": 1,
+  "components": [
+    {
+      "footprint": "QFN16",
+      "layer": "B",
+      "ref": "U1",
+      "val": "demo"
+    }
+  ],
+  "pcbdata": {
+    "edges_bbox": {
+      "minx": 0,
+      "miny": 0,
+      "maxx": 20,
+      "maxy": 20
+    },
+    "edges": [],
+    "drawings": {},
+    "metadata": {
+      "title": "Demo",
+      "revision": "1",
+      "company": "",
+      "date": ""
+    },
+    "footprints": [
+      {
+        "ref": "U1",
+        "center": [
+          5,
+          4
+        ],
+        "bbox": {
+          "pos": [
+            5,
+            4
+          ],
+          "relpos": [
+            -1,
+            -1
+          ],
+          "size": [
+            2,
+            2
+          ],
+          "angle": 0
+        },
+        "pads": [],
+        "drawings": [],
+        "layer": "B"
+      }
+    ]
+  }
+}
