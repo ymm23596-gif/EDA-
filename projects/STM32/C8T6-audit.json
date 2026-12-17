@@ -1,0 +1,66 @@
+{
+  "chip": "C8T6",
+  "connectivity": {
+    "components": 35,
+    "pins": 163,
+    "net_count": 47,
+    "pin_differences": {
+      "schematic_only": 0,
+      "pcb_only": 0,
+      "net_mismatch": 0
+    }
+  },
+  "drc": 0,
+  "unrouted": 0,
+  "segments": 865,
+  "vias": 86,
+  "widths_mil": {
+    "10": 298,
+    "6": 137,
+    "18": 21,
+    "8": 409
+  },
+  "hse_total_mil": {
+    "HSE_IN": 261.679,
+    "HSE_OUT": 261.679
+  },
+  "hse_delta_mil": 0.0,
+  "planes": [],
+  "per_net_vias": {
+    "3V3": 8,
+    "BOOT0": 4,
+    "GND": 14,
+    "NRST": 6,
+    "PA0": 6,
+    "PA1": 1,
+    "PA10": 3,
+    "PA13": 1,
+    "PA14": 1,
+    "PA15": 1,
+    "PA2": 1,
+    "PA3": 1,
+    "PA4": 2,
+    "PA5": 1,
+    "PA6": 1,
+    "PA7": 2,
+    "PA9": 1,
+    "PB0": 1,
+    "PB1": 2,
+    "PB10": 2,
+    "PB11": 2,
+    "PB12": 1,
+    "PB13": 1,
+    "PB2": 3,
+    "PB3": 1,
+    "PB4": 2,
+    "PB5": 2,
+    "PB6": 2,
+    "PB7": 2,
+    "PB8": 2,
+    "PB9": 2,
+    "PC13": 1,
+    "PC14": 1,
+    "PC15": 2,
+    "VDDA": 3
+  }
+}

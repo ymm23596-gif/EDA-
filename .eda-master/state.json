@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "完成双板布局及四角安装孔，修复接口与模拟去耦间距",
+  "stage": "双板外层布通，晶振两线等长零过孔，原生 DRC 与飞线均清零",
   "active_module": null,
   "active_special_packs": [
     "S7"
@@ -525,9 +525,9 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T19:32:06+08:00",
+  "updated_at": "2026-12-17T19:52:03+08:00",
   "hardware_case": {
-    "status": "完成双板布局及四角安装孔，修复接口与模拟去耦间距",
+    "status": "双板外层布通，晶振两线等长零过孔，原生 DRC 与飞线均清零",
     "route": "A",
     "subtype": "双开发板",
     "technical_requirements_confirmed": true,
@@ -576,6 +576,17 @@
         "外壳及插接实物未验证",
         "未进行散热实测"
       ]
+    },
+    "M07": {
+      "C8T6": {
+        "vias": 86,
+        "drc": 0
+      },
+      "ZET6": {
+        "vias": 269,
+        "drc": 0
+      },
+      "pour": "pending"
     }
   },
   "cost_saving_mode": false,
