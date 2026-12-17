@@ -2,8 +2,8 @@
   "date": "2026-12-17",
   "regression": {
     "full_passed": 46,
-    "elapsed_ms": 30906,
-    "engine": "bad444bb7f12ac37469e995a10dca959dc8004a35b0441b740532322b9e0f5a1"
+    "elapsed_ms": 66641,
+    "engine": "2724646b113b27eb17af8fc520f2b1c82dbbeb573b22737c12bcd6d915327d18"
   },
   "project_examples": [
     {
@@ -98,5 +98,388 @@
     "AP7333-元件功能手册-v1.0.pdf": "f60eb253adb915279f986e486a7a6445f5824fb63f92dce5a51fea428f39cc71",
     "HandbookCheck.json": "75eca24d7a3e1db5695578c9e2d0f98e208d533083042d8d166877ff7d5507e9",
     "Report.html": "33b1621e76c6901f06d97ad9adc04574453ac5f02b756e1825cc046330204b98"
+  },
+  "esp32": [
+    {
+      "pages": 1,
+      "components": 5,
+      "connected_refs": 5,
+      "endpoints": 14,
+      "pin_differences": {
+        "schematic_only": 0,
+        "pcb_only": 0,
+        "net_mismatch": 0
+      },
+      "placement_only": 0,
+      "netlist_only": 0,
+      "copper_layers": 2,
+      "lines": 0,
+      "arcs": 0,
+      "vias": 0,
+      "strings": 0,
+      "pours": 0,
+      "copper": 0,
+      "erc": {},
+      "drc": {
+        "Connection Error": 14,
+        "Netlist Error": 1
+      },
+      "drc_count": 15,
+      "source_and_checks_consistent": true,
+      "clear": false,
+      "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+      "index": 1,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "基线"
+    },
+    {
+      "pages": 1,
+      "components": 5,
+      "connected_refs": 5,
+      "endpoints": 14,
+      "pin_differences": {
+        "schematic_only": 0,
+        "pcb_only": 0,
+        "net_mismatch": 0
+      },
+      "placement_only": 0,
+      "netlist_only": 0,
+      "copper_layers": 2,
+      "lines": 0,
+      "arcs": 0,
+      "vias": 0,
+      "strings": 0,
+      "pours": 0,
+      "copper": 0,
+      "erc": {},
+      "drc": {
+        "Connection Error": 14,
+        "Netlist Error": 1
+      },
+      "drc_count": 15,
+      "source_and_checks_consistent": true,
+      "clear": false,
+      "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+      "index": 2,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "布局移动"
+    },
+    {
+      "pages": 1,
+      "components": 5,
+      "connected_refs": 5,
+      "endpoints": 14,
+      "pin_differences": {
+        "schematic_only": 0,
+        "pcb_only": 0,
+        "net_mismatch": 0
+      },
+      "placement_only": 0,
+      "netlist_only": 0,
+      "copper_layers": 2,
+      "lines": 0,
+      "arcs": 0,
+      "vias": 0,
+      "strings": 0,
+      "pours": 0,
+      "copper": 0,
+      "erc": {},
+      "drc": {
+        "Connection Error": 14,
+        "Netlist Error": 1
+      },
+      "drc_count": 15,
+      "source_and_checks_consistent": true,
+      "clear": false,
+      "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+      "index": 3,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "引脚互换"
+    },
+    {
+      "pages": 1,
+      "components": 5,
+      "connected_refs": 5,
+      "endpoints": 14,
+      "pin_differences": {
+        "schematic_only": 0,
+        "pcb_only": 0,
+        "net_mismatch": 0
+      },
+      "placement_only": 0,
+      "netlist_only": 0,
+      "copper_layers": 2,
+      "lines": 0,
+      "arcs": 0,
+      "vias": 0,
+      "strings": 0,
+      "pours": 0,
+      "copper": 0,
+      "erc": {},
+      "drc": {
+        "Connection Error": 14,
+        "Netlist Error": 1
+      },
+      "drc_count": 15,
+      "source_and_checks_consistent": true,
+      "clear": false,
+      "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+      "index": 4,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "信号短接"
+    },
+    {
+      "pages": 1,
+      "components": 5,
+      "connected_refs": 5,
+      "endpoints": 14,
+      "pin_differences": {
+        "schematic_only": 0,
+        "pcb_only": 0,
+        "net_mismatch": 0
+      },
+      "placement_only": 0,
+      "netlist_only": 0,
+      "copper_layers": 2,
+      "lines": 0,
+      "arcs": 0,
+      "vias": 0,
+      "strings": 0,
+      "pours": 0,
+      "copper": 0,
+      "erc": {},
+      "drc": {
+        "Connection Error": 14,
+        "Netlist Error": 1
+      },
+      "drc_count": 15,
+      "source_and_checks_consistent": true,
+      "clear": false,
+      "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+      "index": 5,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "GPIO22 配置"
+    },
+    {
+      "pages": 1,
+      "components": 6,
+      "connected_refs": 6,
+      "endpoints": 16,
+      "pin_differences": {
+        "schematic_only": 0,
+        "pcb_only": 0,
+        "net_mismatch": 0
+      },
+      "placement_only": 0,
+      "netlist_only": 0,
+      "copper_layers": 2,
+      "lines": 0,
+      "arcs": 0,
+      "vias": 0,
+      "strings": 0,
+      "pours": 0,
+      "copper": 0,
+      "erc": {},
+      "drc": {
+        "Connection Error": 16,
+        "Netlist Error": 1
+      },
+      "drc_count": 17,
+      "source_and_checks_consistent": true,
+      "clear": false,
+      "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+      "index": 6,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "零欧电阻桥接"
+    },
+    {
+      "pages": 1,
+      "components": 5,
+      "connected_refs": 5,
+      "endpoints": 14,
+      "pin_differences": {
+        "schematic_only": 0,
+        "pcb_only": 0,
+        "net_mismatch": 0
+      },
+      "placement_only": 0,
+      "netlist_only": 0,
+      "copper_layers": 2,
+      "lines": 0,
+      "arcs": 0,
+      "vias": 0,
+      "strings": 0,
+      "pours": 0,
+      "copper": 0,
+      "erc": {},
+      "drc": {
+        "Connection Error": 14,
+        "Netlist Error": 1
+      },
+      "drc_count": 15,
+      "source_and_checks_consistent": true,
+      "clear": false,
+      "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+      "index": 7,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "去耦电容移远"
+    }
+  ],
+  "comparison": [
+    {
+      "scope": "只与第 1 份 PCB 对照，未执行 ERC 或 DRC",
+      "baseline": true,
+      "differences": {
+        "refs_removed": 0,
+        "refs_added": 0,
+        "moved": 0,
+        "layer_or_rotation": 0,
+        "pins_removed": 0,
+        "pins_added": 0,
+        "net_changed": 0
+      },
+      "index": 1,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "基线"
+    },
+    {
+      "scope": "只与第 1 份 PCB 对照，未执行 ERC 或 DRC",
+      "baseline": false,
+      "differences": {
+        "refs_removed": 0,
+        "refs_added": 0,
+        "moved": 0,
+        "layer_or_rotation": 0,
+        "pins_removed": 0,
+        "pins_added": 0,
+        "net_changed": 0
+      },
+      "index": 2,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "布局移动"
+    },
+    {
+      "scope": "只与第 1 份 PCB 对照，未执行 ERC 或 DRC",
+      "baseline": false,
+      "differences": {
+        "refs_removed": 0,
+        "refs_added": 0,
+        "moved": 0,
+        "layer_or_rotation": 0,
+        "pins_removed": 0,
+        "pins_added": 0,
+        "net_changed": 2
+      },
+      "index": 3,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "引脚互换"
+    },
+    {
+      "scope": "只与第 1 份 PCB 对照，未执行 ERC 或 DRC",
+      "baseline": false,
+      "differences": {
+        "refs_removed": 0,
+        "refs_added": 0,
+        "moved": 0,
+        "layer_or_rotation": 0,
+        "pins_removed": 0,
+        "pins_added": 0,
+        "net_changed": 3
+      },
+      "index": 4,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "信号短接"
+    },
+    {
+      "scope": "只与第 1 份 PCB 对照，未执行 ERC 或 DRC",
+      "baseline": false,
+      "differences": {
+        "refs_removed": 0,
+        "refs_added": 0,
+        "moved": 0,
+        "layer_or_rotation": 0,
+        "pins_removed": 0,
+        "pins_added": 0,
+        "net_changed": 0
+      },
+      "index": 5,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "GPIO22 配置"
+    },
+    {
+      "scope": "只与第 1 份 PCB 对照，未执行 ERC 或 DRC",
+      "baseline": false,
+      "differences": {
+        "refs_removed": 0,
+        "refs_added": 1,
+        "moved": 0,
+        "layer_or_rotation": 0,
+        "pins_removed": 0,
+        "pins_added": 2,
+        "net_changed": 0
+      },
+      "index": 6,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "零欧电阻桥接"
+    },
+    {
+      "scope": "只与第 1 份 PCB 对照，未执行 ERC 或 DRC",
+      "baseline": false,
+      "differences": {
+        "refs_removed": 0,
+        "refs_added": 0,
+        "moved": 1,
+        "layer_or_rotation": 0,
+        "pins_removed": 0,
+        "pins_added": 0,
+        "net_changed": 0
+      },
+      "index": 7,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "去耦电容移远"
+    }
+  ],
+  "browser": {
+    "engine": "Chrome headless",
+    "map": {
+      "all": 5,
+      "search_U1": 1,
+      "reset": 5,
+      "bottom": 0,
+      "pending": 0,
+      "final_reset": 5
+    },
+    "manual": {
+      "local_links": 10,
+      "targets_found": true,
+      "visible_easy_pro": [
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    }
   }
 }

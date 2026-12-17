@@ -15,6 +15,13 @@ def run():
     assert not any(ca.compare_pins(left, left).values())
     diff = ca.compare_pins(left, right)
     assert diff == dict(schematic_only=1, pcb_only=1, net_mismatch=1)
+    one = ({"U1": [0, 0, 1, 90], "C1": [1, 2, 1, 0]}, left)
+    two = ({"U1": [1, 0, 2, 90], "C2": [1, 2, 1, 0]}, right)
+    assert not any(ca.compare_boards(one, one).values())
+    assert ca.compare_boards(one, two) == dict(
+        refs_removed=1, refs_added=1, moved=1, layer_or_rotation=1,
+        pins_removed=1, pins_added=1, net_changed=1,
+    )
     remove = m18.shutil.rmtree
     attempts = []
 

@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T14:02:01+08:00",
+  "updated_at": "2026-12-17T14:11:47+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -1021,10 +1021,11 @@
     "version": "v0.5.3",
     "regression": {
       "full_passed": 46,
-      "elapsed_ms": 30906,
-      "engine": "bad444bb7f12ac37469e995a10dca959dc8004a35b0441b740532322b9e0f5a1"
+      "elapsed_ms": 66641,
+      "engine": "2724646b113b27eb17af8fc520f2b1c82dbbeb573b22737c12bcd6d915327d18"
     },
     "report": "docs/报告/嘉立创EDA实操验证-v0.5.3.md",
-    "observations": "docs/报告/客户端验证数据-v0.5.3.json"
+    "observations": "docs/报告/客户端验证数据-v0.5.3.json",
+    "pdf": "docs/报告/EDA-Client-Validation-v0.5.3.pdf"
   }
 }

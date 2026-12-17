@@ -137,6 +137,35 @@ def compare_pins(schematic, pcb):
     }
 
 
+def pcb_snapshot(key):
+    """只读对照所需的位号、锚点与引脚。不会输出原始设计。"""
+    data = tree(key)
+    uid = data["boards"][0]["uuid"]
+    if invoke(key, OPEN, id=data["id"], uuid=uid) is not True:
+        raise ValueError("活动 PCB 不符")
+    positions = m06_eda.positions(CLIENT, key, uid)
+    pins = net_map(invoke(key, NET, uuid=uid))
+    if tree(key) != data or pins.keys() - positions.keys():
+        raise ValueError("工程树变化或存在未定位的网表位号")
+    return positions, pins
+
+
+def compare_boards(before, after):
+    old, a = before
+    new, b = after
+    common = old.keys() & new.keys()
+    diff = compare_pins(a, b)
+    return {
+        "refs_removed": len(old.keys() - new.keys()),
+        "refs_added": len(new.keys() - old.keys()),
+        "moved": sum(old[k][:2] != new[k][:2] for k in common),
+        "layer_or_rotation": sum(old[k][2:] != new[k][2:] for k in common),
+        "pins_removed": diff["schematic_only"],
+        "pins_added": diff["pcb_only"],
+        "net_changed": diff["net_mismatch"],
+    }
+
+
 def audit(key):
     data = tree(key)
     pages = data["pages"]
@@ -223,16 +252,30 @@ def signatures():
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("copies", nargs="+", type=Path)
+    ap.add_argument("--compare-pcb", action="store_true", help="只比较首板与后续副本，不作放行检查")
     args = ap.parse_args()
+    if args.compare_pcb and len(args.copies) < 2:
+        ap.error("对照模式至少需要两份同源 PCB 副本")
     bridge = m01.probe(CLIENT)
     if not bridge["ready"] or bridge["result_channel"] is not True:
         raise ValueError("客户端桥接、版本或返回通道未就绪")
     signatures()
+    baseline = None
     status = 0
     for number, path in enumerate(args.copies, 1):
         print(f"正在只读核对样板 {number}", file=sys.stderr, flush=True)
         with write_session(), isolated(path) as key:
-            result = audit(key)
+            if args.compare_pcb:
+                snapshot = pcb_snapshot(key)
+                if baseline is None:
+                    baseline = snapshot
+                delta = compare_boards(baseline, snapshot)
+                result = dict(
+                    scope="只与第 1 份 PCB 对照，未执行 ERC 或 DRC",
+                    baseline=number == 1, differences=delta,
+                )
+            else:
+                result = audit(key)
         print(
             json.dumps(
                 dict(result, index=number, bridge=bridge["bridge_version"], session_closed=True),
@@ -240,7 +283,10 @@ def main():
             ),
             flush=True,
         )
-        if not result["clear"]:
+        if args.compare_pcb:
+            if any(result["differences"].values()):
+                status = 2
+        elif not result["clear"]:
             status = 2
     return status
 
