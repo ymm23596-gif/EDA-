@@ -8,7 +8,9 @@ import subprocess
 import sys
 from copy import deepcopy
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from contextlib import contextmanager
+from tempfile import mkdtemp
+import time
 
 from m02 import ROOT, read_json
 from m10 import digest
@@ -109,6 +111,34 @@ def enrich(parts, options, model=None):
     return offline, signature, reason if offline else ""
 
 
+@contextmanager
+def print_workspace(result):
+    """独立缓存隔离浏览器延迟释放的文件，绝不把用户配置写进制造包。"""
+    base = ROOT / ".local" / "m18-print"
+    if not base.resolve().is_relative_to(ROOT):
+        raise ValueError("打印缓存目录越界")
+    base.mkdir(parents=True, exist_ok=True)
+    work = Path(mkdtemp(dir=base))
+    try:
+        yield work
+    finally:
+        for delay in (0, 0.15, 0.4, 1, 2):
+            if delay:
+                time.sleep(delay)
+            if not work.exists():
+                break
+            if work.is_symlink() or work.resolve().parent != base.resolve():
+                result["cleanup"] = "打印缓存路径变化，未自动清理"
+                break
+            try:
+                shutil.rmtree(work)
+                break
+            except OSError:
+                continue
+        else:
+            result["cleanup"] = "打印缓存仍被占用，保留在 .local/m18-print/" + work.name
+
+
 def print_pdf(source, target, engine, work):
     if engine == "weasyprint":
         exe = shutil.which("weasyprint")
@@ -181,8 +211,7 @@ def export(folder, project, version, bom, netlist, options=None, *, stamp="", mo
         pdf=PRINT_HINT,
         attempts=[],
     )
-    with TemporaryDirectory(dir=folder) as tmp:
-        root = Path(tmp)
+    with print_workspace(result) as root:
         pdf = None
         for i, engine in enumerate(engines()):
             mode = "weasyprint" if engine == "weasyprint" else "browser"

@@ -16,7 +16,7 @@
   "datasheets_read": [],
   "pending_risks": [
     "尚无板卡需求基线。用户决定待工具开发后再启动硬件案例。",
-    "预览方法已查到签名，工程预览输出与几何视觉验收待真实案例验证。"
+    "已查看独立样板的原理图和 PCB 预览，仅作状态参考。正式工程几何、视觉及实板验收未执行。"
   ],
   "project_baseline_commit": "327934a",
   "changelog": "docs/变更日志.md",
@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T09:22:33+08:00",
+  "updated_at": "2026-12-17T14:02:01+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -1012,8 +1012,19 @@
       {
         "scope": "独立样板实操与装配选页",
         "evidence": "tests/case-45-client-audit/实际输出/结果.json"
+      },
+      {
+        "scope": "逐脚核对与 M18 打印隔离",
+        "evidence": "tests/case-46-print-and-nets/实际输出/结果.json"
       }
     ],
-    "version": "v0.5.2"
+    "version": "v0.5.3",
+    "regression": {
+      "full_passed": 46,
+      "elapsed_ms": 30906,
+      "engine": "bad444bb7f12ac37469e995a10dca959dc8004a35b0441b740532322b9e0f5a1"
+    },
+    "report": "docs/报告/嘉立创EDA实操验证-v0.5.3.md",
+    "observations": "docs/报告/客户端验证数据-v0.5.3.json"
   }
 }

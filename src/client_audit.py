@@ -106,7 +106,9 @@ def tree(key):
     for _ in range(16):
         value = invoke(key, TREE)
         if value and value.get("pages") and value.get("boards"):
-            (board,) = value["boards"]
+            if len(value["boards"]) != 1:
+                raise ValueError("仅支持独立单板副本")
+            board = value["boards"][0]
             pages = value["pages"]
             if (
                 not value["id"]
@@ -120,6 +122,19 @@ def tree(key):
             return value
         time.sleep(0.45)
     raise ValueError("等待工程树超时，未取得原理图和 PCB")
+
+
+def compare_pins(schematic, pcb):
+    """逐脚核对原生网名。仅返回差异计数，不公开项目网络或料号。"""
+    def endpoints(pins):
+        return {(ref, pin): net for ref, row in pins.items() for pin, net in row.items()}
+
+    left, right = endpoints(schematic), endpoints(pcb)
+    return {
+        "schematic_only": len(left.keys() - right.keys()),
+        "pcb_only": len(right.keys() - left.keys()),
+        "net_mismatch": sum(left[k] != right[k] for k in left.keys() & right.keys()),
+    }
 
 
 def audit(key):
@@ -138,6 +153,7 @@ def audit(key):
     activate(pages[0]["uuid"])
     baseline = source()
     erc = m04_eda.native_check(CLIENT, key, dict(uuid=pages[0]["parentSchematicUuid"], pages=pages))
+    schematic = net_map(invoke(key, "return await eda.sch_Netlist.getNetlist('Protel2');"))
     activate(uid)
     raw = m05_eda.readback(CLIENT, key, uid)["readback"]
     placements = m06_eda.positions(CLIENT, key, uid)
@@ -147,6 +163,7 @@ def audit(key):
     pins = net_map(invoke(key, NET, uuid=uid))
     if not isinstance(erc, list) or not isinstance(drc, list) or final["uuid"] != uid:
         raise ValueError("原生检查未返回有效的目标板结果")
+    differences = compare_pins(schematic, pins)
     missing = sorted(placements.keys() - pins.keys())
     extra = sorted(pins.keys() - placements.keys())
 
@@ -164,6 +181,7 @@ def audit(key):
         "components": len(placements),
         "connected_refs": len(pins),
         "endpoints": sum(len(v) for v in pins.values()),
+        "pin_differences": differences,
         "placement_only": len(missing),
         "netlist_only": len(extra),
         "copper_layers": sum(x.get("kind") == "copper" for x in raw["stack"]["layers"]),
@@ -173,7 +191,7 @@ def audit(key):
         "drc": dict(counts(drc)),
         "drc_count": len(drc),
         "source_and_checks_consistent": stable,
-        "clear": stable and not (erc or drc or missing or extra),
+        "clear": stable and not (erc or drc or missing or extra or any(differences.values())),
         "scope": "原生只读抽查，不签发 M09 或量产放行记录",
     }
 
@@ -186,6 +204,7 @@ def signatures():
         "DMT_Schematic": {"getAllSchematicPagesInfo": 0},
         "DMT_Pcb": {"getAllPcbsInfo": 0, "getCurrentPcbInfo": 0},
         "SYS_FileManager": {"getDocumentSource": 0},
+        "SCH_Netlist": {"getNetlist": 1},
         "PCB_Net": {"getNetlist": 1},
         "PCB_Drc": {"check": 3},
         "PCB_PrimitiveString": {"getAll": 0},

@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-17",
+  "regression": {
+    "full_passed": 46,
+    "elapsed_ms": 30906,
+    "engine": "bad444bb7f12ac37469e995a10dca959dc8004a35b0441b740532322b9e0f5a1"
+  },
+  "project_examples": [
+    {
+      "pages": 1,
+      "components": 5,
+      "connected_refs": 5,
+      "endpoints": 11,
+      "pin_differences": {
+        "schematic_only": 0,
+        "pcb_only": 0,
+        "net_mismatch": 0
+      },
+      "placement_only": 0,
+      "netlist_only": 0,
+      "copper_layers": 2,
+      "lines": 16,
+      "arcs": 0,
+      "vias": 0,
+      "strings": 4,
+      "pours": 0,
+      "copper": 0,
+      "erc": {},
+      "drc": {},
+      "drc_count": 0,
+      "source_and_checks_consistent": true,
+      "clear": true,
+      "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+      "index": 1,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "AP7333"
+    },
+    {
+      "pages": 1,
+      "components": 10,
+      "connected_refs": 10,
+      "endpoints": 26,
+      "pin_differences": {
+        "schematic_only": 0,
+        "pcb_only": 0,
+        "net_mismatch": 0
+      },
+      "placement_only": 0,
+      "netlist_only": 0,
+      "copper_layers": 2,
+      "lines": 0,
+      "arcs": 0,
+      "vias": 0,
+      "strings": 0,
+      "pours": 0,
+      "copper": 0,
+      "erc": {
+        "warn": 1
+      },
+      "drc": {
+        "Connection Error": 26,
+        "Netlist Error": 1
+      },
+      "drc_count": 27,
+      "source_and_checks_consistent": true,
+      "clear": false,
+      "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+      "index": 2,
+      "bridge": "4.1.128.eafc08c8",
+      "session_closed": true,
+      "name": "Type-C 555"
+    }
+  ],
+  "scope": "公开样例副本，仅检查工具行为。未使用用户工程，未进行硬件放行。",
+  "package_sha256": "0cc3f35274757752faa61feef6a2ad4b661b83818a3824d65cf09098f315e2c2",
+  "package_contents": {
+    "Bom.csv": "f3319df7ec8c151f838784c812a798fc9189ed9332cd76f5931dc0e36cb9ecd4",
+    "Position.csv": "1910e1304502db4ed03d12fc3d291e9872cecf518fc1deb15a90597ea070f9e5",
+    "AssemblyCheck.json": "60a14f6336102b7d638377f5ee81b3b2686d1e2541bd499625e2fe4f387a4055",
+    "Gerber.zip": "5f567980077d588fd0e617da68d47cff20ffa3f876ad49d7fc8b207a0dd8e2d7",
+    "Assembly.pdf": "f7c2534d69010f522d424f5b2f901c372d94d578eacdc3a2cea36246327143b7",
+    "AssemblyMap.html": "f3c4976a4c5c961c9c842155459a79b672cb49aa9c4d82d8324b76abcbcf280a",
+    "Schematic.png": "aaa9fc6d5635c40861f090560bd77986fe1ed0dc07f5cf3e72bbaf3505804144",
+    "PCB.png": "2dfaf3d56a986bf80b8eb0ac98c3e41c023df2dbe41a01ed123a355c362f8369",
+    "Impedance.csv": "7affcfdc5dbeb8c384a94b08cde0f767d140b4217c35c9c519a6f9876d00c671",
+    "Base.step": "a046985c7df4d11b8bc9943c28cd0936eece3f521c47e92f1f3d7d1b1d35cd4c",
+    "Lid.step": "76bf697cbb7ee9aaa919ae95ce1b04378d5ca5415854629b7fe6e5ef2d76d069",
+    "Base.stl": "b0fd82e35d074810bd93a75406c76a9261125a00271705408540dd28615c84d5",
+    "Lid.stl": "7a27b01fe11b4855c58b522189474016c7ed6ee83ba7da1e7997d85031c5ce28",
+    "Base.3mf": "3ef137b0068923d28f2861c1660efa9352d33ac5268625cffc7054249ff2f48a",
+    "Lid.3mf": "a9fda80085382f5acdeeb9476ab0b4ade5bd7586c6355b5822438ac26de321b8",
+    "TestEnvelope.json": "121140c7670f6e43d82e96541922f6b2571894031a69b5453d91cb65d47fcbf4",
+    "AP7333-元件功能手册-v1.2.html": "8602dc95fd9379fb55cbdbbf82994c4f47640740d55472d7584d8b130d09bfef",
+    "AP7333-元件功能手册-v1.2.pdf": "59dedaae6785acae44fd79b2106cf1f16b44dcaaef09fbd6e4b6d683d1d9b182",
+    "DualCheck.json": "087e6c2d0a43dafb01b333aaf225c5eed02ff25def63e7fc9fc0582cdc7a114d",
+    "AP7333-元件功能手册-v1.0.html": "18942806a2d9bb9cfd4879c5e1c8ffe4b2199d0ea27a3a39de678853b0fe45ce",
+    "AP7333-元件功能手册-v1.0.pdf": "f60eb253adb915279f986e486a7a6445f5824fb63f92dce5a51fea428f39cc71",
+    "HandbookCheck.json": "75eca24d7a3e1db5695578c9e2d0f98e208d533083042d8d166877ff7d5507e9",
+    "Report.html": "33b1621e76c6901f06d97ad9adc04574453ac5f02b756e1825cc046330204b98"
+  }
+}

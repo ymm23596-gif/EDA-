@@ -8,7 +8,7 @@
 
 [查看 v0.5.0 升级与验证报告（PDF）](docs/报告/EDA-Upgrade-v0.5.0.pdf) · [回归记录核验](tests/case-41-regression/输入说明.md) · [按板数预筛物料](tests/case-42-bom/输入说明.md) · [同批交付复核](tests/case-43-release/输入说明.md)
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [45 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 13 个专项包均已接入工具，共有 [46 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
@@ -17,6 +17,8 @@ S11 规则备份和 S13 资产采集通过官方 CLI 读取活动板文档源。
 **客户端实操修复**　M08、M09 按原生违规明细计数。M11 支持同一 CLI 会话切页后恢复原文档。M11、M14、M17、S11、S13 使用同一文档源核验规则，保留原始备份，仅消除已识别的 DOCHEAD 采集时钟和客户端随机值。升级后旧快照须重新采集。详见[案例 44](tests/case-44-native/输入说明.md)。
 
 ### 在嘉立创 EDA 专业版中复测
+
+[查看 v0.5.3 客户端实操报告与逐项验证范围](docs/报告/嘉立创EDA实操验证-v0.5.3.md)。独立样板仅用于工具验证。
 
 将一份独立、未打开的单板测试副本及其关联目录放在仓库内，例如 `.local/demo/`。打开客户端后执行以下命令。
 
