@@ -22,7 +22,7 @@ def run_case(folder, env, timeout):
             env=env,
             capture_output=True,
             encoding="utf8",
-            errors="replace",
+            errors="strict",
             timeout=timeout,
         )
         if proc.returncode:
@@ -32,7 +32,7 @@ def run_case(folder, env, timeout):
         result = controller.loads(proc.stdout)
         if not isinstance(result, dict) or not result:
             return "需要非空 JSON 对象"
-        if any(result.get(key) is False for key in ("ok", "passed", "success")):
+        if any(key in result and result[key] is not True for key in ("ok", "passed", "success")):
             return "案例明确报告失败"
     except subprocess.TimeoutExpired:
         return f"超过 {timeout} 秒"
@@ -55,7 +55,14 @@ def main():
     parser.add_argument(
         "--report", action="store_true", help="在 .eda-master/local 下记录本轮耗时和结果"
     )
+    parser.add_argument("--verify", action="store_true", help="仅核验本地全量回归报告")
     args = parser.parse_args()
+    if args.verify:
+        if args.modules or args.report:
+            parser.error("--verify 单独使用")
+        status = controller.regression_status(ROOT)
+        print(json.dumps(status, ensure_ascii=False))
+        raise SystemExit(0 if status["passed"] is True else 1)
     if args.timeout < 1:
         parser.error("超时应为正整数")
     cases = sorted(d for d in (ROOT / "tests").glob("case-*") if d.is_dir())
@@ -78,6 +85,7 @@ def main():
     )
     start = time.monotonic()
     engine = controller.engine_digest(ROOT)
+    inputs = controller.test_inputs(ROOT)
     materials = controller.audit_digest(ROOT)
 
     def execute(folder):
@@ -94,13 +102,19 @@ def main():
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(execute, cases))
     failed = [r["case"] for r in results if not r["passed"]]
-    unchanged = controller.engine_digest(ROOT) == engine and controller.audit_digest(ROOT) == materials
+    unchanged = (
+        controller.engine_digest(ROOT) == engine
+        and controller.audit_digest(ROOT) == materials
+        and controller.test_inputs(ROOT) == inputs
+    )
     if args.report:
         from tempfile import NamedTemporaryFile
 
         with NamedTemporaryFile(dir=local, mode="w", encoding="utf8", delete=False) as f:
             json.dump(
                 {
+                    "schema": "eda-checkup/2",
+                    "inputs": inputs,
                     "engine": engine,
                     "materials": materials,
                     "unchanged": unchanged,

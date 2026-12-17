@@ -514,7 +514,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T08:22:11+08:00",
+  "updated_at": "2026-12-17T08:36:52+08:00",
   "hardware_case": {
     "status": "用户暂缓",
     "route": "A",
@@ -969,5 +969,16 @@
       "full_passed": 40,
       "engine": "a98ff53fd1d311a1505272abe3b7607e4e736c03c5d7b7cdf2b54439fb2214da"
     }
+  },
+  "quality_upgrade": {
+    "baseline": "24c2b09",
+    "hardware_run_complete": false,
+    "changes": [
+      {
+        "scope": "M00 与 M12 回归证据核验",
+        "evidence": "tests/case-41-regression/实际输出/结果.json"
+      }
+    ],
+    "version": "v0.4.2"
   }
 }

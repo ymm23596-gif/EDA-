@@ -17,6 +17,7 @@ INTEGRATION = (
     "case-38-state-guard",
     "case-39-catalog",
     "case-40-assembly",
+    "case-41-regression",
 )
 MASTER_SHA256 = "328afc8125c546b7fec61ad4d5c937609247223769130c9d029ac0afa4b32d8f"
 
@@ -62,8 +63,12 @@ def master_ok(root):
 def engine_digest(root):
     """跨系统统一换行，新增、改名、删除任一依赖均改变指纹。"""
     paths = [root / name for name in ("AGENTS.md", "GEMINI.md", "skills/pcb-skill/current.json")]
-    paths.extend((root / "src").glob("*.py"))
-    paths.extend((root / "modules").glob("*.md"))
+    for folder in ("src", "modules"):
+        paths.extend(
+            p
+            for p in (root / folder).rglob("*")
+            if "__pycache__" not in p.parts and p.suffix != ".pyc"
+        )
     h = hashlib.sha256()
     for file in sorted((p for p in paths if p.is_file()), key=lambda p: p.as_posix()):
         h.update(file.relative_to(root).as_posix().encode() + b"\0")
@@ -71,18 +76,99 @@ def engine_digest(root):
     return h.hexdigest()
 
 
+def test_inputs(root):
+    """逐案记录整个目录的原始字节，保留二进制与换行差异。"""
+    base = root / "tests"
+    result = {}
+    for folder in sorted(base.glob("case-*")):
+        if not folder.is_dir():
+            continue
+        h = hashlib.sha256()
+        for path in sorted(folder.rglob("*")):
+            if "__pycache__" in path.parts or path.suffix == ".pyc" or not path.is_file():
+                continue
+            h.update(path.relative_to(folder).as_posix().encode() + b"\0")
+            h.update(hashlib.sha256(path.read_bytes()).digest())
+        result[folder.name] = h.hexdigest()
+    return result
+
+
+def regression_status(root):
+    """本地证据的完整性和时效检查，不依赖文档提交哈希。"""
+    path = root / ".eda-master/local/checkup-full.json"
+
+    def status(ok, reason):
+        return {"passed": ok, "reason": reason}
+
+    if not path.is_file():
+        return status(None, "缺全量报告，请运行 checkup.py --jobs 4 --report")
+    try:
+        data = read_json(path)
+        if (
+            not isinstance(data, dict)
+            or data.get("schema") != "eda-checkup/2"
+            or data.get("scope") != "full"
+        ):
+            return status(False, "需要新版全量报告")
+        if not master_ok(root) or data.get("engine") != engine_digest(root):
+            return status(False, "主控、模块或工具依赖已变更")
+        saved = data.get("inputs")
+        if not isinstance(saved, dict):
+            return status(False, "缺少案例输入指纹")
+        inputs = test_inputs(root)
+        changed = sorted(k for k in inputs.keys() | saved.keys() if saved.get(k) != inputs.get(k))
+        if changed or inputs != saved:
+            return status(False, "案例材料已变更 " + "、".join(changed))
+        names = list(inputs)
+        if coverage(names) or any(not (root / "tests" / k / "run.py").is_file() for k in names):
+            return status(False, "案例入口缺失或重复")
+        rows = data.get("results")
+        if (
+            not isinstance(rows, list)
+            or any(not isinstance(r, dict) for r in rows)
+            or [r.get("case") for r in rows] != names
+        ):
+            return status(False, "案例清单缺失、重复或顺序异常")
+        times = [data.get("elapsed_ms"), *(r.get("ms") for r in rows)]
+        if (
+            any(type(t) != int or t < 0 for t in times)
+            or max(times) > times[0]
+            or type(data.get("jobs")) != int
+            or not 1 <= data["jobs"] <= 8
+        ):
+            return status(False, "耗时或并发记录无效")
+        if (
+            data.get("unchanged") is not True
+            or data.get("passed") is not True
+            or any(r.get("passed") is not True for r in rows)
+        ):
+            return status(False, "回归未全部通过或运行期间材料有变更")
+        return {
+            "passed": True,
+            "reason": "当前工具与案例材料匹配",
+            "cases": len(names),
+            "elapsed_ms": times[0],
+        }
+    except (ValueError, OSError, RecursionError):
+        return status(False, "报告或材料无法读取")
+
+
 def audit_digest(root):
-    """M12 还依赖检出提交、参赛文档与逐案例材料。"""
-    paths = [root / name for name in ("README.md", "docs/验收表.md", "docs/视频脚本.md")]
-    for case in sorted((root / "tests").glob("case-*")):
-        if case.is_dir():
-            paths.extend(
-                case / f for f in ("输入说明.md", "预期结果.md", "run.py", "实际输出/结果.json")
-            )
+    """M12 的只读缓存还依赖提交、参赛文档与本地回归证据。"""
+    paths = [
+        root / name
+        for name in (
+            "README.md",
+            "docs/验收表.md",
+            "docs/视频脚本.md",
+            ".eda-master/local/checkup-full.json",
+        )
+    ]
     head = b""
     if (root / ".git").exists():
         head = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=root, timeout=10)
     h = hashlib.sha256(head)
+    h.update(json.dumps(test_inputs(root), sort_keys=True).encode())
     for path in paths:
         h.update(path.relative_to(root).as_posix().encode() + b"\0")
         h.update(hashlib.sha256(path.read_bytes()).digest() if path.is_file() else b"-")
@@ -110,4 +196,5 @@ def overview(root):
         "packs": len(PACKS),
         "missing_or_duplicate": coverage(names),
         "engine": engine_digest(root),
+        "regression": regression_status(root),
     }

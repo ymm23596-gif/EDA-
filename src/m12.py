@@ -118,7 +118,9 @@ def audit(root, online=False):
         match = re.match(r"([a-f0-9]+) (\S+) (M\d\d|S\d{1,2})·", line)
         if match:
             commits.setdefault(match[3], []).append(match[1] + " " + match[2])
+    regression = controller.regression_status(root)
     checks = {
+        "同版全量回归": regression["passed"],
         "主控双入口": controller.master_ok(root),
         "主控与各模块案例覆盖": not controller.coverage(cases),
         "README 与完整话题": TOPIC in readme,
@@ -140,6 +142,7 @@ def audit(root, online=False):
         checks["远端与本地一致"] = remote_matches(root, url)
     return {
         "checks": checks,
+        "regression": regression,
         "cases": cases,
         "coverage_gaps": controller.coverage(cases),
         "commits": commits,
@@ -162,6 +165,7 @@ def inspection(data):
                 for k, v in data["checks"].items()
             ],
         ),
+        "全量回归 · " + data["regression"]["reason"],
         "案例缺失或重复 " + "、".join(data["coverage_gaps"]) if data.get("coverage_gaps") else "",
         "案例材料缺项为 " + "、".join(data["incomplete_cases"])
         if data.get("incomplete_cases")
