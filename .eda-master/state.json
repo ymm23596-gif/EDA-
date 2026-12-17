@@ -4,19 +4,29 @@
   "project_root": ".",
   "repo_url": "https://github.com/ymm23596-gif/EDA-",
   "branch": "main",
-  "task_mode": "参赛工具开发",
+  "task_mode": "A 新板设计",
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "参赛工具已集成 00 主控、M01～M18 和 S1～S13，硬件任务按用户要求暂缓",
+  "stage": "锁定两款 STM32 开发板需求，卸载 M01，交接 M02",
   "active_module": null,
-  "active_special_packs": [],
+  "active_special_packs": [
+    "S7"
+  ],
   "module_source": "用户在对话中逐个发送",
-  "requirements_baseline": null,
+  "requirements_baseline": {
+    "REQ-01": "分别绘制 STM32F103C8T6 与 STM32F103ZET6，两个独立本地工程",
+    "REQ-02": "USB-C 5V 仅供电，3.3V 稳压，8 MHz 外部晶振",
+    "REQ-03": "复位、启动选择、SWD、串口下载和 GPIO 引出，用户灯与按键",
+    "REQ-04": "四层，1.6 mm，绿油白字，2.54 mm 排针，四角安装孔",
+    "REQ-05": "C8 约 65×45 mm，ZE 约 100×80 mm，允许按布局调整",
+    "REQ-06": "执行 S7 适用性检查，开放调试，不烧录、不锁芯片",
+    "REQ-07": "原理图先行，ERC 清零后导入 PCB，DRC 清零后才可申请制造导出"
+  },
   "datasheets_read": [],
   "pending_risks": [
-    "尚无板卡需求基线。用户决定待工具开发后再启动硬件案例。",
-    "已查看独立样板的原理图和 PCB 预览，仅作状态参考。正式工程几何、视觉及实板验收未执行。"
+    "两板设计尚未完成，尚无实板测试。",
+    "调试接口开放，未启用安全启动、密钥注入或量产读保护。"
   ],
   "project_baseline_commit": "327934a",
   "changelog": "docs/变更日志.md",
@@ -514,12 +524,12 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T14:11:47+08:00",
+  "updated_at": "2026-12-17T14:25:31+08:00",
   "hardware_case": {
-    "status": "用户暂缓",
+    "status": "方案确认，准备选型",
     "route": "A",
-    "subtype": null,
-    "technical_requirements_confirmed": false,
+    "subtype": "双开发板",
+    "technical_requirements_confirmed": true,
     "motherboard": null,
     "image_identification": null
   },
