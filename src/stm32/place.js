@@ -5,14 +5,12 @@ const before=await fm.getDocumentSource();
 try{
  const all=await pc.getAll();
  check(all.length===Object.keys(a.places).length,'count');
- const L=eda.pcb_PrimitiveLine,A=eda.pcb_PrimitiveArc,P=eda.pcb_PrimitivePad;
+ const L=eda.pcb_PrimitivePolyline,P=eda.pcb_PrimitivePad;
  if(a.outline){
- check(!(await L.getAll()).length,'not empty');
- for(let [x,y,u,v] of [[R,0,W-R,0],[W,R,W,H-R],[W-R,H,R,H],[0,H-R,0,R]]){
- let p=await L.create('',11,x,y,u,v,10,true);
- check(p&&p.getState_Layer()===11&&Math.abs(p.getState_StartX()-x)<0.01,'outline');}
- for(let q of [[W-R,0,W,R],[W,H-R,W-R,H],[R,H,0,H-R],[0,R,R,0]]){
- check(await A.create('',11,...q,90,10,1,true),'radius')}
+ check(!(await L.getAll(undefined,11)).length,'not empty');
+ const poly=eda.pcb_MathPolygon.createPolygon(['R',0,H,W,H,0,R]);
+ let out=await L.create('',11,poly,10,true);
+ check(out&&out.getState_Layer()===11&&(await L.getAll(undefined,11)).length===1,'outline');
  let r=mm(4);
  for(let x of [r,W-r])for(let y of [r,H-r]){
  let hole=await P.create(12,'',x,y,0,['ELLIPSE',mm(3.2),mm(3.2)],'', ['ROUND',mm(3.2)],0,0,0,false,0,undefined,undefined,undefined,true);
