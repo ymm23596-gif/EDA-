@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "锁定两款 STM32 开发板需求，卸载 M01，交接 M02",
+  "stage": "双板方案及二十种物料核查，卸载 M02，交接 M03",
   "active_module": null,
   "active_special_packs": [
     "S7"
@@ -524,14 +524,15 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T14:25:31+08:00",
+  "updated_at": "2026-12-17T14:38:37+08:00",
   "hardware_case": {
     "status": "方案确认，准备选型",
     "route": "A",
     "subtype": "双开发板",
     "technical_requirements_confirmed": true,
     "motherboard": null,
-    "image_identification": null
+    "image_identification": null,
+    "selection": "projects/STM32/parts.json"
   },
   "cost_saving_mode": false,
   "repository_baseline": {
