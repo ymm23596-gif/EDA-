@@ -8,7 +8,7 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "双板四页原理图 ERC 清零，517 个端点核对通过，交接 M05",
+  "stage": "原理图导入两块关联 PCB，逐脚核对后备份原始版图",
   "active_module": null,
   "active_special_packs": [
     "S7"
@@ -525,9 +525,9 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T19:18:51+08:00",
+  "updated_at": "2026-12-17T19:22:51+08:00",
   "hardware_case": {
-    "status": "双板四页原理图 ERC 清零，517 个端点核对通过，交接 M05",
+    "status": "原理图导入两块关联 PCB，逐脚核对后备份原始版图",
     "route": "A",
     "subtype": "双开发板",
     "technical_requirements_confirmed": true,
@@ -553,6 +553,10 @@
         0,
         0
       ]
+    },
+    "M05": {
+      "C8T6": 163,
+      "ZET6": 354
     }
   },
   "cost_saving_mode": false,

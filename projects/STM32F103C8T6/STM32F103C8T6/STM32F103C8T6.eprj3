@@ -59,7 +59,17 @@
         "updateTime": 1797490551437
       }
     },
-    "pcbs": {},
+    "pcbs": {
+      "3f1033989aa7ebc4": {
+        "uuid": "3f1033989aa7ebc4",
+        "title": "PCB1",
+        "board": "3e4e5d87c113e90e",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797506402719",
+        "updateTime": 1797506402719
+      }
+    },
     "panels": {},
     "blockSymbols": {},
     "owner": {
