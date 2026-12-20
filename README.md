@@ -67,6 +67,8 @@ M11 同时导出 BOM 和 Gerber 后会询问是否附带手册，默认否。选
 
 ## 一键回归与发布检查
 
+**隔离回归**　推荐运行 `python -B -X utf8 src/checkup.py --isolated --jobs 4 --report`，随后用 `python -B -X utf8 src/checkup.py --verify` 核验。工具在仓库内新建临时目录，使用空的工程与导出目录，检查运行前后的程序、案例和原始输入。Git 测试只使用本地文件协议。隔离针对工程目录和测试材料，仍请只运行可信代码。
+
 **按板数预筛 BOM**　`python -B -X utf8 src/m02.py --catalog tests/case-42-bom/parts.csv --bom tests/case-42-bom/bom.csv --boards 20` 可复现[合成案例 42](tests/case-42-bom/输入说明.md)。支持 UTF-8、带字节序标记的 UTF-16 和 GB18030，分隔符可用逗号、制表符或分号。明确不贴的位号单列，缺料号或装配标记不明时保留待核。每种工艺分别按 `max(单板位号数 × 板数 + 该批损耗, MOQ)` 估算。零 MOQ 按未知处理，短缺仅供预筛，正式下单前需核实数量与冲突项。
 
 **M02 离线预筛**　从 [CDFER 数据源](https://github.com/CDFER/jlcpcb-parts-database) 将 Basic and Preferred Parts CSV 保存到 `.local/parts.csv`，运行 `python -B -X utf8 src/m02.py --catalog .local/parts.csv --lookup C14663 --needed 20 --package 0603`。也可将 `--lookup` 和后续参数换成方案 JSON 文件路径。结果保留原始时间与同料号多条记录，不会代替实时库存、MOQ、AVL 或手册核对。

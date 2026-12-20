@@ -1149,6 +1149,11 @@
       "tests/case-49-copy-safety/实际输出/结果.json",
       "tests/case-50-review-map/实际输出/结果.json",
       "docs/报告/v0.6.0/README.md"
-    ]
+    ],
+    "regression": {
+      "isolated": true,
+      "full_passed": 50,
+      "engine": "ff263fc0ba0e5d05e689b19a78d1999f20d192291a592e2d7e09cb43bec6a556"
+    }
   }
 }

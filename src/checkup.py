@@ -3,6 +3,8 @@
 import argparse
 import json
 import os
+import shutil
+from contextlib import nullcontext
 import subprocess
 import sys
 import time
@@ -15,11 +17,47 @@ import controller
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run_case(folder, env, timeout):
+def copy_inputs(root, target):
+    """复制案例所需材料。硬件目录重建为空，不复制 Git 配置和本机缓存。"""
+    from review_copy import plain
+
+    def copy(path):
+        plain(path)
+        if path.is_dir():
+            for entry in path.iterdir():
+                if entry.name != "__pycache__" and entry.suffix != ".pyc":
+                    copy(entry)
+        elif path.is_file():
+            out = target / path.relative_to(root)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, out)
+        else:
+            raise ValueError("回归输入中有特殊文件")
+
+    for folder in ("src", "modules", "tests"):
+        copy(root / folder)
+    for folder, names in {
+        "": ("AGENTS.md", "GEMINI.md", "README.md", ".gitignore", ".gitattributes"),
+        ".eda-master": ("state.json", "handoff.md"),
+        "docs": ("变更日志.md", "验收表.md", "视频脚本.md"),
+        "skills": ("pcbagent-integration-hermes", "pcb-skill/current.json"),
+    }.items():
+        base = root / folder
+        if base.is_dir():
+            plain(base)
+            for name in names:
+                if (base / name).exists():
+                    plain((base / name).parent)
+                    copy(base / name)
+    for name in ("projects", "exports", ".local", ".eda-master/local"):
+        (target / name).mkdir(parents=True, exist_ok=True)
+
+
+def run_case(folder, env, timeout, cwd=ROOT):
     try:
         proc = subprocess.run(
             [sys.executable, "-B", "-X", "utf8", str(folder / "run.py")],
-            cwd=ROOT,
+            cwd=cwd,
             env=env,
             check=False,
             capture_output=True,
@@ -58,9 +96,14 @@ def main():
         "--report", action="store_true", help="在 .eda-master/local 下记录本轮耗时和结果"
     )
     parser.add_argument("--verify", action="store_true", help="仅核验本地全量回归报告")
+    parser.add_argument(
+        "--isolated",
+        action="store_true",
+        help="在临时副本运行，使用空的 projects、exports 和仅本地 Git 协议",
+    )
     args = parser.parse_args()
     if args.verify:
-        if args.modules or args.report:
+        if args.modules or args.report or args.isolated:
             parser.error("--verify 单独使用")
         status = controller.regression_status(ROOT)
         print(json.dumps(status, ensure_ascii=False))
@@ -75,16 +118,14 @@ def main():
         )
     if args.modules:
         prefixes = tuple(f"case-{controller.CASES[k]:02d}-" for k in [*args.modules, "M00"])
-        cases = [p for p in cases if p.name.startswith(prefixes) or p.name in controller.INTEGRATION]
+        cases = [
+            p for p in cases if p.name.startswith(prefixes) or p.name in controller.INTEGRATION
+        ]
     local = ROOT / ".eda-master/local"
     local.mkdir(parents=True, exist_ok=True)
     paths = [ROOT / ".local" / name for name in ("m10-deps", "m06-deps")]
-    paths.append(ROOT / "src")
     env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
     env.pop("PYTHONOPTIMIZE", None)
-    env["PYTHONPATH"] = os.pathsep.join(
-        [str(p) for p in paths if p.is_dir()] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
-    )
     start = time.monotonic()
     engine = controller.engine_digest(ROOT)
     inputs = controller.test_inputs(ROOT)
@@ -92,8 +133,13 @@ def main():
 
     def execute(folder):
         when = time.monotonic()
-        with TemporaryDirectory(dir=local) as tmp:
-            error = run_case(folder, dict(env, TEMP=tmp, TMP=tmp, TMPDIR=tmp), args.timeout)
+        with TemporaryDirectory(dir=work / ".eda-master/local") as tmp:
+            error = run_case(
+                work / "tests" / folder.name,
+                dict(env, TEMP=tmp, TMP=tmp, TMPDIR=tmp),
+                args.timeout,
+                cwd=work,
+            )
         print("失败" if error else "通过", folder.name, error or "", flush=True)
         return {
             "case": folder.name,
@@ -101,11 +147,35 @@ def main():
             "ms": round((time.monotonic() - when) * 1000),
         }
 
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        results = list(pool.map(execute, cases))
+    if args.isolated:
+        from review_copy import workspace
+
+        context = TemporaryDirectory(dir=workspace(ROOT), prefix="check-")
+    else:
+        context = nullcontext(ROOT)
+
+    with context as directory:
+        work = Path(directory)
+        if args.isolated:
+            copy_inputs(ROOT, work)
+            if controller.engine_digest(work) != engine or controller.test_inputs(work) != inputs:
+                raise SystemExit("隔离副本的程序或案例与原输入不符")
+            for key in list(env):
+                if key.startswith(("GIT_", "EDA_")):
+                    del env[key]
+            env.update(GIT_ALLOW_PROTOCOL="file", GIT_CEILING_DIRECTORIES=str(work.parent))
+        paths.insert(0, work / "src")
+        env["PYTHONPATH"] = os.pathsep.join(
+            [str(p) for p in paths if p.is_dir()]
+            + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
+        )
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            results = list(pool.map(execute, cases))
+        stable = controller.engine_digest(work) == engine and controller.test_inputs(work) == inputs
     failed = [r["case"] for r in results if not r["passed"]]
     unchanged = (
-        controller.engine_digest(ROOT) == engine
+        stable
+        and controller.engine_digest(ROOT) == engine
         and controller.audit_digest(ROOT) == materials
         and controller.test_inputs(ROOT) == inputs
     )
@@ -122,6 +192,7 @@ def main():
                     "unchanged": unchanged,
                     "scope": args.modules or "full",
                     "jobs": args.jobs,
+                    "isolated": args.isolated,
                     "elapsed_ms": round((time.monotonic() - start) * 1000),
                     "passed": unchanged and not failed,
                     "results": results,

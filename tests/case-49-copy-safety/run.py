@@ -9,6 +9,7 @@ from unittest.mock import patch
 CASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CASE.parents[1] / "src"))
 import client_audit as ca
+from checkup import copy_inputs
 from review_copy import inventory, working_copy
 from review_html import prepare
 
@@ -79,12 +80,38 @@ def run(root):
             reject("会话路径漂移", change)
             assert all(x.args[:2] != ("session", "close") for x in cmd.call_args_list)
 
+    # 隔离回归只携带程序与指定材料，工程、导出和本机设置保持在外。
+    for filename in (
+        "src/tool.py",
+        "tests/case-a/run.py",
+        "modules/M01.md",
+        "exports/file.zip",
+        ".eda-master/local/private.txt",
+        ".git/config",
+    ):
+        entry = root / filename
+        entry.parent.mkdir(exist_ok=True, parents=True)
+        entry.write_text("test", encoding="utf8")
+    isolated = root / ".local/test-isolation"
+    copy_inputs(root, isolated)
+    assert (isolated / "src/tool.py").is_file() and (isolated / "tests/case-a/run.py").is_file()
+    assert all(
+        not list((isolated / d).iterdir()) for d in ("projects", "exports", ".eda-master/local")
+    )
+    assert not (isolated / ".git").exists() and not (isolated / ".local/fixture").exists()
+
     def race():
         with working_copy(root, source):
             companion.write_bytes(b"changed input")
 
     reject("检查中输入变动", race)
-    return {"来源": "合成临时文件与模拟会话", "目录隔离": True, "输入校验": True, "拦截": failures}
+    return {
+        "来源": "合成临时文件与模拟会话",
+        "目录隔离": True,
+        "回归从空工程目录启动": True,
+        "输入校验": True,
+        "拦截": failures,
+    }
 
 
 if __name__ == "__main__":
