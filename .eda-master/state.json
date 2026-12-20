@@ -1137,5 +1137,14 @@
     "report": "docs/报告/嘉立创EDA实操验证-v0.5.3.md",
     "observations": "docs/报告/客户端验证数据-v0.5.3.json",
     "pdf": "docs/报告/EDA-Client-Validation-v0.5.3.pdf"
+  },
+  "audit_upgrade": {
+    "version": "v0.6.0",
+    "baseline": "65c3c4d",
+    "mode": "design_review_only",
+    "evidence": [
+      "tests/case-47-native-evidence/实际输出/结果.json",
+      "tests/case-47-native-evidence/实际输出/故障注入.json"
+    ]
   }
 }

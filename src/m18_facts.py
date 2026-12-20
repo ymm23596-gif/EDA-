@@ -12,23 +12,28 @@ def bom_rows(data):
                    model=group["mpn"] or group["value"], package=group["package"])
 
 
-def net_map(raw):
+def net_map(raw, *, strict=False):
     """Protel2 的圆括号块为网络，方括号块为器件。也接受规范化 pin_nets。"""
     pins = defaultdict(dict)
 
     def put(ref, pin, net):
         if not all(isinstance(x, str) and x.strip() for x in (ref, pin, net)):
             raise ValueError("网表端点不完整")
+        if strict and pin in pins[ref]:
+            raise ValueError(f"{ref}.{pin} 在网表中重复出现")
         if pins[ref].setdefault(pin, net) != net:
             raise ValueError(f"{ref}.{pin} 对应多个网络")
 
     if isinstance(raw, dict):
         for ref, table in raw.items():
+            if not isinstance(table, dict):
+                raise ValueError("位号下需要引脚到网络的映射")
             for pin, net in table.items():
                 if net is not None:
                     put(ref, pin, net)
     elif isinstance(raw, str):
-        section = None
+        section, net, count = None, None, 0
+        seen = set()
         for source in raw.lstrip("\ufeff").splitlines():
             s = source.strip()
             if not s:
@@ -37,19 +42,27 @@ def net_map(raw):
                 if section:
                     raise ValueError("网表块嵌套")
                 section = s
-                net = None
+                net, count = None, 0
             elif s in (")", "]"):
                 if (section, s) not in (("(", ")"), ("[", "]")):
                     raise ValueError("网表块不匹配")
+                if strict and section == "(" and not count:
+                    raise ValueError("空网络块缺少端点")
                 section = None
             elif section == "(":
                 if net is None:
+                    if strict and s in seen:
+                        raise ValueError("网表含重复网络块")
                     net = s
+                    seen.add(net)
                 else:
                     # 嘉立创 Protel2 在端点后还会附上器件型号、引脚、电气类型。
                     endpoint = s.split(maxsplit=1)[0]
                     ref, _, pin = endpoint.rpartition("-")
                     put(ref, pin, net)
+                    count += 1
+            elif strict and section is None and s != "PROTEL NETLIST 2.0":
+                raise ValueError("网表块外有未识别数据")
         if section:
             raise ValueError("网表截断")
     if not pins:

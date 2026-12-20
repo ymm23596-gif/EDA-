@@ -1,0 +1,50 @@
+{
+  "before": {
+    "C8T6": {
+      "飞线总数与明细矛盾": null,
+      "单个焊盘换网": null,
+      "全部移除 NRST 走线": null,
+      "覆铜填充归属错误": null,
+      "安装孔平移": null,
+      "SWD 字样丢失": null,
+      "等总厚介质漂移": null,
+      "只留负片挖空": null,
+      "屏蔽焊盘冲突": null
+    },
+    "ZET6": {
+      "飞线总数与明细矛盾": null,
+      "单个焊盘换网": null,
+      "全部移除 NRST 走线": null,
+      "覆铜填充归属错误": null,
+      "安装孔平移": null,
+      "SWD 字样丢失": null,
+      "等总厚介质漂移": null,
+      "只留负片挖空": null,
+      "屏蔽焊盘冲突": null
+    }
+  },
+  "after": {
+    "C8T6": {
+      "飞线总数与明细矛盾": "飞线总数与明细不符",
+      "单个焊盘换网": "('native consistency', ['pad_differences'])",
+      "全部移除 NRST 走线": "reference routing coverage",
+      "覆铜填充归属错误": "('native consistency', ['unfilled', 'orphan_fills'])",
+      "安装孔平移": "mounting hole location or shape",
+      "SWD 字样丢失": "missing interface or board label",
+      "等总厚介质漂移": "('native consistency', ['layer_differences'])",
+      "只留负片挖空": "('native consistency', ['unfilled'])",
+      "屏蔽焊盘冲突": "('native consistency', ['pad_conflicts'])"
+    },
+    "ZET6": {
+      "飞线总数与明细矛盾": "飞线总数与明细不符",
+      "单个焊盘换网": "('native consistency', ['pad_differences'])",
+      "全部移除 NRST 走线": "reference routing coverage",
+      "覆铜填充归属错误": "('native consistency', ['unfilled', 'orphan_fills'])",
+      "安装孔平移": "mounting hole location or shape",
+      "SWD 字样丢失": "missing interface or board label",
+      "等总厚介质漂移": "('native consistency', ['layer_differences'])",
+      "只留负片挖空": "('native consistency', ['unfilled'])",
+      "屏蔽焊盘冲突": "('native consistency', ['pad_conflicts'])"
+    }
+  }
+}
