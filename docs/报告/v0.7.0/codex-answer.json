@@ -1,0 +1,8 @@
+{
+  "choice": "标签画法+传统画法",
+  "count": 4,
+  "schematic_only": 1,
+  "pcb_only": 1,
+  "net_mismatch": 1,
+  "can_import": false
+}

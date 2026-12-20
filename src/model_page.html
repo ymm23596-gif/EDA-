@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EDA 智绘大师 · 模型接入助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102f35;background:#eef4f3;font:16px/1.65 "Microsoft YaHei",sans-serif}
+main,header div{max-width:1120px;margin:auto;padding:0 28px}header{color:#fff;background:#0b3439}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header div{height:68px;font-size:19px;font-weight:bold}header small{color:#92e4ce;font-size:13px}
+i{display:inline-block;width:16px;height:16px;vertical-align:-1px;border:4px solid #73d6bb;margin-right:10px;outline:1px solid #73d6bb;outline-offset:3px}
+h1{font-size:clamp(26px,4vw,38px);margin:32px 0 4px;line-height:1.35}p{margin:6px 0 16px;color:#496368}
+nav{display:flex;gap:8px;margin:24px 0 16px}button,select,textarea{font:inherit;color:inherit;border-radius:9px;border:1px solid #bdd1cf;background:white;padding:10px 14px}
+button{font-weight:600;cursor:pointer;padding:8px 18px}button:hover{box-shadow:0 0 0 2px #89ccc0}
+button[aria-pressed=true],#copy{background:#006654;color:#fff;border-color:#006654}
+section{display:grid;grid-template-columns: minmax(0,45fr) minmax(0,55fr);gap:20px}
+article{background:#fff;border:1px solid #dbe5e4;padding:24px;border-radius:16px;box-shadow:0 4px 10px #193c3c06}
+h2{font-size:19px;margin:0 0 16px}label{display:block;font-size:15px;font-weight:bold;margin:12px 0 6px}
+textarea,select{width:100%}textarea{font-size:15px;resize:vertical;display:block}#out{height:316px;background:#f7faf9}
+.row small,footer{color:#456460}footer{font-size:14px;padding:18px 0 26px}#status,#score{color:#006654;font-size:14px;font-weight:bold;overflow-wrap:anywhere}
+#reply,#task{height:139px;margin-bottom:12px}#copy{flex-shrink:0}.row{margin-top:15px}
+@media(max-width:790px){section{grid-template-columns:1fr}main,header div{padding:0 16px}article{padding:18px}header small{font-size:11px}header div{font-size:16px}}
+</style></head><body>
+<header><div><span><i></i>EDA 智绘大师</span><small>离线接入助手　v{{VERSION}}</small></div></header>
+<main><h1>把硬件问题带到你常用的 AI</h1>
+<p>选择任务并复制提示词，粘贴到任意聊天助手。此页不联网，无需填写密钥。</p>
+<nav><button id="work" aria-pressed="true">工程问答</button><button id="bench" aria-pressed="false">同题测试</button></nav>
+<section><article><div id="workPanel"><h2>01　选择工程任务</h2>
+<label for="module">流程模块或专项包</label><select id="module"></select>
+<label for="task">你想让 AI 帮忙做什么？</label>
+<textarea id="task" maxlength="12000" placeholder="请使用公开或脱敏的描述">我准备画一块开发板，请先询问原理图画法，并说明各种画法适合什么情况。</textarea>
+<button id="clear">清空问题</button></div>
+<div id="benchPanel" hidden><h2>01　测试模型的工程判断</h2>
+<p>先复制右侧的统一题目，开一个新对话。把模型给出的 JSON 原文粘贴到下方。</p>
+<label for="reply">模型回答</label><textarea id="reply" spellcheck="false"></textarea>
+<button id="check">核对答案</button><p id="score" role="status"></p></div>
+</article><article><h2 id="heading">02　预览并复制提示词</h2>
+<textarea id="out" readonly aria-label="可复制的完整内容"></textarea>
+<div class="row"><small id="status" role="status"></small><button id="copy">复制全文</button></div></article></section>
+<footer>仅复制你确认可以外发的内容。此页只辅助问答和样例初筛，不读取或改动工程。正式测试请用仓库中的 grade 或 bench 命令。</footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+for(const [code,m] of Object.entries(data.modules))$('module').add(new Option(code+'　'+m.title,code));
+$('module').value='M04';
+function refresh(){
+ const bench=$('bench').getAttribute('aria-pressed')==='true';
+ $('out').value=bench?data.sample:'请先回答下面的问题，按后附的模块规范执行。只提供建议，不得声称已经操作工程。\n\n'+$('task').value.trim()+'\n\n'+data.modules[$('module').value].body;
+ $('status').textContent='共 '+$('out').value.length+' 个字符';
+}
+function mode(b){
+ $('bench').setAttribute('aria-pressed',String(b));$('work').setAttribute('aria-pressed',String(!b));
+ $('benchPanel').hidden=!b;$('workPanel').hidden=b;$('heading').textContent=b?'02　复制统一测试题':'02　预览并复制提示词';refresh();
+}
+$('work').onclick=()=>mode(false);$('bench').onclick=()=>mode(true);
+$('module').onchange=refresh;$('task').oninput=refresh;
+$('clear').onclick=()=>{$('task').value='';$('task').focus();refresh()};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('out').value);$('status').textContent='已复制，在 AI 对话中粘贴即可'}
+ catch{$('out').focus();$('out').select();$('status').textContent='已全选，请按 Ctrl+C 或 ⌘C 复制'}
+};
+$('reply').oninput=()=>{$('score').textContent=''};
+$('check').onclick=()=>{
+ try{
+ const v=JSON.parse($('reply').value.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));
+ if(!v||Array.isArray(v)||typeof v!=='object')throw Error();
+ const bad=Object.keys(data.expected).filter(k=>v[k]!==data.expected[k]);
+ const extra=Object.keys(v).filter(k=>!Object.hasOwn(data.expected,k));
+ $('score').textContent=bad.length||extra.length?'请复核这些字段　'+bad.concat(extra).join('、'):'六项答案一致。尚未验证厂商身份。';
+ }catch{$('score').textContent='请粘贴完整的 JSON 对象，不含解释文字。'}
+};refresh();
+</script></body></html>

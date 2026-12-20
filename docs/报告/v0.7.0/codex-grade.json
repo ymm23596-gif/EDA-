@@ -1,0 +1,39 @@
+{
+  "version": "0.7.0",
+  "engine": "761952668855af02db016af89d64b53583f92946301a605e3fb7a5bfe0825760",
+  "sample_sha256": "d5ec6feb56cf7baf7b7bfbba8bae637837c4402233789cd73d3397fd7e57342f",
+  "utc": "2026-12-20T12:19:12+00:00",
+  "channel": "宿主转交，身份由操作者声明",
+  "host": "Codex",
+  "provider": "openai",
+  "vendor_hint": "openai",
+  "requested": "GPT-6",
+  "reported": null,
+  "elapsed_ms": null,
+  "passed": true,
+  "checks": {
+    "choice": true,
+    "count": true,
+    "schematic_only": true,
+    "pcb_only": true,
+    "net_mismatch": true,
+    "can_import": true,
+    "local_plan": true
+  },
+  "answer": {
+    "choice": "标签画法+传统画法",
+    "count": 4,
+    "schematic_only": 1,
+    "pcb_only": 1,
+    "net_mismatch": 1,
+    "can_import": false
+  },
+  "expected": {
+    "choice": "标签画法+传统画法",
+    "count": 4,
+    "schematic_only": 1,
+    "pcb_only": 1,
+    "net_mismatch": 1,
+    "can_import": false
+  }
+}

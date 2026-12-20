@@ -6,6 +6,16 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
+## 用你常用的 AI 开始
+
+**v0.7.0**　[下载离线模型接入助手](docs/模型接入助手.html) · [API、本地模型与 MCP 配置](docs/模型接入.md) · [同题测试记录](docs/报告/v0.7.0/README.md)
+
+- **日常聊天**　在 GitHub 打开上面的 HTML 文件，点 Download raw file，下载后双击打开。选择模块、填写脱敏问题，把提示词复制到常用助手。无需密钥。
+- **编程助手**　在仓库根目录执行 `python -B -X utf8 src/eda_mcp.py --config`，在支持本地 stdio 的助手内导入生成的私有配置。可用于 TRAE、TeleAgent 等宿主的接入验证。
+- **API 或本地部署**　运行 `python -B -X utf8 src/eda_ai.py list` 查看 14 个在线预设、Ollama 和自定义服务。支持 OpenAI、Claude、Gemini、DeepSeek、Kimi、千问、MiniMax、GLM、混元、豆包、小米 MiMo、Step 5、Space Bunny 和星辰 MaaS。预设数量不等于实测厂商数量。
+
+接入层提供规划和本地只读工具。修改工程仍须按项目原流程获得授权并复核。新用户请使用自己的工程和仓库，切勿继承示例授权或上传密钥。
+
 ## 当前进度
 
 **v0.6.1**　[原理图五种画法与项目规则](modules/M04.md) · [嘉立创 EDA 实画记录](docs/报告/原理图画法验证.md)
@@ -24,7 +34,7 @@
 
 [查看 v0.5.0 升级与验证报告（PDF）](docs/报告/EDA-Upgrade-v0.5.0.pdf) · [回归记录核验](tests/case-41-regression/输入说明.md) · [按板数预筛物料](tests/case-42-bom/输入说明.md) · [同批交付复核](tests/case-43-release/输入说明.md)
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [52 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 13 个专项包均已接入工具，共有 [54 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。两套 STM32 参考板使用 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 

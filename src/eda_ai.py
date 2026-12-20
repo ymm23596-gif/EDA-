@@ -10,6 +10,22 @@ from model_bench import challenge, receipt
 from model_tools import MODULES, answer, decode, prompt, run_tool
 
 
+def provider_id(name):
+    value = name.lower()
+    return {
+        "chatgpt": "openai",
+        "anthropic": "claude",
+        "千问": "qwen",
+        "混元": "hunyuan",
+        "智谱清言": "glm",
+        "豆包": "doubao",
+        "stepfun": "step-5",
+        "step5": "step-5",
+        "spacebunny": "space-bunny",
+        "小米": "mimo",
+    }.get(value, value)
+
+
 def emit(value):
     print(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False))
 
@@ -43,7 +59,9 @@ def main():
             p.add_argument("module", choices=MODULES)
             p.add_argument("question", nargs="?", help="省略则从标准输入读取")
         if name != "prompt":
-            p.add_argument("--provider", choices=PROVIDERS, required=True)
+            p.add_argument(
+                "--provider", type=provider_id, choices=PROVIDERS, required=True
+            )
             p.add_argument(
                 "--model", required=True, help="实际模型 ID，宿主填写模型版本"
             )

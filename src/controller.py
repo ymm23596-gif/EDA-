@@ -30,8 +30,9 @@ INTEGRATION = (
     "case-51-one-choice",
     "case-52-schematic-style",
     "case-53-model-api",
+    "case-54-agent-bridge",
 )
-MASTER_SHA256 = "36572768aba4184b4103752b03126917025a1d57cd0a614ec68379211f1827e1"
+MASTER_SHA256 = "54b1f53737a546f457f2d02b5d8596bbfa07ed8aa40f5db9965b8c09aa8b50be"
 
 
 def _unique(items):
