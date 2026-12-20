@@ -28,6 +28,7 @@ INTEGRATION = (
     "case-49-copy-safety",
     "case-50-review-map",
     "case-51-one-choice",
+    "case-52-schematic-style",
 )
 MASTER_SHA256 = "36572768aba4184b4103752b03126917025a1d57cd0a614ec68379211f1827e1"
 

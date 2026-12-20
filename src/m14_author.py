@@ -179,6 +179,7 @@ def generate(board, state):
     if nets != h["pin_nets"] or nc != sorted(sch["nc_pins"]):
         raise ValueError("生成的逐脚网表或 NC 与 M04 不一致")
     return {
+        **({"wiring": h["wiring"]} if "wiring" in h else {}),
         "pin_nets": nets,
         "packages": h["packages"],
         "networks": board["networks"],

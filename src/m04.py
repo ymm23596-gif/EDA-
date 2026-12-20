@@ -14,6 +14,7 @@ import sys
 from m02 import ROOT, read_json, text_value, timestamp
 from m03 import assess
 from m04_eda import native_check
+import schematic_style
 
 
 TITLE_FIELDS = ("project", "sheet", "company", "designer", "reviewer", "created",
@@ -326,8 +327,18 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
                 or saved.get("handoff") != manual["handoff"]
                 or context["selection"]["confirmed_id"] != manual["proposal_id"]):
             raise ValueError("当前工程的 M03 交接与原理图输入不一致")
+    wiring = drawing.get("wiring")
+    if kind == "project" and not wiring:
+        return {"data_kind": kind, "review_ready": False, "handoff": None,
+                "issues": ["请先选择原理图画法"], **schematic_style.question()}
+    if wiring is not None and (not isinstance(wiring, dict) or wiring != schematic_style.plan(
+            drawing, wiring.get("choice"), wiring.get("rules"), announce=False)):
+        raise ValueError("原理图画法与当前接线计划不符，请按本版网表重新生成计划")
     digest = fingerprint(drawing)
     issues, coverage, nc_list, components = inspect(drawing, plan, manual)
+    if wiring:
+        for page in drawing["pages"]:
+            schematic_style.verify_page(page, wiring, issues, touches)
     risks = []
     if drawing.get("authoring") == "M14":
         auto = drawing.get("auto_nc", {})
@@ -405,6 +416,7 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             from s13 import schematic as check_transfer
             check_transfer(manual["handoff"]["S13"],drawing,components)
         result["handoff"] = {
+            **({"wiring": wiring} if wiring else {}),
             "next_module": "M15" if drawing.get("deep_power") else "M05",
             "board": drawing["board"],
             "schematic_uuid": drawing["uuid"],

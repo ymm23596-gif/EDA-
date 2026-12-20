@@ -174,11 +174,13 @@ def assess(context, plan, evidence, now):
             check_parameters(part, record, level, errors)
         issues.extend(f"{code} {error}" for error in errors)
 
+    from schematic_style import question
     ready = not issues and len(manuals) == len(required) and bool(trace)
     return {
         "data_kind": plan["data_kind"], "proposal_id": proposal, "review_ready": ready,
         "required": sorted(required), "completed": len(manuals),
         "datasheets_read": manuals, "library_checks": trace, "issues": issues,
+        **({"drawing_question": question()} if ready and plan["data_kind"] == "project" else {}),
         "handoff": {"M04": summaries, "M05": rules,
                     **({"S12": selected["S12"]} if selected.get("S12") else {}),
                     **({"S13": selected["S13"]} if selected.get("S13") else {}),

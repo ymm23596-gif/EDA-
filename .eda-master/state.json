@@ -1164,6 +1164,8 @@
   "interaction_upgrade": {
     "version": "v0.6.1",
     "scope": "单题有效，下一题重新询问",
+    "drawing_styles": ["标签画法", "传统画法", "标签画法+传统画法", "随便", "其它"],
+    "drawing_case": "tests/case-52-schematic-style/实际输出/结果.json",
     "case": "tests/case-51-one-choice/实际输出/结果.json"
   }
 }

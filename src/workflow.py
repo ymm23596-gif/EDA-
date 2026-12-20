@@ -85,6 +85,13 @@ def advance(previous, n, result):
             confirmed_id=result["proposal_id"] if ready else None,
         )
     if n == 4 and ready:
+        from schematic_style import STYLES
+
+        wiring = item["handoff"].get("wiring") or {}
+        if (wiring.get("choice") not in STYLES or wiring.get("style") not in STYLES[:3]
+                or {ref: {num: pin.get("net") for num, pin in row.items()}
+                    for ref, row in wiring.get("pins", {}).items()} != item["handoff"].get("pin_nets")):
+            raise ValueError("原理图画法缺失或逐脚计划与网表不一致")
         erc = item["erc"]
         if (
             erc.get("origin") != "SCH_Drc.check"

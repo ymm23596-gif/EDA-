@@ -8,6 +8,12 @@
 
 ## 当前进度
 
+**v0.6.1**　[原理图五种画法与项目规则](modules/M04.md) · [嘉立创 EDA 实画记录](docs/报告/原理图画法验证.md)
+
+每次提问都可回答“随便”“我不知道”或“我不清楚”。AI 会说明本次选择和原因，并执行到下一次提问。**最终成品可能不理想**。下一题仍由你决定。
+
+绘制新原理图前，先选标签画法、传统画法、标签画法+传统画法、随便或其它。例如选择“其它”后，可以说“按传统画法画，U1 第 2 脚用标签”。
+
 **v0.6.0**　[下载 9 页工程复核与发布优化报告（PDF）](docs/报告/EDA-Upgrade-v0.6.0.pdf) · [查看 50 项隔离回归明细](docs/报告/v0.6.0/checks.json) · [打开双板复测记录](docs/报告/v0.6.0/README.md)
 
 新版在独立副本中核对原理图与 PCB，能定位焊盘、走线、覆铜和叠层差异。两块 STM32 参考板的 517 个逻辑端点均已核对。对 9 类已知故障构造的 18 个样本全部被拦截。
@@ -18,7 +24,7 @@
 
 [查看 v0.5.0 升级与验证报告（PDF）](docs/报告/EDA-Upgrade-v0.5.0.pdf) · [回归记录核验](tests/case-41-regression/输入说明.md) · [按板数预筛物料](tests/case-42-bom/输入说明.md) · [同批交付复核](tests/case-43-release/输入说明.md)
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [50 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 13 个专项包均已接入工具，共有 [52 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。两套 STM32 参考板使用 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 

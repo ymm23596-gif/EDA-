@@ -69,9 +69,29 @@ def run():
         reject("方案变化", lambda: save(3, dict(y, proposal_id="other")))
         three = save(3, y)
         assert three["library_checks"] and three["datasheets_read"]
-        with patch("m04.native_check", return_value=[]):
+        assert y["drawing_question"] == m04.schematic_style.question()
+        with patch("m04.native_check", return_value=[]) as check:
+            pending = m04.evaluate(three, plan, ev, drawing, now, "mock")
+            assert not pending["review_ready"] and pending["options"] == y["drawing_question"]["options"]
+            check.assert_not_called()
+            for page in drawing["pages"]:
+                for item in page["components"]:
+                    item["parameter_visible"] = True
+                for marker in page["labels"]:
+                    marker["kind"] = {"VOUT": "port", "GND": "Ground", "VIN": "label"}[marker["net"]]
+            drawing["wiring"] = m04.schematic_style.plan(
+                drawing, "其它", {"description": "电源输入实接，输出跨页用端口，地用符号",
+                                "base": "传统画法", "nets": {"VIN": "实线", "VOUT": "实线"}})
             z = m04.evaluate(three, plan, ev, drawing, now, "mock")
+            check.assert_called_once()
+            assert z["review_ready"] and z["handoff"]["wiring"] == drawing["wiring"], z["issues"]
         reject("原生 ERC 非零", lambda: save(4, dict(z, erc=dict(z["erc"], errors=1))))
+        try:
+            save(4, dict(z, handoff=dict(z["handoff"], wiring=None)))
+        except ValueError as exc:
+            assert "画法" in str(exc)
+        else:
+            raise AssertionError("缺少画法的结果不能进入 M05")
         four = save(4, z)
         assert four["workflow"]["next"] == "M05"
         # 以下仅测试阶段间传递与指纹拒绝。各模块案例的板卡彼此独立。
