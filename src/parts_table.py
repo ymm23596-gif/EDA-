@@ -116,3 +116,17 @@ def read_bom(data):
         for ref in refs:
             add(parts, ref, group)
     return parts
+
+
+def compare_pins(schematic, pcb):
+    """逐脚核对原生网名。仅返回差异计数，不公开项目网络或料号。"""
+
+    def endpoints(pins):
+        return {(ref, pin): net for ref, row in pins.items() for pin, net in row.items()}
+
+    left, right = endpoints(schematic), endpoints(pcb)
+    return {
+        "schematic_only": len(left.keys() - right.keys()),
+        "pcb_only": len(right.keys() - left.keys()),
+        "net_mismatch": sum(left[k] != right[k] for k in left.keys() & right.keys()),
+    }

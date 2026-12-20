@@ -1161,6 +1161,14 @@
     "tested_commit": "1adf91f",
     "hardware_files_changed": 0
   },
+  "model_access": {
+    "version": "0.7.0",
+    "entry": "src/eda_ai.py",
+    "protocols": ["responses", "messages", "gemini", "chat"],
+    "routes": 16,
+    "offline_case": "tests/case-53-model-api/实际输出/结果.json",
+    "live_cloud_verified": []
+  },
   "interaction_upgrade": {
     "version": "v0.6.1",
     "scope": "单题有效，下一题重新询问",

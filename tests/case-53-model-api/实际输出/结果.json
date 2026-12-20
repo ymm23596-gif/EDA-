@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "scope": "离线模拟，不计作厂商实测",
+  "routes": 16,
+  "protocols": 4,
+  "modules": 32
+}
