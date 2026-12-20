@@ -47,7 +47,7 @@ def main():
             raise AssertionError(reason)
 
     assert s7.policy(dict(state, requirements_baseline={}))["mode"] == "未触发"
-    assert len(s7.status(state)["options"]) == 4
+    assert len(s7.status(state)["options"]) == 5
     for flag in s7.FLAGS:
         assert s7.triggers(dict(state, requirements_baseline=[{flag: True}])) == [flag]
     assert "programmable" in s7.triggers(state, {"bsp": {"test": 1}})

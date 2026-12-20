@@ -1160,5 +1160,10 @@
     "regression_details": "docs/报告/v0.6.0/checks.json",
     "tested_commit": "1adf91f",
     "hardware_files_changed": 0
+  },
+  "interaction_upgrade": {
+    "version": "v0.6.1",
+    "scope": "单题有效，下一题重新询问",
+    "case": "tests/case-51-one-choice/实际输出/结果.json"
   }
 }

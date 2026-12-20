@@ -1,5 +1,6 @@
 """M07 布线复核。真实工程只读，检查后按版本交接。"""
 
+import interactions as qa
 import argparse
 import hashlib
 import json
@@ -215,7 +216,10 @@ def assess(upstream, record, snap=None):
     options = []
     if any(row["worse"] for row in table):
         d = record.get("decision", {})
-        if (
+        if qa.delegated(d.get("choice")):
+            qa.resolve(d["choice"], "重优化", "布线指标未达到原基线")
+            issues.append("按本题委托重优化，完成后重新核对基线")
+        elif (
             d.get("choice") == "B"
             and text_value(d.get("reason"))
             and text_value(d.get("user_ref"))
@@ -224,7 +228,7 @@ def assess(upstream, record, snap=None):
             risks.append("已确认指标退步：" + d["reason"])
         else:
             issues.append("布线指标劣于工程基线，等待用户选择")
-            options = ["A 重优化 ⭐", "B 接受并记录原因", "C 其它"]
+            options = qa.options(["A 重优化 ⭐", "B 接受并记录原因", "C 其它"])
     evidence(record, fingerprint, (*CHECKS, *manual), issues, risks)
     if (
         not isinstance(record["pours"], list)

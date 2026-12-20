@@ -1,5 +1,6 @@
 """M08 收尾检查与钢网开口候选复扫，工程入口只读。"""
 
+import interactions as qa
 import argparse
 import hashlib
 import json
@@ -298,8 +299,9 @@ def assess(u, r, snap=None, before=None):
             source(u, before)
             old = scan(s, before)
             choice = r.get("change") or {}
+            selected = qa.resolve(choice.get("option"), "A", "优先选择满足约束且改动较小的候选")
             option = next(
-                (c for c in proposals(s, before, old) if c["option"] == choice.get("option")), None
+                (c for c in proposals(s, before, old) if c["option"] == selected), None
             )
             comparison = {
                 "before": old["issues"],
@@ -366,6 +368,7 @@ def assess(u, r, snap=None, before=None):
         "issues": issues,
         "dfm": dfm,
         "suggestions": candidates,
+        **({"options": qa.options([c["option"] for c in candidates] + ["其它"])} if candidates else {}),
         "comparison": comparison,
         "handoff": handoff,
     }
@@ -397,6 +400,8 @@ def report(result):
                 f"调整前有 {len(comp['before'])} 项 DFM 问题，复扫剩余 {len(comp['after'])} 项。体积为矩形开口几何估算。",
             ]
         )
+    if result["suggestions"]:
+        lines.append(qa.OPTION)
     for c in result["suggestions"]:
         star = " ⭐" if c["recommended"] else ""
         description = (

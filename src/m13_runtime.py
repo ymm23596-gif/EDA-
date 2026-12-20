@@ -1,5 +1,6 @@
 """M13 本地执行边界、阶段快照及通道状态机。"""
 
+import interactions as qa
 import hmac
 import controller
 import json
@@ -222,8 +223,8 @@ def command(event, config, root=ROOT):
             fingerprint = binding(root)
             data["pending"] = [token, time.time() + 300, fingerprint, digest(config)]
             scope = "、".join(x["module"] + " " + x["action"] for x in plan(root))
-            return f"本次计划 {scope}。⭐ A 按计划执行  B 暂缓  C 取消  D 修改要求。回复 /eda 确认 {token} A（五分钟内）"
-        match = re.fullmatch(r"确认 ([a-f0-9]{12}) ([ABCD])", text)
+            return f"本次计划 {scope}。⭐ A 按计划执行  B 暂缓  C 取消  D 修改要求  E {qa.OPTION}（沿用本次已列计划）。回复 /eda 确认 {token} A（五分钟内）"
+        match = re.fullmatch(r"确认 ([a-f0-9]{12}) ([ABCDE]|随便|我不知道|我不清楚)", text)
         if not match or "pending" not in data:
             raise ValueError("仅允许查状态、截图、触发流水线、暂停或有效确认")
         code, expiry, stamp, owner = data.pop("pending")
@@ -234,8 +235,8 @@ def command(event, config, root=ROOT):
             or owner != digest(config)
         ):
             raise ValueError("确认已过期或计划已变化")
-        if match[2] == "A":
-            data.update(job=stamp, paused=False, status="已确认，等待执行")
+        if match[2] in ("A","E") or qa.delegated(match[2]):
+            data.update(job=stamp, paused=False, status="已确认，等待执行" if match[2]=="A" else qa.WARNING+" 本题采用已列计划，等待执行。")
         else:
             data["status"] = {"B": "已暂缓", "C": "已取消", "D": "等待本地修改计划"}[
                 match[2]

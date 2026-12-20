@@ -1,5 +1,6 @@
 """M11 按选项发布同一版工程文件。"""
 
+import interactions as qa
 import argparse
 import csv
 import hashlib
@@ -73,9 +74,16 @@ def choose(other):
         answer = [key for key, var in selected.items() if var.get()]
         win.destroy()
 
+    def delegate():
+        # 只保留用户已经明确勾选的项目。
+        qa.resolve("随便", "沿用已勾选项", "未选的文件不会额外导出")
+        confirm()
+
+    ttk.Label(win, text=qa.WARNING+" 仅保留已勾选项。", wraplength=315).pack(padx=16,pady=4)
     for title, action in [
         ("全选", lambda: toggle(True)),
         ("都不需要", lambda: toggle(False)),
+        ("随便（我不知道 / 我不清楚）", delegate),
         ("确认", confirm),
     ]:
         ttk.Button(win, text=title, command=action).pack(fill="x", padx=12, pady=2)

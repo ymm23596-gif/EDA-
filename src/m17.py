@@ -1,5 +1,6 @@
 """首板联合诊断。只分析已采集资料，不执行改板或上电。"""
 
+import interactions as qa
 import argparse
 import json
 import sys
@@ -46,7 +47,7 @@ def ask(items):
             "A ⭐ 一次补齐同一板号、同一版本的资料，避免误判",
             "B 补充其它角度板照或原始采集文件",
             "C 暂停诊断，保留现有资料",
-            "D 其它____",
+            "D 其它____", qa.OPTION,
         ],
         "root_tags": [],
         "safety": SAFE,
@@ -242,7 +243,7 @@ def analyze(state, case, base, kind):
                 "A ⭐ 补同工况单变量对照记录，区分并发原因",
                 "B 补局部照片和读数",
                 "C 暂停，保留候选",
-                "D 其它____",
+                "D 其它____", qa.OPTION,
             ],
         )
     else:
@@ -336,7 +337,7 @@ def eco(r):
                 "A ⭐ 原图定点优化，减少无关变动",
                 "B 同工程保留原版并建立新版本",
                 "C 暂缓变更",
-                "D 其它____",
+                "D 其它____", qa.OPTION,
                 "",
                 "## 回归结果 · 待执行",
                 *["- [ ] " + v for v in r["regression"]],

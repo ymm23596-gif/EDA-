@@ -1,5 +1,6 @@
 """从 M01 状态和选型证据生成方案复核卡。不会修改工程或下单。"""
 
+import interactions as qa
 import argparse
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -313,7 +314,7 @@ def review(context, plan, now):
         **({"S12": variant} if variant else {}),
         **({"S13": transfer} if transfer else {}),
         **({"S8": supply_review} if supply_review else {}),
-        "proposal_id": digest, "card": card, "issues": issues, "questions": questions,
+        "proposal_id": digest, "card": card, "issues": issues, "questions": [qa.decorate(q) for q in questions],
         "notes": notes, "handoff": {"process": process, "budgets": ledger,
                                    "required_manuals": manuals, "supply_exceptions": supply_issues},
     }

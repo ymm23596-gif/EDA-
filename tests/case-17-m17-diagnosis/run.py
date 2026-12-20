@@ -49,7 +49,7 @@ def run():
             domain, lambda domain=domain, s=s: evaluate(dict(case, domain=domain), s)
         )
     missing = evaluate(dict(case, engineering=None, photo=None, wave=None))
-    assert len(missing["missing"]) == 3 and len(missing["options"]) == 4
+    assert len(missing["missing"]) == 3 and len(missing["options"]) == 5
     for name, k, update in [
         ("波形摘要", "wave", {"sha256": "wrong"}),
         (

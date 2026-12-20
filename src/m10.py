@@ -1,5 +1,6 @@
 """M10 可选外壳设计。只在同版清零、完成与明确选择后生成。"""
 
+import interactions as qa
 import argparse
 import hashlib
 import json
@@ -11,7 +12,7 @@ from tempfile import TemporaryDirectory
 from m02 import ROOT, read_json, text_value
 
 QUESTION = "原理图和PCB已全部完成且无错误，需要画3D外壳吗？"
-OPTIONS = ["卡扣 ⭐", "螺丝柱", "滑轨", "不需要", "其它"]
+OPTIONS = qa.options(["卡扣 ⭐", "螺丝柱", "滑轨", "不需要", "其它"])
 METHODS = {"卡扣": "snap", "螺丝柱": "screw", "滑轨": "rail"}
 
 
@@ -60,7 +61,7 @@ def build(review, record, parent):
         or record["finish_digest"] != review["finish_digest"]
     ):
         raise ValueError("工程身份或 M09 版本不符")
-    choice = record["choice"]
+    choice = qa.resolve(record["choice"], "卡扣", "优先采用免工具装配的推荐方案")
     if choice == "不需要":
         return dict(
             result,
@@ -78,9 +79,12 @@ def build(review, record, parent):
     if review["handoff"].get("S5"):
         from s5 import refs
         refs(record.get("s5", {}), "bend_clearance_ref")
-    formats = record["formats"]
+    formats = record.get("formats")
+    if qa.delegated(formats) or (isinstance(formats,list) and len(formats)==1 and qa.delegated(formats[0])):
+        qa.resolve("随便", "暂不导出", "未指定需要的外壳文件")
+        return dict(result, status="暂不导出", choice=choice)
     if not formats:
-        return dict(result, status="等待导出格式选择", options=["STL", "3MF", "STEP"])
+        return dict(result, status="等待导出格式选择", options=qa.options(["STL", "3MF", "STEP"]))
     if (
         not isinstance(formats, list)
         or len(set(formats)) != len(formats)
@@ -194,7 +198,7 @@ def main():
                 record
                 and record.get("choice") != "不需要"
                 and record.get("formats")
-                and (record.get("choice") in METHODS or record.get("mechanism") in METHODS)
+                and (qa.delegated(record.get("choice")) or record.get("choice") in METHODS or record.get("mechanism") in METHODS)
             ):
                 if not args.layout or not args.session:
                     p.error("工程导出需要同版布局文件及 PCB 会话")

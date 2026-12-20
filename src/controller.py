@@ -27,8 +27,9 @@ INTEGRATION = (
     "case-48-batch-guard",
     "case-49-copy-safety",
     "case-50-review-map",
+    "case-51-one-choice",
 )
-MASTER_SHA256 = "328afc8125c546b7fec61ad4d5c937609247223769130c9d029ac0afa4b32d8f"
+MASTER_SHA256 = "36572768aba4184b4103752b03126917025a1d57cd0a614ec68379211f1827e1"
 
 
 def _unique(items):

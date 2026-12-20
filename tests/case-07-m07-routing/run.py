@@ -200,7 +200,8 @@ def main():
     neck["taper_deg"] = 31
     assert not sign(bga, fanout)["review_ready"]
     worse = check("基线退步", "r.baseline.via_count", 2, "劣于")
-    assert len(worse["choices"]) == 3
+    assert len(worse["choices"]) == 4
+    assert any("随便" in opt and "最终成品可能不理想" in opt for opt in worse["choices"])
     d = deepcopy(r)
     d["baseline"]["via_count"] = 2
     d["decision"] = {

@@ -1,4 +1,5 @@
 """S9 受托任务。只执行固定工程入口，不解释任务文本为命令。"""
+import interactions as qa
 import argparse
 import json
 import re
@@ -16,7 +17,7 @@ from m13_runtime import writer
 HERMES = "pcbagent.integration.hermes"
 COMMANDS = {"doctor", "session list", "doc api", "invoke"}
 ACTIONS = {"M04": "erc", "M05": "readback", "M14": "pipeline"}
-RETRY = ["A 重试", "B 换方案 ⭐ 先复核失败环节", "C 人工接力", "D 其它____"]
+RETRY = qa.options(["A 重试", "B 换方案 ⭐ 先复核失败环节", "C 人工接力", "D 其它____"])
 
 
 def require(ok, why):

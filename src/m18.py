@@ -1,5 +1,6 @@
 """M18 元件功能手册。输入是 M11 的内存快照或已有工程的同批只读快照。"""
 
+import interactions as qa
 import argparse
 import json
 import re
@@ -25,20 +26,26 @@ def ask(panel=False):
     try:
         if panel:
             import tkinter as tk
-            from tkinter import messagebox
+            from tkinter import ttk
 
             try:
                 root = tk.Tk()
             except tk.TclError:
                 return ask(False)
-            root.withdraw()
+            root.title("M18")
+            reply = tk.StringVar(root, value="否")
+            ttk.Label(root, text=question+"\n"+qa.WARNING, wraplength=360).pack(padx=18,pady=12)
+            for value in ("否", "是", "随便"):
+                ttk.Button(root, text=value, command=lambda v=value: (reply.set(v),root.quit())).pack(fill="x",padx=16,pady=3)
+            root.protocol("WM_DELETE_WINDOW",root.quit)
             try:
-                return messagebox.askyesno("M18", question, default="no", parent=root)
+                root.mainloop()
+                return qa.resolve(reply.get(), "否", "手册为可选项，默认不附加") == "是"
             finally:
                 root.destroy()
         if sys.stdin.isatty():
-            print(question + " [y/N] ", file=sys.stderr, end="", flush=True)
-            return input().strip().lower() in ("y", "yes", "是")
+            print(question + " [y/N/随便] " + qa.WARNING + " ", file=sys.stderr, end="", flush=True)
+            return qa.resolve(input().strip().lower(), "否", "手册为可选项，默认不附加") in ("y", "yes", "是")
         print(question + " 非交互环境默认否。", file=sys.stderr)
     except (EOFError, OSError, ImportError):
         pass

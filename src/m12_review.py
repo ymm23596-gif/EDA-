@@ -1,5 +1,6 @@
 """收尾记录校验及分级复盘。"""
 
+import interactions as qa
 from math import isfinite
 
 from m11 import rows
@@ -18,10 +19,11 @@ TEMPLATES = {
 }
 BOUNDARY = "仿真验证给定模型的理论行为，台架验证样机，生产测试验证一致性，可靠性试验支持寿命评估，认证证明适用范围内的合规性。解析估算和推算单独列示。"
 MATRIX = {"M15", "M16", "M17", "S10", "S11", "S12", "S13"}
-QUESTION = "是否复盘？⭐ A.复盘  B.不复盘  C.其它"
+QUESTION = "是否复盘？⭐ A.复盘  B.不复盘  " + qa.OPTION + "  C.其它"
 
 
 def decision(level, choice):
+    choice = qa.resolve(choice, "A", "复盘有助于记录错误和改进项")
     if level not in ("L1", "L2", "L3") or choice not in (None, "A", "B", "C"):
         raise ValueError("级别或复盘选择无效")
     if level == "L3" and choice in ("B", "C"):

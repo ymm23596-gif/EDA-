@@ -1,4 +1,5 @@
 """K26 只读复核外部台架记录和产品安全评审。无电源或烧录器控制接口。"""
+import interactions as qa
 import argparse
 import json
 import math
@@ -75,7 +76,7 @@ def product(state, row, contract=None):
     status = policy(dict(state, product_scope=scope), contract)
     if not status["reasons"]:
         return status
-    enabled = row.get("enabled")
+    enabled = qa.resolve(row.get("enabled"), True, "按适用范围启用产品安全核对")
     require(enabled is None or type(enabled) is bool, "启用决策须为布尔值")
     if row["level"] == "L2":
         require(type(enabled) is bool and text(row.get("decision_ref")), "L2 等待用户确认是否启用")
@@ -137,7 +138,7 @@ def status(state):
         if result["mode"] == "待确认":
             result.update(question="是否启用本项目的 K26 产品安全检查？",
                           options=["A 启用 ⭐ 覆盖固件与数据风险", "B 本项目不启用",
-                                   "C 待补齐范围再决定", "D 其它____"])
+                                   "C 待补齐范围再决定", qa.OPTION, "D 其它____"])
         return result
     except (ValueError, TypeError, KeyError, OSError, AttributeError):
         return {"mode": "待重新复核"}
