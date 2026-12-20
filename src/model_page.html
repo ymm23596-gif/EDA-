@@ -2,71 +2,250 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>EDA 智绘大师 · 模型接入助手</title>
+<title>EDA 智绘大师 · 模型接入工作台</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#102f35;background:#eef4f3;font:16px/1.65 "Microsoft YaHei",sans-serif}
-main,header div{max-width:1120px;margin:auto;padding:0 28px}header{color:#fff;background:#0b3439}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header div{height:68px;font-size:19px;font-weight:bold}header small{color:#92e4ce;font-size:13px}
-i{display:inline-block;width:16px;height:16px;vertical-align:-1px;border:4px solid #73d6bb;margin-right:10px;outline:1px solid #73d6bb;outline-offset:3px}
-h1{font-size:clamp(26px,4vw,38px);margin:32px 0 4px;line-height:1.35}p{margin:6px 0 16px;color:#496368}
-nav{display:flex;gap:8px;margin:24px 0 16px}button,select,textarea{font:inherit;color:inherit;border-radius:9px;border:1px solid #bdd1cf;background:white;padding:10px 14px}
-button{font-weight:600;cursor:pointer;padding:8px 18px}button:hover{box-shadow:0 0 0 2px #89ccc0}
-button[aria-pressed=true],#copy{background:#006654;color:#fff;border-color:#006654}
-section{display:grid;grid-template-columns: minmax(0,45fr) minmax(0,55fr);gap:20px}
-article{background:#fff;border:1px solid #dbe5e4;padding:24px;border-radius:16px;box-shadow:0 4px 10px #193c3c06}
-h2{font-size:19px;margin:0 0 16px}label{display:block;font-size:15px;font-weight:bold;margin:12px 0 6px}
-textarea,select{width:100%}textarea{font-size:15px;resize:vertical;display:block}#out{height:316px;background:#f7faf9}
-.row small,footer{color:#456460}footer{font-size:14px;padding:18px 0 26px}#status,#score{color:#006654;font-size:14px;font-weight:bold;overflow-wrap:anywhere}
-#reply,#task{height:139px;margin-bottom:12px}#copy{flex-shrink:0}.row{margin-top:15px}
-@media(max-width:790px){section{grid-template-columns:1fr}main,header div{padding:0 16px}article{padding:18px}header small{font-size:11px}header div{font-size:16px}}
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#153239;font:15px/1.58 "Microsoft YaHei",sans-serif}
+main,header>div{width:min(1140px,94%);margin:auto}
+header{background:#102f36;color:#fff}header>div,.brand,.row,.identity{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header>div{height:68px}.brand{font-size:20px;letter-spacing:1px;font-weight:bold}.version{font:12px monospace;color:#95decd;border:1px solid #507275;padding:3px 6px;border-radius:4px}
+.identity{font-size:13px;color:#caf1e9}.dot{width:8px;height:8px;border-radius:50%;background:#70dbc2}
+.hero{margin:30px 0 21px}h1{font-size:clamp(26px,4vw,34px);margin:0;line-height:1.35;letter-spacing:1px}
+p{margin:7px 0 12px;color:#536d78}nav{display:flex;gap:8px;margin:0 0 19px;flex-wrap:wrap}
+button,select,textarea,input{font:inherit;color:inherit;border-radius:9px;border:1px solid #bccfd4;background:white;padding:9px 13px}
+button{font-weight:600;cursor:pointer;flex-shrink:0}button:focus-visible,select:focus,textarea:focus,input:focus{outline:3px solid #86c8bc;outline-offset:1px}
+button:hover{border-color:#167c6b}nav button{padding:9px 23px;color:#38545d}
+button[aria-pressed=true],#copy,#analyze,#check{background:#006d60;color:white;border-color:#006d60}
+section{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:19px}
+article{border:1px solid #d8e3e6;background:#fff;padding:24px 26px;border-radius:16px;box-shadow:0 4px 12px #123c4206}
+h2{font-size:18px;margin:0 0 17px;line-height:1.5}h2 span{font:600 14px monospace;display:inline-block;padding:5px 7px;background:#def4ee;color:#006c5b;border-radius:7px;margin-right:11px}
+label{display:block;font-weight:bold;margin:12px 0 7px;font-size:14px}textarea,input,select{width:100%;max-width:100%}textarea{display:block;resize:vertical;line-height:1.75}
+#out{height:308px;background:#f6f9fa;border-color:#d7e2e7;white-space:pre-wrap;overflow-wrap:anywhere}
+#task,#reply{height:142px;margin-bottom:13px}#report{height:169px}
+.row{margin-top:14px}small,footer,#status{color:#54707a;font-size:13px}footer{padding:15px 2px 24px}.note{color:#1a5f54;background:#eaf7f3;padding:11px 14px;border-radius:9px;font-size:14px;overflow-wrap:anywhere;white-space:pre-line}
+#score{color:#006c5c;font-weight:bold;overflow-wrap:anywhere;font-size:14px}
+#cli{font:14px/1.7 Consolas,monospace;background:#10323a;color:#dcfff4;border:0;height:142px}
+#hint{margin:0 0 13px}#group{padding:10px 0 12px;border-top:1px solid #dce6e8;margin-top:14px}
+#groupList{font:13px/1.75 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+#group .row{flex-wrap:wrap;margin-top:7px}#group button{padding:6px 9px;font-size:14px}
+button:disabled{opacity:.48;cursor:default}
+#rows{overflow:auto;max-height:330px}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #dce6e8;padding:10px 8px;overflow-wrap:anywhere}
+th{color:#42606a;background:#eff5f6}td:first-child{width:40%}.pass{color:#006856}.fail{color:#9d471d}
+[hidden]{display:none!important}
+@media(max-width:780px){section{grid-template-columns:1fr}article{padding:18px}.version{display:none}nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:9px 4px}.identity{font-size:12px}.brand{font-size:16px;gap:7px}.hero{margin:21px 0 14px}.row{gap:5px}#out{height:235px}header>div{height:58px}#cli{font-size:12px}}
 </style></head><body>
-<header><div><span><i></i>EDA 智绘大师</span><small>离线接入助手　v{{VERSION}}</small></div></header>
-<main><h1>把硬件问题带到你常用的 AI</h1>
-<p>选择任务并复制提示词，粘贴到任意聊天助手。此页不联网，无需填写密钥。</p>
-<nav><button id="work" aria-pressed="true">工程问答</button><button id="bench" aria-pressed="false">同题测试</button></nav>
-<section><article><div id="workPanel"><h2>01　选择工程任务</h2>
+<header><div><div class="brand"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" stroke="#84e9cb" stroke-width="2"><rect x="2" y="2" width="30" height="30" rx="8"/><path d="M2 20h8l7-7h6m-4 19V22l5-5h8M9 2v7"/><circle cx="9" cy="11" r="2"/><circle cx="25" cy="13" r="2"/></svg>EDA 智绘大师 <span class="version">v{{VERSION}}</span></div><div class="identity"><span class="dot"></span>本地离线 · 无需登录</div></div></header>
+<main><div class="hero"><h1>模型接入工作台</h1><p id="intro">选择一项工程任务，把生成的提示词交给你常用的 AI 助手。</p></div>
+<nav aria-label="接入方式"><button id="work" aria-pressed="true">工程问答</button><button id="setup" aria-pressed="false">接入向导</button><button id="bench" aria-pressed="false">同题测试</button><button id="compare" aria-pressed="false">对照报告</button></nav>
+<section><article>
+<div id="workPanel"><h2><span>01</span>选择工程任务</h2>
 <label for="module">流程模块或专项包</label><select id="module"></select>
-<label for="task">你想让 AI 帮忙做什么？</label>
-<textarea id="task" maxlength="12000" placeholder="请使用公开或脱敏的描述">我准备画一块开发板，请先询问原理图画法，并说明各种画法适合什么情况。</textarea>
-<button id="clear">清空问题</button></div>
-<div id="benchPanel" hidden><h2>01　测试模型的工程判断</h2>
-<p>先复制右侧的统一题目，开一个新对话。把模型给出的 JSON 原文粘贴到下方。</p>
-<label for="reply">模型回答</label><textarea id="reply" spellcheck="false"></textarea>
+<label for="task">你想解决什么问题？</label><textarea id="task" maxlength="12000" placeholder="填写已脱敏的问题">我准备画一块开发板，请先询问原理图画法，并说明各种画法适合什么情况。</textarea>
+<div class="row"><small>切换模块会保留你填写的内容</small><button id="clear">清空问题</button></div></div>
+<div id="setupPanel" hidden><h2><span>01</span>选择服务或编程助手</h2>
+<label for="provider">接入平台</label><select id="provider"></select>
+<div id="modelFields"><label for="modelId">模型 ID 或接入点 ID</label><input autocomplete="off" spellcheck="false" id="modelId" maxlength="160" placeholder="在服务控制台查看，切勿输入密钥">
+<div id="baseField" hidden><label for="base">兼容服务地址</label><input id="base" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:8000/v1"></div></div>
+<p id="route" class="note"></p>
+<div id="group" hidden><small id="groupCount">可加入对照的模型</small>
+<output id="groupList"></output><div class="row"><button id="add">加入对照</button><button id="undo">移除最后一个</button><button id="batch">预览对照命令</button></div></div><small>不在这个页面输入任何凭据。使用 Python 3.11 或更新版本，在仓库根目录运行命令。</small></div>
+<div id="benchPanel" hidden><h2><span>01</span>检查模型回答</h2>
+<p>先把统一题目复制到新对话，再将模型返回的 JSON 粘贴到下方。</p>
+<label for="reply">模型的原始回答</label><textarea id="reply" spellcheck="false" maxlength="12000"></textarea>
 <button id="check">核对答案</button><p id="score" role="status"></p></div>
-</article><article><h2 id="heading">02　预览并复制提示词</h2>
+<div id="comparePanel" hidden><h2><span>01</span>导入本机对照结果</h2>
+<p>在仓库根目录运行 compare 后，粘贴带 results 的完整 JSON。不要粘贴密钥或原始工程。</p>
+<label for="report">对照报告 JSON</label><textarea id="report" spellcheck="false" maxlength="500000"></textarea>
+<div class="row"><button id="analyze">核对并显示</button><button id="resetReport">清空</button></div></div>
+</article><article>
+<div id="outputPanel"><h2><span>02</span><b id="heading">预览并复制提示词</b></h2>
 <textarea id="out" readonly aria-label="可复制的完整内容"></textarea>
-<div class="row"><small id="status" role="status"></small><button id="copy">复制全文</button></div></article></section>
-<footer>仅复制你确认可以外发的内容。此页只辅助问答和样例初筛，不读取或改动工程。正式测试请用仓库中的 grade 或 bench 命令。</footer>
+<div class="row"><small id="status" role="status"></small><button id="copy">复制全文</button></div></div>
+<div id="commandPanel" hidden><h2><span>02</span>本机接入步骤</h2><p id="hint"></p>
+<textarea id="cli" readonly aria-label="接入命令"></textarea>
+<div class="row"><small id="cliStatus" role="status"></small><button id="copyCli">复制命令</button></div>
+<p id="next" class="note"></p></div>
+<div id="tablePanel" hidden><h2><span>02</span>逐模型核对</h2>
+<p class="note" id="reportSummary" role="status">粘贴报告后显示各模型耗时、判定和需要复查的字段。</p>
+<div id="rows"></div><small>页面只做本地复核，正式留档请使用 verify 并核对服务商记录。</small></div>
+</article></section>
+<footer>此页不会联网或保存输入。复制内容前请确认可以外发。工程写入仍需本地授权，模型答复不代替设计验收。</footer>
 </main>
 <script id="data" type="application/json">{{DATA}}</script>
 <script>
-const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
+const tabs=['work','setup','bench','compare'];
+const hosts=['TRAE','TeleAgent','Codex','Claude Code','Gemini CLI'];
+const intro={
+ work:'选择一项工程任务，把生成的提示词交给你常用的 AI 助手。',
+ setup:'选择平台后生成本地检查命令。复制的命令只做预览，不向模型发送请求。',
+ bench:'同一组公开样例，检查画法、BOM、网表差异和转板判断。',
+ compare:'在本地复核同一版本、同一题目的结果。页面不上传报告。'
+};
 for(const [code,m] of Object.entries(data.modules))$('module').add(new Option(code+'　'+m.title,code));
+for(const [code,p] of Object.entries(data.providers))$('provider').add(new Option(p.title,code));
+for(const host of hosts)$('provider').add(new Option(host+' · 本地 MCP',host));
 $('module').value='M04';
+$('provider').value='mimo';
+let current='work';
 function refresh(){
- const bench=$('bench').getAttribute('aria-pressed')==='true';
- $('out').value=bench?data.sample:'请先回答下面的问题，按后附的模块规范执行。只提供建议，不得声称已经操作工程。\n\n'+$('task').value.trim()+'\n\n'+data.modules[$('module').value].body;
+ $('out').value=current==='bench'?data.sample:'请先回答下面的问题，按后附的模块规范执行。只提供建议，不得声称已经操作工程。\n\n'+$('task').value.trim()+'\n\n'+data.modules[$('module').value].body;
  $('status').textContent='共 '+$('out').value.length+' 个字符';
 }
-function mode(b){
- $('bench').setAttribute('aria-pressed',String(b));$('work').setAttribute('aria-pressed',String(!b));
- $('benchPanel').hidden=!b;$('workPanel').hidden=b;$('heading').textContent=b?'02　复制统一测试题':'02　预览并复制提示词';refresh();
+const group=new Map();
+function groupButtons(){
+ $('groupList').textContent=[...group.keys()].join('\n');
+ $('groupCount').textContent='同题对照　'+group.size+' / 16';
+ $('undo').disabled=group.size===0;
+ $('batch').disabled=group.size===0;
 }
-$('work').onclick=()=>mode(false);$('bench').onclick=()=>mode(true);
+function setup(){
+ const key=$('provider').value,p=data.providers[key],host=hosts.includes(key);
+ $('modelFields').hidden=host;
+ $('group').hidden=host;
+ groupButtons();
+ $('baseField').hidden=key!=='custom';
+ const command='python -B -X utf8 src/eda_ai.py ';
+ const id=$('modelId').value.trim(),base=$('base').value.trim();
+ const valid=/^[A-Za-z0-9_][A-Za-z0-9._:/@+-]{0,159}$/.test(id)&&!id.includes('..')&&!/^(sk-|AIza|Bearer)/i.test(id);
+ const validBase=/^(https:\/\/[a-z0-9.-]+|http:\/\/(127\.0\.0\.1|localhost))(:[0-9]{1,5})?(\/[a-z0-9._~-]*)*$/i.test(base)&&!base.includes('..');
+ $('copyCli').disabled=false;
+ if(host){
+  $('route').textContent=key+' 作为助手使用。请先确认此版本支持本地 stdio 命令和环境变量。';
+  $('hint').textContent='已有配置只运行第二条。首次先生成配置，再把 .local/eda-mcp.local.json 导入受信任的本地助手。';
+  $('cli').value='python -B -X utf8 src/eda_mcp.py --config\n\npython -B -X utf8 src/eda_mcp.py --check';
+  $('cliStatus').textContent='仅首次生成私有配置';
+  $('next').textContent='在助手中调用 eda_styles，正常应看到五种画法。不要将配置文件发给模型。';
+  return;
+ }
+ const target=key==='custom'&&validBase?' --base '+base:'';
+ const ready=valid&&(key!=='custom'||validBase);
+ const pair=key+'='+id;
+ const okBase=key!=='custom'||![...group.values()].some(b=>b&&b!==base);
+ $('add').disabled=!ready||group.has(pair)||group.size>=16||!okBase;
+ $('add').textContent=group.has(pair)?'已加入':okBase?'加入对照':'仅限同一自定义地址';
+ $('route').textContent=(p.env?'本机环境变量　'+p.env:'无需平台密钥')+'\n'+(p.url||'有密钥时，EDA_CUSTOM_BASE 也必须指向同一地址。');
+ $('hint').textContent=key==='space-bunny'?'独立第三方服务，使用专用密钥，按 MiniMax 同源核对。':'先检查本机配置。填写实际模型 ID 后，可以预览统一的公开测试题。';
+ $('cli').value=command+'doctor --provider '+key+target;
+ if(ready)$('cli').value+='\n\n'+command+'bench --provider '+key+' --model '+id+target;
+ $('cliStatus').textContent=ready?'检查配置与预览题目':'仅检查配置';
+ $('next').textContent=ready?'确认目标和内容后，在第二条命令末尾添加 --send 才会发起一次请求。请求可能消耗平台额度。':id&&!valid?'模型 ID 格式不正确。请勿粘贴密钥。':key==='custom'&&!validBase?'请填写服务地址。仅本机允许 HTTP，不支持带密钥或参数的网址。':'还没有模型 ID？可以先使用工程问答，复制提示词到自己的聊天助手。';
+}
+$('add').onclick=()=>{
+ setup();
+ if($('add').disabled||$('group').hidden)return;
+ const provider=$('provider').value;
+ group.set(provider+'='+$('modelId').value.trim(),provider==='custom'?$('base').value.trim():'');
+ setup();
+};
+$('undo').onclick=()=>{group.delete([...group.keys()].at(-1));setup()};
+$('batch').onclick=()=>{
+ if(!group.size)return;
+ const base=[...group.values()].find(Boolean);
+ $('cli').value='python -B -X utf8 src/eda_ai.py compare '+[...group.keys()].join(' ')+(base?' --base '+base:'')+' --jobs 2';
+ $('cliStatus').textContent='对照预览 · '+group.size+' 个目标';
+ $('hint').textContent='命令仅包含已加入的目标。运行后核对服务地址、题目和最大请求数。';
+ $('next').textContent='确认后在命令末尾加 --send，每个可用目标会发送一次公开题。将完整结果复制到“对照报告”。';
+};
+function mode(code){
+ current=code;
+ for(const key of tabs){$(key).setAttribute('aria-pressed',String(code===key));$(key+'Panel').hidden=key!==code}
+ $('intro').textContent=intro[code];
+ $('outputPanel').hidden=!['work','bench'].includes(code);
+ $('commandPanel').hidden=code!=='setup';
+ $('tablePanel').hidden=code!=='compare';
+ $('heading').textContent=code==='bench'?'复制统一测试题':'预览并复制提示词';
+ if(code==='setup')setup();else refresh();
+}
+for(const code of tabs)$(code).onclick=()=>mode(code);
+$('provider').onchange=()=>{$('modelId').value='';$('base').value='';setup()};
+$('modelId').oninput=$('base').oninput=setup;
 $('module').onchange=refresh;$('task').oninput=refresh;
 $('clear').onclick=()=>{$('task').value='';$('task').focus();refresh()};
-$('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText($('out').value);$('status').textContent='已复制，在 AI 对话中粘贴即可'}
- catch{$('out').focus();$('out').select();$('status').textContent='已全选，请按 Ctrl+C 或 ⌘C 复制'}
-};
+async function copy(field,msg){
+ try{await navigator.clipboard.writeText($(field).value);$(msg).textContent='已复制'}
+ catch{$(field).focus();$(field).select();$(msg).textContent='已全选，请按 Ctrl+C 或 ⌘C 复制'}
+}
+$('copy').onclick=()=>copy('out','status');
+$('copyCli').onclick=()=>copy('cli','cliStatus');
+function parse(text){
+ const raw=text.trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/gi,'');
+ const value=JSON.parse(raw);
+ // JSON.parse 默认保留最后一个同名键，检查每层对象的原始键，避免覆盖旧答案。
+ const stack=[];
+ for(const [token] of raw.matchAll(/"(?:\\.|[^"\\])*"\s*:?|[{}]/g)){
+  if(token==='{')stack.push(new Set());
+  else if(token==='}')stack.pop();
+  else if(token.endsWith(':')){
+   const key=JSON.parse(token.slice(0,-1)),s=stack.at(-1);
+   if(s.has(key))throw Error('重复字段');s.add(key);
+  }
+ }
+ if(!value||Array.isArray(value)||typeof value!=='object')throw Error();
+ return value;
+}
+const labels={choice:'画法 choice',count:'BOM 数量 count',schematic_only:'原理图独有',pcb_only:'PCB 独有',net_mismatch:'同端点异网',can_import:'转板判断'};
+function diff(v){
+ const missing=Object.keys(data.expected).filter(k=>v[k]!==data.expected[k]).map(k=>labels[k]);
+ if(Object.keys(v).some(k=>!Object.hasOwn(data.expected,k)))missing.push('多余字段');
+ return missing;
+}
 $('reply').oninput=()=>{$('score').textContent=''};
 $('check').onclick=()=>{
  try{
- const v=JSON.parse($('reply').value.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));
- if(!v||Array.isArray(v)||typeof v!=='object')throw Error();
- const bad=Object.keys(data.expected).filter(k=>v[k]!==data.expected[k]);
- const extra=Object.keys(v).filter(k=>!Object.hasOwn(data.expected,k));
- $('score').textContent=bad.length||extra.length?'请复核这些字段　'+bad.concat(extra).join('、'):'六项答案一致。尚未验证厂商身份。';
- }catch{$('score').textContent='请粘贴完整的 JSON 对象，不含解释文字。'}
+ const bad=diff(parse($('reply').value));
+ $('score').textContent=bad.length?'请复核这些字段　'+bad.join('、'):'六项答案一致。尚未验证厂商身份。';
+ }catch{$('score').textContent='请粘贴完整的 JSON 对象，不能含重复字段或解释文字。'}
+};
+function reset(){
+ $('rows').textContent='';
+ $('reportSummary').textContent='请粘贴本版本 compare 生成的报告，点击核对并显示。';
+}
+$('report').oninput=reset;
+$('resetReport').onclick=()=>{$('report').value='';reset()};
+const errors={missing_key:'缺少密钥',invalid_key:'密钥格式错误',key_scope:'地址与密钥不匹配',http_429:'限流',http_401:'核对密钥',timeout:'等待超时',incomplete:'回答未完成',format:'返回格式错误',answer_format:'答案结构不符',connection:'连接失败'};
+function reportRows(r){
+ if(Object.entries(data.stamp).some(([k,v])=>r[k]!==v))throw Error('请使用同一软件版本和同一题目生成的报告。');
+ if(!Array.isArray(r.results)||!r.results.length||r.results.length>16)throw Error('未找到有效的模型记录。');
+ const ids=new Set(),vendors=new Set(),counts={pass:0,wrong:0,failed:0,skipped:0};
+ let unconfirmed=0;
+ const records=r.results.map(row=>{
+  const {provider,model,status,grade,ms,code,reported}=row;
+  const id=provider+'='+model;
+  if(typeof provider!=='string'||!Object.hasOwn(data.providers,provider)||typeof model!=='string'||!model||!(reported===null||typeof reported==='string'&&reported.length>0)||ids.has(id)||!Number.isInteger(ms)||ms<0||!Object.hasOwn(counts,status))throw Error('存在重复模型或无效记录。');
+  ids.add(id);counts[status]++;
+  let detail=Object.hasOwn(errors,code)?errors[code]:code;
+  if(['pass','wrong'].includes(status)){
+   const bad=diff(grade.answer),pass=bad.length===0;
+   if(pass!==(status==='pass')||grade.passed!==pass||code!==null)throw Error('答案与报告判定不一致。');
+   for(const k of Object.keys(data.expected)){
+    if(grade.checks[k] !== (grade.answer[k]===data.expected[k]))throw Error('检查字段与答案不一致。');
+   }
+   if(grade.checks.local_plan!==(grade.answer.choice===data.expected.choice)||diff(grade.expected).length)throw Error('报告与本地判据不一致。');
+   const vendor=data.providers[provider].vendor;
+   detail=bad.join('、')||'答案符合';
+   if(pass&&reported&&vendor)vendors.add(vendor);
+   else if(pass){unconfirmed++;detail='待核实模型版本或归属'}
+  }else if(grade!==null||!code||typeof code!=='string')throw Error('异常记录缺少说明。');
+  return [reported&&reported!==model?id+' → '+reported:id,{pass:'通过',wrong:'答错',failed:'失败',skipped:'跳过'}[status],status==='skipped'?'—':ms+' ms',detail];
+ });
+ counts.requests=records.length-counts.skipped;counts.unconfirmed_identity=unconfirmed;
+ if(Object.keys(counts).some(k=>counts[k]!==r.summary[k])||JSON.stringify([...vendors].sort())!==JSON.stringify(r.summary.pending_vendor_review))throw Error('报告汇总与逐项统计不符。');
+ return {counts,records,vendors:vendors.size};
+}
+$('analyze').onclick=()=>{
+ reset();
+ try{
+  const {counts,records,vendors}=reportRows(parse($('report').value));
+  const table=document.createElement('table');
+  [['请求 → 返回模型','结果','耗时','说明'],...records].forEach((cells,i)=>{
+   const tr=document.createElement('tr');
+   for(const value of cells){const el=document.createElement(i?'td':'th');el.textContent=value;tr.appendChild(el)}
+   table.appendChild(tr);
+  });
+  $('rows').appendChild(table);
+  $('reportSummary').textContent='通过 '+counts.pass+'　答错 '+counts.wrong+'　失败 '+counts.failed+'　跳过 '+counts.skipped+'\n去重后有 '+vendors+' 个来源待人工核实，另有 '+counts.unconfirmed_identity+' 项通过但归属未定。';
+ }catch(e){$('reportSummary').textContent=e instanceof SyntaxError||e instanceof TypeError?'请检查 JSON 结构和必填字段。':e.message}
 };refresh();
 </script></body></html>

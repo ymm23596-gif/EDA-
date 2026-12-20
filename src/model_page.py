@@ -3,7 +3,9 @@
 import json
 import re
 
-from model_bench import challenge, expected
+from model_api import PROVIDERS
+from model_bench import challenge, expected, vendor_hint
+from model_compare import stamp
 from model_tools import MODULES, ROOT, VERSION, module_text
 
 
@@ -17,7 +19,21 @@ def build():
             "body": s,
         }
     data = json.dumps(
-        {"modules": modules, "sample": challenge(), "expected": expected()},
+        {
+            "modules": modules,
+            "sample": challenge(),
+            "expected": expected(),
+            "stamp": stamp(),
+            "providers": {
+                k: {
+                    "title": v.name,
+                    "env": v.key,
+                    "url": v.url,
+                    "vendor": vendor_hint(k),
+                }
+                for k, v in PROVIDERS.items()
+            },
+        },
         ensure_ascii=False,
     ).replace("<", r"\u003c")
     return (

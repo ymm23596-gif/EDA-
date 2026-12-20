@@ -1163,6 +1163,8 @@
   },
   "model_access": {
     "version": "0.8.0",
+    "workbench_case": "tests/case-56-model-workbench/实际输出/结果.json",
+    "upgrade_notes": "docs/报告/v0.8.0/README.md",
     "comparison_case": "tests/case-55-model-compare/实际输出/结果.json",
     "aggregate_review": ["bom", "pins"],
     "entry": "src/eda_ai.py",

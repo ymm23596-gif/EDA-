@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": "本地页面与 MCP 子进程，模型回答为固定样例",
+  "routes": 16,
+  "hosts": 5,
+  "duplicate_rejected": true,
+  "summary_checked": true,
+  "mcp": 8
+}

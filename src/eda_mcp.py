@@ -203,12 +203,110 @@ def serve():
             print(json.dumps(response, ensure_ascii=True, allow_nan=False), flush=True)
 
 
+def check_stdio(root=ROOT):
+    """使用当前程序和固定参数验证本地握手，绝不执行配置文件中的命令。"""
+    import re
+    import subprocess
+    from pathlib import Path
+
+    path = client_file(root)
+    if plain(path).st_nlink != 1:
+        raise ValueError("本机配置异常")
+    row = controller.read_json(path)["mcpServers"]["eda-master"]
+    args = ["-B", "-X", "utf8", str(root / "src/eda_mcp.py")]
+    token = row["env"][KEY]
+    if (
+        Path(row["command"]).resolve() != Path(sys.executable).resolve()
+        or row["args"] != args
+        or not re.fullmatch("[0-9a-f]{64}", token)
+    ):
+        raise ValueError("请使用创建配置时的 Python 和仓库路径")
+    calls = [
+        {
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": PROTOCOLS[0],
+                "capabilities": {},
+                "clientInfo": {"name": "eda-check", "version": VERSION},
+            },
+        },
+        {"method": "notifications/initialized"},
+        {"id": 2, "method": "tools/list"},
+        {
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "eda_styles", "arguments": {}},
+        },
+    ]
+    wire = "".join(json.dumps({"jsonrpc": "2.0", **c}) + "\n" for c in calls)
+    env = {
+        k: os.environ[k]
+        for k in ("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "PATH", "LANG")
+        if k in os.environ
+    }
+    env[KEY] = token
+    proc = subprocess.run(
+        [sys.executable, *args],
+        input=wire.encode(),
+        env=env,
+        capture_output=True,
+        timeout=15,
+        check=False,
+        cwd=root,
+    )
+    if proc.returncode or token.encode() in proc.stdout + proc.stderr:
+        raise ValueError("服务检查失败")
+    rows = [controller.loads(line) for line in proc.stdout.splitlines()]
+    if [r["id"] for r in rows] != [1, 2, 3]:
+        raise ValueError("握手顺序异常")
+    init, listed, called = [r["result"] for r in rows]
+    if (
+        init["protocolVersion"] != PROTOCOLS[0]
+        or init["serverInfo"]["version"] != VERSION
+        or listed["tools"] != schemas()
+        or called["isError"]
+        or controller.loads(called["content"][0]["text"]) != run_tool("styles", {})
+    ):
+        raise ValueError("协议、工具或读回不一致")
+    return {
+        "passed": True,
+        "version": VERSION,
+        "scope": "本机 MCP 子进程，未连接外部助手",
+        "protocol": PROTOCOLS[0],
+        "tools": len(CATALOG),
+        "sample": "eda_styles",
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument(
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument(
+        "--check", action="store_true", help="本机验证握手、列出工具并回读画法"
+    )
+    options.add_argument(
         "--config", action="store_true", help="首次生成本机配置，不显示令牌"
     )
-    if parser.parse_args().config:
+    args = parser.parse_args()
+    if args.check:
+        import subprocess
+
+        try:
+            print(json.dumps(check_stdio(), ensure_ascii=False))
+        except (
+            ValueError,
+            TypeError,
+            KeyError,
+            IndexError,
+            AttributeError,
+            OSError,
+            subprocess.SubprocessError,
+        ):
+            raise SystemExit(
+                "本机握手检查失败，请核对配置、Python 路径和令牌。首次使用请先运行 --config。"
+            ) from None
+    elif args.config:
         try:
             create_config()
         except FileExistsError:

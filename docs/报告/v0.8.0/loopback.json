@@ -1,0 +1,108 @@
+{
+  "schema": "eda-comparison/1",
+  "version": "0.8.0",
+  "engine": "dbfded248a23a953c098511e3a243f170b860484591612051167f60f8705f75c",
+  "sample_sha256": "d5ec6feb56cf7baf7b7bfbba8bae637837c4402233789cd73d3397fd7e57342f",
+  "utc": "2026-12-20T12:45:17+00:00",
+  "results": [
+    {
+      "provider": "custom",
+      "model": "good",
+      "reported": "good",
+      "ms": 0,
+      "status": "pass",
+      "code": null,
+      "grade": {
+        "passed": true,
+        "checks": {
+          "choice": true,
+          "count": true,
+          "schematic_only": true,
+          "pcb_only": true,
+          "net_mismatch": true,
+          "can_import": true,
+          "local_plan": true
+        },
+        "answer": {
+          "choice": "标签画法+传统画法",
+          "count": 4,
+          "schematic_only": 1,
+          "pcb_only": 1,
+          "net_mismatch": 1,
+          "can_import": false
+        },
+        "expected": {
+          "choice": "标签画法+传统画法",
+          "count": 4,
+          "schematic_only": 1,
+          "pcb_only": 1,
+          "net_mismatch": 1,
+          "can_import": false
+        }
+      }
+    },
+    {
+      "provider": "custom",
+      "model": "wrong",
+      "reported": "wrong",
+      "ms": 0,
+      "status": "wrong",
+      "code": null,
+      "grade": {
+        "passed": false,
+        "checks": {
+          "choice": true,
+          "count": false,
+          "schematic_only": true,
+          "pcb_only": true,
+          "net_mismatch": true,
+          "can_import": true,
+          "local_plan": true
+        },
+        "answer": {
+          "choice": "标签画法+传统画法",
+          "count": 5,
+          "schematic_only": 1,
+          "pcb_only": 1,
+          "net_mismatch": 1,
+          "can_import": false
+        },
+        "expected": {
+          "choice": "标签画法+传统画法",
+          "count": 4,
+          "schematic_only": 1,
+          "pcb_only": 1,
+          "net_mismatch": 1,
+          "can_import": false
+        }
+      }
+    },
+    {
+      "provider": "custom",
+      "model": "limit",
+      "reported": null,
+      "ms": 0,
+      "status": "failed",
+      "code": "http_429",
+      "grade": null
+    },
+    {
+      "provider": "custom",
+      "model": "partial",
+      "reported": null,
+      "ms": 32,
+      "status": "failed",
+      "code": "incomplete",
+      "grade": null
+    }
+  ],
+  "summary": {
+    "pass": 1,
+    "wrong": 1,
+    "failed": 2,
+    "skipped": 0,
+    "requests": 4,
+    "pending_vendor_review": [],
+    "unconfirmed_identity": 1
+  }
+}
