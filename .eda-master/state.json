@@ -1154,6 +1154,11 @@
       "isolated": true,
       "full_passed": 50,
       "engine": "ff263fc0ba0e5d05e689b19a78d1999f20d192291a592e2d7e09cb43bec6a556"
-    }
+    },
+    "report": "docs/报告/EDA-Upgrade-v0.6.0.pdf",
+    "sha256": "8a4369ba132f5df77b6e61d09f758903ae2ff4976efff0bb8789667eb47ae72a",
+    "regression_details": "docs/报告/v0.6.0/checks.json",
+    "tested_commit": "1adf91f",
+    "hardware_files_changed": 0
   }
 }
