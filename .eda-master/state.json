@@ -1162,13 +1162,15 @@
     "hardware_files_changed": 0
   },
   "model_access": {
-    "version": "0.7.0",
+    "version": "0.8.0",
+    "comparison_case": "tests/case-55-model-compare/实际输出/结果.json",
+    "aggregate_review": ["bom", "pins"],
     "entry": "src/eda_ai.py",
     "protocols": ["responses", "messages", "gemini", "chat"],
     "routes": 16,
     "offline_case": "tests/case-53-model-api/实际输出/结果.json",
     "live_cloud_verified": [],
-    "host_record": "docs/报告/v0.7.0/codex-grade.json",
+    "previous_host_record": "docs/报告/v0.7.0/codex-grade.json",
     "guide": "docs/模型接入.md",
     "offline_page": "docs/模型接入助手.html",
     "mcp_tools": 8

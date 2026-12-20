@@ -102,18 +102,28 @@ def identifier(v):
     return v
 
 
+class ModelError(ValueError):
+    """可面向用户展示的错误，不包含远端原文、请求正文或令牌。"""
+
+    def __init__(self, code, hint):
+        super().__init__(hint)
+        self.code = code
+
+
 def endpoint(provider, model, base=None):
     spec = PROVIDERS[provider]
     model = identifier(model)
     if provider == "custom":
         if (
-            not base
+            not isinstance(base, str)
             or not re.fullmatch(
                 r"https?://[a-zA-Z0-9.\-]+(?::[0-9]+)?(?:/[A-Za-z0-9._~-]*)*", base
             )
             or ".." in base
         ):
-            raise ValueError("自定义入口须为完整 API 基址，不能带账号、密钥、查询参数")
+            raise ValueError(
+                "请填写服务基址或完整的对话接口地址，不能带账号、密钥、查询参数"
+            )
         u = urlsplit(base)
         if (
             not u.hostname
@@ -121,7 +131,10 @@ def endpoint(provider, model, base=None):
             or (u.scheme != "https" and u.hostname not in ("127.0.0.1", "localhost"))
         ):
             raise ValueError("仅本机可使用 HTTP，其它服务须使用 HTTPS")
-        return base.rstrip("/") + "/chat/completions"
+        url = base.rstrip("/")
+        if url.endswith("/chat/completions"):
+            return url
+        return url + "/chat/completions"
     if base is not None:
         raise ValueError("内置平台不允许改地址，其他区域请使用 custom 和独立凭据")
     if spec.protocol == "gemini":
@@ -131,6 +144,48 @@ def endpoint(provider, model, base=None):
             + ":generateContent"
         )
     return spec.url
+
+
+def credential(provider, base=None):
+    spec = PROVIDERS[provider]
+    key = os.environ.get(spec.key, "") if spec.key else ""
+    if not key and spec.key and provider != "custom":
+        raise ModelError(
+            "missing_key", "请在本机配置环境变量 " + spec.key + "，勿把密钥发到对话中"
+        )
+    if key and not re.fullmatch(r"[!-~]{1,4096}", key):
+        raise ModelError("invalid_key", "密钥含空格、换行或无效字符")
+    if key and provider == "custom":
+        bound = os.getenv("EDA_CUSTOM_BASE")
+        if not bound or endpoint(provider, "check", bound) != endpoint(
+            provider, "check", base
+        ):
+            raise ModelError(
+                "key_scope",
+                "自定义密钥仅可发往 EDA_CUSTOM_BASE 指定的地址。无鉴权的本地服务请清除 EDA_CUSTOM_KEY",
+            )
+    return key
+
+
+def readiness(provider, base=None):
+    try:
+        if provider == "custom" and not base:
+            return {
+                "ready": False,
+                "code": "missing_base",
+                "hint": "请用 --base 指定地址",
+            }
+        endpoint(provider, "check", base)
+        credential(provider, base)
+        return {"ready": True, "code": "configured", "hint": "本机配置可用，尚未连接"}
+    except ModelError as exc:
+        return {"ready": False, "code": exc.code, "hint": str(exc)}
+    except ValueError:
+        return {
+            "ready": False,
+            "code": "address",
+            "hint": "检查自定义地址或密钥绑定地址",
+        }
 
 
 def payload(spec, model, prompt, key):
@@ -154,79 +209,106 @@ def payload(spec, model, prompt, key):
 
 def parse_reply(protocol, data):
     if not isinstance(data, dict) or data.get("error"):
-        raise ValueError("接口没有返回可用结果")
+        raise ModelError("rejected", "平台返回错误，请检查模型权限、额度和请求参数")
     reported = data.get("model")
-    if protocol == "responses":
-        if data.get("status") != "completed":
-            raise ValueError("模型响应未完成")
-        text = "".join(
-            p["text"]
-            for o in data["output"]
-            if o["type"] == "message"
-            for p in o["content"]
-            if p["type"] == "output_text"
+
+    def complete(valid):
+        if not valid:
+            raise ModelError(
+                "incomplete", "答复中断、被拒绝或包含额外的工具调用，请核对模型输出设置"
+            )
+
+    def blocks(items, kind):
+        complete(
+            isinstance(items, list)
+            and all(
+                p["type"] in (kind, "thinking", "redacted_thinking", "reasoning")
+                for p in items
+            )
         )
+        return "".join(p["text"] for p in items if p["type"] == kind)
+
+    if protocol == "responses":
+        complete(data.get("status") == "completed")
+        parts = []
+        for output in data["output"]:
+            if output["type"] == "reasoning":
+                continue
+            complete(
+                output["type"] == "message"
+                and output.get("status", "completed") == "completed"
+            )
+            parts.append(blocks(output["content"], "output_text"))
+        text = "".join(parts)
     elif protocol == "messages":
-        if data.get("stop_reason") not in ("end_turn", "stop_sequence"):
-            raise ValueError("模型未正常结束")
-        text = "".join(p["text"] for p in data["content"] if p["type"] == "text")
+        complete(data.get("stop_reason") in ("end_turn", "stop_sequence"))
+        text = blocks(data["content"], "text")
     elif protocol == "gemini":
         reported = data.get("modelVersion")
+        complete(len(data["candidates"]) == 1)
         candidate = data["candidates"][0]
-        if candidate.get("finishReason") != "STOP":
-            raise ValueError("模型未正常结束")
-        text = "".join(
-            p["text"] for p in candidate["content"]["parts"] if not p.get("thought")
-        )
+        complete(candidate.get("finishReason") == "STOP")
+        parts = candidate["content"]["parts"]
+        complete(all("functionCall" not in p for p in parts))
+        text = "".join(p["text"] for p in parts if not p.get("thought"))
     else:
+        complete(len(data["choices"]) == 1)
         choice = data["choices"][0]
-        if choice.get("finish_reason") not in ("stop", "end_turn", None) or choice[
-            "message"
-        ].get("tool_calls"):
-            raise ValueError("模型返回不完整或包含未请求的工具调用")
-        text = choice["message"]["content"]
-    if not isinstance(text, str) or not text.strip() or len(text) > 100000:
-        raise ValueError("没有可用的文本答复")
-    # 部分兼容服务把推理过程内联到 content。只保留正文。
-    text = re.sub(r"^\s*<think>.*?</think>\s*", "", text, flags=re.DOTALL).strip()
+        message = choice["message"]
+        complete(
+            choice.get("finish_reason") in ("stop", "end_turn")
+            and not any(
+                message.get(key) for key in ("tool_calls", "function_call", "refusal")
+            )
+        )
+        content = message["content"]
+        text = blocks(content, "text") if isinstance(content, list) else content
+    if not isinstance(text, str) or len(text) > 100000:
+        raise ModelError("format", "没有可用的文本答复")
+    text = text.lstrip("\ufeff").strip()
+    while text.startswith("<think>") and "</think>" in text:
+        text = text.partition("</think>")[2].strip()
     if not text or "<think>" in text or "</think>" in text:
-        raise ValueError("缺少完整正文")
+        raise ModelError("format", "缺少完整正文")
     return text, identifier(reported) if reported else None
 
 
-def send(provider, model, prompt, base=None):
+def send(provider, model, prompt, base=None, *, timeout=90):
     spec = PROVIDERS[provider]
     url = urlsplit(endpoint(provider, model, base))
-    key = os.environ.get(spec.key, "") if spec.key else ""
-    if not key and spec.key and provider != "custom":
-        raise ValueError(
-            "尚未配置环境变量 " + spec.key + "，请在本机配置，勿将密钥发送到对话"
-        )
-    if key and not re.fullmatch(r"[!-~]{1,4096}", key):
-        raise ValueError("密钥含空格、换行或无效字符")
+    key = credential(provider, base)
     headers, body = payload(spec, model, prompt, key)
     connection = (
         http.client.HTTPSConnection
         if url.scheme == "https"
         else http.client.HTTPConnection
     )
-    conn = connection(url.hostname, url.port, timeout=90)
+    conn = connection(url.hostname, url.port, timeout=timeout)
     try:
         conn.request("POST", url.path, body=body, headers=headers)
         response = conn.getresponse()
         if response.status != 200:
             why = {
+                400: "核对请求参数",
                 401: "核对密钥与区域",
                 403: "核对模型权限",
                 404: "核对地址与模型 ID",
-                429: "稍后重试",
+                429: "触发限流，请稍后再试",
             }.get(response.status, "未重定向或重试")
-            raise ValueError(f"模型请求失败 HTTP {response.status}，{why}")
+            raise ModelError(
+                "http_" + str(response.status),
+                f"模型请求失败 HTTP {response.status}，{why}",
+            )
         raw = response.read(LIMIT + 1)
-        if len(raw) > LIMIT or (key and key.encode() in raw):
-            raise ValueError("响应过大或包含凭据，已丢弃")
+        if len(raw) > LIMIT:
+            raise ModelError("size", "响应过大，已丢弃")
         try:
-            return parse_reply(spec.protocol, controller.loads(raw))
+            text, reported = parse_reply(spec.protocol, controller.loads(raw))
+            if key and (key.encode() in raw or key in text or key in (reported or "")):
+                raise ModelError("secret", "响应中含凭据，已丢弃")
+            return text, reported
+        except ModelError:
+            raise
         except (
             ValueError,
             TypeError,
@@ -235,8 +317,12 @@ def send(provider, model, prompt, base=None):
             KeyError,
             RecursionError,
         ):
-            raise ValueError("接口响应格式不符、被截断或无可用正文") from None
+            raise ModelError("format", "接口响应格式不符或无可用正文") from None
+    except TimeoutError:
+        raise ModelError("timeout", "连接或读取超时，未自动重发") from None
     except (OSError, http.client.HTTPException):
-        raise ValueError("连接中断，请核对服务地址、网络及证书，未自动重发") from None
+        raise ModelError(
+            "connection", "连接中断，请核对服务地址、网络及证书，未自动重发"
+        ) from None
     finally:
         conn.close()

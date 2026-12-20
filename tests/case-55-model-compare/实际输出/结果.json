@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "离线模拟，未计入厂商",
+  "targets": 6,
+  "altered_reports_blocked": 5,
+  "aggregate_only": true,
+  "credential_binding": true
+}

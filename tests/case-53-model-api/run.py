@@ -72,6 +72,7 @@ def run():
     ):
         reject(lambda: api.send("mimo", "m", "p"))
         assert not https.called
+        os.environ["EDA_CUSTOM_BASE"] = "https://example.invalid/v1"
         for code, provider in api.PROVIDERS.items():
             secret = "fixture-only-" + code
             if provider.key:

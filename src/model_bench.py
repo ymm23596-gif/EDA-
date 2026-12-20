@@ -97,10 +97,15 @@ def grade(text):
     }
 
 
-def receipt(text, provider, model, reported=None, host=None, elapsed=None):
+def vendor_hint(provider):
     vendor = {"space-bunny": "minimax", "step-5": "stepfun"}.get(provider, provider)
     if provider in ("custom", "ollama"):
         vendor = None
+    return vendor
+
+
+def receipt(text, provider, model, reported=None, host=None, elapsed=None):
+    vendor = vendor_hint(provider)
     return {
         "version": VERSION,
         "engine": engine_digest(ROOT),

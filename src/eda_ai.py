@@ -5,8 +5,10 @@ import json
 import sys
 import time
 
-from model_api import PROVIDERS, endpoint, send
+from model_api import PROVIDERS, endpoint, readiness, send
 from model_bench import challenge, receipt
+from model_compare import compare, verify
+from model_review import review
 from model_tools import MODULES, answer, decode, prompt, run_tool
 
 
@@ -37,6 +39,61 @@ def stdin():
     return text.lstrip("\ufeff")
 
 
+def duration(value):
+    n = int(value)
+    if not 1 <= n <= 300:
+        raise argparse.ArgumentTypeError("等待时间须为 1 至 300 秒")
+    return n
+
+
+def target(value):
+    provider, sep, model = value.partition("=")
+    if not sep or not provider or not model:
+        raise argparse.ArgumentTypeError("请用 平台=模型ID 格式")
+    return provider_id(provider), model
+
+
+def doctor(provider, base):
+    import re
+    from pathlib import Path
+
+    from controller import master_ok, read_json
+    from model_tools import ROOT, VERSION
+    from review_copy import plain
+
+    if base and provider != "custom":
+        raise ValueError("检查自定义地址请同时指定 --provider custom")
+    mcp = "尚未初始化，可选用 --config 生成"
+    path = ROOT / ".local/eda-mcp.local.json"
+    if path.exists():
+        try:
+            plain(path.parent)
+            plain(path)
+            row = read_json(path)["mcpServers"]["eda-master"]
+            valid = (
+                Path(row["command"]).is_file()
+                and row["args"] == ["-B", "-X", "utf8", str(ROOT / "src/eda_mcp.py")]
+                and re.fullmatch("[a-f0-9]{64}", row["env"]["EDA_MCP_TOKEN"])
+            )
+            mcp = "配置有效，未测试宿主" if valid else "本机配置与当前路径不符"
+        except (OSError, ValueError, TypeError, KeyError):
+            mcp = "请核对本机配置"
+    return {
+        "version": VERSION,
+        "scope": "仅本机配置检查，不发请求，不证明服务可用",
+        "master_ok": master_ok(ROOT),
+        "mcp": mcp,
+        "routes": {
+            p: {
+                "name": PROVIDERS[p].name,
+                "env": PROVIDERS[p].key,
+                **readiness(p, base),
+            }
+            for p in ([provider] if provider else PROVIDERS)
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     subs = parser.add_subparsers(dest="command")
@@ -44,11 +101,26 @@ def main():
     subs.add_parser("sample", help="向任意对话助手出示这组公开样例")
     subs.add_parser("accept", help="从标准输入核对宿主的 JSON 方案")
     subs.add_parser("local", help="从标准输入接收工具名和参数，仅在内存中执行")
-    for name in ("prompt", "ask", "bench", "grade"):
+    check = subs.add_parser(
+        "doctor", help="离线检查配置、密钥状态和 MCP 路径", allow_abbrev=False
+    )
+    check.add_argument("--provider", type=provider_id, choices=PROVIDERS)
+    check.add_argument("--base")
+    batch = subs.add_parser(
+        "compare", help="指定多个模型进行同题测试，默认只预览", allow_abbrev=False
+    )
+    batch.add_argument("targets", nargs="+", type=target, metavar="平台=模型ID")
+    batch.add_argument("--base")
+    batch.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+    batch.add_argument("--timeout", type=duration, default=90)
+    batch.add_argument("--send", action="store_true")
+    subs.add_parser("verify", help="从标准输入复核同题报告")
+    for name in ("prompt", "ask", "bench", "grade", "review"):
         p = subs.add_parser(
             name,
             help={
                 "prompt": "生成助手提示",
+                "review": "只发送本地计算的统计，请模型解读",
                 "ask": "发送脱敏问题",
                 "bench": "运行公开 API 样例",
                 "grade": "核对宿主样例回答",
@@ -58,6 +130,8 @@ def main():
         if name in ("prompt", "ask"):
             p.add_argument("module", choices=MODULES)
             p.add_argument("question", nargs="?", help="省略则从标准输入读取")
+        if name == "review":
+            p.add_argument("kind", choices=("bom", "pins"))
         if name != "prompt":
             p.add_argument(
                 "--provider", type=provider_id, choices=PROVIDERS, required=True
@@ -68,6 +142,7 @@ def main():
             if name == "grade":
                 p.add_argument("--host", required=True)
             else:
+                p.add_argument("--timeout", type=duration, default=90)
                 p.add_argument("--base", help="仅 custom，含 API 版本的基址")
                 p.add_argument(
                     "--send",
@@ -89,6 +164,40 @@ def main():
                 for k, v in PROVIDERS.items()
             }
         )
+    elif cmd == "doctor":
+        emit(doctor(a.provider, a.base))
+    elif cmd == "compare":
+        report = compare(a.targets, a.base, a.send, a.jobs, a.timeout)
+        emit(report)
+        return int(a.send and report["summary"]["pass"] != len(a.targets))
+    elif cmd == "verify":
+        emit(verify(decode(stdin())))
+    elif cmd == "review":
+        url = endpoint(a.provider, a.model, a.base)
+        local = review(a.kind, stdin())
+        if not a.send:
+            emit(
+                {
+                    "status": "仅预览，只发送下方 prompt",
+                    "to": url,
+                    "model": a.model,
+                    **local,
+                }
+            )
+        else:
+            reply, reported = send(
+                a.provider, a.model, local["prompt"], a.base, timeout=a.timeout
+            )
+            emit(
+                {
+                    "source": "模型解读，仅供参考",
+                    "reported": reported,
+                    "requested": a.model,
+                    "provider": a.provider,
+                    "metrics": local["metrics"],
+                    "advice": reply,
+                }
+            )
     elif cmd == "sample":
         print(challenge())
     elif cmd == "accept":
@@ -119,7 +228,7 @@ def main():
             )
             return 0
         started = time.monotonic()
-        text, reported = send(a.provider, a.model, msg, a.base)
+        text, reported = send(a.provider, a.model, msg, a.base, timeout=a.timeout)
         ms = round((time.monotonic() - started) * 1000)
         try:
             if cmd == "bench":

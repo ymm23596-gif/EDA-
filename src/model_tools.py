@@ -11,7 +11,7 @@ import schematic_style
 from m05 import estimate
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 MODULES = ("M00", *controller.MODULES, *controller.PACKS)
 POLICY = (
     """你是 EDA 智绘大师的规划助手。当前阶段仅规划、解释或请求本地核对。不得声称已操作工程、通过实测或代替用户授权。
@@ -147,6 +147,7 @@ def prompt(module, task):
 
 
 def decode(text):
+    text = text.lstrip("\ufeff")
     wrapped = re.fullmatch(r"\s*```(?:json)?\s*(.*?)\s*```\s*", text, re.DOTALL | re.IGNORECASE)
     return controller.loads(wrapped.group(1) if wrapped else text)
 

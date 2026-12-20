@@ -1,3 +1,7 @@
+# v0.8.0 · 多模型核对
+
+先用 doctor 检查本机配置，按需使用 review 只发送数量统计。多平台公开题对照使用 compare，核对结果使用 verify。自定义密钥须绑定 EDA_CUSTOM_BASE。v0.7.0 的宿主开发自测不计入新版本。
+
 # v0.7.0 · 模型接入
 
 接入指南见 docs/模型接入.md。可双击 docs/模型接入助手.html 或使用本机私有的 MCP 配置。Codex 宿主样例见 docs/报告/v0.7.0/README.md，尚无云端 API 实测记录。
