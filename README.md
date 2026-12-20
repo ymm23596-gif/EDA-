@@ -4,6 +4,8 @@
 
 [完整提示词版本目录](docs/EDA%20%E6%99%BA%E7%BB%98%E5%A4%A7%E5%B8%88%20%C2%B7%20%E5%AE%8C%E6%95%B4%E6%8F%90%E7%A4%BA%E8%AF%8D/README.md) · [下载最终版 v2.3.2（Word）](docs/EDA%20%E6%99%BA%E7%BB%98%E5%A4%A7%E5%B8%88%20%C2%B7%20%E5%AE%8C%E6%95%B4%E6%8F%90%E7%A4%BA%E8%AF%8D/%E6%9C%80%E7%BB%88%E7%89%88-EDA%20%E6%99%BA%E7%BB%98%E5%A4%A7%E5%B8%88%20%C2%B7%20%E5%AE%8C%E6%95%B4%E6%8F%90%E7%A4%BA%E8%AF%8D%20v2.3.2.docx)
 
+[观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
+
 ## 当前进度
 
 [STM32F103C8T6 工程](projects/STM32F103C8T6/STM32F103C8T6/) · [STM32F103ZET6 工程](projects/STM32F103ZET6/STM32F103ZET6/) · [双板检查记录与预览](docs/报告/STM32双板检查.md)

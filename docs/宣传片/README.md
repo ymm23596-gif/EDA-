@@ -1,6 +1,8 @@
 # EDA智绘大师
 
-![EDA智绘大师 · 开源硬件设计助手](EDA-Promo.jpg)
+[![EDA智绘大师 · 开源硬件设计助手](EDA-Promo.jpg)](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4)
+
+[播放 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [下载视频](EDA-Promo.mp4) · [查看封面](EDA-Promo.jpg)
 
 **从一个想法，到一块电路板。**
 
