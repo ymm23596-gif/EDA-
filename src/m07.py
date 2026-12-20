@@ -216,9 +216,9 @@ def assess(upstream, record, snap=None):
     options = []
     if any(row["worse"] for row in table):
         d = record.get("decision", {})
-        if qa.delegated(d.get("choice")):
-            qa.resolve(d["choice"], "重优化", "布线指标未达到原基线")
-            issues.append("按本题委托重优化，完成后重新核对基线")
+        if qa.delegated(d.get("choice")) or (d.get("choice") is None and qa.mode.active()):
+            qa.resolve(d.get("choice"), "重优化", "布线指标未达到原基线")
+            issues.append("按委托重优化，完成后重新核对基线")
         elif (
             d.get("choice") == "B"
             and text_value(d.get("reason"))

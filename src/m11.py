@@ -844,6 +844,8 @@ def main():
             record["pcb_uuid"],
         ):
             record["selections"] = saved["selections"]
+    if not args.example and qa.mode.active():
+        record.setdefault("selections", [])
     use_panel = args.panel or "selections" not in record
     if use_panel:
         selected = choose(

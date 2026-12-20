@@ -41,6 +41,8 @@ th{color:#42606a;background:#eff5f6}td:first-child{width:40%}.pass{color:#006856
 <div id="workPanel"><h2><span>01</span>选择工程任务</h2>
 <label for="module">流程模块或专项包</label><select id="module"></select>
 <label for="task">你想解决什么问题？</label><textarea id="task" maxlength="12000" placeholder="填写已脱敏的问题">我准备画一块开发板，请先询问原理图画法，并说明各种画法适合什么情况。</textarea>
+<label><input type="checkbox" style="display:inline;width:auto" id="autoMode"> 全自动模式（本次任务）</label>
+<small>AI 自行判断可能导致误选、返工或打样损失。此页只生成指令，需发给正在使用的助手。随时发送“结束全自动模式”即可恢复逐题确认。</small>
 <div class="row"><small>切换模块会保留你填写的内容</small><button id="clear">清空问题</button></div></div>
 <div id="setupPanel" hidden><h2><span>01</span>选择服务或编程助手</h2>
 <label for="provider">接入平台</label><select id="provider"></select>
@@ -90,7 +92,7 @@ $('module').value='M04';
 $('provider').value='mimo';
 let current='work';
 function refresh(){
- $('out').value=current==='bench'?data.sample:'请先回答下面的问题，按后附的模块规范执行。只提供建议，不得声称已经操作工程。\n\n'+$('task').value.trim()+'\n\n'+data.modules[$('module').value].body;
+ $('out').value=current==='bench'?data.sample:'请先回答下面的问题，按后附的模块规范执行。只提供建议，不得声称已经操作工程。\n\n'+($('autoMode').checked?'开启全自动模式。请先说明风险。\n':'')+$('task').value.trim()+'\n\n'+data.modules[$('module').value].body;
  $('status').textContent='共 '+$('out').value.length+' 个字符';
 }
 const group=new Map();
@@ -161,8 +163,8 @@ function mode(code){
 for(const code of tabs)$(code).onclick=()=>mode(code);
 $('provider').onchange=()=>{$('modelId').value='';$('base').value='';setup()};
 $('modelId').oninput=$('base').oninput=setup;
-$('module').onchange=refresh;$('task').oninput=refresh;
-$('clear').onclick=()=>{$('task').value='';$('task').focus();refresh()};
+$('autoMode').onchange=refresh;$('module').onchange=refresh;$('task').oninput=refresh;
+$('clear').onclick=()=>{$('autoMode').checked=false;$('task').value='';$('task').focus();refresh()};
 async function copy(field,msg){
  try{await navigator.clipboard.writeText($(field).value);$(msg).textContent='已复制'}
  catch{$(field).focus();$(field).select();$(msg).textContent='已全选，请按 Ctrl+C 或 ⌘C 复制'}

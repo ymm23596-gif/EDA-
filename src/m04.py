@@ -328,6 +328,8 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
                 or context["selection"]["confirmed_id"] != manual["proposal_id"]):
             raise ValueError("当前工程的 M03 交接与原理图输入不一致")
     wiring = drawing.get("wiring")
+    if kind == "project" and not wiring and schematic_style.qa.mode.active():
+        wiring = schematic_style.plan(drawing, "随便", announce=False)
     if kind == "project" and not wiring:
         return {"data_kind": kind, "review_ready": False, "handoff": None,
                 "issues": ["请先选择原理图画法"], **schematic_style.question()}

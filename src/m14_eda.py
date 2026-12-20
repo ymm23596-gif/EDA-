@@ -119,7 +119,8 @@ class Editor:
 
 
 @contextmanager
-def transaction(editor, stage, ops):
+def transaction(editor, stage, ops, epoch=None):
+    import task_mode
     if editor is None:
         yield
         return
@@ -128,8 +129,10 @@ def transaction(editor, stage, ops):
     jsonfile(backup, {"uuid": editor.uuid, "source": previous})
     try:
         if ops:
+            task_mode.check(epoch)
             editor.apply(ops[:1])
             if len(ops) > 1:
+                task_mode.check(epoch)
                 editor.apply(ops[1:])
         yield
     except BaseException as exc:

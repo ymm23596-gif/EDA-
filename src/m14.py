@@ -159,6 +159,8 @@ def native_stage(stage, state, data, editor, args, folder):
 
 
 def pipeline(args, folder, progress=print):
+    import task_mode
+    epoch = None if args.example else task_mode.ticket()
     script = args.script.resolve()
     if not script.is_relative_to(ROOT):
         raise ValueError("声明脚本须位于工程目录")
@@ -183,7 +185,10 @@ def pipeline(args, folder, progress=print):
     approval = digest([base, checklist])
     folder.mkdir(parents=True, exist_ok=True)
     replace_json(folder / "autoNC.json", dict(checklist, approval=approval, scope=kind))
-    if args.confirm_nc != approval:
+    if epoch and not args.confirm_nc:
+        task_mode.check(epoch)
+        progress("全自动复核已匹配的 autoNC 表 " + approval)
+    elif args.confirm_nc != approval:
         replace_json(
             folder / "state.json",
             {"complete": False, "pending": "autoNC", "approval": approval},
@@ -290,6 +295,7 @@ def pipeline(args, folder, progress=print):
         )
         start = time.perf_counter()
         progress(stage + " 开始")
+        task_mode.check(epoch)
         if (declaration(script)[1] != script_id or data != input_data(board, stage)
                 or engine_digest(ROOT) != engine):
             raise ValueError("执行期间输入发生变化")
@@ -376,7 +382,9 @@ def pipeline(args, folder, progress=print):
                             ops = operations(
                                 editor, stage, data["finish"], state["routing"]
                             )
-                    with transaction(editor, stage, ops):
+                    task_mode.check(epoch)
+                    with transaction(editor, stage, ops, epoch):
+                        task_mode.check(epoch)
                         result = native_stage(stage, state, data, editor, args, folder)
                         if stage == "build":
                             verify_package(result, state)

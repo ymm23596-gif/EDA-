@@ -89,7 +89,9 @@ def status(root):
                               state["final_commit_ref"]], cwd=root, capture_output=True, text=True)
         if ref.returncode == 0:
             final_id = ref.stdout.strip()
+    import task_mode
     return {
+        "task_control": dict(task_mode.status(root),warning=task_mode.DANGER),
         "controller": controller.overview(root),
         "stage": state["stage"],
         "workflow": state.get("workflow"),

@@ -190,6 +190,9 @@ def proposal_id(context, plan):
     # 库存刷新本身不改变方案，供应异常仍由独立的检查拦截。
     keys = ("requirements_baseline", "function", "boards", "process", "budgets")
     data = {key: plan.get(key) for key in keys}
+    for key in ("mounting","mount_by_code","complexity"):
+        if key in plan:
+            data[key]=plan[key]
     if plan.get("s12"):
         data["s12"] = plan["s12"]
     if plan.get("s13"):
@@ -302,14 +305,31 @@ def review(context, plan, now):
             "核对供应与替代路径 ⭐","评估同脚位 AVL","评估改版变体","其它"]})
     ledger = {} if level == "L1" else budgets(plan.get("budgets", {}), issues, context["cost_saving_mode"])
     digest = proposal_id(context, plan)
-    if not text_value(plan.get("confirmation_ref")) or plan.get("confirmed_id") != digest:
+    project=plan.get("data_kind")=="project"
+    previous=context.get("selection") or {}
+    saved=previous.get("automatic_confirmation") and previous.get("confirmed_id")==digest
+    auto=project and (qa.mode.active() or bool(saved))
+    assembly=None
+    if project:
+        from mounting import evaluate
+        assembly=evaluate(plan,auto)
+        issues.extend(assembly["issues"])
+        if assembly["question"]:
+            questions.append(assembly["question"])
+    confirmed=text_value(plan.get("confirmation_ref")) and plan.get("confirmed_id")==digest
+    if not auto and not confirmed:
         questions.append({"subject": "方案卡", "options": ["核对后确认 ⭐", "调整选型", "补充需求", "其它"]})
     card = {"selections": bom}
+    if assembly:
+        card["assembly"]=assembly
+    if auto and not confirmed:
+        notes.append("全自动模式按本版方案决策，未决项仍阻止放行。")
     if level != "L1":
         card["function"] = function
     if teaching:
         card["architecture_explanation"] = plan.get("architecture_explanation")
     return {
+        **({"automatic_confirmation":True} if auto and not issues and not questions else {}),
         "review_ready": not issues and not questions,
         **({"S12": variant} if variant else {}),
         **({"S13": transfer} if transfer else {}),

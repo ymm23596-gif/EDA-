@@ -39,6 +39,11 @@ def run():
     ]
     state = plan["example_context"]
     now = m02.timestamp(plan["example_time"])
+    assert m02.review(state,plan,now)["card"]["assembly"]["question"]
+    for part in plan["parts"]:
+        part["mount"]="贴片"
+    plan["mounting"]="贴片"
+    plan["confirmed_id"]=ev["proposal_id"]=drawing["proposal_id"]=m02.proposal_id(state,plan)
     with (
         TemporaryDirectory(dir=CASE) as td,
         patch.dict(os.environ, {"EDA_SHARED_LOCK": "", "EDA_M13_OWNER": ""}),

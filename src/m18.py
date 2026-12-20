@@ -22,6 +22,8 @@ PRINT_HINT = "PDF 需用浏览器打印生成"
 
 
 def ask(panel=False):
+    if qa.mode.active():
+        return False
     question = "BOM 与 Gerber 已导出，是否同时导出《元件功能手册》？"
     try:
         if panel:

@@ -52,6 +52,8 @@ def build(review, record, parent):
     result = {"data_kind": kind, "complete": False, "files": []}
     if not eligible(review):
         return dict(result, status="等待 M09 全部完成、ERC 和 DRC 清零")
+    if record is None and kind=="project" and qa.mode.active():
+        record=dict(data_kind=kind, pcb_uuid=review["pcb_uuid"],finish_digest=review["finish_digest"],choice="不需要")
     if record is None:
         return dict(result, status="等待外壳选择", question=QUESTION, options=OPTIONS)
     if (

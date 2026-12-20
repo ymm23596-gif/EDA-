@@ -287,6 +287,8 @@ def main():
             raise ValueError("归档后工程已变化")
         live(state, args.session, args.schematic_session)
         finalize(state)
+        import task_mode
+        task_mode.switch("end")
         print(inspection(audit(ROOT, True)))
         return
     record = (
@@ -426,6 +428,8 @@ def main():
         ),
     )
     print(result["report"])
+    import task_mode
+    task_mode.switch("end")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

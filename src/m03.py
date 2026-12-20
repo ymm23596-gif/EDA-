@@ -10,6 +10,7 @@ import sqlite3
 import sys
 
 from m01 import knowledge
+import task_mode
 from m02 import ROOT, read_json, reading_level, review, text_value, timestamp
 
 
@@ -180,7 +181,7 @@ def assess(context, plan, evidence, now):
         "data_kind": plan["data_kind"], "proposal_id": proposal, "review_ready": ready,
         "required": sorted(required), "completed": len(manuals),
         "datasheets_read": manuals, "library_checks": trace, "issues": issues,
-        **({"drawing_question": question()} if ready and plan["data_kind"] == "project" else {}),
+        **(({"drawing_choice":"随便"} if task_mode.active() else {"drawing_question": question()}) if ready and plan["data_kind"] == "project" else {}),
         "handoff": {"M04": summaries, "M05": rules,
                     **({"S12": selected["S12"]} if selected.get("S12") else {}),
                     **({"S13": selected["S13"]} if selected.get("S13") else {}),
@@ -252,7 +253,7 @@ def main():
         context = plan["example_context"]
         now = timestamp(plan["example_time"])
     else:
-        if plan["data_kind"] != "project" or selection["confirmed_id"] != plan.get("confirmed_id"):
+        if plan["data_kind"] != "project" or selection["confirmed_id"] != (selection["proposal_id"] if selection.get("automatic_confirmation") else plan.get("confirmed_id")):
             raise ValueError("项目输入必须对应状态中已确认的 M02 版本")
         now = datetime.now(timezone.utc)
     result = assess(context, plan, evidence, now)

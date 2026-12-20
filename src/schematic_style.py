@@ -115,7 +115,7 @@ def plan(drawing, choice, rules=None, *, announce=True):
             else "只有简单器件，沿导线即可追踪支路"
         )
         if announce:
-            qa.resolve(answer, base, reason)
+            qa.resolve(None if qa.mode.active() else answer, base, reason)
     else:
         base = rules.get("base", STYLES[2]) if answer == "其它" else answer
         reason = rules.get("description") or "按用户选择"
@@ -247,11 +247,19 @@ def main():
         return
     drawing = read_json(args.design)
     choice = args.answer
+    if choice in qa.mode.ON:
+        qa.mode.switch("on")
+        choice=None
+    if choice is None and qa.mode.active():
+        choice="随便"
     if choice is None and sys.stdin.isatty():
         print(QUESTION, file=sys.stderr)
         for i, (style, detail) in enumerate(zip(STYLES, DESCRIPTIONS), 1):
             print(i, style, detail, file=sys.stderr)
         choice = input()
+        if choice in qa.mode.ON:
+            qa.mode.switch("on")
+            choice="随便"
     if choice is None:
         print(json.dumps(question(), ensure_ascii=False))
         raise SystemExit(2)
