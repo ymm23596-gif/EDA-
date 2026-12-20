@@ -1177,6 +1177,15 @@
     "offline_page": "docs/模型接入助手.html",
     "mcp_tools": 8
   },
+  "task_control_upgrade": {
+    "version": "v0.9.0",
+    "default": "逐题确认",
+    "mode_command": "src/task_mode.py",
+    "postflight": "src/postflight.py",
+    "skill": "skills/eda-eco-review/SKILL.md",
+    "guide": "docs/任务模式.md",
+    "cases": [57, 58, 59]
+  },
   "interaction_upgrade": {
     "version": "v0.6.1",
     "scope": "单题有效，下一题重新询问",

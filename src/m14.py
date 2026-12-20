@@ -295,6 +295,8 @@ def pipeline(args, folder, progress=print):
         )
         start = time.perf_counter()
         progress(stage + " 开始")
+        if editor and not epoch:
+            epoch=task_mode.ticket()
         task_mode.check(epoch)
         if (declaration(script)[1] != script_id or data != input_data(board, stage)
                 or engine_digest(ROOT) != engine):

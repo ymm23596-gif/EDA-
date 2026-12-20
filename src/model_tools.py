@@ -132,14 +132,21 @@ def run_tool(name, args):
     )
 
 
+def task_module(code):
+    body=module_text(code)
+    if interactions.mode.active():
+        body+="\n本地已开启全自动模式。普通决策由 AI 按证据选取，说明风险和依据。缺少画法时用随便，保留用户明确指定的选择。收到退出指令立即停止代选。"
+    return body
+
+
 def prompt(module, task):
     if not isinstance(task, str) or not task.strip() or len(task) > 12000:
         raise ValueError("请提供不超过 12000 个字符的已脱敏问题")
     return (
-        module_text(module)
+        task_module(module)
         + """
 只返回一个 JSON 对象，字段 summary 为中文答复，questions 为待问问题的字符串数组，tool 为工具名或 none，arguments 为工具参数对象（不用工具填空对象）。
-最多选一个工具。只用任务中明确给定的数据，不要补造参数或用户选择。没有指定画法时使用 styles。工具列表如下。
+最多选一个工具。只用任务中明确给定的数据，不要补造参数或用户选择。逐题模式没有指定画法时使用 styles。工具列表如下。
 """
         + json.dumps(TOOLS, ensure_ascii=False)
         + "\n用户问题\n"
@@ -166,7 +173,7 @@ def answer(text):
     for q in reply["questions"]:
         if not isinstance(q, str) or not q.strip():
             raise ValueError("问题必须是文字")
-        questions.append({"question": q, "options": interactions.options(["自行说明"])})
+        questions.append({"question": q, "options": interactions.options(["自行说明"]), "task_option": interactions.mode.DANGER})
     name = reply["tool"]
     args = reply["arguments"]
     if name == "none":

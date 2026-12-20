@@ -318,7 +318,7 @@ def assess(u, r, snap=None, before=None):
             }
             if (
                 not option
-                or not text_value(choice.get("user_ref"))
+                or (not text_value(choice.get("user_ref")) and not (qa.mode.active() and selected=="A"))
                 or not text_value(choice.get("execution_ref"))
                 or choice.get("before_digest") != comparison["before_digest"]
                 or r["revision"] == before["revision"]
@@ -368,7 +368,7 @@ def assess(u, r, snap=None, before=None):
         "issues": issues,
         "dfm": dfm,
         "suggestions": candidates,
-        **({"options": qa.options([c["option"] for c in candidates] + ["其它"])} if candidates else {}),
+        **(({"automatic_choice":"A"} if qa.mode.active() else {"options": qa.options([c["option"] for c in candidates] + ["其它"])}) if candidates else {}),
         "comparison": comparison,
         "handoff": handoff,
     }

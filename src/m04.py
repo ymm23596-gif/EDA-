@@ -422,7 +422,8 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             "next_module": "M15" if drawing.get("deep_power") else "M05",
             "board": drawing["board"],
             "schematic_uuid": drawing["uuid"],
-            **({"manual_project": drawing.get("project"),
+            **({"component_codes": {ref:c["code"] for ref,c in components.items()},
+                "manual_project": drawing.get("project"),
                 "manual_pages": [
                     {"index": page["title"]["index"], "name": page["name"], "frame": page["frame"],
                      "modules": page["modules"], "components": [

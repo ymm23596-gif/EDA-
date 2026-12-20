@@ -35,8 +35,9 @@ INTEGRATION = (
     "case-56-model-workbench",
     "case-57-task-mode",
     "case-58-postflight",
+    "case-59-eco-review",
 )
-MASTER_SHA256 = "54b1f53737a546f457f2d02b5d8596bbfa07ed8aa40f5db9965b8c09aa8b50be"
+MASTER_SHA256 = "8e2ec771f69de28d50263c5592939e75b3ce46e17dce30f762110cea8e0137f5"
 
 
 def _unique(items):

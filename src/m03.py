@@ -11,7 +11,7 @@ import sys
 
 from m01 import knowledge
 import task_mode
-from m02 import ROOT, read_json, reading_level, review, text_value, timestamp
+from m02 import ROOT, proposal_id, read_json, reading_level, review, text_value, timestamp
 
 
 TOPICS = ("引脚定义", "电气特性", "官方推荐外围电路", "去耦与电源完整性",
@@ -253,7 +253,9 @@ def main():
         context = plan["example_context"]
         now = timestamp(plan["example_time"])
     else:
-        if plan["data_kind"] != "project" or selection["confirmed_id"] != (selection["proposal_id"] if selection.get("automatic_confirmation") else plan.get("confirmed_id")):
+        expected = proposal_id(context,plan)
+        if (plan["data_kind"] != "project" or selection["confirmed_id"] != expected
+                or (not selection.get("automatic_confirmation") and plan.get("confirmed_id") != expected)):
             raise ValueError("项目输入必须对应状态中已确认的 M02 版本")
         now = datetime.now(timezone.utc)
     result = assess(context, plan, evidence, now)

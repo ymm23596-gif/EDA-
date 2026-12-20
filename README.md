@@ -8,7 +8,11 @@
 
 ## 用你常用的 AI 开始
 
-**v0.8.0**　[下载离线模型接入工作台](docs/模型接入助手.html) · [API、本地模型与 MCP 配置](docs/模型接入.md) · [测试记录和示例报告](docs/报告/v0.8.0/README.md)
+**v0.9.0**　[全自动模式、装配选择和完工检查](docs/任务模式.md) · [改版复核技能](skills/eda-eco-review/SKILL.md) · [电源仿真记录](docs/报告/v0.9.0/spice.json)
+
+在任务中说“开启全自动模式”，AI 会持续代选到本次任务结束。**可能误判需求、选错器件或造成返工及打样损失。** 随时说“结束全自动模式”即可恢复逐题确认。简单电路画图前单独选择插件、贴片或混合装配。设计完成后可分别选择校验和仿真。
+
+**多模型接入**　[下载离线模型接入工作台](docs/模型接入助手.html) · [API、本地模型与 MCP 配置](docs/模型接入.md) · [测试记录和示例报告](docs/报告/v0.8.0/README.md)
 
 首次接入可在工作台选择“接入向导”，选平台并填写模型 ID。点击“加入对照”可组合多款模型。复制的模型命令只预览，确认后手动添加 `--send`。有私有工程时，使用 `review` 在本机核对 BOM 或逐脚网表，选择是否仅发送计数。
 
@@ -36,7 +40,7 @@
 
 [查看 v0.5.0 升级与验证报告（PDF）](docs/报告/EDA-Upgrade-v0.5.0.pdf) · [回归记录核验](tests/case-41-regression/输入说明.md) · [按板数预筛物料](tests/case-42-bom/输入说明.md) · [同批交付复核](tests/case-43-release/输入说明.md)
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [56 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 13 个专项包均已接入工具，共有 [59 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。两套 STM32 参考板使用 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
@@ -146,7 +150,7 @@ python -B -X utf8 src/m12.py --audit --online
 
 | 启动检查 | 预期结果 | 运行记录 |
 | --- | --- | --- |
-| 两个 Agent 入口 | 两份主控的 SHA-256 一致，比较返回 `True` | 已通过，并与用户提供的原文核对 |
+| 两个 Agent 入口 | 两份主控包含用户增补，SHA-256 一致，比较返回 `True` | 已通过，并与用户提供的原文核对 |
 | 恢复现场 | 能解析状态文件，与交接备忘中的活动模块和严谨度一致 | 仅 00 主控常驻，L2 已确认，等待 M01 |
 | EDA 桥接 | `doctor` 返回 `ok=true`、`value.connected=true`，并核对桥接版本 | 首次复查未连接，最新[实机联调](tests/case-31-eda-doctor/实际输出/实机联调.json)已连接且版本匹配 |
 

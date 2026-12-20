@@ -90,9 +90,9 @@ for(const [code,p] of Object.entries(data.providers))$('provider').add(new Optio
 for(const host of hosts)$('provider').add(new Option(host+' · 本地 MCP',host));
 $('module').value='M04';
 $('provider').value='mimo';
-let current='work';
+let current='work',ended=false;
 function refresh(){
- $('out').value=current==='bench'?data.sample:'请先回答下面的问题，按后附的模块规范执行。只提供建议，不得声称已经操作工程。\n\n'+($('autoMode').checked?'开启全自动模式。请先说明风险。\n':'')+$('task').value.trim()+'\n\n'+data.modules[$('module').value].body;
+ $('out').value=current==='bench'?data.sample:'请先回答下面的问题，按后附的模块规范执行。只提供建议，不得声称已经操作工程。\n\n'+($('autoMode').checked?'开启全自动模式。请先说明风险。\n':ended?'结束全自动模式，恢复逐题确认。\n':'')+$('task').value.trim()+'\n\n'+data.modules[$('module').value].body;
  $('status').textContent='共 '+$('out').value.length+' 个字符';
 }
 const group=new Map();
@@ -163,8 +163,8 @@ function mode(code){
 for(const code of tabs)$(code).onclick=()=>mode(code);
 $('provider').onchange=()=>{$('modelId').value='';$('base').value='';setup()};
 $('modelId').oninput=$('base').oninput=setup;
-$('autoMode').onchange=refresh;$('module').onchange=refresh;$('task').oninput=refresh;
-$('clear').onclick=()=>{$('autoMode').checked=false;$('task').value='';$('task').focus();refresh()};
+$('autoMode').onchange=()=>{ended=!$('autoMode').checked;refresh()};$('module').onchange=refresh;$('task').oninput=refresh;
+$('clear').onclick=()=>{$('autoMode').checked=false;ended=false;$('task').value='';$('task').focus();refresh()};
 async function copy(field,msg){
  try{await navigator.clipboard.writeText($(field).value);$(msg).textContent='已复制'}
  catch{$(field).focus();$(field).select();$(msg).textContent='已全选，请按 Ctrl+C 或 ⌘C 复制'}

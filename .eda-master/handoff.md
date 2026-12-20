@@ -1,3 +1,7 @@
+# v0.9.0 · 任务委托与完工检查
+
+本轮只升级工具。实际委托以 src/task_mode.py status 为准，随时 off 恢复逐题。设计结束后用 src/postflight.py 按选择核对工程，缺会话或模型要列明未验证项。改版读取 skills/eda-eco-review/SKILL.md。用法及测试范围见 docs/任务模式.md。
+
 # v0.8.0 · 多模型核对
 
 使用离线工作台选择服务并生成预览命令。已有本机配置时可执行 src/eda_mcp.py --check。docs/报告/v0.8.0/loopback.json 仅为模拟服务回环记录，禁止计作厂商实测。

@@ -27,6 +27,7 @@ sch = {
     "handoff": {
         "pin_nets": {"R1": {"1": "IN", "2": "OUT"}, "R2": {"1": "OUT", "2": "GND"}},
         "networks": {"IN": {}, "OUT": {}, "GND": {}},
+        "component_codes": {"R1": "C1", "R2": "C1"},
         "packages": {"R1": "0603", "R2": "0603"},
         "next_module": "M05",
         "process": {"a": 1},
@@ -40,7 +41,10 @@ sch = {
 state = {
     "schematic": sch,
     "requirements_baseline": ["REQ1"],
-    "selection": {"confirmed_id": "p"},
+    "selection": {
+        "confirmed_id": "p",
+        "parts": [{"code": "C1", "quantity": 2, "package": "0603"}],
+    },
     "rigor_level": "L2",
 }
 with TemporaryDirectory(dir=ROOT) as folder, patch.object(mode, "ROOT", Path(folder)):
@@ -63,6 +67,12 @@ with TemporaryDirectory(dir=ROOT) as folder, patch.object(mode, "ROOT", Path(fol
         assert (
             run(answers, power=plan, schematic_session="mock")["verify"]["status"]
             == "所列项目通过"
+        )
+        conflict = deepcopy(state)
+        conflict["selection"]["parts"][0]["package"] = "0805"
+        assert (
+            pf.verify(conflict, "schematic", schematic_session="mock")["status"]
+            == "待复核"
         )
     bad = deepcopy(plan)
     bad["resistors"]["R2"]["max_mw"] = 1

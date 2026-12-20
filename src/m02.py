@@ -309,6 +309,13 @@ def review(context, plan, now):
     previous=context.get("selection") or {}
     saved=previous.get("automatic_confirmation") and previous.get("confirmed_id")==digest
     auto=project and (qa.mode.active() or bool(saved))
+    decisions=[]
+    if auto:
+        for q in questions:
+            pick=q.get("recommended") or q["options"][0]
+            decisions.append({"subject":q["subject"],"next":pick})
+            issues.append(f'{q["subject"]} 自动决定「{pick}」，完成处理后重核方案')
+        questions.clear()
     assembly=None
     if project:
         from mounting import evaluate
@@ -329,6 +336,7 @@ def review(context, plan, now):
     if teaching:
         card["architecture_explanation"] = plan.get("architecture_explanation")
     return {
+        **({"automatic_actions":decisions} if decisions else {}),
         **({"automatic_confirmation":True} if auto and not issues and not questions else {}),
         "review_ready": not issues and not questions,
         **({"S12": variant} if variant else {}),

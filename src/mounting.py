@@ -37,14 +37,23 @@ def evaluate(plan, auto=False):
         desc = " ".join(
             str(part.get(k, "")) for k in ("category", "role", "package", "mpn")
         )
+        pins = part.get("pins") or []
+        if isinstance(pins, dict) and "symbol" in pins:
+            pins = pins["symbol"]
         if (
             re.search(
-                r"FPGA|BGA|DDR|高速|射频|市电|高压|以太网|RGMII|隔离电源", desc, re.IGNORECASE
+                r"FPGA|BGA|DDR|高速|射频|市电|高压|以太网|RGMII|隔离电源",
+                desc,
+                re.IGNORECASE,
             )
-            or len(part.get("pins") or []) > 24
+            or len(pins) > 24
         ):
             complex_flags.append(part["code"])
-        if re.search(r"主控|芯片|运放|MCU|DC/DC|LDO|PMIC", desc, re.IGNORECASE):
+        if re.search(
+            r"主控|芯片|运放|MCU|DC/DC|LDO|PMIC|SOIC|TSSOP|QFP|QFN|DIP-?\d",
+            desc,
+            re.IGNORECASE,
+        ):
             ic += count
         rows.append(
             {

@@ -1,0 +1,63 @@
+{
+  "board": "A",
+  "baseline": "v1",
+  "candidate": "v2",
+  "comparison": "445595f2658c30a4a108a4d92442cddfc61e25938049cad54631a65faf47f07f",
+  "packages": [
+    {
+      "ref": "R1",
+      "before": "0603",
+      "after": "0805"
+    }
+  ],
+  "pins": [
+    {
+      "ref": "R1",
+      "pin": "2",
+      "before": "OUT",
+      "after": "SENSE"
+    },
+    {
+      "ref": "U1",
+      "pin": "2",
+      "before": null,
+      "after": "SENSE"
+    },
+    {
+      "ref": "U1",
+      "pin": "3",
+      "before": "无此脚",
+      "after": null
+    }
+  ],
+  "nets_before": {
+    "OUT": [
+      "D1.1",
+      "R1.2"
+    ],
+    "SENSE": [],
+    "VIN": [
+      "R1.1",
+      "U1.1"
+    ]
+  },
+  "nets_after": {
+    "OUT": [
+      "D1.1"
+    ],
+    "SENSE": [
+      "R1.2",
+      "U1.2"
+    ],
+    "VIN": [
+      "R1.1",
+      "U1.1"
+    ]
+  },
+  "review_refs": [
+    "D1",
+    "R1",
+    "U1"
+  ],
+  "limits": "仅对比位号、引脚连接和封装。需另核参数、位置、走线、仿真与 ERC/DRC。"
+}

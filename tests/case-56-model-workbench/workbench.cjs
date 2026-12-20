@@ -8,6 +8,14 @@ const data=JSON.parse(els.data.textContent);
 vm.runInNewContext(html.split("<script>")[1].split("</script>")[0],{
  document:{getElementById:k=>els[k],createElement:element},Option:class{}
 },{timeout:1500});
+els.autoMode.checked=true;
+els.autoMode.onchange();
+assert.match(els.out.value,/开启全自动模式。请先说明风险/);
+els.autoMode.checked=false;
+els.autoMode.onchange();
+assert.match(els.out.value,/结束全自动模式，恢复逐题确认/);
+els.clear.onclick();
+assert(!els.out.value.includes("结束全自动模式，恢复逐题确认"));
 els.setup.onclick();
 function choose(k){els.provider.value=k;els.provider.onchange()}
 function id(v){els.modelId.value=v;els.modelId.oninput()}

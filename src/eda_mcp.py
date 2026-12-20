@@ -8,7 +8,7 @@ import sys
 
 import controller
 from model_bench import challenge, grade
-from model_tools import MODULES, ROOT, TOOLS, VERSION, module_text, obj, run_tool
+from model_tools import MODULES, ROOT, TOOLS, VERSION, obj, run_tool
 from review_copy import plain, workspace
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
@@ -100,7 +100,8 @@ def call(name, args):
     name = name[4:]
     obj(args, CATALOG[name][1])
     if name == "module":
-        return module_text(args["code"])
+        from model_tools import task_module
+        return task_module(args["code"])
     if name == "sample":
         return challenge()
     if name == "grade":

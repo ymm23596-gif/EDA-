@@ -33,7 +33,8 @@ def anchor(root):
     path = root / ".eda-master/state.json"
     state = json.loads(path.read_text("utf-8-sig")) if path.exists() else {}
     identity = [
-        state.get(k) for k in ("project_name", "task_id", "requirements_baseline")
+        state.get("project_name"),
+        state.get("task_id") or state.get("requirements_baseline"),
     ]
     return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
 
@@ -79,6 +80,8 @@ def switch(action, root=None):
         data = status(root)
         if action == "on":
             print(DANGER, file=sys.stderr)
+            if data["automatic"]:
+                return data
         if action == "start" or not data["task"]:
             data["task"] = uuid.uuid4().hex
         data.update(

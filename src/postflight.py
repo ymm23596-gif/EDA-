@@ -3,6 +3,7 @@
 import argparse
 import json
 import subprocess
+from collections import Counter
 from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
@@ -82,7 +83,12 @@ def decide(key, answer, scope, out):
         return None
     if type(answer) is bool:
         return answer
-    reply = qa.resolve(answer, "是", QUESTIONS[key])
+    reason = {
+        "verify": "核对设计与证据",
+        "simulate": "按可用模型核对工况",
+        "repair": "保护原件，在副本中修复并复验",
+    }
+    reply = qa.resolve(answer, "是", reason[key])
     if reply in ("是", "yes"):
         return True
     if reply in ("否", "no"):
@@ -116,6 +122,22 @@ def verify(state, scope, session=None, schematic_session=None):
         and h["proposal_id"] == (state.get("selection") or {}).get("confirmed_id"),
         "M02 与 M04 选型不一致",
     )
+    codes = h.get("component_codes") or {}
+    parts = (state.get("selection") or {}).get("parts") or []
+    expected = {p["code"]: p for p in parts}
+    mismatches = [
+        ref
+        for ref, pkg in h.get("packages", {}).items()
+        if expected.get(codes.get(ref), {}).get("package") != pkg
+    ]
+    add(
+        "M02 与 M04 位号、料号、数量和封装",
+        bool(expected)
+        and set(codes) == set(h.get("packages", {}))
+        and not mismatches
+        and Counter(codes.values()) == {k: p["quantity"] for k, p in expected.items()},
+        "核对选型数量及封装，缺记录时重新生成交接。差异位号 " + str(mismatches),
+    )
     req = state.get("requirements_baseline") or {}
     coverage = sch.get("req_coverage") or {}
     add(
@@ -137,6 +159,12 @@ def verify(state, scope, session=None, schematic_session=None):
     )
     if scope == "board":
         f, r = state["finishing"], state["drc_review"]
+        add(
+            "M04 与 PCB 导入版本",
+            (state.get("pcb_preflight") or {}).get("fingerprint")
+            == sch.get("fingerprint"),
+            "从当前原理图更新 PCB 并重检",
+        )
         for k in ("pcb_preflight", "layout", "routing", "finishing", "drc_review"):
             item = state.get(k) or {}
             add(
