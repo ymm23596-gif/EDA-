@@ -814,7 +814,7 @@ def main():
         margin_guard(state)
         from s12 import release as variant_release
         variant = variant_release(state)
-        selected = choose({})
+        selected = [] if qa.mode.active() and not args.panel else choose({})
         if selected is not None:
             choice = {
                 **({"s12_id":variant["id"]} if variant else {}),
@@ -831,6 +831,9 @@ def main():
                     "handoff": "M12",
                 }
             save_state(state, updated)
+            if not selected:
+                from postflight import offer
+                choice = dict(choice,postflight=offer(updated,args.session,args.schematic_session))
             print(json.dumps(choice, ensure_ascii=False))
         return
     record = read_json(args.record or CASE / "request.json")
@@ -886,6 +889,8 @@ def main():
         updated = dict(state, release=receipt)
         remember(updated, out)
         save_state(state, updated)
+        from postflight import offer
+        out = dict(out,postflight=offer(updated,args.session,args.schematic_session))
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 

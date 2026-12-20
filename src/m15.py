@@ -264,6 +264,7 @@ def main():
     if args.example:
         replace_json(out / "state.json", {"power_review": summary})
     else:
+        replace_json(out / "input.json", plan)
         updated = dict(state,power_review=summary)
         describe(updated,"M15",summary,summary["review_ready"],"M05")
         persist(ROOT,state,updated)

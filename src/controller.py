@@ -34,6 +34,7 @@ INTEGRATION = (
     "case-55-model-compare",
     "case-56-model-workbench",
     "case-57-task-mode",
+    "case-58-postflight",
 )
 MASTER_SHA256 = "54b1f53737a546f457f2d02b5d8596bbfa07ed8aa40f5db9965b8c09aa8b50be"
 

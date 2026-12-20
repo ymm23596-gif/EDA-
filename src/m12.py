@@ -296,6 +296,14 @@ def main():
         if args.record or args.example
         else {}
     )
+    if not args.example:
+        from postflight import process, summary_text
+        post = process(state,record.get("postflight") or {},session=args.session,schematic_session=args.schematic_session)
+        if post["status"]!="选择已记录":
+            print(json.dumps(post,ensure_ascii=False,indent=2))
+            return
+        if not record:
+            print(summary_text(post))
     action = decision(state["rigor_level"], record.get("choice"))
     if isinstance(action, str):
         print(action)
@@ -384,6 +392,7 @@ def main():
     if args.example:
         print(result["report"])
         return
+    result["report"] += "\n## 设计完成后的可选检查\n\n"+summary_text(post)+"\n"
     live(state, args.session, args.schematic_session)
     data = audit(ROOT, args.online)
     if record.get("first_full_run", not state.get("closeout")):

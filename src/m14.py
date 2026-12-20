@@ -476,6 +476,8 @@ def pipeline(args, folder, progress=print):
         state["pipeline"] = summary
         describe(state,"M14",summary,True,summary["next"])
         m11.save_state(original, state)
+        from postflight import offer
+        return dict(summary,postflight=offer(state,args.session,args.schematic_session))
     return summary
 
 

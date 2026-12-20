@@ -1,0 +1,79 @@
+{
+  "scope": "M15 合成降阶电源模型，非实板或整板功能验证",
+  "input": "tests/case-15-m15-power/power.json",
+  "fault_injection": "stages[0].max_drop_mv = 0.001",
+  "runs": {
+    "normal": {
+      "status": "所列仿真工况通过",
+      "evidence": "ngspice-47",
+      "spice_runs": 68,
+      "estimated": 0,
+      "issues": [],
+      "missing_models": [],
+      "margins": {
+        "5V": {
+          "ref": "U1",
+          "peak_a": 1.5169413919413919,
+          "isat_ratio": 1.9776637488680955,
+          "loss_w": 0.6059050839270612,
+          "tj_c": 64.23620335708245,
+          "headroom_c": 60.763796642917555,
+          "phase_deg": 55.2849,
+          "drop_mv": 24.12171,
+          "recovery_us": 15.736,
+          "improvement_mv": 31.74492
+        },
+        "3V3": {
+          "ref": "U2",
+          "peak_a": 1.1122,
+          "isat_ratio": 2.6973565905412693,
+          "loss_w": 0.55,
+          "tj_c": 62.0,
+          "headroom_c": 63.0,
+          "phase_deg": 55.2849,
+          "drop_mv": 21.43629,
+          "recovery_us": 19.736,
+          "improvement_mv": 28.21082
+        }
+      },
+      "plan_id": "6ac6ab2e1b90369585facf8215bdaa86844ff39d641be073d5cd6b17f3622548"
+    },
+    "fault": {
+      "status": "发现问题",
+      "evidence": "ngspice-47",
+      "spice_runs": 68,
+      "estimated": 0,
+      "issues": [
+        "5V U1 负载阶跃跌落"
+      ],
+      "missing_models": [],
+      "margins": {
+        "5V": {
+          "ref": "U1",
+          "peak_a": 1.5169413919413919,
+          "isat_ratio": 1.9776637488680955,
+          "loss_w": 0.6059050839270612,
+          "tj_c": 64.23620335708245,
+          "headroom_c": 60.763796642917555,
+          "phase_deg": 55.2849,
+          "drop_mv": 24.12171,
+          "recovery_us": 15.736,
+          "improvement_mv": 31.74492
+        },
+        "3V3": {
+          "ref": "U2",
+          "peak_a": 1.1122,
+          "isat_ratio": 2.6973565905412693,
+          "loss_w": 0.55,
+          "tj_c": 62.0,
+          "headroom_c": 63.0,
+          "phase_deg": 55.2849,
+          "drop_mv": 21.43629,
+          "recovery_us": 19.736,
+          "improvement_mv": 28.21082
+        }
+      },
+      "plan_id": "16fc24e007720a18ea96402ebbae53b5dba5697e66ad1f8eed01e59abd1f8797"
+    }
+  }
+}
