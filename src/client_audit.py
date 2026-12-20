@@ -6,6 +6,8 @@ import subprocess
 import sys
 import time
 from collections import Counter
+import native_checks as nc
+from review_copy import working_copy
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -59,7 +61,11 @@ def invoke(key, code, **args):
 
 
 def active():
-    return {s["sessionId"]: s for s in cli("session", "list") if s.get("status") == "alive"}
+    rows = [s for s in cli("session", "list") if s.get("status") == "alive"]
+    ids = {s["sessionId"]: s for s in rows}
+    if len(ids) != len(rows) or not all(ids):
+        raise ValueError("会话标识冲突")
+    return ids
 
 
 def bound(row, path):
@@ -72,7 +78,7 @@ def isolated(path):
     if (
         path.suffix.lower() not in (".eprj2", ".eprj3")
         or not path.is_file()
-        or not path.is_relative_to(m01.ROOT.resolve())
+        or not path.is_relative_to((m01.ROOT / ".local").resolve())
     ):
         raise ValueError("请提供工作仓库内的 .eprj2 或 .eprj3 测试副本")
     before = active()
@@ -87,6 +93,7 @@ def isolated(path):
             key not in before
             and row.get("origin") == "cli"
             and row.get("headless") is True
+            and row.get("status") == "alive"
             and bound(row, path)
         )
 
@@ -126,6 +133,7 @@ def tree(key):
 
 def compare_pins(schematic, pcb):
     """逐脚核对原生网名。仅返回差异计数，不公开项目网络或料号。"""
+
     def endpoints(pins):
         return {(ref, pin): net for ref, row in pins.items() for pin, net in row.items()}
 
@@ -166,7 +174,33 @@ def compare_boards(before, after):
     }
 
 
-def audit(key):
+RATS = """
+const {uuid, cursor}=__CLI__.args, doc=eda.pcb_Document;
+async function guard() {
+  if ((await eda.dmt_Pcb.getCurrentPcbInfo())?.uuid!==uuid) throw Error("目标板不符");
+  if (await doc.getCalculatingRatlineStatus()!=="active") throw Error("飞线计算未启用");
+}
+await guard();
+const page=await doc.getRatlines(cursor?{cursor}:{});
+await guard();
+return page;
+"""
+
+
+def document(key, uid):
+    return invoke(key, m11_source.SOURCE, uuid=uid, allowed=[uid])
+
+
+def endpoint_summary(diff):
+    return {
+        "schematic_only": sum(c["after"] is None for c in diff),
+        "pcb_only": sum(c["before"] is None for c in diff),
+        "net_mismatch": sum(c["before"] is not None and c["after"] is not None for c in diff),
+    }
+
+
+def collect(key, *, compare=False, reference=None):
+    """取源、原生检查、再次核对文档源。返回摘要及仅在用户选择时保存的复核数据。"""
     data = tree(key)
     pages = data["pages"]
     uid = data["boards"][0]["uuid"]
@@ -179,50 +213,95 @@ def audit(key):
     def source():
         return m11_source.sources(CLIENT, key, key, uid, pages)
 
-    activate(pages[0]["uuid"])
-    baseline = source()
-    erc = m04_eda.native_check(CLIENT, key, dict(uuid=pages[0]["parentSchematicUuid"], pages=pages))
-    schematic = net_map(invoke(key, "return await eda.sch_Netlist.getNetlist('Protel2');"))
+    if not compare:
+        activate(pages[0]["uuid"])
+        baseline = source()
+        erc = m04_eda.native_check(
+            CLIENT, key, dict(uuid=pages[0]["parentSchematicUuid"], pages=pages)
+        )
+        schematic = invoke(
+            key,
+            """
+const current=async ()=>(await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid;
+if(await current()!==__CLI__.args.uuid) throw Error("当前图页不符");
+const net=await eda.sch_Netlist.getNetlist("Protel2");
+if(await current()!==__CLI__.args.uuid) throw Error("图页已切换");
+return net;""",
+            uuid=pages[0]["uuid"],
+        )
     activate(uid)
+    src = document(key, uid)
+    digest = m11_source.source_digest(src)
     raw = m05_eda.readback(CLIENT, key, uid)["readback"]
+    net = invoke(key, NET, uuid=uid)
+    pcb = nc.pcb_readback(src, raw["stack"], net, uid)
+    if compare:
+        if tree(key) != data or m11_source.source_digest(document(key, uid)) != digest:
+            raise ValueError("PCB 取源期间文档发生变化")
+        return {
+            "scope": "PCB 对照，未执行 ERC 或 DRC",
+            "clear": not any(pcb["issues"].values()),
+        }, pcb
     placements = m06_eda.positions(CLIENT, key, uid)
     routing = m07_eda.snapshot(CLIENT, key, dict(pcb_uuid=uid, native_positions=placements))["data"]
     final = invoke(key, m08_eda.READ, uuid=uid)
     drc = m09_eda.Native(CLIENT, key, dict(pcb_uuid=uid)).scan()
-    pins = net_map(invoke(key, NET, uuid=uid))
-    if not isinstance(erc, list) or not isinstance(drc, list) or final["uuid"] != uid:
-        raise ValueError("原生检查未返回有效的目标板结果")
-    differences = compare_pins(schematic, pins)
-    missing = sorted(placements.keys() - pins.keys())
-    extra = sorted(pins.keys() - placements.keys())
 
-    def counts(rows):
-        return Counter(r.get("errorType") or r.get("rule") or "unknown" for r in rows)
+    def fetch(cursor=None):
+        return invoke(key, RATS, uuid=uid, cursor=cursor)
 
+    first_page = fetch()
+    rats = nc.ratlines(first_page, fetch)
+    if final["uuid"] != uid:
+        raise ValueError("原生检查目标板不符")
     stable = (
         tree(key) == data
+        and digest == baseline[uid]
         and baseline == source()
         and raw["netlist"] == routing["netlist"]
-        and counts(final["violations"]) == counts(drc)
+        and Counter(map(nc.signature, final["violations"])) == Counter(map(nc.signature, drc))
     )
-    return {
+    board = nc.checked_board(pcb, schematic, erc, drc, rats, stable=stable, positions=placements)
+    board["source_sha256"] = digest
+    board["pages"] = len(pages)
+    issues = board["issues"]
+    summary = {
         "pages": len(pages),
         "components": len(placements),
-        "connected_refs": len(pins),
-        "endpoints": sum(len(v) for v in pins.values()),
-        "pin_differences": differences,
-        "placement_only": len(missing),
-        "netlist_only": len(extra),
-        "copper_layers": sum(x.get("kind") == "copper" for x in raw["stack"]["layers"]),
+        "connected_refs": len(board["pins"]),
+        "endpoints": sum(len(v) for v in board["pins"].values()),
+        "pin_differences": endpoint_summary(issues["net_differences"]),
+        "placement_only": len(issues["placement_only"]),
+        "netlist_only": len(issues["netlist_only"]),
+        "copper_layers": sum(x[1] == "copper" for x in board["stack"]),
+        "thickness_mm": board["thickness_mm"],
+        "pad_rows": board["pad_rows"],
         **{k: len(routing[k]) for k in ("lines", "arcs", "vias")},
         **{k: len(final[k]) for k in ("strings", "pours", "copper")},
-        "erc": dict(Counter(r.get("type", "unknown") for r in erc)),
-        "drc": dict(counts(drc)),
-        "drc_count": len(drc),
+        "erc": issues["erc"],
+        "drc": issues["drc"],
+        "drc_count": sum(issues["drc"].values()),
+        "ratlines": rats,
         "source_and_checks_consistent": stable,
-        "clear": stable and not (erc or drc or missing or extra or any(differences.values())),
+        "pending": [k for k, v in issues.items() if v],
+        "clear": board["clear"],
         "scope": "原生只读抽查，不签发 M09 或量产放行记录",
     }
+    if reference and summary["clear"]:
+        summary["reference"] = reference(
+            {
+                "src": src,
+                "stack": raw["stack"],
+                "net": net,
+                "drc": drc,
+                "rats": first_page,
+            }
+        )
+    return summary, board
+
+
+def audit(key):
+    return collect(key)[0]
 
 
 def signatures():
@@ -236,6 +315,7 @@ def signatures():
         "SCH_Netlist": {"getNetlist": 1},
         "PCB_Net": {"getNetlist": 1},
         "PCB_Drc": {"check": 3},
+        "PCB_Document": {"getRatlines": 1, "getCalculatingRatlineStatus": 0},
         "PCB_PrimitiveString": {"getAll": 0},
         "PCB_PrimitivePour": {"getAll": 0},
         "PCB_PrimitivePoured": {"getAll": 0},
@@ -253,6 +333,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("copies", nargs="+", type=Path)
     ap.add_argument("--compare-pcb", action="store_true", help="只比较首板与后续副本，不作放行检查")
+    ap.add_argument("--report", type=Path, help="在 .local 直属的新目录保存离线 HTML 和 JSON")
     args = ap.parse_args()
     if args.compare_pcb and len(args.copies) < 2:
         ap.error("对照模式至少需要两份同源 PCB 副本")
@@ -260,22 +341,33 @@ def main():
     if not bridge["ready"] or bridge["result_channel"] is not True:
         raise ValueError("客户端桥接、版本或返回通道未就绪")
     signatures()
+    from review_html import prepare, payload, save
+
+    out = prepare(m01.ROOT, args.report) if args.report else None
     baseline = None
     status = 0
     for number, path in enumerate(args.copies, 1):
         print(f"正在只读核对样板 {number}", file=sys.stderr, flush=True)
-        with write_session(), isolated(path) as key:
-            if args.compare_pcb:
-                snapshot = pcb_snapshot(key)
-                if baseline is None:
-                    baseline = snapshot
-                delta = compare_boards(baseline, snapshot)
-                result = dict(
-                    scope="只与第 1 份 PCB 对照，未执行 ERC 或 DRC",
-                    baseline=number == 1, differences=delta,
-                )
-            else:
-                result = audit(key)
+        delta = None
+        with write_session(), working_copy(m01.ROOT, path) as tmp, isolated(tmp) as key:
+            result, board = collect(key, compare=args.compare_pcb)
+        if args.compare_pcb:
+            if baseline is None:
+                baseline = board
+            delta = nc.board_delta(baseline, board)
+            before = (baseline["anchors"], baseline["pins"])
+            after = (board["anchors"], board["pins"])
+            result.update(
+                baseline=number == 1,
+                differences=compare_boards(before, after),
+                changes={k: len(v) if isinstance(v, list) else 1 for k, v in delta.items()},
+                pending=[k for k, v in board["issues"].items() if v],
+            )
+            if delta:
+                result["clear"] = False
+                status = 2
+        if out:
+            save(out, number, payload(path.stem, result, board, delta))
         print(
             json.dumps(
                 dict(result, index=number, bridge=bridge["bridge_version"], session_closed=True),
@@ -283,10 +375,7 @@ def main():
             ),
             flush=True,
         )
-        if args.compare_pcb:
-            if any(result["differences"].values()):
-                status = 2
-        elif not result["clear"]:
+        if not result["clear"]:
             status = 2
     return status
 

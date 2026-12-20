@@ -135,11 +135,15 @@ def stackup(stack, physical):
     layers = stack.get("layers") if isinstance(stack, dict) else None
     require(isinstance(layers, list) and layers, "没有叠层明细")
     result, ids = [], set()
+    previous = None
     for layer in layers:
         uid = layer["layerId"]
         thickness = number(layer["thickness"], "层厚")
         kind = name(layer["kind"], "层类型")
         require(type(uid) is int and uid not in ids and thickness >= 0, "叠层重复或厚度无效")
+        z = layer.get("zIndex")
+        require(type(z) is int and (previous is None or previous < z), "叠层顺序或层序号异常")
+        previous = z
         ids.add(uid)
         if kind in ("copper", "dielectric"):
             require(thickness > 0, "铜层或介质厚度缺失")
@@ -159,19 +163,29 @@ def stackup(stack, physical):
         uid = layer["layerId"]
         if uid in physical:
             actual = physical[uid]
-            if not math.isclose(
-                number(actual["thickness"], "文档层厚"), layer["thickness"], rel_tol=0, abs_tol=1e-6
-            ) or actual.get("zIndex") != layer.get("zIndex"):
+            if (
+                not math.isclose(
+                    number(actual["thickness"], "文档层厚"),
+                    layer["thickness"],
+                    rel_tol=0,
+                    abs_tol=1e-6,
+                )
+                or type(actual.get("zIndex")) is not int
+                or any(
+                    layer.get(k) != actual.get(k)
+                    for k in ("material", "permittivity", "lossTangent", "zIndex")
+                )
+            ):
                 different.append(uid)
     return result, sorted(different)
 
 
-def geometry(rows):
+def geometry(rows, copper):
     """按网络保存可复查的布线几何。坐标、宽度、长度均为客户端 mil。"""
     by_net = defaultdict(lambda: {"lines": [], "vias": [], "arcs": [], "planes": []})
     owners, fills, holes, outlines = {}, {}, [], []
     for kind, uid, item in rows:
-        if kind in ("LINE", "ARC"):
+        if kind in ("LINE", "ARC") and item.get("layerId") in copper:
             net = item["netName"]
             a, b = (
                 [number(item[end + axis], "线段坐标") for axis in "XY"] for end in ("start", "end")
@@ -247,6 +261,11 @@ def geometry(rows):
         "orphan_fills": len(fills.keys() - owners.keys()),
         "holes": sorted(holes),
         "outlines": sorted(outlines),
+        "silk": sorted(
+            [b["layerId"], b["text"], b["x"], b["y"], b["angle"], b["mirror"]]
+            for k, _, b in rows
+            if k == "STRING" and b["layerId"] in (3, 4)
+        ),
     }
 
 
@@ -269,6 +288,8 @@ def anchors_and_pads(rows):
         refs[uid] = ref
         anchors[ref] = [number(b[k], ref) for k in ("x", "y", "layerId", "angle")]
         models[ref] = [attrs[uid].get(k) for k in ("Footprint", "Device")]
+        models[ref].append((b.get("attrs") or {}).get("Name"))
+    counts = defaultdict(Counter)
     pads, physical, conflicts = defaultdict(dict), 0, set()
     for kind, uid, b in rows:
         if kind == "PAD_NET":
@@ -281,6 +302,7 @@ def anchors_and_pads(rows):
             # 同一逻辑脚可以有多个物理焊盘，例如 USB-C 接口的屏蔽脚。
             if pads[ref].setdefault(pin, net) != net:
                 conflicts.add((ref, pin))
+            counts[ref][(pin, net)] += 1
             physical += 1
     connected = {ref: {p: n for p, n in row.items() if n} for ref, row in pads.items()}
     return {
@@ -288,6 +310,9 @@ def anchors_and_pads(rows):
         "models": models,
         "pads": connected,
         "pad_rows": physical,
+        "pad_counts": {
+            ref: [[p, n, count] for (p, n), count in sorted(c.items())] for ref, c in counts.items()
+        },
         "conflicts": sorted(map(list, conflicts)),
     }
 
@@ -303,7 +328,7 @@ def pcb_readback(source, stack, netlist, expected_uuid=None):
             require(type(layer) is int and layer not in physical, "物理层号异常")
             physical[layer] = b
     layers, drift = stackup(stack, physical)
-    geo = geometry(rows)
+    geo = geometry(rows, {r[0] for r in layers if r[1] == "copper"})
     observed = anchors_and_pads(rows)
     pins = net_map(netlist, strict=True)
     nets = {n for table in pins.values() for n in table.values()}
@@ -315,7 +340,7 @@ def pcb_readback(source, stack, netlist, expected_uuid=None):
         "pad_conflicts": observed.pop("conflicts"),
         "unfilled": geo.pop("unfilled"),
         "orphan_fills": geo.pop("orphan_fills"),
-        "unknown_routes": sorted(geo["routes"].keys() - nets - {""}),
+        "unknown_routes": sorted(geo["routes"].keys() - nets),
         "placement_only": sorted(observed["anchors"].keys() - pins.keys()),
         "netlist_only": sorted(pins.keys() - observed["anchors"].keys()),
     }
@@ -354,7 +379,13 @@ def board_delta(before, after):
     for key in ("stack", "holes", "outlines", "mask"):
         if before[key] != after[key]:
             diff[key] = {"before": before[key], "after": after[key]}
-    for key in ("anchors", "models"):
+    old, new = (Counter(map(tuple, row["silk"])) for row in (before, after))
+    if old != new:
+        diff["silk"] = {
+            "removed": list((old - new).elements()),
+            "added": list((new - old).elements()),
+        }
+    for key in ("anchors", "models", "pad_counts"):
         changes_by_ref = []
         for ref in sorted(a.keys() | b.keys()):
             old, new = before[key].get(ref), after[key].get(ref)

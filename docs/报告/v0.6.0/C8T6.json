@@ -1,0 +1,126 @@
+{
+  "bridge": "4.1.128.eafc08c8",
+  "source": "Git 65c3c4d 的独立副本，本次嘉立创专业版 CLI 只读核对",
+  "summary": {
+    "pages": 2,
+    "components": 35,
+    "connected_refs": 35,
+    "endpoints": 163,
+    "pin_differences": {
+      "schematic_only": 0,
+      "pcb_only": 0,
+      "net_mismatch": 0
+    },
+    "placement_only": 0,
+    "netlist_only": 0,
+    "copper_layers": 4,
+    "thickness_mm": 1.59974,
+    "pad_rows": 166,
+    "lines": 865,
+    "arcs": 0,
+    "vias": 86,
+    "strings": 58,
+    "pours": 2,
+    "copper": 2,
+    "erc": {},
+    "drc": {},
+    "drc_count": 0,
+    "ratlines": 0,
+    "source_and_checks_consistent": true,
+    "pending": [],
+    "clear": true,
+    "scope": "原生只读抽查，不签发 M09 或量产放行记录",
+    "reference": {
+      "physical": {
+        "mask": "green",
+        "outline_mm": [
+          65,
+          45
+        ],
+        "copper": [
+          1,
+          15,
+          16,
+          2
+        ],
+        "thickness_including_mask_mm": 1.59974,
+        "holes": 4,
+        "rebuilt_planes": 2,
+        "silk_labels": 58
+      },
+      "chip": "C8T6",
+      "connectivity": {
+        "components": 35,
+        "pins": 163,
+        "net_count": 47,
+        "pin_differences": {
+          "schematic_only": 0,
+          "pcb_only": 0,
+          "net_mismatch": 0
+        }
+      },
+      "drc": 0,
+      "unrouted": 0,
+      "segments": 865,
+      "vias": 86,
+      "widths_mil": {
+        "10": 298,
+        "6": 137,
+        "18": 21,
+        "8": 409
+      },
+      "hse_total_mil": {
+        "HSE_IN": 261.679,
+        "HSE_OUT": 261.679
+      },
+      "hse_delta_mil": 0.0,
+      "planes": [
+        [
+          15,
+          "GND"
+        ],
+        [
+          16,
+          "3V3"
+        ]
+      ],
+      "per_net_vias": {
+        "3V3": 8,
+        "BOOT0": 4,
+        "GND": 14,
+        "NRST": 6,
+        "PA0": 6,
+        "PA1": 1,
+        "PA10": 3,
+        "PA13": 1,
+        "PA14": 1,
+        "PA15": 1,
+        "PA2": 1,
+        "PA3": 1,
+        "PA4": 2,
+        "PA5": 1,
+        "PA6": 1,
+        "PA7": 2,
+        "PA9": 1,
+        "PB0": 1,
+        "PB1": 2,
+        "PB10": 2,
+        "PB11": 2,
+        "PB12": 1,
+        "PB13": 1,
+        "PB2": 3,
+        "PB3": 1,
+        "PB4": 2,
+        "PB5": 2,
+        "PB6": 2,
+        "PB7": 2,
+        "PB8": 2,
+        "PB9": 2,
+        "PC13": 1,
+        "PC14": 1,
+        "PC15": 2,
+        "VDDA": 3
+      }
+    }
+  }
+}

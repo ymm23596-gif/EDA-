@@ -14,27 +14,37 @@
 
 [查看 v0.5.0 升级与验证报告（PDF）](docs/报告/EDA-Upgrade-v0.5.0.pdf) · [回归记录核验](tests/case-41-regression/输入说明.md) · [按板数预筛物料](tests/case-42-bom/输入说明.md) · [同批交付复核](tests/case-43-release/输入说明.md)
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [46 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 13 个专项包均已接入工具，共有 [50 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
-已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。首个硬件案例留待以后启动，已保留 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
+已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。两套 STM32 参考板使用 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 
 S11 规则备份和 S13 资产采集通过官方 CLI 读取活动板文档源。M17 使用 M09 封存的指纹或同版 CLI 快照。旧版的工程文件路径和摘要无法代替新快照。见[案例 33](tests/case-33-cli-source/输入说明.md)。
 
 **客户端实操修复**　M08、M09 按原生违规明细计数。M11 支持同一 CLI 会话切页后恢复原文档。M11、M14、M17、S11、S13 使用同一文档源核验规则，保留原始备份，仅消除已识别的 DOCHEAD 采集时钟和客户端随机值。升级后旧快照须重新采集。详见[案例 44](tests/case-44-native/输入说明.md)。
 
-### 在嘉立创 EDA 专业版中复测
+### v0.6.0 · 查看走线与改版差异
 
-同源改版另可运行 `python -B -X utf8 src/client_audit.py --compare-pcb .local/base.eprj3 .local/rev.eprj3`。第一份作为基线，逐份核对后续 PCB 位号增减、坐标、层或角度、端点增减及换网数量。请使用相同原点、坐标系和命名约定。此模式仅比对 PCB，未运行 ERC、DRC，也不比较铜线形状。退出码 2 表示存在差异，需根据 ECO 判断是否符合预期。
+[下载 C8T6 离线图](docs/报告/v0.6.0/C8T6.html) · [下载 ZET6 离线图](docs/报告/v0.6.0/ZET6.html) · [双板数据与复测方法](docs/报告/v0.6.0/README.md)
 
-[下载 v0.5.3 实操验证报告（PDF）](docs/报告/EDA-Client-Validation-v0.5.3.pdf) · [查看 v0.5.3 客户端实操报告与逐项验证范围](docs/报告/嘉立创EDA实操验证-v0.5.3.md)。独立样板仅用于工具验证。
+下载 HTML 后直接打开，搜索 `HSE_IN` 并点击“定位”，可以看到晶振、主控及负载电容的连接。点右下角的引脚可切换到位号，再点引脚旁的网名返回网络。图中圆点是器件锚点，线长只计直线段。
 
-将一份独立、未打开的单板测试副本及其关联目录放在仓库内，例如 `.local/demo/`。打开客户端后执行以下命令。
+**复测仓库参考板**　在有 Git 历史的本地仓库打开嘉立创 EDA 专业版，运行下列命令。工具从当前提交提取工程，在独立隐藏窗口核对原理图、PCB、飞线、叠层和参考板约束。工作区未提交的硬件变更不参与这项检查。
 
 ```powershell
-python -B -X utf8 src/client_audit.py ".local/demo/board.eprj3"
+python -B -X utf8 src/stm32/check_live.py C8T6 --report .local/check-c8
+python -B -X utf8 src/stm32/check_live.py ZET6 --report .local/check-ze
 ```
 
-可一次列出多份副本。仅打开新的隐藏 CLI 会话，回读原理图、PCB、布线、丝印、网表和检查结果，关闭本次会话后逐行打印 JSON。退出码 0 表示所查项目未见差异，2 表示有违规、警告或读回差异，1 表示检查未完成。本命令不生成制造资料，不代替 M09 清单。M11 实际装配导出按 `assembly_pages` 中显式勾选的原生书签保留页，无法唯一核对时停止。
+**复测自己的副本**　把每个单板工程及关联文件单独放到仓库的 `.local` 子目录。工具会另建临时工作副本，核对文件指纹与会话归属，只关闭本次新建的窗口。第一条查当前版本，第二条只比较同源 PCB。两条命令可独立执行。
+
+```powershell
+python -B -X utf8 src/client_audit.py .local/demo/board.eprj3 --report .local/check-demo
+python -B -X utf8 src/client_audit.py --compare-pcb .local/base/board.eprj3 .local/rev/board.eprj3 --report .local/compare-demo
+```
+
+不加 `--report` 只打印摘要。报告目标须为 `.local` 下尚不存在的直属目录。HTML 和 JSON 包含位号、网名及布局信息，请按设计数据保管。退出码 0 表示所查范围内未见差异，2 表示存在违规、待核或变更，1 表示检查未完成。两版对照跳过 ERC、DRC 与飞线，需另做全板检查。本工具不生成制造资料，不代替 M09 清单或实板验证。
+
+**发布复核**　M11 逐一核对本次勾选的原生文件。内容变化会生成新的包目录。M11 和 M12 检查唯一的 GitHub 推送目标及对应拉取仓库。见[案例 48](tests/case-48-batch-guard/输入说明.md)。[上版客户端实操范围](docs/报告/嘉立创EDA实操验证-v0.5.3.md)保留供追溯。
 
 ## 装配定位与两版对照
 
@@ -69,7 +79,7 @@ M14 的 `release` 输入沿用 M11 的 `manual.enabled`。没有预选时，交�
 
 可用 `python -B -X utf8 src/checkup.py --jobs 4 --report` 并行回归。加 `--modules M14 M18 S9` 可只跑指定模块及公共检查。两种结果分别保存到 `.eda-master/local/checkup-full.json` 和 `checkup-selected.json`。`m01.py status` 的 `controller` 字段显示主控原文核验、规则指纹和案例缺口。
 
-本轮改动见[工具升级与全量回归](docs/报告/工具升级与全量回归.md)。在仓库根目录运行。已按下文安装过依赖时可以直接执行后三条检查命令。全量回归需要 Git 和 Node.js，本机验证使用 Windows 和 Python 3.12。
+早期升级见[工具升级与全量回归](docs/报告/工具升级与全量回归.md)。在仓库根目录运行。已按下文安装过依赖时可以直接执行后三条检查命令。全量回归需要 Git 和 Node.js，本机验证使用 Windows 和 Python 3.12。
 
 ```powershell
 New-Item -ItemType Directory -Force .local/tmp | Out-Null

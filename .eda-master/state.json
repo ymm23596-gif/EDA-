@@ -1145,7 +1145,10 @@
     "evidence": [
       "tests/case-47-native-evidence/实际输出/结果.json",
       "tests/case-47-native-evidence/实际输出/故障注入.json",
-      "tests/case-48-batch-guard/实际输出/结果.json"
+      "tests/case-48-batch-guard/实际输出/结果.json",
+      "tests/case-49-copy-safety/实际输出/结果.json",
+      "tests/case-50-review-map/实际输出/结果.json",
+      "docs/报告/v0.6.0/README.md"
     ]
   }
 }

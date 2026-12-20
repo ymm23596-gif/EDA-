@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EDA 智绘大师 · 离线复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#152d44;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1520px;margin:auto;padding:22px 3vw}header,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:16px}.brand{color:#08745f;font-weight:700;letter-spacing:.06em}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.03em}h2{font-size:17px}
+#state{font-weight:700;color:#006b60;background:#daf5ec;border-radius:6px;padding:7px 14px}
+#state.warn{color:#8c3d0b;background:#ffecd6}.stats{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:14px}
+.stats>div{padding:10px 20px;border-right:1px solid #e5ebee}.stats>div:last-child{border:0}strong{font-size:23px;display:block;line-height:1.3}
+section,.stats,details{background:white;border:1px solid #dce5ed;border-radius:12px;overflow:hidden}
+.desk{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:14px}
+.plot{background:#0c2234;color:#f7fdff;border:0;display:flex;flex-direction:column}.plot .line,.bottom{padding:13px 16px}
+#legend{margin-right:auto;display:flex;gap:12px;flex-wrap:wrap;font-size:13px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #c7d4df;border-radius:6px;padding:6px 10px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,button.on{color:#076559;border-color:#1fa995;background:#e6f6f3}
+.plot button,.plot select{border-color:#466077;background:#19364d;color:white}.plot button:hover{background:#255576}.plot button:disabled{opacity:.56;cursor:default}
+#map{flex:1;min-height:330px;position:relative;background-image:radial-gradient(#284052 .9px,transparent .9px);background-size:19px 19px}
+svg{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab;display:block}svg:active{cursor:grabbing}
+.bottom{background:#122d44;color:#bbd0de;font-size:12px}
+.panel{display:flex;flex-direction:column;height:clamp(490px,66vh,800px)}.panel>div{padding:12px 16px}
+#q{width:100%;margin-top:11px}#list,#info{overflow:auto;border-top:1px solid #e1e8f0;scrollbar-width:thin}
+#list{flex:1;min-height:150px;padding:0}#list button{display:flex;justify-content:space-between;gap:9px;align-items:baseline;text-align:left;
+border:0;border-radius:0;width:100%;padding:9px 16px;border-bottom:1px solid #edf1f4;font-weight:600;overflow-wrap:anywhere}
+small,.muted,.stats span{color:#63778b;font-weight:400}small{font-size:12px}#list small{flex-shrink:0}
+#info{background:#f8fbfd;max-height:39%;font-size:13px;overflow-wrap:anywhere}#info p{margin:6px 0}
+#info button{padding:3px 7px;margin:3px 5px 3px 0;font-size:12px}details{margin:12px 0;padding:12px 18px}
+summary{font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 Consolas,monospace;background:#f5f8fb;padding:14px}
+table{border-collapse:collapse;width:100%;margin-top:10px}td,th{text-align:left;border-bottom:1px solid #e8edf1;padding:7px}
+footer{font-size:12px;color:#52687a;padding:6px 0 18px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #389ef1}
+@media(max-width:850px){.desk{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stats>div{padding:7px 10px}.panel{height:510px}.plot .line{gap:7px}#map{min-height:300px}main{padding:14px}strong{font-size:19px}}
+@media print{.desk{display:block}.panel{display:none}.plot{print-color-adjust:exact}#map{height:390px}.stats>div{padding:5px}}
+</style>
+<main>
+<header><div><div class="brand">EDA 智绘大师　/　工程复核</div><h1 id="title"></h1></div><div id="state"></div></header>
+<div id="metrics" class="stats"></div>
+<div class="desk"><section class="plot">
+<div class="line"><div id="legend"></div><select id="layer" aria-label="筛选铜层"><option value="">所有铜层</option></select>
+<button id="focus" disabled>定位</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">全板</button></div>
+<div id="map"><svg xmlns="http://www.w3.org/2000/svg" aria-label="走线与器件锚点示意"></svg></div>
+<div class="bottom">选择网络或位号查看连接。拖动平移，滚轮缩放。仅绘制直线段、过孔和位置标记，圆弧与铺铜另计。</div>
+</section>
+<section class="panel"><div><div class="line"><button id="nets" class="on">网络</button><button id="refs">位号</button><small id="count"></small></div>
+<input type="search" id="q" aria-label="搜索" placeholder="搜索网名或位号，例如 NRST、U1"></div>
+<div id="list"></div><div id="info" aria-live="polite"></div></section></div>
+<div id="extra"></div>
+<details><summary id="stack"></summary><div style="overflow:auto"><table><thead><tr><th>层号</th><th>类别</th><th>厚度 / mm</th><th>材料</th><th>相对介电常数</th></tr></thead><tbody></tbody></table></div></details>
+<footer id="scope"></footer></main>
+<script type="application/json" id="data">__REVIEW_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+const {summary:s,anchors,values,routes,pins,delta,issues}=data, own=(a,b)=>Object.hasOwn(a,b);
+const add=(p,t,v,cls)=>{const x=document.createElement(t);x.textContent=v??'';if(cls)x.className=cls;p.append(x);return x};
+const obj=o=>Object.entries(o), keys=Object.keys, sum=a=>a.reduce((x,y)=>x+y,0), nets=new Map();
+for(const [ref,table] of obj(pins))for(const [pin,net] of obj(table)){
+ if(!nets.has(net))nets.set(net,[]);nets.get(net).push({ref,pin});
+}
+for(const n of keys(routes))if(!nets.has(n))nets.set(n,[]);
+const graph=obj(routes), route=n=>own(routes,n)?routes[n]:{lines:[],arcs:[],vias:[]};
+const count=k=>sum(graph.map(([,r])=>r[k].length)), changed=new Set((delta?.routes||[]).map(r=>r.net));
+const metrics=[['元件',keys(anchors).length],['逻辑端点',sum([...nets.values()].map(a=>a.length))],['网络',nets.size],
+ ['直线段',count('lines')],['过孔',count('vias')],['铜层',data.stack.filter(r=>r[1]==='copper').length]];
+for(const [k,v] of metrics){const box=add($('metrics'),'div');add(box,'span',k);add(box,'strong',v)}
+$('title').textContent=data.title;document.title=data.title+' · EDA 智绘大师';
+const warn=!s.clear||(delta&&keys(delta).length);
+$('state').textContent=delta!==null?(warn?'存在差异或待核项':'所查项目一致'):(s.clear?'本次检查未见异常':'存在待核项');
+if(warn)$('state').className='warn';
+$('scope').textContent=s.scope+'。板厚按叠层读回值求和，长度只统计直线段，不含圆弧、层间路径和封装内部连接。';
+$('stack').textContent='物理叠层　·　总厚 '+data.thickness_mm+' mm　·　'+data.planes.length+' 处覆铜';
+for(const [id,kind,t,m,dk] of data.stack){
+ const tr=add(document.querySelector('tbody'),'tr');
+ for(const v of [id,{copper:'铜层',dielectric:'介质',other:'其他'}[kind]||kind,(t*.0254).toFixed(5),m||'—',dk||'—'])add(tr,'td',v)
+}
+const labels={pad_differences:'焊盘网名',pad_conflicts:'同脚异网',layer_differences:'物理层',unfilled:'无有效填充的覆铜',orphan_fills:'无归属的填充',
+ unknown_routes:'网表外布线',anchor_differences:'元件锚点',unstable:'读回变化',placement_only:'仅布局',netlist_only:'仅网表',net_differences:'原理图与 PCB 端点',
+ erc:'ERC',drc:'DRC',ratlines:'飞线',stack:'叠层',holes:'孔位',mask:'阻焊颜色',outlines:'板框指纹',models:'器件属性',anchors:'位号位置',
+ pad_counts:'物理焊盘',pins:'引脚网络',routes:'网络布线',silk:'丝印'};
+function report(title,rows,open){
+ const box=add($('extra'),'details');add(box,'summary',title);box.open=open;
+ for(const [k,v] of rows){add(box,'h3',labels[k]||k);add(box,'pre',JSON.stringify(v,null,2))}
+}
+const pending=obj(issues).filter(([,v])=>v&&(typeof v!=='object'||keys(v).length));
+if(pending.length)report('待核清单　·　'+pending.length+' 类',pending,true);
+if(delta!==null)report('与第一版对照　·　'+keys(delta).length+' 类差异',obj(delta),keys(delta).length>0);
+const colors=['#5cdec7','#c898ff','#e7cd77','#69adff','#ef818a'],layers=new Map();
+for(const [id,kind] of data.stack)if(kind==='copper'){
+ const color=colors[layers.size%colors.length];layers.set(id,color);
+ const name=id===1?'顶层':id===2?'底层':'内层 '+(layers.size-1);
+ add($('layer'),'option',name).value=id;add($('legend'),'span','● '+name).style.color=color
+}
+const svg=document.querySelector('svg'),base=[], points=[];
+function shape(t,attrs,p=svg){const e=document.createElementNS('http://www.w3.org/2000/svg',t);
+ for(const [k,v] of obj(attrs))e.setAttribute(k,v);p.append(e);return e}
+const board=s.reference?.physical?.outline_mm;
+if(board){
+ const [w,h]=board.map(n=>n/.0254);
+ shape('rect',{x:0,y:-h,width:w,height:h,rx:2/.0254,fill:'#102e41',stroke:'#63869b','stroke-width':3});
+ points.push([0,-h],[w,0]);
+}
+for(const [n,r] of graph){
+ const group=shape('g',{}),els=[];
+ for(const [layer,x,y,X,Y,w] of r.lines){
+  points.push([x,-y],[X,-Y]);
+  els.push([layer,shape('line',{x1:x,y1:-y,x2:X,y2:-Y,stroke:layers.get(layer),'stroke-width':w,'stroke-linecap':'round'},group)])
+ }
+ for(const [x,y,diam,hole] of r.vias){
+  points.push([x,-y]);shape('circle',{cx:x,cy:-y,r:(diam+hole)/4,fill:'#10253b',stroke:'#e5b963','stroke-width':(diam-hole)/2},group)
+ }
+ const pick=()=>select('nets',n);group.onclick=pick;group.style.cursor='pointer';
+ base.push({n,group,els})
+}
+for(const [x,y,w,h] of data.holes){points.push([x,-y]);shape('ellipse',{cx:x,cy:-y,rx:w/2,ry:h/2,fill:'#0d1929',stroke:'#b4c5d3','stroke-width':4})}
+const marks=[];
+for(const [ref,[x,y]] of obj(anchors)){
+ points.push([x,-y]);const g=shape('g',{});g.onclick=()=>select('refs',ref);g.style.cursor='pointer';
+ shape('title',{},g).textContent=ref;shape('circle',{cx:x,cy:-y,r:12,stroke:'#102b40','stroke-width':3,fill:'#fff'},g);
+ marks.push({ref,x,y,g})
+}
+let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+for(const [x,y] of points){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+if(!points.length){x0=y0=0;x1=y1=100}
+const initial=[x0-110,y0-110,x1-x0+220,y1-y0+220];let view=[...initial];
+function update(){svg.setAttribute('viewBox',view.join(' '));
+ const scale=svg.getScreenCTM()?.a||1;
+ for(const label of svg.querySelectorAll('text')){
+  label.setAttribute('font-size',14/scale);label.setAttribute('stroke-width',3/scale)
+ }
+}update();
+function zoom(k){if(view[2]*k>initial[2]*3||view[2]*k<initial[2]/30)return;
+ view=[view[0]+(1-k)*view[2]/2,view[1]+(1-k)*view[3]/2,view[2]*k,view[3]*k];update()}
+$('plus').onclick=()=>zoom(.75);$('minus').onclick=()=>zoom(1/.75);
+svg.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.86:1/.86)};
+let drag;
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,...view];e.target.setPointerCapture(e.pointerId)};
+svg.onpointerup=svg.onpointercancel=()=>{drag=null};
+svg.onpointermove=e=>{if(!drag)return;const scale=svg.getScreenCTM().a;view[0]=drag[2]+(drag[0]-e.clientX)/scale;view[1]=drag[3]+(drag[1]-e.clientY)/scale;update()};
+let mode='nets', selected=null;const info=$('info');
+let focusPoints=[];
+$('focus').onclick=()=>{
+ if(!focusPoints.length)return;
+ const xs=focusPoints.map(t=>t[0]),ys=focusPoints.map(t=>t[1]);
+ const x=Math.min(...xs),y=Math.min(...ys),edge=initial[2]*.055;
+ view=[x-edge,y-edge,Math.max(...xs)-x+2*edge,Math.max(...ys)-y+2*edge];update();
+};
+const sort=(a,b)=>a.localeCompare(b,'zh-CN',{numeric:true});
+function list(){
+ const q=$('q').value.trim().toLowerCase(),refs=mode==='refs';
+ const items=(refs?keys(anchors):[...nets.keys()]).sort(sort).filter(k=>k.toLowerCase().includes(q)||
+   (refs?[...Object.values(pins[k]||{})].some(n=>n.toLowerCase().includes(q)):nets.get(k).some(t=>t.ref.toLowerCase().includes(q))));
+ $('count').textContent=items.length+' 项';$('list').replaceChildren();
+ for(const k of items){const b=add($('list'),'button',k||'空网',k===selected?'on':'');
+  add(b,'small',refs?(keys(pins[k]||{}).length+' 脚'):(changed.has(k)?'有变化 · ':'')+nets.get(k).length+' 端点　'+route(k).vias.length+' 孔');
+  b.onclick=()=>select(mode,k,false)}
+ if(!items.length)add($('list'),'p','　未找到匹配项','muted')
+}
+function select(kind,k,reveal=true){
+ mode=kind;selected=k;const refs=mode==='refs',active=k!==null;
+ if(reveal)$('q').value='';
+ for(const id of ['nets','refs'])$(id).classList.toggle('on',mode===id);
+ list();if(reveal)$('list').querySelector('.on')?.scrollIntoView({block:'nearest'});
+ const endpoints=!active||refs?[]:nets.get(k), links=new Set(!active?[]:refs?Object.values(pins[k]||{}):[k]);
+ const related=new Set(refs?[k]:endpoints.map(t=>t.ref));
+ focusPoints=[];
+ if(active) {
+   if(refs&&anchors[k])focusPoints.push([anchors[k][0],-anchors[k][1]]);
+   else if(!refs){
+    for(const [,x,y,X,Y] of route(k).lines)focusPoints.push([x,-y],[X,-Y]);
+    for(const [x,y] of route(k).vias)focusPoints.push([x,-y]);
+    for(const ref of related)if(anchors[ref])focusPoints.push([anchors[ref][0],-anchors[ref][1]]);
+   }
+ }
+ $('focus').disabled=!focusPoints.length;
+ for(const {n,group,els} of base){
+  group.setAttribute('opacity',active?(links.has(n)?1:.085):.88);
+  for(const [layer,el] of els)el.style.display=!$('layer').value||layer===+$('layer').value?'':'none'
+ }
+ for(const {ref,x,y,g} of marks){
+  g.querySelector('text')?.remove();const yes=related.has(ref);
+  g.setAttribute('opacity',!active||yes?1:.13);const dot=g.querySelector('circle');dot.setAttribute('r',yes?23:12);
+  dot.setAttribute('fill',yes?'#ffbc56':'#fff');
+  if(yes&&related.size<=14){const label=shape('text',{x:x+24,y:-y-18,fill:'#fff','font-size':initial[2]/55,'paint-order':'stroke',stroke:'#0c2234','stroke-width':8},g);label.textContent=ref}
+ }
+ info.replaceChildren();
+ if(!active){
+  add(info,'h2',delta===null?'客户端读回':'PCB 对照');
+  if(delta===null)add(info,'p','ERC '+sum(Object.values(issues.erc))+'　DRC '+sum(Object.values(issues.drc))+'　飞线 '+issues.ratlines);
+  add(info,'p',data.pad_rows+' 条焊盘记录　'+count('arcs')+' 条圆弧　'+data.thickness_mm+' mm');
+  add(info,'p',delta===null?'选择位号可查引脚，选择网络可定位两端。':'详细变化见下方对照表。此模式未执行电气检查。','muted');
+ }else if(refs){
+  add(info,'h2',k);const a=anchors[k];
+  if(a)add(info,'p',[values[k], 'X '+(a[0]*.0254).toFixed(2)+' mm','Y '+(a[1]*.0254).toFixed(2)+' mm',a[3]+'°'].filter(Boolean).join('　'));
+  for(const [pin,n] of obj(pins[k]||{}))add(info,'button',pin+' → '+n).onclick=()=>select('nets',n)
+ }else{
+  const r=route(k),len=sum(r.lines.map(([,x,y,X,Y])=>Math.hypot(X-x,Y-y)))*.0254;
+  add(info,'h2',k||'空网');add(info,'p','直线段 '+len.toFixed(2)+' mm　'+r.arcs.length+' 条圆弧　'+r.vias.length+' 个过孔');
+  for(const {ref,pin} of endpoints)add(info,'button',ref+' · '+pin).onclick=()=>select('refs',ref)
+ }
+ info.scrollTop=0;update();
+}
+$('q').oninput=list;$('nets').onclick=()=>select('nets',null);$('refs').onclick=()=>select('refs',null);
+$('layer').onchange=()=>select(mode,selected,false);
+$('reset').onclick=()=>{view=[...initial];update();$('layer').value='';select('nets',null)};
+select('nets',null);window.addEventListener('resize',update);
+</script></html>

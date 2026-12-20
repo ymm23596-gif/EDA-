@@ -41,6 +41,8 @@ def inspect(chip,readback,finished=False):
             raise ValueError(('native consistency',issues))
         if len(view['planes'])!=2 or any(b.get('keepIsland') is not False for k,b in records if k=='POUR'):
             raise ValueError('plane count or island setting')
+        if ['7','GND',4] not in view['pad_counts'].get('J1',[]):
+            raise ValueError('USB shield pad count')
         routed={b['netName'] for b in tracks}
         connected={v for table in view['pins'].values() for v in table.values()}
         if routed!=connected or any(row['arcs'] for row in view['routes'].values()):
@@ -70,7 +72,7 @@ def inspect(chip,readback,finished=False):
         if not {'STM32F103'+chip,'SWD','UART','5V','3V3','BOOT','RST','KEY','TX','RX'}<=labels:
             raise ValueError('missing interface or board label')
         if (colors!=['green'] or len(outlines)!=1 or outlines[0][0]!='R'
-                or [round(q*.0254,3) for q in outlines[0][3:5]]!=expected):
+                or [round(q*.0254,3) for q in outlines[0][1:]]!=[0,h,w,h,0,2]):
             raise ValueError('board mask or outline mismatch')
         physical=dict(mask=colors[0],outline_mm=expected,copper=ids,thickness_including_mask_mm=total,holes=len(holes),
                       rebuilt_planes=filled,silk_labels=silk)

@@ -25,6 +25,8 @@ INTEGRATION = (
     "case-46-print-and-nets",
     "case-47-native-evidence",
     "case-48-batch-guard",
+    "case-49-copy-safety",
+    "case-50-review-map",
 )
 MASTER_SHA256 = "328afc8125c546b7fec61ad4d5c937609247223769130c9d029ac0afa4b32d8f"
 
