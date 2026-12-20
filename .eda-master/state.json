@@ -1144,7 +1144,8 @@
     "mode": "design_review_only",
     "evidence": [
       "tests/case-47-native-evidence/实际输出/结果.json",
-      "tests/case-47-native-evidence/实际输出/故障注入.json"
+      "tests/case-47-native-evidence/实际输出/故障注入.json",
+      "tests/case-48-batch-guard/实际输出/结果.json"
     ]
   }
 }

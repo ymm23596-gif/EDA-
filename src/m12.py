@@ -11,7 +11,7 @@ from pathlib import Path
 from m02 import ROOT, read_json
 from m10 import digest, eligible
 from m11 import STATE, TOPIC, fixture, lineage, live, save_state, verify
-from m11_git import git
+from m11_git import check_origin, git
 from m12_archive import archive
 from m12_review import decision, report, table
 
@@ -207,14 +207,6 @@ def released(state, example):
     return manifest
 
 
-def check_origin(url):
-    repo = url.removeprefix("https://github.com/")
-    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo) or git(
-        "remote", "get-url", "--push", "--all", "origin"
-    ) not in {f"git@github.com:{repo}.git", f"ssh://git@ssh.github.com:443/{repo}.git"}:
-        raise ValueError("仓库绑定不符")
-
-
 def finalize(state):
     check_origin(state["repo_url"])
     if git("branch", "--show-current") != "main":
@@ -254,7 +246,9 @@ def finalize(state):
             "--",
             paths[0],
         )
+    check_origin(state["repo_url"])
     git("push", "origin", "main")
+    check_origin(state["repo_url"])
     if git("ls-remote", "--exit-code", "origin", "refs/heads/main").split()[0] != git(
         "rev-parse", "HEAD"
     ):

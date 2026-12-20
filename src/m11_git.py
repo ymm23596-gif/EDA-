@@ -18,14 +18,24 @@ def git(*args, check=True):
     return result.stdout.strip()
 
 
+def check_origin(url):
+    """Git 允许多个推送地址，读取全部有效地址后再决定是否发出文件。"""
+    repo = url.removesuffix("/").removesuffix(".git")
+    match = re.fullmatch(r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", repo)
+    if not match:
+        raise ValueError("绑定仓库格式不符")
+    name = match[1]
+    allowed = {f"git@github.com:{name}.git", f"ssh://git@ssh.github.com:443/{name}.git"}
+    push = git("remote", "get-url", "--push", "--all", "origin").splitlines()
+    fetch = git("remote", "get-url", "--all", "origin").splitlines()
+    if (len(push) != 1 or push[0] not in allowed or len(fetch) != 1
+            or fetch[0] not in allowed | {repo, repo + ".git"}):
+        raise ValueError("须绑定唯一的 GitHub SSH 推送地址，拉取与推送仓库须一致")
+    return push[0]
+
+
 def deliver(state, manifest, save, recheck):
-    url = state["repo_url"].removesuffix("/").removesuffix(".git")
-    match = re.fullmatch(r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", url)
-    if not match or git("remote", "get-url", "--push", "origin") not in {
-        f"git@github.com:{match[1]}.git",
-        f"ssh://git@ssh.github.com:443/{match[1]}.git",
-    }:
-        raise ValueError("推送地址与工程绑定的 GitHub SSH 仓库不符")
+    check_origin(state["repo_url"])
     if git("branch", "--show-current") != "main":
         raise ValueError("请核对当前主分支")
 
@@ -80,7 +90,9 @@ def deliver(state, manifest, save, recheck):
     if git("diff", "--cached", "--name-only", "--", statefile):
         commit("M11·发布登记·" + short, [statefile])
     recheck()
+    check_origin(state["repo_url"])
     git("push", "--atomic", "origin", "main", "refs/tags/" + tag)
+    check_origin(state["repo_url"])
     refs = {
         ref: oid
         for oid, ref in (

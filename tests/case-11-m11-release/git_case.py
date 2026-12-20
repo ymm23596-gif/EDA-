@@ -54,7 +54,8 @@ def check_git(temp):
     real = m11_git.git
 
     def local(*args, **kwargs):
-        if args == ("remote", "get-url", "--push", "origin"):
+        if args in (("remote", "get-url", "--push", "--all", "origin"),
+                    ("remote", "get-url", "--all", "origin")):
             return "git@github.com:fixture/example.git"
         return real(*args, **kwargs)
 

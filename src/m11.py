@@ -271,7 +271,7 @@ def check_receipt(root, receipt, state):
     return manifest
 
 
-def verify(folder, manifest, state):
+def verify(folder, manifest, state, *, expected=None):
     rows = manifest["files"]
     if (not rows or len({row["name"].casefold() for row in rows}) != len(rows)
             or manifest["pcb_uuid"] != state["drc_review"]["pcb_uuid"]
@@ -355,6 +355,8 @@ def verify(folder, manifest, state):
             raise ValueError("交付选择与实际文件不一致 " + key)
         if key in selected:
             raw = (folder / name).read_bytes()
+            if expected is not None and raw != expected.get(key):
+                raise ValueError("缓存文件与本次导出数据不一致 " + key)
             if raw != checked_data(key, raw):
                 raise ValueError("制造文件格式发生变化 " + key)
     verify_map(folder, manifest, prefix)
@@ -441,10 +443,21 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
             raise ValueError("需求追溯与同版原理图的 REQ 或位号不符")
     recheck()
     # 先完成两份制造数据的获取和校验再询问。把回答纳入发布标识，防止复用不同选择的旧包。
-    cached = {}
+    cached, native_batch = {}, {}
+
+    def obtain(key):
+        if key not in cached:
+            raw = fetch(key)
+            cached[key] = checked_data(key, raw)
+            # 原有固定样本把输入摘要写在 record 内，同一字节无需重复登记。
+            declared = (record.get("native_files") or {}).get(key, {}).get("sha256")
+            if kind != "fixture" or declared != hashlib.sha256(raw).hexdigest():
+                native_batch[key] = hashlib.sha256(cached[key]).hexdigest()
+        return cached[key]
+
     if {"bom","gerber"} <= set(selection) and ask_manual and "enabled" not in (record.get("manual") or {}):
         for item in ("bom","gerber"):
-            cached[item]=checked_data(item,fetch(item))
+            obtain(item)
         if ask_manual():
             record=dict(record,manual=dict(record.get("manual") or {},enabled=True))
     fingerprint = lineage(state)
@@ -452,17 +465,20 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
     if {"bom","gerber"} <= set(selection) and (record.get("manual") or {}).get("enabled") is True:
         # 对同版网表暂时不可用后恢复的情形，允许重试，不复用已跳过手册的旧包。
         for key in ("bom", "gerber"):
-            if key not in cached:
-                cached[key] = checked_data(key, fetch(key))
+            obtain(key)
         if capture is not None:
             identity["manual_batch"] = [digest(capture), *(hashlib.sha256(cached[k]).hexdigest()
                                                           for k in ("bom","gerber"))]
     if {"bom","position"} <= set(selection):
         identity["pair_check"] = 1
         for key in ("bom","position"):
-            if key not in cached:
-                cached[key]=checked_data(key,fetch(key))
+            obtain(key)
         identity["assembly_batch"]=[hashlib.sha256(cached[k]).hexdigest() for k in ("bom","position")]
+    for key in METHODS:
+        if key in selection:
+            obtain(key)
+    if native_batch:
+        identity["native_batch"] = native_batch
     release_id = digest(identity)
     folder = parent / (version + "-" + release_id[:12])
     if variant:
@@ -480,7 +496,9 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
             raise ValueError("已登记的发布清单发生变化")
         if old["release_id"] != release_id:
             raise ValueError("发布记录不一致")
-        verify(folder, old, state)
+        if old.get("selections") != selection:
+            raise ValueError("缓存包与本次勾选不一致")
+        verify(folder, old, state, expected=cached)
         for key in selection:
             if key in extras:
                 checked_source(
@@ -494,8 +512,6 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
                         else ROOT / "exports/enclosure",
                         item,
                     )
-            elif kind == "fixture" and key in METHODS and key not in cached:
-                fetch(key)
         recheck()
         return old
     timestamp = stamp or datetime.now(UTC).replace(microsecond=0).isoformat()
@@ -523,7 +539,7 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
         bom_data=None
         for key in selection:
             if key in METHODS:
-                data=cached[key] if key in cached else checked_data(key, fetch(key))
+                data = cached[key]
                 write(METHODS[key][2], data)
                 if key=="bom":
                     bom_data=data
