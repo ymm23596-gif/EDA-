@@ -10,6 +10,8 @@
 
 - [G19–G22 电平、走线压降、储能与按键码窗](tests/case-107-electric/input.json)　示例回路压降 100 mV，K2 与 K3 码窗重叠。
 
+- [G23–G26 总线突发、分区、装配干涉与测试选排](tests/case-108-planning/input.json)　平均负载在预算内，突发窗口超限。相邻分区没有重叠字节，仍共享一个擦除块。
+
 ## v0.17.0 · 工作台增强
 
 [打开工作台复核示例](docs/报告/v0.17.0/工作台复核.html) · [增强参数与计算边界](docs/工作台增强.md) · [下载示例输入](tests/case-106-bench-review/input.json)

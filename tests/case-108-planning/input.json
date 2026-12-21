@@ -1,0 +1,143 @@
+{
+  "revision": "G23–G26 总线突发、分区、装配干涉与测试选排 · 合成算例",
+  "tools": [
+    "G23",
+    "G24",
+    "G25",
+    "G26"
+  ],
+  "data": {
+    "G23": {
+      "bitrate_bps": 1000000,
+      "window_us": 500,
+      "max_pct": 80,
+      "messages": {
+        "control": {
+          "payload_bytes": 30,
+          "overhead_bits": 60,
+          "period_us": 1000,
+          "retries": 0,
+          "gap_us": 20
+        },
+        "telemetry": {
+          "payload_bytes": 15,
+          "overhead_bits": 30,
+          "period_us": 1000,
+          "retries": 1,
+          "gap_us": 10
+        }
+      }
+    },
+    "G24": {
+      "capacity_b": 4096,
+      "erase_b": 512,
+      "partitions": {
+        "loader": {
+          "offset_b": 0,
+          "length_b": 768
+        },
+        "config": {
+          "offset_b": 768,
+          "length_b": 256
+        },
+        "app": {
+          "offset_b": 1024,
+          "length_b": 2048
+        },
+        "log": {
+          "offset_b": 3584,
+          "length_b": 512
+        }
+      }
+    },
+    "G25": {
+      "board_mm": [
+        30,
+        20
+      ],
+      "edge_mm": 1,
+      "gap_mm": 0.5,
+      "items": {
+        "U1": {
+          "center_mm": [
+            5,
+            5
+          ],
+          "body_mm": [
+            4,
+            4
+          ],
+          "side": "top",
+          "rotation_deg": 0
+        },
+        "C1": {
+          "center_mm": [
+            7.9,
+            5
+          ],
+          "body_mm": [
+            1,
+            2
+          ],
+          "side": "top",
+          "rotation_deg": 90
+        },
+        "U2": {
+          "center_mm": [
+            5,
+            5
+          ],
+          "body_mm": [
+            4,
+            4
+          ],
+          "side": "bottom",
+          "rotation_deg": 0
+        },
+        "J1": {
+          "center_mm": [
+            1,
+            5
+          ],
+          "body_mm": [
+            4,
+            4
+          ],
+          "side": "both",
+          "rotation_deg": 0
+        }
+      }
+    },
+    "G26": {
+      "requirements": {
+        "power": 2,
+        "clock": 1,
+        "serial": 1,
+        "reset": 1
+      },
+      "budget_s": 8,
+      "tests": {
+        "init": {
+          "seconds": 4,
+          "covers": [
+            "power",
+            "clock"
+          ]
+        },
+        "uart": {
+          "seconds": 3,
+          "covers": [
+            "serial",
+            "power"
+          ]
+        },
+        "restart": {
+          "seconds": 3,
+          "covers": [
+            "reset"
+          ]
+        }
+      }
+    }
+  }
+}
