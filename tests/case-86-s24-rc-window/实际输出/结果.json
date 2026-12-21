@@ -1,0 +1,23 @@
+{
+  "fixture": {
+    "revision": "demo-v1",
+    "input_sha256": "e9c92404b0731dc8f020256081fb69bca13f21f8c8d1d20f1886c1d15e6e984e",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "S24": {
+        "ok": true,
+        "values": {
+          "first_us": 590.9951477125453,
+          "last_us": 1220.55825271027,
+          "margin_us": 90.9951477125453
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "穿越时间超出窗口"
+  ],
+  "invalid_input_rejected": true
+}
