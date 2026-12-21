@@ -75,6 +75,9 @@ def run():
             },
         ),
     ]
+    job=json.loads((ROOT/"tests/case-72-m26-coverage/input.json").read_text("utf8"))
+    reqs.append(("tools/call",{"name":"eda_engineering","arguments":job}))
+    reqs.append(("tools/call",{"name":"eda_engineering","arguments":{"revision":"bad","checks":{"M00":{}}}}))
     lines = (
         "\n".join(
             json.dumps(
@@ -120,7 +123,7 @@ def run():
         assert len(rows) == len(reqs) - 1 and 2 not in rows and "error" in rows[0]
         assert rows[1]["result"]["protocolVersion"] == "2025-06-18"
         assert all(m["annotations"]["readOnlyHint"] for m in rows[3]["result"]["tools"])
-        assert len(rows[3]["result"]["tools"]) == 8 and rows[4]["result"] == {}
+        assert len(rows[3]["result"]["tools"]) == 9 and rows[4]["result"] == {}
 
         def content(i):
             return rows[i]["result"]["content"][0]["text"]
@@ -131,6 +134,8 @@ def run():
         assert (
             content(10) == model_page.challenge() and json.loads(content(11))["passed"]
         )
+        assert json.loads(content(15))["results"]["M26"]["values"]["covered_pct"] == 100
+        assert rows[16]["result"]["isError"]
         assert json.loads(content(12))["style"] == "传统画法"
         assert (
             json.loads(content(13))["net_mismatch"] == 1
@@ -144,9 +149,9 @@ def run():
     return {
         "passed": True,
         "scope": "本地标准输入输出与离线网页，未连接外部宿主",
-        "tools": 8,
+        "tools": 9,
         "unauthorized_rejected": True,
-        "modules": 33,
+        "modules": len(eda_mcp.MODULES),
     }
 
 

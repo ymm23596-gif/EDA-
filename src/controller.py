@@ -7,6 +7,12 @@ import subprocess
 
 MODULES = {f"M{n:02}": n if n < 18 else 35 for n in range(1, 19)}
 PACKS = {f"S{n}": n + 17 for n in range(1, 14)} | {"S14":61}
+# 编号与案例的映射同时供主控、模型和回归执行器使用。
+EXTENSIONS = {f"M{i}": i + 46 for i in range(19, 27)} | {
+    f"S{i}": i + 58 for i in range(15, 21)
+}
+MODULES.update({code: n for code, n in EXTENSIONS.items() if code.startswith("M")})
+PACKS.update({code: n for code, n in EXTENSIONS.items() if code.startswith("S")})
 CASES = {**MODULES, **PACKS, "M00": 36}
 INTEGRATION = (
     "case-31-eda-doctor",
@@ -40,8 +46,9 @@ INTEGRATION = (
     "case-62-rule-alignment",
     "case-63-prompt-audit",
     "case-64-probe-export",
+    "case-79-engineering",
 )
-MASTER_SHA256 = "b16ea427cfc430d47fe2d8f2d7f1521332a43362267962803a459e8ee232e828"
+MASTER_SHA256 = "fa67f7da5fa71af76229c1a98194559f2931e4b71ab0d1111aff0d1bd163a9d8"
 
 
 def _unique(items):

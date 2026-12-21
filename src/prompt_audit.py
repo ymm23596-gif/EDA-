@@ -76,7 +76,7 @@ def audit(root=ROOT):
         if any(not 1 <= int(x) <= 25 for x in re.findall(r"红线\s*(\d+)", body)):
             issues.append(code + " 红线越界")
         if re.search(
-            r"四段检查清单|九大专项设计流程|六入口|厚径比≥1:8|USB·HDMI 90Ω|0\.3/0\.6mm≈20/10|M01~M17|S1~S13",
+            r"四段检查清单|九大专项设计流程|六入口|厚径比≥1:8|USB·HDMI 90Ω|0\.3/0\.6mm≈20/10|M01[~～]M1[78]|S1[~～]S1[34]",
             body,
         ):
             issues.append(code + " 残留旧口径")

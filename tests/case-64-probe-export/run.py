@@ -67,6 +67,14 @@ with TemporaryDirectory(dir=m11.CASE) as td:
     assert len(manifest["files"]) == 2
     guide = m11.read_json(next(folder.glob("*ProbeGuide.json")))
     assert len(guide["excluded_couplers"]) == 2 and len(guide["points"]) == 2
+    from engineering import closeout
+    job = m11.read_json(ROOT/"tests/case-70-m24-probe-fit/input.json")
+    job["revision"]=manifest["version"]
+    fit=job["checks"]["M24"]
+    fit.update(guide=guide,pcb_uuid=guide["pcb_uuid"],finish_digest=guide["finish_digest"])
+    assert closeout(job,s,manifest)["checks"]==["M24"]
+    guide["points"][0]["net"]="OTHER"
+    reject(lambda:closeout(job,s,manifest),"M11")
     csv = next(folder.glob("*TestPoints.csv"))
     assert "CLK12M" in csv.read_text("utf-8-sig") and "D_P" not in csv.read_text(
         "utf-8-sig"

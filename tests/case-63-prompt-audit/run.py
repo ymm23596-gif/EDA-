@@ -62,8 +62,8 @@ with TemporaryDirectory(dir=ROOT / ".eda-master/local") as td:
 print(
     json.dumps(
         {
-            "modules": 18,
-            "packs": 14,
+            "modules": prompt_audit.audit(ROOT)["modules"],
+            "packs": prompt_audit.audit(ROOT)["packs"],
             "negative_cases": 6,
             "staged_secret_blocked": True,
             "unstaged_change_blocked": True,

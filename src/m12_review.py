@@ -136,6 +136,18 @@ def report(state, record, manifest):
         "improvements": [f"下一轮前置复查 · {e}" for e in errors],
         "evaluation": metrics,
     }
+    if "engineering" in record:
+        from engineering import closeout
+        summary = closeout(record["engineering"], state, manifest)
+        evolution["engineering"] = summary
+        lines.extend([
+            "## 额外工程复核",
+            "已按本次输入重算 " + "、".join(summary["checks"]),
+            "输入摘要 " + summary["input_sha256"],
+            summary["evidence"],
+        ])
+        if "covered_pct" in summary:
+            lines.append(f"本次声明的需求覆盖率 {summary['covered_pct']:g}%")
     if not record["batch"] or record["difficulty"] not in (
         "入门",
         "基础",

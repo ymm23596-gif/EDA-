@@ -11,7 +11,7 @@ import schematic_style
 from m05 import estimate
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.10.0"
+VERSION = "0.12.0"
 MODULES = ("M00", *controller.MODULES, *controller.PACKS)
 POLICY = (
     """你是 EDA 智绘大师的规划助手。当前阶段仅规划、解释或请求本地核对。不得声称已操作工程、通过实测或代替用户授权。
@@ -61,6 +61,10 @@ def pinmap(data):
 
 
 TOOLS = {
+    "engineering": (
+        "按需复核 M19 至 M26、S15 至 S20。revision 为版本字符串，checks 为编号到参数的对象，按模块说明提供，禁止补造实参。",
+        {"revision": "string", "checks": "object"},
+    ),
     "bom": ("检查 BOM 数量和位号，csv 为有表头的文本", {"csv": "string"}),
     "pins": (
         "比较逐脚网表，输入均为位号到引脚号到网名的映射",
@@ -103,6 +107,9 @@ def run_tool(name, args):
             raise ValueError("参数类型不匹配")
     if name == "styles":
         return schematic_style.question()
+    if name == "engineering":
+        from engineering import review
+        return review(args)
     if name == "bom":
         parts = parts_table.read_bom(args["csv"].encode())
         if not parts:

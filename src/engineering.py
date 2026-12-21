@@ -10,10 +10,7 @@ from pathlib import Path
 
 import controller
 
-# 编号与案例的映射同时供主控、模型和回归执行器使用。
-EXTENSIONS = {f"M{i}": i + 46 for i in range(19, 27)} | {
-    f"S{i}": i + 58 for i in range(15, 21)
-}
+EXTENSIONS = controller.EXTENSIONS
 LIMIT = 256 * 1024
 
 
@@ -126,6 +123,34 @@ def review(job):
         "ok": all(x["ok"] for x in results.values()),
         "results": results,
     }
+
+
+def closeout(job, state, manifest):
+    """只登记重算结果，避免把原始序列号、坐标及电路参数抄入公开报告。"""
+    report = review(job)
+    require(report["revision"] == manifest["version"], "工程复核版本与交付不一致")
+    checks = job["checks"]
+    if "M24" in checks:
+        import dft
+
+        require("dft" in manifest.get("selections", []), "缺少 M11 测试点交付")
+        expected = controller.loads(dft.files(state)["ProbeGuide.json"].decode())
+        require(
+            canonical(checks["M24"]["guide"]) == canonical(expected),
+            "治具输入与 M11 交付不符",
+        )
+    if "M23" in checks and "S12" in manifest:
+        require(
+            checks["M23"]["variant"] == manifest["S12"]["variant"],
+            "装配变体与 S12 不符",
+        )
+    failed = [k for k, v in report["results"].items() if not v["ok"]]
+    require(not failed, "工程复核未通过，请查看明细 " + ",".join(failed))
+    summary = {k: report[k] for k in ("revision", "input_sha256", "evidence")}
+    summary["checks"] = sorted(checks)
+    if "M26" in checks:
+        summary["covered_pct"] = report["results"]["M26"]["values"]["covered_pct"]
+    return summary
 
 
 def main():

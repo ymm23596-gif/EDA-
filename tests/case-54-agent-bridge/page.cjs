@@ -5,7 +5,8 @@ for(const [,key] of html.matchAll(/id="([^"]+)"/g)){
 }
 els.data.textContent=html.match(/id="data" type="application\/json">([^<]+)/)[1];
 const data=JSON.parse(els.data.textContent);
-assert.equal(Object.keys(data.modules).length,33);
+assert.equal(Object.keys(data.modules).length,47);
+assert(data.modules.M26.body.includes("需求覆盖") && data.modules.S20.body.includes("晶振"));
 assert(data.modules.S14.body.includes("故障"));
 vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],{
  document:{getElementById:k=>els[k]},Option:class{}

@@ -2,6 +2,7 @@
 
 import json
 import os
+import secrets
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -21,7 +22,7 @@ def reject(fn):
 
 
 def run():
-    assert len(MODULES) == 33 and "S14" in MODULES
+    assert len(MODULES) == 47 and {"S14","S20","M26"} <= set(MODULES)
     for m in MODULES:
         p = prompt(m, "测试")
         assert "最终成品可能不理想" in p and "测试" in p
@@ -74,9 +75,9 @@ def run():
         assert not https.called
         os.environ["EDA_CUSTOM_BASE"] = "https://example.invalid/v1"
         for code, provider in api.PROVIDERS.items():
-            secret = "fixture-only-" + code
+            mock_header_value = secrets.token_hex(16)
             if provider.key:
-                os.environ[provider.key] = secret
+                os.environ[provider.key] = mock_header_value
             mock = http if code == "ollama" else https
             response = mock.return_value.getresponse.return_value
             response.status = 200
@@ -98,13 +99,13 @@ def run():
                     code, "Authorization"
                 )
                 assert (
-                    hdr[key] == ("Bearer " if key == "Authorization" else "") + secret
+                    hdr[key] == ("Bearer " if key == "Authorization" else "") + mock_header_value
                 )
             else:
                 assert "Authorization" not in hdr
             assert (
-                secret not in call.args[1]
-                and secret.encode() not in call.kwargs["body"]
+                mock_header_value not in call.args[1]
+                and mock_header_value.encode() not in call.kwargs["body"]
             )
             body = json.loads(call.kwargs["body"])
             if code == "gemini":
