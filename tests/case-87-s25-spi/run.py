@@ -35,6 +35,14 @@ x["clock_mhz"] = 20
 assert "建立" in inspect(x)["issues"][0]
 bad = inspect(x)
 assert not bad["ok"] and bad["issues"], bad
+y = deepcopy(original)
+y["paths"][0].update(jitter_ns=17)
+assert inspect(y)["values"]["max_clock_mhz"] == 10 and inspect(y)["ok"]
+y["paths"][0]["sample_pct"] = 100
+assert inspect(y)["values"]["hold_not_fixed_by_clock"] == ["MISO"]
+y["clock_mhz"] = 1
+assert not inspect(y)["ok"]
+
 print(
     json.dumps(
         {"fixture": valid, "blocked": bad["issues"], "invalid_input_rejected": True},

@@ -14,6 +14,8 @@
               "hold_margin_ns": 51.0
             }
           },
+          "max_clock_mhz": 15.151515151515152,
+          "hold_not_fixed_by_clock": [],
           "min_margin_ns": 17.0
         },
         "issues": []
