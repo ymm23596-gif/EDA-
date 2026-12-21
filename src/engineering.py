@@ -1,0 +1,156 @@
+"""只读复核入口。输入取自 JSON，所有判据均来自用户声明的工况。"""
+
+import argparse
+import hashlib
+import importlib
+import json
+import math
+import sys
+from pathlib import Path
+
+import controller
+
+# 编号与案例的映射同时供主控、模型和回归执行器使用。
+EXTENSIONS = {f"M{i}": i + 46 for i in range(19, 27)} | {
+    f"S{i}": i + 58 for i in range(15, 21)
+}
+LIMIT = 256 * 1024
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def fields(obj, names):
+    require(
+        isinstance(obj, dict) and set(obj) == set(names.split()), "字段必须为 " + names
+    )
+    return obj
+
+
+def seq(items, limit=512):
+    require(
+        isinstance(items, list) and 0 < len(items) <= limit,
+        f"需要 1 至 {limit} 项的数组",
+    )
+    return items
+
+
+def ident(value):
+    require(
+        isinstance(value, str)
+        and 0 < len(value) <= 160
+        and value.strip() == value
+        and value.isprintable(),
+        "标识缺失或非法",
+    )
+    return value
+
+
+def unique(items, limit=512):
+    result = [ident(x) for x in seq(items, limit)]
+    require(len(result) == len(set(result)), "标识重复")
+    return result
+
+
+def num(value, low=0, high=1e15):
+    require(
+        type(value) in (float, int) and low <= value <= high and math.isfinite(value),
+        "数值越界或单位不符",
+    )
+    return value
+
+
+def pos(value):
+    return num(value, 1e-15)
+
+
+def integer(value, low, high):
+    require(type(value) is int and low <= value <= high, "整数超出范围")
+    return value
+
+
+def pair(values, low=0):
+    a, b = seq(values, 2)
+    return num(a, low), num(b, low)
+
+
+def interval(values, low=0):
+    a, b = pair(values, low)
+    require(a <= b, "区间下界不能大于上界")
+    return a, b
+
+
+def outcome(values, issues):
+    return {"ok": not issues, "values": values, "issues": issues}
+
+
+def canonical(value):
+    return json.dumps(
+        value,
+        sort_keys=True,
+        ensure_ascii=False,
+        allow_nan=False,
+        separators=(",", ":"),
+    ).encode()
+
+
+def review(job):
+    fields(job, "revision checks")
+    revision = ident(job["revision"])
+    checks = job["checks"]
+    require(
+        isinstance(checks, dict) and checks and checks.keys() <= EXTENSIONS.keys(),
+        "未提供检查或编号未登记",
+    )
+    data = canonical(job)
+    require(len(data) <= LIMIT, "输入超过 256 KiB")
+    results = {}
+    # 先执行明细，最后从本次内存结果生成需求追溯。禁止读取外部给出的通过标记。
+    for code in sorted(checks, key=lambda x: (x == "M26", x)):
+        try:
+            module = importlib.import_module(code.lower())
+            if code == "M26":
+                row = module.check(checks[code], results)
+            else:
+                row = module.check(checks[code])
+            canonical(row)
+        except (ArithmeticError, KeyError, ValueError, TypeError, IndexError) as exc:
+            raise ValueError(f"{code} 输入无效，{exc}") from exc
+        results[code] = row
+    return {
+        "revision": revision,
+        "input_sha256": hashlib.sha256(data).hexdigest(),
+        "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+        "ok": all(x["ok"] for x in results.values()),
+        "results": results,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "input", nargs="?", type=Path, help="复核 JSON 文件，省略时读取标准输入"
+    )
+    args = parser.parse_args()
+    try:
+        if args.input:
+            with args.input.open("rb") as file:
+                data = file.read(LIMIT + 1)
+        else:
+            data = sys.stdin.buffer.read(LIMIT + 1)
+        require(len(data) <= LIMIT, "文件超过 256 KiB")
+        report = review(controller.loads(data.decode("utf-8-sig")))
+    except (OSError, ValueError, RecursionError) as exc:
+        print(
+            json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False),
+            file=sys.stderr,
+        )
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
+    return 0 if report["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

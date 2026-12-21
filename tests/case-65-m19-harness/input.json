@@ -1,0 +1,53 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "M19": {
+      "left": {
+        "A1": {
+          "signal": "DATA",
+          "role": "source",
+          "volts": [
+            0,
+            3.3
+          ]
+        },
+        "A2": {
+          "signal": "GND",
+          "role": "ground",
+          "volts": [
+            0,
+            0
+          ]
+        }
+      },
+      "right": {
+        "B1": {
+          "signal": "GND",
+          "role": "ground",
+          "volts": [
+            0,
+            0
+          ]
+        },
+        "B2": {
+          "signal": "DATA",
+          "role": "sink",
+          "volts": [
+            0,
+            3.6
+          ]
+        }
+      },
+      "wires": [
+        [
+          "A1",
+          "B2"
+        ],
+        [
+          "A2",
+          "B1"
+        ]
+      ]
+    }
+  }
+}

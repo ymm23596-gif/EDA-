@@ -1,0 +1,24 @@
+{
+  "fixture": {
+    "revision": "demo-r1",
+    "input_sha256": "310687fedc2589a498ebe394ef66413ede1f6209fa31bfde901bb6cc82b112d8",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "M19": {
+        "ok": true,
+        "values": {
+          "connections": [
+            "A1 → B2",
+            "A2 → B1"
+          ]
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "A1 → B2 超出接收范围"
+  ],
+  "invalid_input_rejected": true
+}
