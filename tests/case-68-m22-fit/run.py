@@ -33,6 +33,22 @@ invalid = deepcopy(job)
 invalid["checks"]["M22"]["unknown"] = True
 reject(invalid)
 
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["M22"]
+
+
+j = updated()
+chain = j["checks"]["M22"]["chains"][0]
+chain["terms"][0]["tolerance_mm"] = [0.1, 0.3]
+assert inspect(j)["values"]["chains"]["盖板余量"]["shift_window_mm"] == [-0.55, 0.05]
+chain["terms"][0]["tolerance_mm"] = [2, 1]
+assert inspect(j)["values"]["chains"]["盖板余量"]["shift_window_mm"] is None
+
 print(
     json.dumps(
         {

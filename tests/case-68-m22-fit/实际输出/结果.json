@@ -10,10 +10,16 @@
         "values": {
           "chains": {
             "盖板余量": {
-              "min_mm": 0.9500000000000004,
-              "max_mm": 1.8500000000000003,
-              "margin_mm": 0.1499999999999997,
-              "dominant": "内腔"
+              "min_mm": 0.95,
+              "max_mm": 1.85,
+              "margin_mm": 0.15,
+              "dominant": "内腔",
+              "nominal_mm": 1.4,
+              "shift_window_mm": [
+                -0.45,
+                0.15
+              ],
+              "excess_spread_mm": 0.0
             }
           }
         },
