@@ -17,8 +17,10 @@
             2373.5
           ],
           "rise_ns": 201.106655,
-          "rise_margin_ns": 98.89334500000001,
-          "sink_margin_ma": 1.7534923705136471
+          "rise_margin_ns": 98.893345,
+          "sink_margin_ma": 1.7534923705136471,
+          "max_bus_pf": 149.17457604771954,
+          "parallel_options": []
         },
         "issues": []
       }

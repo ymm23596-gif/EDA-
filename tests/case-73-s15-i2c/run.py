@@ -34,6 +34,25 @@ invalid["checks"]["S15"]["unknown"] = True
 reject(invalid)
 x["pullups"] = [[470, 1]]
 assert "灌电流超限" in review(changed)["results"]["S15"]["issues"]
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["S15"]
+
+
+j = updated()
+c = j["checks"]["S15"]
+c["pullups"].pop()
+c["parallel_options"] = [[4700, 1], [470, 1]]
+result = inspect(j)
+assert not result["ok"]
+assert [v["feasible"] for v in result["values"]["parallel_options"]] == [True, False]
+assert result["values"]["max_bus_pf"] < 100
+
 print(
     json.dumps(
         {
