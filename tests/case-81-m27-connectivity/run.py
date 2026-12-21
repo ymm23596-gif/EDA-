@@ -39,6 +39,16 @@ y["after"]["U1.2"] = "OUT"
 assert not inspect(y)["ok"]
 bad = inspect(x)
 assert not bad["ok"] and bad["issues"], bad
+z = deepcopy(original)
+z["after"]["U2.9"] = z["after"].pop("U1.1")
+z["pin_map"] = {"U1.1": "U2.9"}
+assert inspect(z)["ok"]
+z["protected"] = ["LED"]
+assert inspect(z)["values"]["protected_changes"] == ["LED"]
+z["pin_map"]["R1.1"] = "U2.9"
+reject(z)
+assert inspect(y)["values"]["nc_changes"] == ["U1.2"]
+
 print(
     json.dumps(
         {"fixture": valid, "blocked": bad["issues"], "invalid_input_rejected": True},

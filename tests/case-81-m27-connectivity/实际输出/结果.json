@@ -9,6 +9,9 @@
         "ok": true,
         "values": {
           "changed": [],
+          "protected_changes": [],
+          "pin_map": {},
+          "nc_changes": [],
           "added": [],
           "removed": [],
           "split": {},
