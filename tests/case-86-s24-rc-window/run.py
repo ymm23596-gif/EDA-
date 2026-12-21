@@ -35,6 +35,11 @@ x["window_us"] = [0, 1000]
 reject(dict(x, to_v=2))
 bad = inspect(x)
 assert not bad["ok"] and bad["issues"], bad
+y = dict(original, from_v=3.3, to_v=0, threshold_v=[1.1, 1.7])
+assert abs(inspect(y)["values"]["last_us"] - v["last_us"]) < 1e-8
+assert inspect(dict(y, window_us=[900, 950]))["values"]["allowed_r_ohm"] is None
+assert inspect(dict(original, threshold_v=[1e-18, 1e-17]))["values"]["first_us"] > 0
+
 print(
     json.dumps(
         {"fixture": valid, "blocked": bad["issues"], "invalid_input_rejected": True},
