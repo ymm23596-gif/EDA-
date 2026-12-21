@@ -6,6 +6,10 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
+## v0.18.0 · 工作台扩展
+
+- [G19–G22 电平、走线压降、储能与按键码窗](tests/case-107-electric/input.json)　示例回路压降 100 mV，K2 与 K3 码窗重叠。
+
 ## v0.17.0 · 工作台增强
 
 [打开工作台复核示例](docs/报告/v0.17.0/工作台复核.html) · [增强参数与计算边界](docs/工作台增强.md) · [下载示例输入](tests/case-106-bench-review/input.json)

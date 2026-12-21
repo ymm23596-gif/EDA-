@@ -1,0 +1,84 @@
+{
+  "revision": "G19–G22 电平、走线压降、储能与按键码窗 · 合成算例",
+  "tools": [
+    "G19",
+    "G20",
+    "G21",
+    "G22"
+  ],
+  "data": {
+    "G19": {
+      "voh_min_v": 2.8,
+      "vol_max_v": 0.4,
+      "source_ma": 2,
+      "sink_ma": 4,
+      "receivers": {
+        "U2": {
+          "vih_min_v": 2,
+          "vil_max_v": 0.8,
+          "high_ua": 300,
+          "low_ua": 400,
+          "count": 4
+        },
+        "U3": {
+          "vih_min_v": 3,
+          "vil_max_v": 0.6,
+          "high_ua": 900,
+          "low_ua": 500,
+          "count": 1
+        }
+      }
+    },
+    "G20": {
+      "current_a": 2,
+      "budget_mv": 50,
+      "resistivity_ohm_mm2_m": 0.0175,
+      "segments": {
+        "out": {
+          "length_mm": 50,
+          "width_mm": 1,
+          "thickness_um": 35
+        },
+        "back": {
+          "length_mm": 50,
+          "width_mm": 1,
+          "thickness_um": 35
+        }
+      }
+    },
+    "G21": {
+      "step_a": 0.5,
+      "duration_us": 10,
+      "allowed_mv": 100,
+      "capacitors": {
+        "C1": {
+          "effective_uf": 25,
+          "esr_mohm": 20,
+          "count": 1
+        },
+        "C2": {
+          "effective_uf": 25,
+          "esr_mohm": 20,
+          "count": 3
+        },
+        "C3": {
+          "effective_uf": 100,
+          "esr_mohm": 200,
+          "count": 1
+        }
+      }
+    },
+    "G22": {
+      "bits": 10,
+      "pullup_ohm": 10000,
+      "tolerance_pct": 1,
+      "error_codes": 2,
+      "keys_ohm": {
+        "K1": 0,
+        "K2": 10000,
+        "K3": 10100,
+        "open": null
+      }
+    }
+  }
+}
