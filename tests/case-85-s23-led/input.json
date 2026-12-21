@@ -1,0 +1,22 @@
+{
+  "revision": "demo-v1",
+  "checks": {
+    "S23": {
+      "supply_v": [
+        3.2,
+        3.4
+      ],
+      "vf_v": [
+        1.8,
+        2.2
+      ],
+      "resistor_ohm": 330,
+      "tolerance_pct": 1,
+      "allowed_ma": [
+        2,
+        6
+      ],
+      "power_limit_mw": 50
+    }
+  }
+}
