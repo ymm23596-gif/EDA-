@@ -1,0 +1,24 @@
+{
+  "fixture": {
+    "revision": "demo-v1",
+    "input_sha256": "287de74d75c7ae43d66c3c9b8e48d229832e62565200b9f995da2126695802f6",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "M28": {
+        "ok": true,
+        "values": {
+          "variant": "demo-basic",
+          "affected": {},
+          "traceable_pct": 100.0,
+          "affected_count": 0
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "A02 涉及待隔离批次"
+  ],
+  "invalid_input_rejected": true
+}

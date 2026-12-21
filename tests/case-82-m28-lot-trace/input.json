@@ -1,0 +1,36 @@
+{
+  "revision": "demo-v1",
+  "checks": {
+    "M28": {
+      "variant": "demo-basic",
+      "serials": [
+        "A01",
+        "A02"
+      ],
+      "bom": {
+        "U1": "MCU-A",
+        "R1": "10K",
+        "J1": "HDR"
+      },
+      "lots": {
+        "L1": "MCU-A",
+        "L2": "10K",
+        "L3": "HDR",
+        "L4": "MCU-A"
+      },
+      "boards": {
+        "A01": {
+          "U1": "L1",
+          "R1": "L2",
+          "J1": "L3"
+        },
+        "A02": {
+          "U1": "L4",
+          "R1": "L2",
+          "J1": "L3"
+        }
+      },
+      "held": []
+    }
+  }
+}
