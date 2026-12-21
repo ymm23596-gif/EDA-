@@ -34,6 +34,28 @@ invalid["checks"]["S19"]["unknown"] = True
 reject(invalid)
 x["states"][0]["duration_ms"] = 50
 reject(changed)
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["S19"]
+
+
+j = updated()
+c = j["checks"]["S19"]
+c["input_limit_mw"] = 100
+v = inspect(j)
+assert not v["ok"] and v["values"]["peak_input_mw"] == 101
+assert v["values"]["runtime_h"] > 200 and v["values"]["required_energy_wh"] < 3.5
+c["states"][0]["duration_ms"] = 0.1
+c["states"][1]["duration_ms"] = 0.2
+c["period_ms"] = 0.3
+c["input_limit_mw"] = 101
+assert inspect(j)["values"]["peak_states"] == ["发送"]
+
 print(
     json.dumps(
         {
