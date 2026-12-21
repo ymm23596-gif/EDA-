@@ -223,7 +223,12 @@ def main():
     parser.add_argument(
         "--catalog", action="store_true", help="查看组成清单和工具组子项"
     )
+    parser.add_argument(
+        "--attention", action="store_true", help="仅输出需复核的结果行及理由（JSON）"
+    )
     args = parser.parse_args()
+    if args.html and args.attention:
+        parser.error("--attention 输出 JSON，网页请直接使用待复核筛选")
     if args.catalog:
         print(json.dumps(catalog(), ensure_ascii=False, indent=2))
         return 0
@@ -242,6 +247,10 @@ def main():
             fields(job, "revision tools data")
             job["tools"] = args.only
         result = run(job)
+        if args.attention:
+            from bench_report import attention
+
+            result = attention(result)
         if args.html:
             from bench_report import render
 

@@ -8,6 +8,10 @@
 
 ## v0.17.0 · 工作台增强
 
+[打开工作台复核示例](docs/报告/v0.17.0/工作台复核.html) · [增强参数与计算边界](docs/工作台增强.md) · [下载示例输入](tests/case-106-bench-review/input.json)
+
+18 个工具组和 10 个独立工具保留旧编号。离线网页可筛选待复核记录，在仓库根目录执行 `python -B -X utf8 src/workbench.py tests/case-106-bench-review/input.json --attention` 获取相同记录的 JSON。示例采用合成数据，45 条标记按行计数。
+
 - [G01–G03 备件、停用端点与累计漂移](tests/case-101-bench-core/input.json)　每套增加一件备件后只能配两套，停用跨接后路径消失。以首轮为基准可复核累计漂移。
 
 - [G04–G08 容差边界、整帧峰值与偏移编码](tests/case-102-signal-plus/input.json)　采集样例增加帧头和启动暂停后峰值需求为 41206 B。

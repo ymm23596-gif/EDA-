@@ -163,22 +163,108 @@ def tables(code, r):
     from workbench import LEGACY_NAMES, ORIGINAL
 
     if code in LEGACY_NAMES:
-        yield describe(code, r)
+        yield code, *describe(code, r)
     elif code in ORIGINAL:
         for child, v in r.items():
             caption, cols, rows = describe(child, v)
-            yield child + " " + LEGACY_NAMES[child] + " · " + caption, cols, rows
+            yield child, child + " " + LEGACY_NAMES[child] + " · " + caption, cols, rows
     else:
         for op, item in r.items():
-            yield op + " · " + item["title"], " ".join(item["columns"]), item["rows"]
+            yield (
+                code.split(".")[0] + "." + op,
+                op + " · " + item["title"],
+                " ".join(item["columns"]),
+                item["rows"],
+            )
 
 
-def block(caption, columns, rows):
+# 只检查事先约定的状态、数值列。位号、网名中的同名文字不触发规则。
+def reason(key, row):
+    if key == "T03" and row[3] > 0:
+        return "备料有缺口"
+    if key == "T05" and row[1] == "声明范围内无路径":
+        return "未找到跨接路径"
+    if key == "T06" and row[-1] != "有测点":
+        return row[-1]
+    if key == "T07":
+        if row[7] is not None and row[7] < 0:
+            return "缺测且有越界值" if row[2] else "最小裕量为负"
+        if row[2]:
+            return "存在缺测"
+    if key == "T08" and row[-1] != "范围内":
+        return row[-1]
+    if key == "T09":
+        return row[-1]
+    if key == "G06.stream" and row[2] < 0:
+        return "链路低于持续数据率"
+    if key == "G06.buffer" and (row[1] < 0 or (len(row) > 3 and row[-1] < 0)):
+        return "缓冲容量不足"
+    if key == "G11.yield" and row[-2] == 0:
+        return "当前方向未排入单板"
+    if key in {"G17.load", "G17.span"} and row[2] < 0:
+        return "超出时间预算"
+    if key == "G16.changes" and row[3].startswith("隔离"):
+        return "隔离指定料盘"
+    if key == "G14.free" and row[-1] == "指定禁用":
+        return "候选地址已禁用"
+    if key == "G18.pareto" and row[-1] == "优先":
+        return "优先检查缺陷"
+    flags = {
+        "G04.best": "超限",
+        "G07.encode": "超范围",
+        "G08.residual": "超限",
+        "G08.predict": "外推",
+        "G10.edge": "越界",
+        "G12.edge": "不足",
+        "G13.pins": "不同",
+    }
+    if key in flags and row[-1] == flags[key]:
+        return flags[key]
+    return {
+        "G12.conflicts": "孔间距不足",
+        "G14.collision": "同址或使用禁用地址",
+        "G16.extra": "需追加料盘",
+        "G18.repeat": "同板重复事件",
+    }.get(key)
+
+
+def attention(report):
+    items = []
+    for code, r in report["results"].items():
+        for key, _, headers, rows in tables(code, r):
+            for i, row in enumerate(rows, 1):
+                why = reason(key, row)
+                if why:
+                    items.append(
+                        {
+                            "source": key,
+                            "row": i,
+                            "reason": why,
+                            "values": dict(zip(headers.split(), row, strict=True)),
+                        }
+                    )
+    return {
+        "revision": report["revision"],
+        "input_sha256": report["input_sha256"],
+        "count": len(items),
+        "items": items,
+    }
+
+
+def block(key, caption, columns, rows):
     header = "".join(f'<th scope="col">{escape(x)}</th>' for x in columns.split())
-    body = "".join(
-        "<tr>" + "".join("<td>" + cell(v) + "</td>" for v in row) + "</tr>"
-        for row in rows
-    )
+    body = []
+    for row in rows:
+        why = reason(key, row)
+        mark = (
+            f'<span class="why">{escape(why)}</span>' if why and why != row[-1] else ""
+        )
+        cells = "".join(
+            "<td>" + cell(v) + (mark if i == len(row) - 1 else "") + "</td>"
+            for i, v in enumerate(row)
+        )
+        body.append(('<tr class="attention">' if why else "<tr>") + cells + "</tr>")
+    body = "".join(body)
     empty = "" if rows else "没有对应记录"
     return f"""<article><p>{escape(caption)}</p><div class="scroll"><table>
     <thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div><small>{empty}</small></article>"""

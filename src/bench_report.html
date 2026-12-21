@@ -11,7 +11,8 @@ header{background:#0b333c;color:white;border-bottom:4px solid #3fc0a6}
 strong{font-size:13px;letter-spacing:1.8px;color:#99e8cd}
 h1{font-size:clamp(22px,3vw,32px);margin:10px 0 5px}header p{color:#c6dade;margin:0;font-size:14px}
 main{display:grid;grid-template-columns:208px minmax(0,1fr);gap:28px}
-nav{overflow:auto;max-height:calc(100vh - 225px)}aside{align-self:start;position:sticky;top:15px}nav a{display:block;color:#294955;text-decoration:none;padding:8px 5px;font-size:14px}
+tr.attention td{background:#fff5e6}.why{display:block;font-size:12px;font-weight:600;color:#904000}button[aria-pressed=true]{background:#904000;color:white}
+#focus{margin-bottom:10px;width:100%;font-weight:600}nav{overflow:auto;max-height:calc(100vh - 282px)}aside{align-self:start;position:sticky;top:15px}nav a{display:block;color:#294955;text-decoration:none;padding:8px 5px;font-size:14px}
 a:hover,a:focus{color:#007361;text-decoration:underline}
 input,button,select{font:inherit;font-size:14px;border:1px solid #bdd0d5;border-radius:6px;padding:8px;background:white;color:inherit}
 input,select{width:100%;margin-bottom:10px}button{cursor:pointer}button:hover{background:#deefeb}
@@ -29,10 +30,11 @@ header p,strong{color:#234}article{break-inside:avoid}section{break-inside:auto;
 td,th{padding:3px;font-size:9pt;min-width:0;white-space:normal}tr{break-inside:avoid}}
 </style>
 <header><div class="wrap"><strong>EDA 智绘大师　/　工程工作台</strong>
-<h1>{{title}}</h1><p>本地数据分析 · 只读　结果取决于输入记录，不代表实板验收或采购授权。</p></div></header>
+<h1>{{title}}</h1><p>橙色行需要复核。未标色行仍需工程判断。结果取决于输入记录，不代表实板验收或采购授权。</p></div></header>
 <main><aside>
 <select id="group" aria-label="工具组"><option value="">全部工具</option>{{options}}<option value="single">独立换算工具</option></select>
 <input type="search" id="key" placeholder="搜索料号、板号、网名…" aria-label="筛选表格内容">
+<button id="focus" aria-pressed="false">只看待复核</button><br>
 <button id="reset">清除筛选</button> <button id="print">打印全部</button>
 <div id="count" role="status"></div>
 <nav>{{links}}</nav>
@@ -46,7 +48,12 @@ const links=[...document.querySelectorAll("nav a")];
 for(const item of [...group.options].slice(1)){
   if(!blocks.some(s=>s.dataset.group===item.value))item.remove();
 }
+const focusButton=document.querySelector('#focus');
+const marked=document.querySelectorAll('tr.attention').length;
+focusButton.textContent='只看待复核 · '+marked+' 行';
+focusButton.onclick=()=>{focusButton.setAttribute('aria-pressed',focusButton.getAttribute('aria-pressed')!=='true');filter()};
 function filter(all=false){
+  const focus=!all&&focusButton.getAttribute('aria-pressed')==='true';
   let total=0;
   const word=all?'':key.value.trim().toLowerCase();
   blocks.forEach((s,i)=>{
@@ -57,10 +64,10 @@ function filter(all=false){
       const hit=heading||part.querySelector('p').textContent.toLowerCase().includes(word);
       let matched=0;
       for(const row of part.querySelectorAll('tbody tr')){
-        row.hidden=!hit&&![...row.cells].some(c=>c.textContent.toLowerCase().includes(word));
+        row.hidden=(focus&&!row.classList.contains("attention"))||!hit&&![...row.cells].some(c=>c.textContent.toLowerCase().includes(word));
         if(!row.hidden)matched++;
       }
-      part.hidden=!hit&&!matched;
+      part.hidden=(focus||!hit)&&!matched;
       if(!part.hidden)shown=true;
       count+=matched;
     }
@@ -70,7 +77,7 @@ function filter(all=false){
   document.querySelector('#count').textContent=total?'当前显示 '+total+' 行':'没有匹配的记录';
 }
 key.oninput=group.onchange=()=>filter();
-document.querySelector('#reset').onclick=()=>{key.value=group.value='';filter()};
+document.querySelector('#reset').onclick=()=>{key.value=group.value='';focusButton.setAttribute('aria-pressed','false');filter()};
 document.querySelector('#print').onclick=()=>window.print();
 window.onbeforeprint=()=>filter(true);
 window.onafterprint=()=>filter();

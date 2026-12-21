@@ -11,7 +11,7 @@ import schematic_style
 from m05 import estimate
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.16.0"
+VERSION = "0.17.0"
 MODULES = ("M00", *controller.MODULES, *controller.PACKS)
 POLICY = (
     """你是 EDA 智绘大师的规划助手。当前阶段仅规划、解释或请求本地核对。不得声称已操作工程、通过实测或代替用户授权。
@@ -62,7 +62,7 @@ def pinmap(data):
 
 TOOLS = {
     "workbench": (
-        "只读数据工具。G01–G03 为原三组整组调用。G04–G18 和 T10–T16 的输入按编号放在 data 对象中。可传 G05.low 等子项。revision 标识版本，tools 指定编号。data.supply 为 boards（各含 copies 和 m23 或 csv）、stock、kits、packs，对应 T01 合料/T02 齐套/T03 补料。data.trace 含 pins 和所选工具的 query 或 ends、links 或 required、accessible，对应 T04 查线/T05 跨接/T06 测点。data.lab 含 m25 和 T08 用的 thresholds，对应 T07 统计/T08 漂移/T09 复测。只传对应组的脱敏数据，禁止补造。新工具目录和参数样例见 docs/工具目录.md。",
+        "只读数据工具。G01–G03 为原三组整组调用。G04–G18 和 T10–T16 的输入按编号放在 data 对象中。可传 G05.low 等子项。revision 标识版本，tools 指定编号。data.supply 为 boards（各含 copies 和 m23 或 csv）、stock、kits、packs，对应 T01 合料/T02 齐套/T03 补料。data.trace 含 pins 和所选工具的 query 或 ends、links 或 required、accessible，对应 T04 查线/T05 跨接/T06 测点。data.lab 含 m25 和 T08 用的 thresholds，对应 T07 统计/T08 漂移/T09 复测。只传对应组的脱敏数据，禁止补造。增强参数和边界见 docs/工作台增强.md。旧版数据可直接使用。",
         {"revision":"string","tools":"array","data":"object"},
     ),
     "engineering": (
