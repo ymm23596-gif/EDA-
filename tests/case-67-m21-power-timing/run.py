@@ -34,6 +34,25 @@ invalid["checks"]["M21"]["unknown"] = True
 reject(invalid)
 x["rails"]["3V3"]["after"] = ["IO"]
 assert len(review(changed)["results"]["M21"]["values"]["blocked"]) == 3
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["M21"]
+
+
+assert values["timing"]["RESET"]["critical_path"] == ["3V3", "IO", "RESET"]
+assert inspect(changed)["values"]["waiting"] == ["RESET"]
+assert inspect(changed)["values"]["cycles"] == [["3V3", "IO"]]
+j = updated()
+rails = j["checks"]["M21"]["rails"]
+rails["3V3"].update(delay_ms=[0.1, 0.1])
+rails["IO"].update(delay_ms=[0.2, 0.2], deadline_ms=0.3)
+assert inspect(j)["ok"] and inspect(j)["values"]["timing"]["IO"]["margin_ms"] == 0
+
 print(
     json.dumps(
         {

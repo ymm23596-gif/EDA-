@@ -10,22 +10,36 @@
         "values": {
           "timing": {
             "3V3": {
-              "earliest_ms": 1,
-              "latest_ms": 3,
-              "margin_ms": 1
+              "earliest_ms": 1.0,
+              "latest_ms": 3.0,
+              "margin_ms": 1.0,
+              "critical_path": [
+                "3V3"
+              ]
             },
             "IO": {
-              "earliest_ms": 2,
-              "latest_ms": 5,
-              "margin_ms": 1
+              "earliest_ms": 2.0,
+              "latest_ms": 5.0,
+              "margin_ms": 1.0,
+              "critical_path": [
+                "3V3",
+                "IO"
+              ]
             },
             "RESET": {
-              "earliest_ms": 2,
-              "latest_ms": 6,
-              "margin_ms": 1
+              "earliest_ms": 2.0,
+              "latest_ms": 6.0,
+              "margin_ms": 1.0,
+              "critical_path": [
+                "3V3",
+                "IO",
+                "RESET"
+              ]
             }
           },
-          "blocked": []
+          "blocked": [],
+          "cycles": [],
+          "waiting": []
         },
         "issues": []
       }
