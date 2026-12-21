@@ -80,6 +80,13 @@ PARAMS = {
 
 
 OPTIONAL = {
+    "T10": "tolerance_pct:number",
+    "T11": "tolerance_pct:number",
+    "T12": "exclude:array",
+    "T13": "grid_mm:number",
+    "T14": "signed:array",
+    "T15": "offset:integer length:integer",
+    "T16": "input_v:number",
     "G14": "excluded:array",
     "G15": "remnants_mm:array",
     "G16": "no_reuse:array",

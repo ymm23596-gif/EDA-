@@ -3,11 +3,21 @@
 import re
 
 from bench_tables import numbers, table
-from engineering import exact, fields, ident, integer, require, seq, unique
+from engineering import exact, fields, ident, integer, num, pos, require, seq, unique
+
+
+def tolerance(d, rows, unit):
+    if "tolerance_pct" not in d:
+        return ""
+    ratio = exact(num(d["tolerance_pct"], 0, 100)) / 100
+    for row in rows:
+        nominal = exact(row[1])
+        row.extend([float(nominal * (1 - ratio)), float(nominal * (1 + ratio))])
+    return " 最小" + unit + " 最大" + unit
 
 
 def resistor(d):
-    fields(d, "marks")
+    fields(d, "marks", "tolerance_pct")
     rows = []
     for mark in unique(d["marks"]):
         match = re.fullmatch(r"([0-9]{0,6})([RKM])([0-9]{0,6})", mark)
@@ -19,11 +29,15 @@ def resistor(d):
             * {"R": 1, "K": 1000, "M": 10**6}[match[2]]
         )
         rows.append([mark, float(ohm)])
-    return {"decode": table("按 R/K/M 指定单位解析", "标识 电阻Ω", rows)}
+    return {
+        "decode": table(
+            "按 R/K/M 指定单位解析", "标识 电阻Ω" + tolerance(d, rows, "Ω"), rows
+        )
+    }
 
 
 def capacitor(d):
-    fields(d, "codes")
+    fields(d, "codes", "tolerance_pct")
     rows = []
     for code in unique(d["codes"]):
         require(
@@ -33,12 +47,19 @@ def capacitor(d):
         pf = int(code[:2]) * 10 ** int(code[-1])
         rows.append([code, pf, pf / 1000, pf / 1e6])
     return {
-        "decode": table("三位十进制电容码，特殊标法需查手册", "编码 pF nF μF", rows)
+        "decode": table(
+            "三位十进制电容码，特殊标法需查手册",
+            "编码 pF nF μF" + tolerance(d, rows, "pF"),
+            rows,
+        )
     }
 
 
 def references(d):
-    fields(d, "ranges")
+    fields(d, "ranges", "exclude")
+    excluded = d.get("exclude", [])
+    skip = {x.casefold() for x in unique(excluded, 4096)} if excluded != [] else set()
+    require(len(skip) == len(excluded), "排除位号重复")
     seen = set()
     rows = []
     for token in unique(d["ranges"]):
@@ -59,12 +80,23 @@ def references(d):
         for ref in refs:
             require(ref.casefold() not in seen, "位号重叠 " + ref)
             seen.add(ref.casefold())
-        rows.append([token, len(refs), ", ".join(refs)])
-    return {"expand": table("按闭区间展开并检查重复", "原文 个数 位号", rows)}
+        active = [p for p in refs if p.casefold() not in skip]
+        rows.append([token, len(active), ", ".join(active)])
+        if skip:
+            rows[-1].append(", ".join(p for p in refs if p.casefold() in skip))
+    require(skip <= seen, "排除位号超出输入区间")
+    return {
+        "expand": table(
+            "按闭区间展开并检查重复",
+            "原文 个数 位号" + (" 已排除" if skip else ""),
+            rows,
+        )
+    }
 
 
 def units(d):
-    fields(d, "unit values")
+    fields(d, "unit values", "grid_mm")
+    grid = exact(pos(d["grid_mm"])) if "grid_mm" in d else None
     factors = {"mm": 1, "mil": 0.0254, "um": 0.001, "in": 25.4}
     unit = ident(d["unit"])
     require(unit in factors, "单位使用 mm、mil、um 或 in")
@@ -72,17 +104,30 @@ def units(d):
     for v in numbers(d["values"]):
         mm = exact(v) * exact(factors[unit])
         rows.append([v, *[float(mm / exact(f)) for f in factors.values()]])
-    return {"convert": table("长度换算，输入单位 " + unit, "原值 mm mil μm inch", rows)}
+        if grid:
+            n = (abs(mm) / grid + exact(0.5)) // 1
+            snapped = (-n if mm < 0 else n) * grid
+            rows[-1].extend([float(snapped), float(snapped - mm)])
+    return {
+        "convert": table(
+            "长度换算，输入单位 " + unit,
+            "原值 mm mil μm inch" + (" 对齐mm 偏移mm" if grid else ""),
+            rows,
+        )
+    }
 
 
 def bits(d):
-    fields(d, "bits value fields")
+    fields(d, "bits value fields", "signed")
     width = integer(d["bits"], 1, 32)
     value = integer(d["value"], 0, (1 << width) - 1)
     used = 0
     rows = []
     parts = d["fields"]
     require(isinstance(parts, dict) and 0 < len(parts) <= width, "请列出位域")
+    signed = d.get("signed", [])
+    signed = set(unique(signed)) if signed != [] else set()
+    require(signed <= parts.keys(), "有符号字段未声明")
     for name, v in parts.items():
         ident(name)
         lo, hi = seq(v, 2)
@@ -91,19 +136,34 @@ def bits(d):
         mask = ((1 << (hi - lo + 1)) - 1) << lo
         require(not used & mask, "位域重叠 " + name)
         used |= mask
-        rows.append([name, lo, hi, hex(mask), (value & mask) >> lo])
+        raw = (value & mask) >> lo
+        rows.append([name, lo, hi, hex(mask), raw])
+        if signed:
+            rows[-1].append(
+                (raw - (1 << (hi - lo + 1)) if value & (1 << hi) else raw)
+                if name in signed
+                else None
+            )
     return {
         "extract": table(
             "位 0 为最低位，未命名位置保留值 " + hex(value & ~used),
-            "名称 起位 止位 掩码 无符号值",
+            "名称 起位 止位 掩码 无符号值" + (" 补码值" if signed else ""),
             rows,
         )
     }
 
 
 def endian(d):
-    fields(d, "hex_bytes")
+    fields(d, "hex_bytes", "offset length")
     value = ident(d["hex_bytes"])
+    sliced = "offset" in d or "length" in d
+    if sliced:
+        raw = value.split(" ")
+        require(all(re.fullmatch("[a-fA-F0-9]{2}", s) for s in raw), "报文含非字节数据")
+        start = integer(d.get("offset", 0), 0, len(raw) - 1)
+        count = integer(d.get("length", len(raw) - start), 1, 8)
+        require(start + count <= len(raw), "读取超出报文边界")
+        value = " ".join(raw[start : start + count])
     require(
         re.fullmatch(r"[0-9a-fA-F]{2}(?: [0-9a-fA-F]{2}){0,7}", value),
         "需要 1 到 8 个空格分隔的十六进制字节",
@@ -111,7 +171,8 @@ def endian(d):
     data = bytes.fromhex(value)
     return {
         "interpret": table(
-            "整数按十进制文本保留精度",
+            "整数按十进制文本保留精度"
+            + (f"，偏移 {start}，取 {value}" if sliced else ""),
             "顺序 无符号 有符号",
             [
                 [
@@ -126,12 +187,21 @@ def endian(d):
 
 
 def gain(d):
-    fields(d, "db")
+    fields(d, "db", "input_v")
+    amplitude = num(d["input_v"]) if "input_v" in d else None
     return {
         "ratios": table(
             "幅度换算假定相同阻抗",
-            "增益dB 幅度比 功率比",
-            [[v, 10 ** (v / 20), 10 ** (v / 10)] for v in numbers(d["db"], -600, 600)],
+            "增益dB 幅度比 功率比" + (" 输出V" if amplitude is not None else ""),
+            [
+                [
+                    v,
+                    10 ** (v / 20),
+                    10 ** (v / 10),
+                    *([amplitude * 10 ** (v / 20)] if amplitude is not None else []),
+                ]
+                for v in numbers(d["db"], -600, 600)
+            ],
         )
     }
 
