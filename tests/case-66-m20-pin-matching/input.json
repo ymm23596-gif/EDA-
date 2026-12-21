@@ -1,0 +1,26 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "M20": {
+      "candidates": {
+        "A_TX": [
+          "PA1",
+          "PA2"
+        ],
+        "B_CLK": [
+          "PA1"
+        ],
+        "DEBUG": [
+          "PA3",
+          "PA4"
+        ]
+      },
+      "reserved": [
+        "PA4"
+      ],
+      "locked": {
+        "DEBUG": "PA3"
+      }
+    }
+  }
+}
