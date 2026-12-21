@@ -9,6 +9,11 @@
         "ok": true,
         "values": {
           "actual_hz": 20000.0,
+          "range_hz": [
+            20000.0,
+            20000.0
+          ],
+          "candidates": null,
           "actual_duty_pct": 25.0,
           "step_pct": 0.08333333333333333
         },

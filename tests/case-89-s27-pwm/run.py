@@ -35,6 +35,17 @@ x["period_ticks"] = 400
 assert len(inspect(x)["issues"]) == 3
 bad = inspect(x)
 assert not bad["ok"] and bad["issues"], bad
+y = dict(original, clock_ppm=10000, search={"divisors": [1, 2, 4], "max_ticks": 65536})
+result = inspect(y)
+assert result["ok"] and result["values"]["range_hz"] == [19800, 20200]
+assert result["values"]["candidates"][0] == {
+    "divisor": 1,
+    "period_ticks": 2400,
+    "high_ticks_range": [576, 624],
+}
+y["clock_ppm"] = 10001
+assert not inspect(y)["ok"] and inspect(y)["values"]["candidates"] == []
+
 print(
     json.dumps(
         {"fixture": valid, "blocked": bad["issues"], "invalid_input_rejected": True},
