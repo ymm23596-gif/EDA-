@@ -1,0 +1,20 @@
+{
+  "revision": "demo-v1",
+  "checks": {
+    "S27": {
+      "clock_hz": 48000000,
+      "divisor": 2,
+      "period_ticks": 1200,
+      "high_ticks": 300,
+      "frequency_hz": [
+        19800,
+        20200
+      ],
+      "duty_pct": [
+        24,
+        26
+      ],
+      "min_ticks": 500
+    }
+  }
+}
