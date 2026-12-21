@@ -252,6 +252,18 @@ def fetch_native(session, uuid, key, record, capture):
     return native_file(session, uuid, key, record)
 
 
+def inventory_lines(state):
+    rows=((state.get("selection") or {}).get("card") or {}).get("inventory",[])
+    lines=["","## 库存与 MOQ","", "数据为 M02 选型时快照，投产前需复查。"]
+    if not rows:
+        return lines+["缺少可追溯的选型快照，待复核。"]
+    lines+=["","| 料号 | 生命周期 | 库存 | MOQ | 查询时间 | 核对 |","|---|---|---:|---:|---|---|"]
+    for row in rows:
+        cells=[row.get(k) for k in ("code","lifecycle","stock","moq","queried_at","scan")]
+        lines.append("| "+" | ".join(str(x if x is not None else "待核对").replace("|","／").replace("\n"," ").replace("\r"," ") for x in cells)+" |")
+    return lines
+
+
 def receipt_for(manifest):
     if not manifest.get("folder"):
         return manifest
@@ -654,6 +666,7 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
                 f"# {version} 交付报告",
                 "",
                 "数据来源：" + kind,
+                *(inventory_lines(state) if kind=="project" else []),
                 *(["", "## BOM 与坐标核对", "",
                    f"共 {checks['count']} 个位号，{len(checks['pending'])} 个待复核。详见清单 assembly_review。",
                    checks["scope"]] if "assembly_review" in manifest else []),

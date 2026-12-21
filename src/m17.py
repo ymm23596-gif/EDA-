@@ -427,9 +427,13 @@ def main():
         }
         updated = dict(
             state,
-            module_results={**state["module_results"], "M17": rec},
+            module_results={**state.get("module_results",{}), "M17": rec},
             triggered_modules=sorted(set(state.get("triggered_modules", [])) | {"M17"}),
         )
+        if state.get("closeout"):
+            updated["prior_closeout"]=updated.pop("closeout")
+            updated.pop("final_commit_ref",None)
+            updated.update(stage="reopened",active_module="M17")
         save_state(state, updated)
     print(
         json.dumps(

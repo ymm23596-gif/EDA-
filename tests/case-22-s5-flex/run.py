@@ -25,7 +25,7 @@ def sample():
                      thickness_mm=0.2, material_ref="模拟", stack_assembly_ref="模拟", impedance_ref="模拟",
                      flex_outline=[10, 0, 30, 20], prepreg="1080", prepreg_mil=3.5,
                      joints=[dict(line=[[x, 0], [x, 20]], transition_mm=3) for x in (10, 30)],
-                     bends=[dict(dynamic=True, radius_mm=2.4, axis_deg=90, outline=[16, 1, 24, 19])],
+                     bends=[dict(dynamic=True, dynamic_radius_ref="模拟工况与板厂约定", dynamic_min_mm=2.0, radius_mm=2.4, axis_deg=90, outline=[16, 1, 24, 19])],
                      edge_stiffener_ref="模拟", transition_model_ref="模拟", panel_ref="模拟")
     layout = dict(parts={}, holes=[], marks=[[1, 1], [39, 1], [1, 19]],
                   s5=dict(mark_mm=1, inner="cross", outer="circle", alignment_um=-25,
@@ -80,6 +80,8 @@ def main():
     reject("pcb.s5.layers", [1, 2], "居中")
     reject("pcb.s5.joints.0.transition_mm", 2.99, "过渡区")
     reject("pcb.s5.bends.0.radius_mm", 2.39, "半径")
+    reject("pcb.s5.bends.0.dynamic_radius_ref", "", "dynamic_radius_ref")
+    reject("pcb.s5.bends.0.dynamic_min_mm", 3, "半径")
     reject("pcb.stack.layers.2.copper_mm", 0.035, "厚铜")
     reject("pcb.s5.bends.0.outline", [1, 1, 24, 19], "超出")
     reject("layout.s5.alignment_um", 25.1, "对准")

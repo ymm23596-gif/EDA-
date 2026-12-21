@@ -37,6 +37,7 @@ INTEGRATION = (
     "case-58-postflight",
     "case-59-eco-review",
     "case-60-review-records",
+    "case-62-rule-alignment",
 )
 MASTER_SHA256 = "d371473b34afc4e092934916e8c3ddd399883026057df17f64793d83fa5b59ba"
 

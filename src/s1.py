@@ -248,8 +248,11 @@ def assess(p, stage):
         )
     if scope["isolation"] and stage >= 6:
         zone = p["barrier"]
+        boundaries=[rules[item["name"]]["surface"] for item in p["pairs"] if item["role"]=="一次-二次"]
+        # 工程保守下限。隔离带宽度不能代替逐对实查的最短爬电路径。
+        minimum=max([6,*boundaries])
         test(
-            num(zone["width_mm"]) >= 6 and num(zone["keepout_mm"]) >= 2,
+            num(zone["width_mm"]) >= minimum and num(zone["keepout_mm"]) >= 2,
             "隔离带或沿路径禁布不足",
         )
         test(not zone["nonisolated_parts"], "隔离带内存在非隔离器件")

@@ -81,7 +81,7 @@ def deliver(state, manifest, save, recheck):
         baseline = git("rev-parse", "HEAD")
         git("tag", tag, baseline)
     short = git("rev-parse", "--short", baseline)
-    if state.get("project_baseline_commit") != short:
+    if state.get("project_baseline_commit") != short or state["release"].get("baseline_commit") != short:
         new = dict(state, project_baseline_commit=short)
         new["release"] = dict(state["release"], baseline_commit=short)
         save(state, new)

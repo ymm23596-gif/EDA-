@@ -200,8 +200,8 @@ def released(state, example):
         verify(path.parent, manifest, state)
     else:
         if (
-            git("rev-parse", "--short", "refs/tags/" + manifest["tag"])
-            != receipt["baseline_commit"]
+            git("rev-parse", "--short", "refs/tags/" + manifest["tag"]+"^{commit}")
+            != receipt["baseline_commit"] or state.get("project_baseline_commit")!=receipt["baseline_commit"]
         ):
             raise ValueError("M11 发布基线不一致")
     return manifest
@@ -231,7 +231,6 @@ def finalize(state):
         baseline = git("rev-parse", "--short", "HEAD")
         updated = dict(
             state,
-            project_baseline_commit=baseline,
             final_commit_ref=":/^M12·基线登记·" + baseline,
             stage="任务完结归档",
             closeout=dict(summary, baseline_commit=baseline),

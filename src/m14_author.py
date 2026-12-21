@@ -6,6 +6,7 @@ import re
 from m05 import prerequisites
 from m10 import digest
 
+# 只供浏览的特定连接器示例。生产映射以当前 M03/M04 逐脚交接为准。
 SEED = {
     "USB_TYPE_A": {
         "version": 1,
@@ -136,10 +137,8 @@ def generate(board, state):
             or component["package"] != h["packages"][ref]
         ):
             raise ValueError(ref + " 引脚或封装不符")
-        if code in SEED and (
-            SEED[code]["pins"] != component["pins"] or SEED[code]["ref"] != ref
-        ):
-            raise ValueError("USB_TYPE_A 种子映射不一致")
+        if h.get("component_codes") and h["component_codes"].get(ref)!=code:
+            raise ValueError(ref+" 与 M04 的器件料号不一致")
         item = {
             "code": code,
             "package": component["package"],

@@ -205,6 +205,18 @@ def proposal_id(context, plan):
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
+def supply_snapshot(part, faults):
+    status=str(part.get("lifecycle") or "").strip().upper()
+    source=part.get("supply") or {}
+    return {
+        "code":part["code"], "lifecycle":status or "未提供",
+        "risk":"停产" if status in {"EOL","停产","OBSOLETE","DISCONTINUED"}
+               else "不推荐新设计" if status in {"NRND","不推荐新设计"} else None,
+        "stock":source.get("stock"), "moq":source.get("moq"), "queried_at":source.get("queried_at"),
+        "scan":"需复核" if faults else "选型记录已核对",
+    }
+
+
 def review(context, plan, now):
     level = context["rigor_level"]
     if level not in ("L1", "L2", "L3") or type(context["cost_saving_mode"]) is not bool:
@@ -214,6 +226,7 @@ def review(context, plan, now):
     if plan.get("requirements_baseline") != context["requirements_baseline"]:
         raise ValueError("方案引用的需求基线与 M01 不一致")
     issues, questions, notes, bom, manuals, supply_issues = [], [], [], [], [], []
+    inventory=[]
     if plan.get("data_kind") == "project":
         notes.append("满足功能和可靠性时优先立创 SMT 基础库，优先核对常规或免费打样工艺边界。")
     start = timestamp(plan["review_started_at"])
@@ -247,6 +260,10 @@ def review(context, plan, now):
         elif part.get("library") not in ("basic", "not_smt"):
             issues.append(f"{code} 尚未核实 SMT 库类别")
         faults = check_supply(part, needed, start, now)
+        snap=supply_snapshot(part,faults)
+        inventory.append(snap)
+        if snap["risk"]:
+            notes.append(f"{code} {snap['lifecycle']} · {snap['risk']}，请复核厂商生命周期通知与 S12 替代路径")
         if faults:
             supply_issues.append({"code": code, "issues": faults})
             issues.extend(f"{code} {fault}" for fault in faults)
@@ -297,10 +314,10 @@ def review(context, plan, now):
     elif plan.get("historical_assets"):
         notes.append("S13 可评估历史子系统，请核对资产来源、端口边界与验证记录")
     triggered = (supply_issues or plan.get("upgrade_reason") in TRIGGERS or
-                 any(p.get("lifecycle") in ("停产","EOL") for p in plan["parts"]))
+                 any(p["risk"]=="停产" for p in inventory))
     if not variant and triggered:
         notes.append("S12 已触发，请复核替代需求，非同脚位方案需单独重映射并回归")
-    if any(p.get("lifecycle") in ("停产","EOL") for p in plan["parts"]):
+    if any(p["risk"]=="停产" for p in inventory):
         questions.append({"subject":"S12 停产件处置","options":[
             "核对供应与替代路径 ⭐","评估同脚位 AVL","评估改版变体","其它"]})
     ledger = {} if level == "L1" else budgets(plan.get("budgets", {}), issues, context["cost_saving_mode"])
@@ -326,7 +343,7 @@ def review(context, plan, now):
     confirmed=text_value(plan.get("confirmation_ref")) and plan.get("confirmed_id")==digest
     if not auto and not confirmed:
         questions.append({"subject": "方案卡", "options": ["核对后确认 ⭐", "调整选型", "补充需求", "其它"]})
-    card = {"selections": bom}
+    card = {"selections": bom, "inventory":inventory}
     if assembly:
         card["assembly"]=assembly
     if auto and not confirmed:

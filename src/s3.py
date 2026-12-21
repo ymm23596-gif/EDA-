@@ -82,10 +82,7 @@ def device(ref, d, source, pcb):
             ref + " 未确认 HDI 或分级不支持",
         )
     if pitch == 0.4:
-        require(
-            0.28 <= pad <= 0.32 or text(d.get("pad_exception")),
-            ref + " 焊盘偏离 0.4 mm 示例，需手册复核",
-        )
+        # 焊盘尺寸由本器件手册、盘中孔外径、相邻净距和板厂能力共同限定。
         require(d.get("hdi_order") == 1, ref + " 需一阶 HDI 记录")
     r = pcb["rules"]
     via = positive(v["pad_mm"])

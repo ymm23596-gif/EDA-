@@ -68,7 +68,10 @@ def plan(source, pcb):
             require(not b["dynamic"] and p.get("pi_stiffener") is True, "厚铜须静态且 PI 补强")
         if b["dynamic"] and any(abs(v-12) > EPS for v in copper):
             refs(p, "dynamic_foil_ref")
-        limit = max(1.6, thickness * max(factor, 10 if b["dynamic"] else 6))
+        limit = max(1.6, thickness * factor)
+        if b["dynamic"]:
+            refs(b,"dynamic_radius_ref")
+            limit=max(limit,num(b["dynamic_min_mm"]))
         require(num(b["radius_mm"]) + EPS >= limit, f"弯折半径不足 {limit:g} mm")
         minima.append(round(limit, 6))
     return {**p, "min_radius_mm": minima, "copper_um": copper}

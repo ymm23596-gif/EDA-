@@ -19,8 +19,14 @@ def positive(x, field):
     return value
 
 
+def protocol_ohms(protocol):
+    """仅对声明了协议的差分网络检查，网名不作为协议依据。"""
+    key = str(protocol or "").strip().upper()
+    return {"USB":90, "TYPE-C":90, "HDMI":100, "HDMI TMDS":100, "LVDS":100, "ETHERNET":100}.get(key)
+
+
 def estimate(model, dk, width, copper, height, mask):
-    """K16 单端解析估算。W、T、H 使用同一长度单位，阻焊修正使用 Ω。"""
+    """K16 单端解析估算。微带 height 为 H，居中带状线为两参考面间距 b，长度单位相同。"""
     dk = positive(dk, "Dk")
     width = positive(width, "W")
     copper = positive(copper, "T")
@@ -29,7 +35,8 @@ def estimate(model, dk, width, copper, height, mask):
     if model == "microstrip":
         raw = 87 / math.sqrt(dk + 1.41) * math.log(5.98 * height / effective)
     elif model == "stripline":
-        raw = 60 / math.sqrt(dk) * math.log(4 * height / (0.67 * math.pi * effective))
+        b = height
+        raw = 60 / math.sqrt(dk) * math.log(4 * b / (0.67 * math.pi * effective))
     else:
         raise ValueError("未知单端模型")
     corrected = raw - float(number(mask, "阻焊修正"))
@@ -269,6 +276,9 @@ def impedance(pcb, source, fast, issues):
             issues.append(f"{name} 差分对未绑定")
             continue
         if pair:
+            expected = protocol_ohms(networks[name].get("protocol"))
+            if expected and target != expected:
+                issues.append(f"{name} 协议差分阻抗目标应为 {expected} Ω")
             if not text_value(spec.get("calculator_ref")) or model != "differential":
                 issues.append(f"{name} 差分阻抗须提供含耦合的计算记录")
                 continue
@@ -287,12 +297,20 @@ def impedance(pcb, source, fast, issues):
                 if (idx in (1, len(layers)) or not text_value(spec.get("height_ref"))
                         or not all(layers[i].get("continuous") and layers[i]["role"] in ("GND","PWR")
                                    for i in (idx-2, idx))):
-                    issues.append(f"{name} 带状线缺少两侧完整参考面或 H 定义")
-                height = spec["height_mm"]
+                    issues.append(f"{name} 带状线缺少两侧完整参考面或 b 定义")
+                    continue
+                above,below=stack["gaps_mm"][idx-2:idx]
+                height=above+below+layer["copper_mm"]
+                if not math.isclose(above,below,abs_tol=1e-6):
+                    issues.append(f"{name} 非居中带状线需独立场求解记录，不能套用对称公式")
+                    continue
+                for field in ("plane_spacing_mm","height_mm"):
+                    if field in spec and not math.isclose(positive(spec[field],field),height,abs_tol=1e-6):
+                        issues.append(f"{name} {field} 与参考面总间距 b={height:g} mm 不符")
             else:
                 raise ValueError("单端仅支持 microstrip / stripline")
             value = estimate(model, layer["dk"], width, layer["copper_mm"], height, spec["mask_ohm"])
-            basis = "K16 解析估算"
+            basis = "K16 解析估算" if model=="microstrip" else f"K16 居中带状线解析估算 b={height:g} mm"
         deviation = (value / target - 1) * 100
         estimates[name] = {"basis": basis, "ohm": round(value, 4), "target_ohm": target,
                            "deviation_pct": round(deviation, 4), "tolerance_pct": tolerance}

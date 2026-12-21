@@ -67,7 +67,7 @@ TOOLS = {
         {"schematic": "object", "pcb": "object"},
     ),
     "impedance": (
-        "单端解析估算。model 为 microstrip 或 stripline，线宽、铜厚、介质厚度单位相同，mask 为阻焊修正 Ω",
+        "单端解析估算。model 为 microstrip 或 stripline，微带 height 指单侧介质厚 H，居中带状线 height 指两参考面总间距 b，与线宽及铜厚同单位，mask 为阻焊修正 Ω",
         {
             "model": "string",
             "dk": "number",

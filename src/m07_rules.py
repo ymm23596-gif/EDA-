@@ -3,7 +3,7 @@
 import math
 
 from m02 import number, text_value
-from m05 import positive
+from m05 import positive, protocol_ohms
 from m07_geometry import EPS, MIL, fast
 
 AMPS = (0.2, 0.5, 0.8, 1, 1.2, 1.5, 1.8, 2, 2.2, 2.5, 2.8, 3)
@@ -49,7 +49,7 @@ def power(n, route, source, issues):
         capacity = next(
             (
                 a
-                for d, h, a in ((32, 16, 1.3), (24, 12, 1), (20, 10, 0.8))
+                for h, d, a in ((16, 32, 1.3), (12, 24, 1), (10, 20, 0.8))
                 if v["pad_mm"] + EPS >= d * MIL and v["drill_mm"] + EPS >= h * MIL
             ),
             0,
@@ -174,7 +174,7 @@ def signals(n, route, g, issues):
         return
     protocol = spec.get("protocol")
     target = rule["target_ohm"]
-    expected = {"USB": 90, "HDMI": 90, "LVDS": 100, "Ethernet": 100}.get(protocol)
+    expected = protocol_ohms(protocol) if spec.get("pair") else None
     if (
         not spec.get("pair")
         and target != 50
