@@ -1,0 +1,51 @@
+{
+  "revision": "合成板 A · 查线",
+  "tools": [
+    "T04",
+    "T05",
+    "T06"
+  ],
+  "data": {
+    "trace": {
+      "pins": {
+        "U1.1": "LED_EN",
+        "U1.2": "GND",
+        "U1.3": null,
+        "J1.1": "LED_EN",
+        "J1.2": "LINK",
+        "J2.1": "LINK",
+        "J2.2": "OUT",
+        "D1.A": "OUT",
+        "D1.K": "GND",
+        "TP1.1": "GND"
+      },
+      "query": {
+        "ref": "U1"
+      },
+      "links": [
+        [
+          "J1.1",
+          "J1.2"
+        ],
+        [
+          "J2.2",
+          "J2.1"
+        ]
+      ],
+      "ends": [
+        "U1.1",
+        "D1.A"
+      ],
+      "required": [
+        "LED_EN",
+        "OUT",
+        "GND",
+        "VREF"
+      ],
+      "accessible": [
+        "J1.1",
+        "TP1.1"
+      ]
+    }
+  }
+}

@@ -7,10 +7,12 @@ import sys
 from pathlib import Path
 
 from bench_supply import supply
+from bench_trace import trace
 from controller import loads
 from engineering import canonical, fields, ident, require, unique
 
 GROUPS = {
+    "trace": (("T04", "T05", "T06"), trace),
     "supply": (("T01", "T02", "T03"), supply),
 }
 LIMIT = 1024 * 1024

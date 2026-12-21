@@ -1,0 +1,73 @@
+{
+  "revision": "合成板 A · 查线",
+  "input_sha256": "4a2fde28a3e954b312be8ccb712a84648447e60c839684d314a201f775464e29",
+  "results": {
+    "T04": {
+      "matches": {
+        "U1.1": "LED_EN",
+        "U1.2": "GND",
+        "U1.3": null
+      },
+      "members": {
+        "GND": [
+          "D1.K",
+          "TP1.1",
+          "U1.2"
+        ],
+        "LED_EN": [
+          "J1.1",
+          "U1.1"
+        ]
+      }
+    },
+    "T05": {
+      "ends": [
+        "U1.1",
+        "D1.A"
+      ],
+      "net_pair": [
+        "LED_EN",
+        "OUT"
+      ],
+      "found": true,
+      "hops": [
+        {
+          "from": "LED_EN",
+          "via": [
+            "J1.1",
+            "J1.2"
+          ],
+          "to": "LINK"
+        },
+        {
+          "from": "LINK",
+          "via": [
+            "J2.1",
+            "J2.2"
+          ],
+          "to": "OUT"
+        }
+      ]
+    },
+    "T06": {
+      "unknown_nets": [
+        "VREF"
+      ],
+      "inaccessible": [
+        "OUT"
+      ],
+      "points": {
+        "LED_EN": [
+          "J1.1"
+        ],
+        "OUT": [],
+        "GND": [
+          "TP1.1"
+        ],
+        "VREF": []
+      },
+      "covered": 2,
+      "total": 4
+    }
+  }
+}
