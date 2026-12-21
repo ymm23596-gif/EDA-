@@ -8,6 +8,10 @@
       "S26": {
         "ok": true,
         "values": {
+          "load_range_ohm": [
+            60.0,
+            60.0
+          ],
           "endpoints": [
             "A",
             "C"
