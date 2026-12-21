@@ -96,6 +96,10 @@ PARAMS = {
 
 
 OPTIONAL = {
+    "T17": "stock_tolerance_pct:array",
+    "T18": "initial_ms:number resync_s:number",
+    "T19": "gain:number gain_error_pct:number",
+    "T20": "extra_ps:object",
     "G23": "extra_windows_us:array blocking_us:integer",
     "G24": "planned_b:integer",
     "G25": "courtyard_mm:object keepouts:object",

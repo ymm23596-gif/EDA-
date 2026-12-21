@@ -1,0 +1,73 @@
+{
+  "revision": "T17–T20 最坏偏差、周期同步、放大器误差与附加时延",
+  "tools": [
+    "T17",
+    "T18",
+    "T19",
+    "T20"
+  ],
+  "data": {
+    "T17": {
+      "targets_ohm": [
+        100
+      ],
+      "stocked_ohm": [
+        100,
+        102
+      ],
+      "allowed_pct": 5,
+      "stock_tolerance_pct": [
+        10,
+        1
+      ]
+    },
+    "T18": {
+      "clock_a_ppm": 20,
+      "clock_b_ppm": 30,
+      "seconds": [
+        10,
+        60,
+        3600
+      ],
+      "budget_ms": 3,
+      "initial_ms": 0.5,
+      "resync_s": 40
+    },
+    "T19": {
+      "shunt_mohm": 10,
+      "tolerance_pct": 1,
+      "offset_uv": 50,
+      "readings_mv": [
+        -10,
+        0,
+        10
+      ],
+      "gain": 10,
+      "gain_error_pct": 2
+    },
+    "T20": {
+      "pairs_mm": {
+        "RX": [
+          10,
+          10.5
+        ],
+        "TX": [
+          15.4,
+          14
+        ]
+      },
+      "delay_ps_mm": 6,
+      "limit_ps": 3,
+      "extra_ps": {
+        "RX": [
+          7,
+          0
+        ],
+        "TX": [
+          0,
+          8
+        ]
+      }
+    }
+  }
+}
