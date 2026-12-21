@@ -80,6 +80,11 @@ PARAMS = {
 
 
 OPTIONAL = {
+    "G09": "fall_threshold:number",
+    "G10": "bodies_mm:object",
+    "G11": "mixed:boolean",
+    "G12": "edge_mm:number",
+    "G13": "pin_labels:array",
     "supply": "spares_per_kit:object",
     "trace": "blocked:array",
     "lab": "robust:boolean drift_basis:string",

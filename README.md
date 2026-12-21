@@ -12,6 +12,8 @@
 
 - [G04–G08 容差边界、整帧峰值与偏移编码](tests/case-102-signal-plus/input.json)　采集样例增加帧头和启动暂停后峰值需求为 41206 B。
 
+- [G09–G13 滞回识别、本体边距、混排、孔距与针序](tests/case-103-spatial-plus/input.json)　混排示例从六块增加至七块，器件中心在板内仍可检出外形越界。
+
 ## v0.16.0 · 18 个工具组、10 个独立工具
 
 [下载离线工作台示例](docs/报告/v0.16.0/工程工作台.html) · [工具目录与输入规则](docs/工具目录.md) · [完整输入](tests/case-100-catalog/input.json) · [验收记录](docs/验收表.md)
