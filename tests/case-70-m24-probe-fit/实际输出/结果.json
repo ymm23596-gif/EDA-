@@ -8,7 +8,20 @@
       "M24": {
         "ok": true,
         "values": {
+          "fit": "two_point",
           "max_residual_mm": 0.0,
+          "residuals_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rms_mm": 0.0,
+          "worst_anchor": 1,
+          "closest_indices": [
+            1,
+            2
+          ],
+          "pitch_margin_mm": 8.0,
           "min_pitch_mm": 10.0,
           "review_points": [
             {

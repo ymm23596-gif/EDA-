@@ -41,6 +41,26 @@ x["min_pitch_mm"] = 11
 assert not review(changed)["ok"]
 x["finish_digest"] = "old"
 reject(changed)
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["M24"]
+
+
+j = updated()
+cfg = j["checks"]["M24"]
+cfg["fit"] = "least_squares"
+v = inspect(j)["values"]
+assert v["rms_mm"] < 1e-10 and v["closest_indices"] == [1, 2]
+cfg["anchors"].append({"pcb": [10, 5], "fixture": [35.01, 20]})
+assert inspect(j)["ok"] and inspect(j)["values"]["worst_anchor"] == 4
+cfg["anchors"].append(deepcopy(cfg["anchors"][0]))
+reject(j)
+
 print(
     json.dumps(
         {
