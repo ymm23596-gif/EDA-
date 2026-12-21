@@ -140,6 +140,13 @@ def closeout(job, state, manifest):
     report = review(job)
     require(report["revision"] == manifest["version"], "工程复核版本与交付不一致")
     checks = job["checks"]
+    if "project_ids" in checks.get("M26", {}):
+        ids = (state.get("schematic") or {}).get("req_coverage")
+        require(
+            isinstance(ids, (dict, list))
+            and set(ids) == set(checks["M26"]["project_ids"]),
+            "需求基线与 M04 不一致",
+        )
     if "M24" in checks:
         import dft
 
