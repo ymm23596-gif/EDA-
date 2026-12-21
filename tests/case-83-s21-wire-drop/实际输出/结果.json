@@ -1,0 +1,36 @@
+{
+  "fixture": {
+    "revision": "demo-v1",
+    "input_sha256": "fd1f2f9cc98e7958683428a816278bf734096146da8aa24eba2a6596192dfb49",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "S21": {
+        "ok": true,
+        "values": {
+          "shared_drop_v": 0.04,
+          "total_loss_mw": 95.0,
+          "branches": {
+            "CTRL": {
+              "load_v": 4.87,
+              "margin_v": 0.17,
+              "loss_mw": 45.0
+            },
+            "AUX": {
+              "load_v": 4.9,
+              "margin_v": 0.2,
+              "loss_mw": 18.0
+            }
+          },
+          "min_margin_v": 0.17
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "CTRL 负载端电压不足",
+    "AUX 负载端电压不足"
+  ],
+  "invalid_input_rejected": true
+}

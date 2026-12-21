@@ -1,0 +1,23 @@
+{
+  "revision": "demo-v1",
+  "checks": {
+    "S21": {
+      "supply_v": 5,
+      "shared_mohm": 50,
+      "branches": [
+        {
+          "name": "CTRL",
+          "current_ma": 500,
+          "loop_mohm": 180,
+          "min_v": 4.7
+        },
+        {
+          "name": "AUX",
+          "current_ma": 300,
+          "loop_mohm": 200,
+          "min_v": 4.7
+        }
+      ]
+    }
+  }
+}
