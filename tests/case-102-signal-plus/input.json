@@ -1,0 +1,82 @@
+{
+  "revision": "G04–G08 容差边界、整帧峰值与偏移编码",
+  "tools": [
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08"
+  ],
+  "data": {
+    "G04": {
+      "values_ohm": [
+        100,
+        200,
+        330
+      ],
+      "target_ohm": 150,
+      "tolerance_pct": 1,
+      "max_error_pct": 18
+    },
+    "G05": {
+      "r_ohm": 1000,
+      "c_nf": 100,
+      "frequencies_hz": [
+        10,
+        1591.5494309189535,
+        10000
+      ],
+      "tolerances_pct": [
+        1,
+        10
+      ]
+    },
+    "G06": {
+      "channels": 4,
+      "rate_hz": 1000,
+      "bytes_per_sample": 2,
+      "seconds": 10,
+      "buffer_bytes": 8000,
+      "link_bytes_s": 6000,
+      "overhead_bytes": 2,
+      "pause_ms": 200
+    },
+    "G07": {
+      "bits": 8,
+      "vref_v": 2.56,
+      "codes": [
+        0,
+        128,
+        255
+      ],
+      "inputs_v": [
+        -1,
+        0,
+        1.28,
+        2.56
+      ],
+      "lower_v": -2.56
+    },
+    "G08": {
+      "samples": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "predict": [
+        1.5,
+        3
+      ],
+      "max_residual": 0.2
+    }
+  }
+}

@@ -79,6 +79,18 @@ PARAMS = {
 }
 
 
+OPTIONAL = {
+    "supply": "spares_per_kit:object",
+    "trace": "blocked:array",
+    "lab": "robust:boolean drift_basis:string",
+    "G04": "max_error_pct:number",
+    "G05": "tolerances_pct:array",
+    "G06": "overhead_bytes:integer pause_ms:integer",
+    "G07": "lower_v:number",
+    "G08": "max_residual:number",
+}
+
+
 def input_schema():
     props = {k: {"type": "object"} for k in LEGACY}
     for k, spec in PARAMS.items():
@@ -93,6 +105,11 @@ def input_schema():
             "required": list(properties),
             "additionalProperties": False,
         }
+    for k, spec in OPTIONAL.items():
+        choices = props[k].setdefault("properties", {})
+        for item in spec.split():
+            field, kind = item.split(":")
+            choices[field] = {"type": kind}
     return props
 
 
@@ -118,6 +135,7 @@ def catalog():
         },
         "standalone": STANDALONE,
         "parameters": PARAMS,
+        "optional": OPTIONAL,
     }
 
 
