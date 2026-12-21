@@ -1,0 +1,38 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "M22": {
+      "chains": [
+        {
+          "id": "盖板余量",
+          "terms": [
+            {
+              "part": "内腔",
+              "nominal_mm": 10,
+              "tolerance_mm": 0.2
+            },
+            {
+              "part": "支柱",
+              "nominal_mm": -2,
+              "tolerance_mm": 0.05
+            },
+            {
+              "part": "板厚",
+              "nominal_mm": -1.6,
+              "tolerance_mm": 0.1
+            },
+            {
+              "part": "连接器",
+              "nominal_mm": -5,
+              "tolerance_mm": 0.1
+            }
+          ],
+          "allowed_mm": [
+            0.5,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}
