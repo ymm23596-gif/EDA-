@@ -1,0 +1,17 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "S16": {
+      "clock_hz": 48000000,
+      "oversample": 16,
+      "divisors": [
+        1,
+        65535
+      ],
+      "peer_baud": 115200,
+      "local_ppm": 100,
+      "peer_ppm": 50,
+      "limit_pct": 1
+    }
+  }
+}
