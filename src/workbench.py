@@ -80,6 +80,11 @@ PARAMS = {
 
 
 OPTIONAL = {
+    "G14": "excluded:array",
+    "G15": "remnants_mm:array",
+    "G16": "no_reuse:array",
+    "G17": "setup_s:integer",
+    "G18": "target_pct:integer",
     "G09": "fall_threshold:number",
     "G10": "bodies_mm:object",
     "G11": "mixed:boolean",

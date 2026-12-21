@@ -1,0 +1,93 @@
+{
+  "revision": "G14–G18 受限地址、余料、料盘隔离、工时与缺陷优先级",
+  "tools": [
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18"
+  ],
+  "data": {
+    "G14": {
+      "devices": {
+        "U1": 60,
+        "U2": 60,
+        "U3": 80
+      },
+      "candidates": [
+        60,
+        61,
+        80
+      ],
+      "excluded": [
+        61,
+        80
+      ]
+    },
+    "G15": {
+      "stock_mm": 1000,
+      "kerf_mm": 2,
+      "lengths_mm": [
+        600,
+        400,
+        396,
+        590
+      ],
+      "remnants_mm": [
+        602,
+        402
+      ]
+    },
+    "G16": {
+      "before": {
+        "A": "R",
+        "B": "C",
+        "C": "L"
+      },
+      "after": {
+        "A": "C",
+        "B": "R",
+        "C": "L",
+        "D": "R"
+      },
+      "no_reuse": [
+        "A",
+        "C"
+      ]
+    },
+    "G17": {
+      "jobs_s": {
+        "A": 10,
+        "B": 7,
+        "C": 4,
+        "D": 2
+      },
+      "stations": 2,
+      "budget_s": 11,
+      "setup_s": 3
+    },
+    "G18": {
+      "serials": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "events": [
+        {
+          "serial": "B",
+          "code": "OPEN"
+        },
+        {
+          "serial": "A",
+          "code": "SHORT"
+        },
+        {
+          "serial": "B",
+          "code": "OPEN"
+        }
+      ],
+      "target_pct": 60
+    }
+  }
+}
