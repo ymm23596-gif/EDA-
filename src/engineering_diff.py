@@ -1,6 +1,16 @@
 """同一计算器重算两份输入。仅比较声明的数据，不按缺项推定问题解除。"""
 
 METRICS = {
+    "M27": ("changed_count",),
+    "M28": ("traceable_pct", "affected_count"),
+    "S21": ("min_margin_v", "total_loss_mw"),
+    "S22": ("dropout_margin_v", "thermal_margin_c"),
+    "S23": ("power_margin_mw",),
+    "S24": ("margin_us",),
+    "S25": ("min_margin_ns",),
+    "S26": ("equivalent_ohm",),
+    "S27": ("actual_hz", "actual_duty_pct"),
+    "S28": ("min_margin_mm",),
     "M19": ("logic_checked",),
     "M24": ("max_residual_mm", "min_pitch_mm", "pitch_margin_mm"),
     "M25": ("tested_pct", "first_pass_pct", "final_pass_pct"),

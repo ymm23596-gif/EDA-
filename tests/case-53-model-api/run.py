@@ -22,7 +22,7 @@ def reject(fn):
 
 
 def run():
-    assert len(MODULES) == 47 and {"S14","S20","M26"} <= set(MODULES)
+    assert len(MODULES) == 57 and {"S14","S20","M26","M28","S28"} <= set(MODULES)
     for m in MODULES:
         p = prompt(m, "测试")
         assert "最终成品可能不理想" in p and "测试" in p

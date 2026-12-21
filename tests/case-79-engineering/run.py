@@ -18,7 +18,7 @@ for code, number in controller.EXTENSIONS.items():
     src = next((ROOT / "tests").glob(f"case-{number}-{code.lower()}-*/input.json"))
     checks[code] = controller.read_json(src)["checks"][code]
 assert (
-    len(checks) == 14 and len(controller.MODULES) == 26 and len(controller.PACKS) == 20
+    len(checks) == 24 and len(controller.MODULES) == 28 and len(controller.PACKS) == 28
 )
 reqs = {"REQ-" + c: [c] for c in checks if c != "M26"}
 checks["M26"] = {"requirements": reqs}

@@ -11,7 +11,7 @@ import schematic_style
 from m05 import estimate
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.13.0"
+VERSION = "0.14.0"
 MODULES = ("M00", *controller.MODULES, *controller.PACKS)
 POLICY = (
     """你是 EDA 智绘大师的规划助手。当前阶段仅规划、解释或请求本地核对。不得声称已操作工程、通过实测或代替用户授权。
@@ -62,7 +62,7 @@ def pinmap(data):
 
 TOOLS = {
     "engineering": (
-        "按需复核 M19 至 M26、S15 至 S20。revision 为版本字符串，checks 为编号到参数的对象，可选 baseline 对象包含上版 revision 和 checks，按模块说明提供，禁止补造实参。",
+        "按需复核 M19 至 M28、S15 至 S28。revision 为版本字符串，checks 为编号到参数的对象，可选 baseline 对象包含上版 revision 和 checks，按模块说明提供，禁止补造实参。",
         {"revision": "string", "checks": "object"},
     ),
     "bom": ("检查 BOM 数量和位号，csv 为有表头的文本", {"csv": "string"}),

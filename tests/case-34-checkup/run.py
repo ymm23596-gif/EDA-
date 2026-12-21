@@ -29,7 +29,7 @@ def run():
         )
         (root / "tests/case-01").mkdir(parents=True)
         commits = ["M00", *m12.inventory(root)]
-        assert {"M00","M01","M18","M26","S1","S14","S20"} <= set(commits) and len(commits)==len(set(commits))
+        assert {"M00","M01","M18","M26","M28","S1","S14","S20","S28"} <= set(commits) and len(commits)==len(set(commits))
 
         def audit(ids):
             history = "\n".join(f"abcd123 2026-12-16 {name}·示例" for name in ids)
