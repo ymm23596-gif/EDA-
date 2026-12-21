@@ -202,7 +202,9 @@ def reason(key, row):
             if row[-1] in {"有裕量", "未超出", "可分", "范围内且对齐", "未超限", "覆盖"}
             else row[-1]
         )
-    if key=="G21.bank" and len(row)>3 and row[-1]!="未超出":
+    if key == "G24.gaps" and row[-1] == "整块不足":
+        return "整块不足"
+    if key == "G21.bank" and len(row) > 3 and row[-1] != "未超出":
         return row[-1]
     if key == "T03" and row[3] > 0:
         return "备料有缺口"

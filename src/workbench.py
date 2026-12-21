@@ -96,6 +96,10 @@ PARAMS = {
 
 
 OPTIONAL = {
+    "G23": "extra_windows_us:array blocking_us:integer",
+    "G24": "planned_b:integer",
+    "G25": "courtyard_mm:object keepouts:object",
+    "G26": "mode:string mandatory:array",
     "G19": "ground_shift_mv:number reserve_mv:number",
     "G20": "fixed_mohm:number width_loss_pct:number thickness_loss_pct:number",
     "G21": "max_parallel:integer residual_mv:number",
