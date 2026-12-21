@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -70,10 +71,49 @@ def before_commit(root, paths):
         raise ValueError("提交前检查未通过 " + json.dumps(failures, ensure_ascii=False))
 
 
+def remote():
+    """只读核验 SSH 目标和主分支，不修改 known_hosts 或尝试写入。"""
+    import controller
+    from m11_git import check_origin
+
+    state = controller.loads((ROOT / ".eda-master/state.json").read_text("utf-8-sig"))
+    url = check_origin(state["repo_url"])
+    response = subprocess.run(
+        ["git", "ls-remote", "--exit-code", url, "refs/heads/main"],
+        cwd=ROOT,
+        timeout=25,
+        capture_output=True,
+        check=True,
+        env={
+            **os.environ,
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_SSH_COMMAND": "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no",
+        },
+    )
+    head = response.stdout.split()
+    if (
+        len(head) != 2
+        or head[1] != b"refs/heads/main"
+        or not re.fullmatch(rb"[a-f0-9]{40,64}", head[0])
+    ):
+        raise ValueError("远端应答不符")
+    return head[0].decode()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--staged", required=True, action="store_true")
-    parser.parse_args()
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--staged", action="store_true")
+    action.add_argument("--remote", action="store_true")
+    if parser.parse_args().remote:
+        try:
+            head = remote()
+        except (OSError, KeyError, TypeError, ValueError, subprocess.SubprocessError):
+            raise SystemExit(
+                "远端只读核验未通过，请检查仓库绑定、SSH 授权、主机记录、网络与 main 是否已创建。"
+            ) from None
+        print(json.dumps({"ssh_read": True, "main": head, "push_verified": False}))
+        raise SystemExit(0)
     result = staged()
     print(json.dumps({"ok": not result, "findings": result}, ensure_ascii=False))
     raise SystemExit(int(bool(result)))

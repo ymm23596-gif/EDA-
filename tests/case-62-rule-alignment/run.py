@@ -9,6 +9,10 @@ sys.path.insert(0, str(ROOT / "src"))
 import m02, m05, m11, m12, m14_author, s1
 
 
+assert m05.protocol_ohms("Type-C") is None
+assert m05.protocol_ohms("USB 2.0") == 90
+
+
 def impedance(pair=False):
     layers = [
         {"role": "GND", "continuous": True},

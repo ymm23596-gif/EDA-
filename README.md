@@ -8,6 +8,8 @@
 
 ## v0.11.0 工程规则复核
 
+[两份方案逐项复核、测试结果与使用方法](docs/报告/v0.11.0/两份方案复核.md) · [测试点导出案例](tests/case-64-probe-export/run.py)
+
 在仓库根目录运行 `python -B -X utf8 src/prompt_audit.py`，检查主控、18 个流程模块、14 个专项包及共享状态。提交前用 `python -B -X utf8 src/repo_guard.py --staged` 检查已暂存的文本和文件名。M11、M12 内置提交也会检查本次发布范围。压缩包、图片和其他二进制内容仍需单独核对。
 
 ## 用你常用的 AI 开始

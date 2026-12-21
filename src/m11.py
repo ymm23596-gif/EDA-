@@ -32,7 +32,10 @@ STATE = ROOT / ".eda-master/state.json"
 TOPIC = "#嘉立创EDA AI生态热身赛"
 
 
-def choose(other):
+def choose(other, state):
+    from dft import LABEL
+    ready = ((state.get("finishing") or {}).get("handoff") or {}).get("M11", {}).get("probes")
+    options = {**OPTIONS, **({"dft": LABEL} if ready and state.get("rigor_level") in ("L2","L3") else {})}
     import tkinter as tk
     from tkinter import ttk
 
@@ -40,7 +43,7 @@ def choose(other):
     win.title("📦 请勾选导出文件")
     selected = {}
     answer = None
-    for key, title in {**OPTIONS, **other}.items():
+    for key, title in {**options, **other}.items():
         selected[key] = tk.BooleanVar(value=False)
         ttk.Checkbutton(win, text=title, variable=selected[key]).pack(
             anchor="w", padx=16
@@ -380,6 +383,8 @@ def verify(folder, manifest, state, *, expected=None):
             if raw != checked_data(key, raw):
                 raise ValueError("制造文件格式发生变化 " + key)
     verify_map(folder, manifest, prefix)
+    import dft
+    dft.verify(folder, names, prefix, selected, state)
 
 
 def jsonfile(path, value):
@@ -397,9 +402,9 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
     if (
         not isinstance(selection, list)
         or not isinstance(extras, dict)
-        or set(extras) & OPTIONS.keys()
+        or set(extras) & (OPTIONS.keys() | {"dft"})
         or len(selection) != len(set(selection))
-        or set(selection) - OPTIONS.keys() - extras.keys()
+        or set(selection) - OPTIONS.keys() - {"dft"} - extras.keys()
     ):
         raise ValueError("导出选择无效")
     if "assembly_map" in selection and not {"bom","position"} <= set(selection):
@@ -563,6 +568,10 @@ def publish(state, record, parent, kind, fetch, recheck, stamp=None, *, capture=
                 write(METHODS[key][2], data)
                 if key=="bom":
                     bom_data=data
+            elif key == "dft":
+                import dft
+                for name, data in dft.files(state).items():
+                    write(name, data)
             elif key == "impedance":
                 document("Impedance.json", handoff["production"])
             elif key == "shell":
@@ -827,7 +836,7 @@ def main():
         margin_guard(state)
         from s12 import release as variant_release
         variant = variant_release(state)
-        selected = [] if qa.mode.active() and not args.panel else choose({})
+        selected = [] if qa.mode.active() and not args.panel else choose({}, state)
         if selected is not None:
             choice = {
                 **({"s12_id":variant["id"]} if variant else {}),
@@ -865,7 +874,7 @@ def main():
     use_panel = args.panel or "selections" not in record
     if use_panel:
         selected = choose(
-            {k: v.get("label", k) for k, v in record.get("other", {}).items()}
+            {k: v.get("label", k) for k, v in record.get("other", {}).items()}, state
         )
         if selected is None:
             print("已取消")

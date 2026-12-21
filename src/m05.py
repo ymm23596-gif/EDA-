@@ -22,7 +22,7 @@ def positive(x, field):
 def protocol_ohms(protocol):
     """仅对声明了协议的差分网络检查，网名不作为协议依据。"""
     key = str(protocol or "").strip().upper()
-    return {"USB":90, "TYPE-C":90, "HDMI":100, "HDMI TMDS":100, "LVDS":100, "ETHERNET":100}.get(key)
+    return {"USB":90, "USB 2.0":90, "HDMI":100, "HDMI TMDS":100, "LVDS":100, "ETHERNET":100}.get(key)
 
 
 def estimate(model, dk, width, copper, height, mask):

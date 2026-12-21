@@ -339,6 +339,13 @@ def assess(u, r, snap=None, before=None):
                         or not polygon(r["silk"][i]["box"]).equals(polygon(option["box"]))
                     ):
                         block("实测丝印位置与方案不符", "复扫")
+    probes = None
+    if not issues and "probe_datum_ref" in r:
+        from dft import prepare
+        try:
+            probes = prepare(s, r)
+        except ValueError as exc:
+            block(str(exc), "DFT")
     ready = not issues
     if comparison:
         comparison["resolved"] = ready
@@ -357,7 +364,7 @@ def assess(u, r, snap=None, before=None):
                 "risks": s["risks"],
                 "rebuild_copper": False,
             },
-            "M11": {"panel": dfm["panel"], "production": dfm["production"], "finish_digest": digest},
+            "M11": {**({"probes": probes} if probes else {}), "panel": dfm["panel"], "production": dfm["production"], "finish_digest": digest},
         }
     return {
         "data_kind": u["data_kind"],

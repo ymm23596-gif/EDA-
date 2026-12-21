@@ -1,0 +1,11 @@
+{
+  "source": "fixture",
+  "points": 2,
+  "excluded_couplers": 2,
+  "files": [
+    "TestPoints.csv",
+    "ProbeGuide.json"
+  ],
+  "stale_blocked": true,
+  "tamper_blocked": true
+}

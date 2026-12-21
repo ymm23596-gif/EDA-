@@ -39,6 +39,7 @@ INTEGRATION = (
     "case-60-review-records",
     "case-62-rule-alignment",
     "case-63-prompt-audit",
+    "case-64-probe-export",
 )
 MASTER_SHA256 = "b16ea427cfc430d47fe2d8f2d7f1521332a43362267962803a459e8ee232e828"
 
