@@ -1,0 +1,19 @@
+{
+  "revision": "demo-v1",
+  "checks": {
+    "S28": {
+      "pins": [
+        {
+          "id": "J1.1",
+          "pin_max_mm": 0.8,
+          "finished_min_mm": 1,
+          "drill_max_mm": 1.1,
+          "pad_min_mm": 1.7,
+          "offset_mm": 0.06
+        }
+      ],
+      "clearance_mm": 0.15,
+      "ring_mm": 0.2
+    }
+  }
+}

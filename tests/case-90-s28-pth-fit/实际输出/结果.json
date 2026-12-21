@@ -1,0 +1,28 @@
+{
+  "fixture": {
+    "revision": "demo-v1",
+    "input_sha256": "fe2ea9d661929fd4d0009780b632515b5d85dee3f7bbb8a7b1ffec7ee0bc2920",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "S28": {
+        "ok": true,
+        "values": {
+          "pins": {
+            "J1.1": {
+              "clearance_mm": 0.2,
+              "ring_mm": 0.24
+            }
+          },
+          "min_margin_mm": 0.04
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "J1.1 装配间隙不足",
+    "J1.1 最小残环不足"
+  ],
+  "invalid_input_rejected": true
+}
