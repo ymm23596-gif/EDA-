@@ -138,6 +138,9 @@ def _one(job):
                 row = module.check(checks[code], results)
             else:
                 row = module.check(checks[code])
+                if hasattr(module, "link_issues"):
+                    row["issues"].extend(module.link_issues(checks,results))
+                    row["ok"] = not row["issues"]
             canonical(row)
         except (ArithmeticError, KeyError, ValueError, TypeError, IndexError) as exc:
             raise ValueError(f"{code} 输入无效，{exc}") from exc

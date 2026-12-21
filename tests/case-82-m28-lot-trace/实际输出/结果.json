@@ -10,6 +10,24 @@
         "values": {
           "variant": "demo-basic",
           "affected": {},
+          "incomplete": [],
+          "by_lot": {
+            "L1": [
+              "A01"
+            ],
+            "L2": [
+              "A01",
+              "A02"
+            ],
+            "L3": [
+              "A01",
+              "A02"
+            ],
+            "L4": [
+              "A02"
+            ]
+          },
+          "unused_held": [],
           "traceable_pct": 100.0,
           "affected_count": 0
         },
