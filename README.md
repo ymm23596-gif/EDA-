@@ -6,6 +6,10 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
+## v0.16.0 · 工具组和独立工具
+
+- [G04–G08 电阻选配、频响、采集、ADC 与标定](tests/case-96-signal/input.json)　低通在截止点的幅值比约 0.707，样例缓冲区 4 秒填满，标定外推有标识。
+
 ## v0.15.0 · 66 个组成部分
 
 1 个主控 + 28 个流程模块 + 28 个专项包 + 9 个独立工具。T01–T09 无需启动 EDA 或连接模型，单独运行不会改变工程、流程进度或验收状态。
