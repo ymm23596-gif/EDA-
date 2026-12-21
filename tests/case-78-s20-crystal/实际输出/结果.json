@@ -16,8 +16,13 @@
                 11.3,
                 12.7
               ],
-              "worst_error_pf": 0.6999999999999993,
-              "margin_pf": 0.3000000000000007
+              "worst_error_pf": 0.7,
+              "margin_pf": 0.3,
+              "feasible": true,
+              "allowed_stray_pf": [
+                1.5,
+                2.5
+              ]
             },
             {
               "id": "B",
@@ -25,9 +30,17 @@
                 8.925,
                 10.075
               ],
-              "worst_error_pf": 3.0749999999999993,
-              "margin_pf": -2.0749999999999993
+              "worst_error_pf": 3.075,
+              "margin_pf": -2.075,
+              "feasible": false,
+              "allowed_stray_pf": [
+                3.875,
+                5.125
+              ]
             }
+          ],
+          "feasible_ids": [
+            "A"
           ]
         },
         "issues": []

@@ -34,6 +34,25 @@ invalid["checks"]["S20"]["unknown"] = True
 reject(invalid)
 x["selected"] = "unknown"
 reject(changed)
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["S20"]
+
+
+j = updated()
+c = j["checks"]["S20"]
+c["candidates"][0]["tolerance_pct"] = [0, 10]
+v = inspect(j)["values"]
+assert v["feasible_ids"] == ["A"] and v["ranking"][0]["allowed_stray_pf"][0] > 1.5
+c["allowable_error_pf"] = 0.01
+assert not inspect(j)["values"]["feasible_ids"]
+assert inspect(j)["values"]["ranking"][0]["allowed_stray_pf"] is None
+
 print(
     json.dumps(
         {
