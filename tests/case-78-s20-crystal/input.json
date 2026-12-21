@@ -1,0 +1,28 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "S20": {
+      "target_pf": 12,
+      "allowable_error_pf": 1,
+      "stray_pf": [
+        1.8,
+        2.2
+      ],
+      "selected": "A",
+      "candidates": [
+        {
+          "id": "A",
+          "c1_pf": 20,
+          "c2_pf": 20,
+          "tolerance_pct": 5
+        },
+        {
+          "id": "B",
+          "c1_pf": 15,
+          "c2_pf": 15,
+          "tolerance_pct": 5
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "fixture": {
+    "revision": "demo-r1",
+    "input_sha256": "d68e766cd2ee2756b036df085c554dd1b98ccd7a337aed87941f2ed1cdeade50",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "S20": {
+        "ok": true,
+        "values": {
+          "selected": "A",
+          "ranking": [
+            {
+              "id": "A",
+              "load_pf": [
+                11.3,
+                12.7
+              ],
+              "worst_error_pf": 0.6999999999999993,
+              "margin_pf": 0.3000000000000007
+            },
+            {
+              "id": "B",
+              "load_pf": [
+                8.925,
+                10.075
+              ],
+              "worst_error_pf": 3.0749999999999993,
+              "margin_pf": -2.0749999999999993
+            }
+          ]
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "当前组合负载超出窗口"
+  ],
+  "invalid_input_rejected": true
+}
