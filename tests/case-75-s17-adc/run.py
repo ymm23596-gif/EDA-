@@ -34,6 +34,28 @@ invalid["checks"]["S17"]["unknown"] = True
 reject(invalid)
 x["resolution_bits"] = True
 reject(changed)
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["S17"]
+
+
+j = updated()
+c = j["checks"]["S17"]
+c["cycle_options"] = [1.5, 7.5, 13.5, 28.5]
+v = inspect(j)["values"]
+assert v["first_feasible_cycles"] == 13.5 and v["max_source_ohm"] > 9000
+c["sample_cycles"] = 12
+assert not inspect(j)["ok"]
+c["cycle_options"] = [1.5]
+c["sample_cycles"] = 1.5
+c["switch_ohm"] = 20000
+assert inspect(j)["values"]["max_source_ohm"] is None
+
 print(
     json.dumps(
         {

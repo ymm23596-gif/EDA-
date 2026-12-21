@@ -13,7 +13,10 @@
           "available_ns": 1125.0,
           "min_integer_cycles": 11,
           "residual_lsb": 0.05327789119106097,
-          "margin_ns": 223.90866527207118
+          "margin_ns": 223.90866527207118,
+          "max_source_ohm": 11484.860930769877,
+          "max_clock_mhz": 14.981833116923852,
+          "first_feasible_cycles": null
         },
         "issues": []
       }
