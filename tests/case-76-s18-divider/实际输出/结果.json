@@ -1,0 +1,38 @@
+{
+  "fixture": {
+    "revision": "demo-r1",
+    "input_sha256": "54f91d96df54e5f72bd1fdd9c7a49320c555c1bb801e91a17a80daf04f16f310",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "S18": {
+        "ok": true,
+        "values": {
+          "min_corner": {
+            "output_v": 2.4133127705089303,
+            "input_ma": 0.2462066563852545,
+            "vin_v": 4.9,
+            "top_ohm": 10100,
+            "bottom_ohm": 9900,
+            "load_ohm": 990000
+          },
+          "max_corner": {
+            "output_v": 2.5628140703517586,
+            "input_ma": 0.2562814070351759,
+            "vin_v": 5.1,
+            "top_ohm": 9900,
+            "bottom_ohm": 10100,
+            "load_ohm": 1010000
+          },
+          "max_input_ma": 0.2588572290064827,
+          "margin_v": 0.03718592964824152
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "分压范围超出输入窗口"
+  ],
+  "invalid_input_rejected": true
+}
