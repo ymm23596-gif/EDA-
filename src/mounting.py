@@ -18,6 +18,8 @@ def classify(part):
     if declared and declared not in (SMT, THT, MIX):
         raise ValueError(f"{part['code']} 装配类型无效")
     hits = [key for key, pattern in PATTERNS.items() if re.search(pattern, pkg)]
+    if len(hits) > 1:
+        return UNKNOWN, "封装包含多种安装标识，需核对实际焊盘"
     if declared and hits and declared not in hits:
         return UNKNOWN, "装配声明与封装冲突"
     if declared:
@@ -80,12 +82,14 @@ def evaluate(plan, auto=False):
             "recommended": pick,
             "reason": "按已选封装推荐，可按料号分别指定插件和贴片",
         }
-    if not choice and (not simple or auto) or qa.delegated(choice):
+    if (not choice and (not simple or auto)) or qa.delegated(choice):
         choice = pick
     custom = plan.get("mount_by_code", {})
     issues = []
     if choice and choice not in (THT, SMT, MIX, "其它"):
         raise ValueError("装配选择无效")
+    if not isinstance(custom, dict) or (custom and choice != "其它"):
+        raise ValueError("按料号指定装配方式须用其它，并填写 mount_by_code 对象")
     if choice == "其它" and set(custom) != {r["code"] for r in rows}:
         issues.append("其它方式须用 mount_by_code 逐料号说明装配方式")
     for row in rows:

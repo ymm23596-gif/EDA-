@@ -8,6 +8,7 @@ from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
 
+import controller
 import interactions as qa
 import m05
 import m10
@@ -221,6 +222,13 @@ def verify(state, scope, session=None, schematic_session=None):
 
 
 def simulate(state, plan):
+    try:
+        return _simulate(state, plan)
+    except FAULTS as exc:
+        return {"status": "未完成", "reason": str(exc)}
+
+
+def _simulate(state, plan):
     if plan is None:
         token = (state.get("power_review") or {}).get("input_id")
         if (
@@ -236,20 +244,19 @@ def simulate(state, plan):
                         "status": "未仿真",
                         "reason": "M15 输入缓存已变化，请提供同版工况",
                     }
-    if not plan:
+    if plan is None:
         return {
             "status": "未仿真",
             "reason": "请用 --power 提供与 M04 同版的 M15 电源树、负载和模型参数",
         }
-    try:
-        if plan.get("analysis") == "dc":
-            from dc_sim import solve
+    if plan.get("analysis") == "dc":
+        from dc_sim import solve
 
-            return solve(state, plan)
-        tool = m15.discover()
-        result = m15.assess(deepcopy(state), deepcopy(plan), tool)
-    except FAULTS as exc:
-        return {"status": "未完成", "reason": str(exc)}
+        return solve(state, plan)
+    if plan.get("analysis") not in (None, "power"):
+        raise ValueError("工况类型未识别，请核对 analysis")
+    tool = m15.discover()
+    result = m15.assess(deepcopy(state), deepcopy(plan), tool)
     rows = [
         row
         for trials in result["records"].values()
@@ -279,6 +286,7 @@ def identity(state, scope):
     return m10.digest(
         [
             scope,
+            controller.engine_digest(ROOT),
             task_mode.status().get("task"),
             m11.lineage(state),
             *[
@@ -301,6 +309,8 @@ def run(
 ):
     if not ready(state, scope):
         return {"status": "等待本次设计全部完成", "questions": []}
+    if not isinstance(answers, dict) or set(answers) - set(QUESTIONS):
+        raise ValueError("检查选择仅允许 verify、simulate、repair")
     epoch = task_mode.ticket()
     key = identity(state, scope)
     prev = deepcopy(prior) if prior and prior.get("id") == key else {}
@@ -325,11 +335,19 @@ def run(
             out[name] = {"status": "已跳过"}
         elif name == "verify":
             out[name] = verify(state, scope, session, schematic_session)
-        elif power is None and name in prev and prev["choices"].get(name):
+        elif (
+            power is None
+            and name in prev
+            and prev["choices"].get(name)
+            and name not in answers
+            and prev[name].get("status") not in ("未仿真", "未完成")
+        ):
             out[name] = prev[name]
         else:
             out[name] = simulate(state, power)
     sim = out.get("simulate", {})
+    if power is not None and out["choices"].get("simulate") is False:
+        raise ValueError("提供工况时请同时选择 --simulate yes")
     if sim.get("issues"):
         task_mode.check(epoch)
         previous = (
@@ -374,24 +392,92 @@ def run(
         if out.get("eco")
         else "选择已记录"
     )
+    out["verdict"] = verdict(out)
     return out
+
+
+def verdict(out):
+    sim = out.get("simulate", {})
+    if sim.get("issues"):
+        return "发现问题"
+    if out.get("questions"):
+        return "待选择"
+    if out.get("verify", {}).get("status") == "待复核" or sim.get("status") in (
+        "未完成",
+        "未仿真",
+        "覆盖不足",
+    ):
+        return "证据不足"
+    if not any(out["choices"].values()):
+        return "已跳过"
+    return "仅所选范围通过"
+
+
+def archive(path, out):
+    # 历史文件只写一次。指纹用于发现文件损坏，不作为身份签名。
+    result = dict(out, report=path.relative_to(ROOT).as_posix())
+    checksum = m10.digest(result)
+    entry = path.parent / "history" / path.stem / (checksum + ".json")
+    if not entry.exists():
+        task_mode.save(entry, result)
+    elif read_json(entry) != result:
+        raise ValueError("历史记录不一致，请先核对")
+    return dict(result, checksum=checksum)
+
+
+def checked_prior(path):
+    if not path.is_file():
+        return {}
+    try:
+        data = read_json(path)
+        if not isinstance(data, dict) or data.get("id") != path.stem:
+            return {}
+        checksum = data.pop("checksum", None)
+        if checksum != m10.digest(data):
+            return {}
+        return data
+    except FAULTS:
+        return {}
+
+
+def history(state, scope):
+    folder = ROOT / ".eda-master/local/postflight/history" / identity(state, scope)
+    items = []
+    for file in folder.glob("*.json"):
+        try:
+            row = read_json(file)
+            if row.get("id") != folder.name or file.stem != m10.digest(row):
+                raise ValueError("指纹不符")
+            items.append(
+                {
+                    "time": row["time"],
+                    "verdict": row["verdict"],
+                    "choices": row["choices"],
+                    "path": file.relative_to(ROOT).as_posix(),
+                }
+            )
+        except FAULTS:
+            items.append({"time": "", "verdict": "记录损坏", "path": file.name})
+    return sorted(items, key=lambda r: r["time"])
 
 
 def process(state, answers, *, scope="board", **kwargs):
     if not ready(state, scope):
         return run(state, {}, scope=scope)
     path = ROOT / ".eda-master/local/postflight" / (identity(state, scope) + ".json")
-    prior = read_json(path) if path.is_file() else {}
+    prior = checked_prior(path)
     out = run(state, answers, scope=scope, prior=prior, **kwargs)
     if identity(read_json(m11.STATE), scope) != out["id"]:
         raise ValueError("任务或工程已改变，核对结果失效")
-    out["report"] = path.relative_to(ROOT).as_posix()
+    if path.stem != out["id"]:
+        raise ValueError("运行期间任务切换，请重新核对")
+    out = archive(path, out)
     task_mode.save(path, out)
     return out
 
 
 def summary_text(out):
-    lines = [out["status"]]
+    lines = [out["status"], out.get("verdict", "未判定")]
     for key, label in (("verify", "校验"), ("simulate", "仿真")):
         item = out.get(key, {})
         lines.append(
@@ -430,11 +516,23 @@ def main():
     parser.add_argument("--scope", choices=("board", "schematic"), default="board")
     for key in QUESTIONS:
         parser.add_argument("--" + key, choices=["yes", "no", "是", "否", *qa.ALIASES])
+    parser.add_argument(
+        "--history", action="store_true", help="仅查看同任务同版本的复核记录"
+    )
     parser.add_argument("--power", type=Path)
     parser.add_argument("--session")
     parser.add_argument("--schematic-session")
     parser.add_argument("--end", action="store_true", help="结束不走 M12 的独立任务")
     a = parser.parse_args()
+    if a.history:
+        if any(getattr(a, k) is not None for k in QUESTIONS) or a.power or a.end:
+            parser.error("--history 仅读取记录，请勿同时指定动作")
+        print(
+            json.dumps(
+                history(read_json(m11.STATE), a.scope), ensure_ascii=False, indent=2
+            )
+        )
+        return 0
     from m13_runtime import write_session
 
     with write_session():
@@ -453,7 +551,9 @@ def main():
         if a.end and out["status"] == "选择已记录":
             task_mode.switch("end")
         print(json.dumps(out, ensure_ascii=False, indent=2))
-        return 0 if out["status"] == "选择已记录" else 2
+        if out["status"] != "选择已记录":
+            return 2
+        return 3 if out["verdict"] in ("发现问题", "证据不足") else 0
 
 
 if __name__ == "__main__":

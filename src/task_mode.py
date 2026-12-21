@@ -3,9 +3,12 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 import uuid
 from pathlib import Path
+
+import controller
 
 ROOT = Path(__file__).resolve().parents[1]
 DANGER = (
@@ -31,7 +34,7 @@ def save(path, data):
 
 def anchor(root):
     path = root / ".eda-master/state.json"
-    state = json.loads(path.read_text("utf-8-sig")) if path.exists() else {}
+    state = controller.read_json(path) if path.exists() else {}
     identity = [
         state.get("project_name"),
         state.get("task_id") or state.get("requirements_baseline"),
@@ -42,10 +45,26 @@ def anchor(root):
 def status(root=None):
     root = root or ROOT
     path = root / ".eda-master/local/task-mode.json"
-    data = json.loads(path.read_text("utf8")) if path.is_file() else {}
-    if not data or data.get("scope") != anchor(root):
-        return {"automatic": False, "task": None}
-    return data
+    off = {"automatic": False, "task": None}
+    if not path.is_file():
+        return off
+    try:
+        data = controller.read_json(path)
+        if not isinstance(data, dict) or type(data.get("automatic")) is not bool:
+            raise ValueError
+        if data.get("scope") != anchor(root):
+            return off
+        if (data["automatic"] or data.get("task") is not None) and not all(
+            isinstance(data.get(k), str) and re.fullmatch("[0-9a-f]{32}", data[k])
+            for k in ("task", "epoch")
+        ):
+            raise ValueError
+        return data
+    except (OSError, ValueError):
+        return {
+            **off,
+            "warning": "委托记录损坏，已恢复逐题确认。请核对后重新选择模式。",
+        }
 
 
 def active():
@@ -82,6 +101,7 @@ def switch(action, root=None):
             print(DANGER, file=sys.stderr)
             if data["automatic"]:
                 return data
+        data.pop("warning", None)
         if action == "start" or not data["task"]:
             data["task"] = uuid.uuid4().hex
         data.update(
@@ -104,4 +124,4 @@ if __name__ == "__main__":
         nargs="?",
     )
     result = switch(parser.parse_args().action)
-    print(json.dumps(dict(result, warning=DANGER), ensure_ascii=False))
+    print(json.dumps({"warning": DANGER, **result}, ensure_ascii=False))
