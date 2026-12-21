@@ -6,7 +6,11 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
-## v0.14.0 · 28 个流程模块和 28 个专项包
+## v0.14.1 · 28 个流程模块和 28 个专项包
+
+[打开两版联动报告示例](docs/报告/v0.14.1/工程联动示例.html) · [样例输入](tests/case-91-cross-review/input.json) · [使用说明](docs/工程复核.md)
+
+在仓库根目录执行 `python -B -X utf8 src/engineering.py tests/case-91-cross-review/input.json`。示例把线束、LDO 与指示灯串联检查，并把领料记录与装配清单、测试序列号交叉核对。两版均使用合成数据，未操作实际 EDA 工程。
 
 新增 M27 改版网表差异、M28 批次追溯，以及 S21 至 S28 的线束供电、稳压器、LED、RC、SPI、端接、PWM 和插件孔检查。通过主控、模型工具与本地脚本按需选用。
 
@@ -74,7 +78,7 @@ python -B -X utf8 src/engineering.py tests/case-72-m26-coverage/input.json
 
 [查看 v0.5.0 升级与验证报告（PDF）](docs/报告/EDA-Upgrade-v0.5.0.pdf) · [回归记录核验](tests/case-41-regression/输入说明.md) · [按板数预筛物料](tests/case-42-bom/输入说明.md) · [同批交付复核](tests/case-43-release/输入说明.md)
 
-28 个流程模块和 28 个专项包均已接入工具，共有 [90 个工具案例](docs/验收表.md)。验证范围随案例列出。
+28 个流程模块和 28 个专项包均已接入工具，共有 [91 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。两套 STM32 参考板使用 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 

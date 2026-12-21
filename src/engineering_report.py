@@ -128,6 +128,12 @@ def render(report):
             parts.append(
                 "<div>变化字段　" + escape("、".join(old["fields"])) + "</div>"
             )
+        if old.get("before_issues"):
+            parts.append("<details><summary>对照版异常记录</summary><ul>")
+            parts.extend(
+                "<li>" + escape(issue) + "</li>" for issue in old["before_issues"]
+            )
+            parts.append("</ul></details>")
         for issue in row["issues"]:
             parts.append('<div class="warn">' + escape(issue) + "</div>")
         for key in METRICS.get(code, ()):

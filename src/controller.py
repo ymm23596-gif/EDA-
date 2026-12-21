@@ -48,6 +48,7 @@ INTEGRATION = (
     "case-64-probe-export",
     "case-79-engineering",
     "case-80-engineering-diff",
+    "case-91-cross-review",
 )
 MASTER_SHA256 = "3f9608dfc416f69fe4d9e07d3b1bc902644c0a1c049936922c53646c1fd7e69c"
 

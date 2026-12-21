@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "checks": 13,
+  "coverage_pct": 100.0,
+  "omissions_blocked": true,
+  "pwm_grids": 96,
+  "linked_power_and_lots": true
+}

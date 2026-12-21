@@ -139,7 +139,9 @@ def _one(job):
             else:
                 row = module.check(checks[code])
                 if hasattr(module, "link_issues"):
-                    row["issues"].extend(module.link_issues(checks,{**results, code: row}))
+                    row["issues"].extend(
+                        module.link_issues(checks, {**results, code: row})
+                    )
                     row["ok"] = not row["issues"]
             canonical(row)
         except (ArithmeticError, KeyError, ValueError, TypeError, IndexError) as exc:
@@ -179,6 +181,11 @@ def closeout(job, state, manifest):
         require(
             checks["M23"]["variant"] == manifest["S12"]["variant"],
             "装配变体与 S12 不符",
+        )
+    if "M28" in checks and "S12" in manifest:
+        require(
+            checks["M28"]["variant"] == manifest["S12"]["variant"],
+            "生产追溯变体与 S12 不符",
         )
     comparison = report.get("comparison")
     if comparison:

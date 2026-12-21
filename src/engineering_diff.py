@@ -47,10 +47,29 @@ def compare(previous, current, old, new):
         a, b = old.get(code, {}), new.get(code, {})
         rows[code] = {
             "before": left["ok"] if left else None,
+            "before_issues": left["issues"] if left else [],
             "after": right["ok"] if right else None,
             "fields": sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k)),
             "metrics": changes,
         }
+    if "M27" in old and "M27" in new:
+        lost = set(old["M27"].get("protected", [])) - set(
+            new["M27"].get("protected", [])
+        )
+        if lost:
+            omissions.append("M27 未保留锁定网络 " + ",".join(sorted(lost)))
+    if "M28" in old and "M28" in new:
+        lost = set(old["M28"]["serials"]) - set(new["M28"]["serials"])
+        if lost:
+            omissions.append(f"M28 追溯范围减少 {len(lost)} 台")
+    for code, key in (("S22", "feed_branch"), ("S23", "from_ldo")):
+        if (
+            code in old
+            and code in new
+            and old[code].get(key)
+            and not new[code].get(key)
+        ):
+            omissions.append(code + " 供电关联已移除")
     prior, now = links(old), links(new)
     for req in sorted(prior):
         if req not in now:
