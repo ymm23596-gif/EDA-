@@ -39,6 +39,30 @@ v = blocked["results"]["M25"]["values"]
 assert v["first_pass_pct"] == 50 and v["final_pass_pct"] == 100
 x["records"].append(x["records"][0])
 reject(changed)
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["M25"]
+
+
+j = updated()
+cfg = j["checks"]["M25"]
+cfg["records"][0]["values"] = {}
+cfg["records"].append(
+    {"serial": "A01", "attempt": 2, "values": {"VDD_V": 6, "idle_mA": 1}}
+)
+v = inspect(j)["values"]
+assert v["by_test"]["VDD_V"] == {"missing": 1, "out_of_range": 1, "affected_units": 1}
+assert v["remaining"] == ["A01"] and blocked["results"]["M25"]["values"][
+    "recovered"
+] == ["A01"]
+cfg["records"] = []
+assert inspect(j)["values"]["tested_pct"] == 0 and not inspect(j)["ok"]
+
 print(
     json.dumps(
         {
