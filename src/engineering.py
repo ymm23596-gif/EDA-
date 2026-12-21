@@ -139,7 +139,7 @@ def _one(job):
             else:
                 row = module.check(checks[code])
                 if hasattr(module, "link_issues"):
-                    row["issues"].extend(module.link_issues(checks,results))
+                    row["issues"].extend(module.link_issues(checks,{**results, code: row}))
                     row["ok"] = not row["issues"]
             canonical(row)
         except (ArithmeticError, KeyError, ValueError, TypeError, IndexError) as exc:

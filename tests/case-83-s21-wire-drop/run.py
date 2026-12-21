@@ -35,6 +35,11 @@ x["shared_mohm"] = 500
 assert len(inspect(x)["issues"]) == 2
 bad = inspect(x)
 assert not bad["ok"] and bad["issues"], bad
+y = dict(original, current_limit_ma=799, supply_max_v=5.1)
+assert not inspect(y)["ok"]
+assert v["total_ma"] == 800 and v["branches"]["CTRL"]["loop_limit_mohm"] == 520
+reject(dict(y, supply_max_v=4.7))
+
 print(
     json.dumps(
         {"fixture": valid, "blocked": bad["issues"], "invalid_input_rejected": True},

@@ -8,16 +8,20 @@
       "S21": {
         "ok": true,
         "values": {
+          "total_ma": 800.0,
+          "shared_loss_mw": 32.0,
           "shared_drop_v": 0.04,
           "total_loss_mw": 95.0,
           "branches": {
             "CTRL": {
               "load_v": 4.87,
+              "loop_limit_mohm": 520.0,
               "margin_v": 0.17,
               "loss_mw": 45.0
             },
             "AUX": {
               "load_v": 4.9,
+              "loop_limit_mohm": 866.6666666666666,
               "margin_v": 0.2,
               "loss_mw": 18.0
             }
