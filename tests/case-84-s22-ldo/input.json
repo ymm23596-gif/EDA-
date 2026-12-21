@@ -1,0 +1,21 @@
+{
+  "revision": "demo-v1",
+  "checks": {
+    "S22": {
+      "vin_v": [
+        4.8,
+        5.2
+      ],
+      "vout_v": [
+        3.2,
+        3.4
+      ],
+      "dropout_v": 0.4,
+      "load_ma": 200,
+      "ground_ma": 1,
+      "ambient_c": 50,
+      "theta_c_w": 60,
+      "limit_c": 105
+    }
+  }
+}

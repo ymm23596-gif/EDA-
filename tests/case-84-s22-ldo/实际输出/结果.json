@@ -1,0 +1,25 @@
+{
+  "fixture": {
+    "revision": "demo-v1",
+    "input_sha256": "39fed592884a8f42c5f2e6cc768a17aac689056d8ce83999ed9c77bf851ee971",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "S22": {
+        "ok": true,
+        "values": {
+          "dropout_margin_v": 1.0,
+          "loss_mw": 405.2,
+          "junction_c": 74.312,
+          "thermal_margin_c": 30.688
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "压差裕量不足",
+    "结温超出设计上限"
+  ],
+  "invalid_input_rejected": true
+}
