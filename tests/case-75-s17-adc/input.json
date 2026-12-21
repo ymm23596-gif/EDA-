@@ -1,0 +1,13 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "S17": {
+      "resolution_bits": 12,
+      "source_ohm": 9000,
+      "switch_ohm": 1000,
+      "sample_pf": 10,
+      "clock_mhz": 12,
+      "sample_cycles": 13.5
+    }
+  }
+}
