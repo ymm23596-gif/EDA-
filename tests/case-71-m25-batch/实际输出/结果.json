@@ -1,0 +1,30 @@
+{
+  "fixture": {
+    "revision": "demo-r1",
+    "input_sha256": "0fce90cb3336a06770d673ad758aee6a0471148025ff8a620c882097d91f131c",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "M25": {
+        "ok": true,
+        "values": {
+          "first_pass_pct": 100.0,
+          "final_pass_pct": 100.0,
+          "attempts": {
+            "A01": [
+              {}
+            ],
+            "A02": [
+              {}
+            ]
+          }
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "A01 测试异常待复核"
+  ],
+  "invalid_input_rejected": true
+}

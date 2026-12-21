@@ -1,0 +1,39 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "M25": {
+      "expected": [
+        "A01",
+        "A02"
+      ],
+      "limits": {
+        "VDD_V": [
+          3.1,
+          3.5
+        ],
+        "idle_mA": [
+          0,
+          20
+        ]
+      },
+      "records": [
+        {
+          "serial": "A01",
+          "attempt": 1,
+          "values": {
+            "VDD_V": 3.3,
+            "idle_mA": 10
+          }
+        },
+        {
+          "serial": "A02",
+          "attempt": 1,
+          "values": {
+            "VDD_V": 3.2,
+            "idle_mA": 15
+          }
+        }
+      ]
+    }
+  }
+}
