@@ -1,0 +1,74 @@
+{
+  "revision": "合成板 A · 台架",
+  "tools": [
+    "T07",
+    "T08",
+    "T09"
+  ],
+  "data": {
+    "lab": {
+      "thresholds": {
+        "VDD_V": 0.1,
+        "idle_mA": 1
+      },
+      "m25": {
+        "expected": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "limits": {
+          "VDD_V": [
+            3.1,
+            3.5
+          ],
+          "idle_mA": [
+            0,
+            20
+          ]
+        },
+        "records": [
+          {
+            "serial": "A",
+            "attempt": 3,
+            "values": {
+              "VDD_V": 3.3,
+              "idle_mA": 11
+            }
+          },
+          {
+            "serial": "D",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.2
+            }
+          },
+          {
+            "serial": "A",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.4,
+              "idle_mA": 10
+            }
+          },
+          {
+            "serial": "A",
+            "attempt": 2,
+            "values": {
+              "VDD_V": 3.6
+            }
+          },
+          {
+            "serial": "B",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.6,
+              "idle_mA": 8
+            }
+          }
+        ]
+      }
+    }
+  }
+}

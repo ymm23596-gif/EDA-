@@ -51,6 +51,7 @@ INTEGRATION = (
     "case-91-cross-review",
     "case-92-supply",
     "case-93-trace",
+    "case-94-lab",
 )
 MASTER_SHA256 = "3f9608dfc416f69fe4d9e07d3b1bc902644c0a1c049936922c53646c1fd7e69c"
 

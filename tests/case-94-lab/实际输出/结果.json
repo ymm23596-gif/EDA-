@@ -1,0 +1,169 @@
+{
+  "revision": "合成板 A · 台架",
+  "input_sha256": "8f3946b7c6b968851f19d33aedd6eb52f681eeb4a5252ae03138d440317aeabb",
+  "results": {
+    "T07": {
+      "VDD_V": {
+        "count": 3,
+        "missing": 1,
+        "min": 3.2,
+        "max": 3.6,
+        "mean": 3.3666666666666667,
+        "sample_sd": 0.20816659994661327,
+        "min_margin": -0.1,
+        "worst_units": [
+          "B"
+        ]
+      },
+      "idle_mA": {
+        "count": 2,
+        "missing": 2,
+        "min": 8,
+        "max": 11,
+        "mean": 9.5,
+        "sample_sd": 2.1213203435596424,
+        "min_margin": 8.0,
+        "worst_units": [
+          "B"
+        ]
+      }
+    },
+    "T08": {
+      "unpaired": [
+        "B",
+        "C",
+        "D"
+      ],
+      "comparisons": [
+        {
+          "serial": "A",
+          "test": "VDD_V",
+          "attempts": [
+            1,
+            2
+          ],
+          "delta": 0.2,
+          "limit": 0.1,
+          "status": "超限"
+        },
+        {
+          "serial": "A",
+          "test": "idle_mA",
+          "attempts": [
+            1,
+            2
+          ],
+          "delta": null,
+          "limit": 1,
+          "status": "缺读数"
+        },
+        {
+          "serial": "A",
+          "test": "VDD_V",
+          "attempts": [
+            2,
+            3
+          ],
+          "delta": -0.3,
+          "limit": 0.1,
+          "status": "超限"
+        },
+        {
+          "serial": "A",
+          "test": "idle_mA",
+          "attempts": [
+            2,
+            3
+          ],
+          "delta": null,
+          "limit": 1,
+          "status": "缺读数"
+        }
+      ]
+    },
+    "T09": {
+      "tasks": [
+        {
+          "serial": "B",
+          "test": "VDD_V",
+          "reason": "超限复测",
+          "last": 3.6,
+          "limits": [
+            3.1,
+            3.5
+          ],
+          "missing": [],
+          "outside": [
+            1
+          ]
+        },
+        {
+          "serial": "D",
+          "test": "idle_mA",
+          "reason": "补测",
+          "last": null,
+          "limits": [
+            0,
+            20
+          ],
+          "missing": [
+            1
+          ],
+          "outside": []
+        },
+        {
+          "serial": "C",
+          "test": "VDD_V",
+          "reason": "未测",
+          "last": null,
+          "limits": [
+            3.1,
+            3.5
+          ],
+          "missing": [],
+          "outside": []
+        },
+        {
+          "serial": "C",
+          "test": "idle_mA",
+          "reason": "未测",
+          "last": null,
+          "limits": [
+            0,
+            20
+          ],
+          "missing": [],
+          "outside": []
+        },
+        {
+          "serial": "A",
+          "test": "VDD_V",
+          "reason": "恢复待复核",
+          "last": 3.3,
+          "limits": [
+            3.1,
+            3.5
+          ],
+          "missing": [],
+          "outside": [
+            2
+          ]
+        },
+        {
+          "serial": "A",
+          "test": "idle_mA",
+          "reason": "恢复待复核",
+          "last": 11,
+          "limits": [
+            0,
+            20
+          ],
+          "missing": [
+            2
+          ],
+          "outside": []
+        }
+      ]
+    }
+  }
+}

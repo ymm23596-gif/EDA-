@@ -6,12 +6,14 @@ import json
 import sys
 from pathlib import Path
 
+from bench_lab import lab
 from bench_supply import supply
 from bench_trace import trace
 from controller import loads
 from engineering import canonical, fields, ident, require, unique
 
 GROUPS = {
+    "lab": (("T07", "T08", "T09"), lab),
     "trace": (("T04", "T05", "T06"), trace),
     "supply": (("T01", "T02", "T03"), supply),
 }
