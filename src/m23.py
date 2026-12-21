@@ -1,10 +1,10 @@
 """装配变体与不装件核对。"""
 
-from engineering import fields, ident, outcome, require, seq, unique
+from engineering import fields, ident, integer, outcome, require, seq, unique
 
 
 def check(data):
-    fields(data, "variant master bom placements dnp manual")
+    fields(data, "variant master bom placements dnp manual", "groups")
     variant = ident(data["variant"])
     master, bom = data["master"], data["bom"]
     require(
@@ -31,6 +31,22 @@ def check(data):
             issues.append(ref + " BOM 漏件")
         elif bom[ref] != master[ref]:
             issues.append(ref + " 料号不符")
+    groups = {}
+    if "groups" in data:
+        for group in seq(data["groups"]):
+            fields(group, "name refs min max")
+            name = ident(group["name"])
+            refs = set(unique(group["refs"]))
+            require(
+                name not in groups and refs <= master.keys(), "装配组重复或含未知位号"
+            )
+            lo = integer(group["min"], 0, len(refs))
+            hi = integer(group["max"], lo, len(refs))
+            members = sorted(refs & expected)
+            actual = sorted(refs & bom.keys())
+            groups[name] = {"expected": members, "bom": actual, "allowed": [lo, hi]}
+            if not (lo <= len(members) <= hi and lo <= len(actual) <= hi):
+                issues.append(name + " 实装数量不符")
     smt = expected - manual
     seen = set()
     for ref in seq(data["placements"], 10000) if data["placements"] != [] else []:
@@ -43,6 +59,7 @@ def check(data):
     return outcome(
         {
             "variant": variant,
+            "groups": groups,
             "fitted": sorted(expected),
             "dnp": sorted(dnp),
             "smt": sorted(smt),

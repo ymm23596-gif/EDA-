@@ -36,6 +36,27 @@ invalid["checks"]["M23"]["unknown"] = True
 reject(invalid)
 x["dnp"].append("J1")
 reject(changed)
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["M23"]
+
+
+j = updated()
+c = j["checks"]["M23"]
+c["groups"] = [{"name": "addr", "refs": ["R1", "R2"], "min": 1, "max": 1}]
+assert inspect(j)["ok"]
+c["dnp"] = []
+c["placements"].append("R2")
+c["bom"]["R2"] = c["master"]["R2"]
+assert inspect(j)["issues"] == ["addr 实装数量不符"]
+c["groups"][0]["refs"].append("R99")
+reject(j)
+
 print(
     json.dumps(
         {

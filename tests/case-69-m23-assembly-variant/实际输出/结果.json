@@ -9,6 +9,7 @@
         "ok": true,
         "values": {
           "variant": "demo-basic",
+          "groups": {},
           "fitted": [
             "J1",
             "R1",
