@@ -68,6 +68,7 @@ INTEGRATION = (
     "case-108-planning",
     "case-109-quick",
     "case-110-century",
+    "case-111-electric-plus",
 )
 MASTER_SHA256 = "3f9608dfc416f69fe4d9e07d3b1bc902644c0a1c049936922c53646c1fd7e69c"
 

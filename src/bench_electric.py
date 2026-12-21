@@ -21,7 +21,14 @@ def named(data):
 
 
 def logic(d):
-    fields(d, "voh_min_v vol_max_v source_ma sink_ma receivers")
+    fields(
+        d,
+        "voh_min_v vol_max_v source_ma sink_ma receivers",
+        "ground_shift_mv reserve_mv",
+    )
+    offset = nonnegative(d.get("ground_shift_mv", 0)) / 1000
+    reserve = nonnegative(d.get("reserve_mv", 0)) / 1000
+    adjusted = bool(offset or reserve)
     high = positive(d["voh_min_v"])
     low = nonnegative(d["vol_max_v"])
     require(high > low, "输出高电平下限应大于低电平上限")
@@ -33,7 +40,7 @@ def logic(d):
         vil = nonnegative(item["vil_max_v"])
         require(vih > vil, "接收门限顺序错误")
         count = integer(item["count"], 1, 10**6)
-        mh, ml = high - vih, vil - low
+        mh, ml = high - vih - offset - reserve, vil - low - offset - reserve
         rows.append(
             [
                 name,
@@ -76,7 +83,13 @@ def logic(d):
         )
     return {
         "levels": table(
-            "保证电平与接收门限之差", "接收端 数量 高裕量V 低裕量V 判定", rows
+            (
+                f"最坏地偏移与预留共扣除 {float((offset + reserve) * 1000):g} mV"
+                if adjusted
+                else "保证电平与接收门限之差"
+            ),
+            "接收端 数量 高裕量V 低裕量V 判定",
+            rows,
         ),
         "drive": table(
             "同一输出的最坏静态负载电流合计", "电平 需求mA 上限mA 余量mA 状态", drive
@@ -88,7 +101,15 @@ def logic(d):
 
 
 def traces(d):
-    fields(d, "segments current_a resistivity_ohm_mm2_m budget_mv")
+    fields(
+        d,
+        "segments current_a resistivity_ohm_mm2_m budget_mv",
+        "fixed_mohm width_loss_pct thickness_loss_pct",
+    )
+    fixed = nonnegative(d.get("fixed_mohm", 0))
+    factor = (1 - exact(num(d.get("width_loss_pct", 0), 0, 99)) / 100) * (
+        1 - exact(num(d.get("thickness_loss_pct", 0), 0, 99)) / 100
+    )
     rho = positive(d["resistivity_ohm_mm2_m"])
     current = nonnegative(d["current_a"])
     budget = positive(d["budget_mv"])
@@ -98,6 +119,7 @@ def traces(d):
         fields(item, "length_mm width_mm thickness_um")
         length = positive(item["length_mm"])
         cross = positive(item["width_mm"]) * positive(item["thickness_um"]) / 1000
+        cross *= factor
         resistance = rho * length / cross  # 数值为 mΩ
         total += resistance
         rows.append(
@@ -109,10 +131,26 @@ def traces(d):
                 float(current**2 * resistance),
             ]
         )
+    if fixed:
+        rows.append(
+            [
+                "固定串联电阻",
+                None,
+                float(fixed),
+                float(fixed * current),
+                float(fixed * current**2),
+            ]
+        )
+    trace = total
+    total += fixed
     drop = total * current
+    remaining = budget - fixed * current
+    multiplier = float(max(1, current * trace / remaining)) if remaining > 0 else None
     return {
         "segments": table(
-            "串联等截面段，电阻率按给定工况",
+            "最坏截面积，按给定工况"
+            if factor != 1
+            else "串联等截面段，电阻率按给定工况",
             "段名 截面积mm² 电阻mΩ 压降mV 损耗mW",
             rows,
         ),
@@ -125,23 +163,34 @@ def traces(d):
                     float(drop),
                     float(drop * current),
                     float(budget - drop),
-                    "压降超限" if drop > budget else "未超出",
+                    "固定压降耗尽预算"
+                    if remaining <= 0
+                    else "压降超限"
+                    if drop > budget
+                    else "未超出",
                 ]
             ],
         ),
         "scale": table(
-            "仅按压降反算，不判定安全载流能力",
+            "固定电阻不随线宽变化，空值表示仅加宽不可达"
+            if fixed
+            else "仅按压降反算，不判定安全载流能力",
             "电流上限A 等比例加宽倍数",
-            [[float(budget / total), float(max(1, drop / budget))]],
+            [[float(budget / total), multiplier]],
         ),
     }
 
 
 def reservoir(d):
-    fields(d, "step_a duration_us allowed_mv capacitors")
+    fields(d, "step_a duration_us allowed_mv capacitors", "max_parallel residual_mv")
     current = positive(d["step_a"])
     duration = positive(d["duration_us"])
-    limit = positive(d["allowed_mv"])
+    limit = positive(d["allowed_mv"]) - nonnegative(d.get("residual_mv", 0))
+    require(limit > 0, "预留压降须小于允许跌落")
+    size = d.get("max_parallel")
+    if "max_parallel" in d:
+        integer(size, 1, 10**6)
+    counts = {}
     rows = []
     for name, item in named(d["capacitors"]):
         fields(item, "effective_uf esr_mohm count")
@@ -151,15 +200,33 @@ def reservoir(d):
         jump = current * esr
         slope = current * duration * 1000 / cap
         remain = limit - jump
+        if size:
+            ratio = (jump + slope) * qty / limit
+            minimum = -(-ratio.numerator // ratio.denominator)
+            counts[name] = [
+                qty,
+                minimum,
+                max(0, minimum - qty),
+                "超过并联上限"
+                if minimum > size
+                else "现有数量超限"
+                if qty > size
+                else "需增配"
+                if minimum > qty
+                else "未超出",
+            ]
         rows.append((name, cap, esr, jump, slope, remain))
     return {
         "bank": table(
             "各行是独立候选，同型号理想并联",
-            "方案 总有效μF 等效ESRmΩ",
-            [[n, float(c), float(z)] for n, c, z, *_ in rows],
+            "方案 总有效μF 等效ESRmΩ"
+            + (" 现有数 最少总数 需增加 判定" if size else ""),
+            [[n, float(c), float(z), *counts.get(n, [])] for n, c, z, *_ in rows],
         ),
         "droop": table(
-            "恒定电流缺口，忽略 ESL 和控制环响应",
+            f"扣除预留后可用 {float(limit):g} mV，忽略 ESL 和控制环响应"
+            if "residual_mv" in d
+            else "恒定电流缺口，忽略 ESL 和控制环响应",
             "方案 瞬降mV 放电跌落mV 合计mV 余量mV 状态",
             [
                 [
@@ -189,9 +256,15 @@ def reservoir(d):
 
 
 def ladder(d):
-    fields(d, "bits pullup_ohm tolerance_pct error_codes keys_ohm")
+    fields(
+        d,
+        "bits pullup_ohm tolerance_pct error_codes keys_ohm",
+        "guard_codes contact_ohm",
+    )
     levels = 1 << integer(d["bits"], 1, 24)
     rp = positive(d["pullup_ohm"])
+    contact = nonnegative(d.get("contact_ohm", 0))
+    guard = integer(d.get("guard_codes", 0), 0, levels - 1)
     tol = exact(num(d["tolerance_pct"], 0, 99)) / 100
     noise = integer(d["error_codes"], 0, levels - 1)
     bands = []
@@ -203,12 +276,15 @@ def ladder(d):
         else:
             r = nonnegative(value)
 
-            def code(t, r=r):
+            def code(t, r=r, extra=0):
                 return min(
-                    levels - 1, levels * r * (1 + t) // (r * (1 + t) + rp * (1 - t))
+                    levels - 1,
+                    levels
+                    * (r * (1 + t) + extra)
+                    // (r * (1 + t) + extra + rp * (1 - t)),
                 )
 
-            center, lo, hi = code(0), code(-tol), code(tol)
+            center, lo, hi = code(0), code(-tol), code(tol, extra=contact)
         bands.append([key, center, max(0, lo - noise), min(levels - 1, hi + noise)])
     require(idle <= 1 and len(bands) > 1, "至少两种状态且最多一个开路状态")
     bands.sort(key=lambda v: (v[1], v[0]))
@@ -221,17 +297,29 @@ def ladder(d):
                 a[0],
                 b[0],
                 gap,
-                "码窗重叠" if gap < 0 else "无空码" if gap == 0 else "可分",
+                "码窗重叠"
+                if gap < 0
+                else "保护码不足"
+                if gap < guard
+                else "无空码"
+                if gap == 0
+                else "可分",
             ]
         )
-        split.append([a[0], b[0], (a[3] + b[2]) // 2 if gap >= 0 else None])
+        split.append([a[0], b[0], (a[3] + b[2]) // 2 if gap >= guard else None])
     return {
         "bands": table(
             "同源参考，上拉加单键下拉，空阻值表示松开",
             "状态 标称码 最低码 最高码",
             bands,
         ),
-        "gaps": table("已计入两侧电阻容差及读数误差", "低侧 高侧 间隔码 状态", gaps),
+        "gaps": table(
+            f"接触电阻上限 {float(contact):g} Ω，最少空码 {guard}"
+            if guard or contact
+            else "已计入两侧电阻容差及读数误差",
+            "低侧 高侧 间隔码 状态",
+            gaps,
+        ),
         "split": table(
             "逐对分界，任一码窗重叠时勿套用整表", "低侧 高侧 低侧最大判定码", split
         ),

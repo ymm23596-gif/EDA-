@@ -21,11 +21,12 @@ assert report == call("eda_workbench", job) and job == before
 legacy_groups = {f"G{i:02d}" for i in range(1, 19)}
 legacy_single = {f"T{i:02d}" for i in (1, 4, 7, *range(10, 17))}
 assert legacy_groups <= report["results"].keys() and legacy_groups <= GROUPS.keys()
-assert legacy_single <= STANDALONE.keys() and set(OPTIONAL) == job["data"].keys()
+assert legacy_single <= STANDALONE.keys() and job["data"].keys() <= OPTIONAL.keys()
 props = next(t for t in schemas() if t["name"] == "eda_workbench")["inputSchema"][
     "properties"
 ]["data"]["properties"]
-for src, spec in OPTIONAL.items():
+for src in job["data"]:
+    spec=OPTIONAL[src]
     for item in spec.split():
         field, kind = item.split(":")
         assert (

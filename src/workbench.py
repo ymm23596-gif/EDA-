@@ -96,6 +96,10 @@ PARAMS = {
 
 
 OPTIONAL = {
+    "G19": "ground_shift_mv:number reserve_mv:number",
+    "G20": "fixed_mohm:number width_loss_pct:number thickness_loss_pct:number",
+    "G21": "max_parallel:integer residual_mv:number",
+    "G22": "guard_codes:integer contact_ohm:number",
     "T10": "tolerance_pct:number",
     "T11": "tolerance_pct:number",
     "T12": "exclude:array",

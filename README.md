@@ -6,6 +6,10 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
+## v0.19.0 · 工作台深度复核
+
+- [G19–G22 电平预留、工艺偏差、并联反算与按键保护码](tests/case-111-electric-plus/input.json)　固定压降耗尽预算时不给出虚假的加宽倍数，电容并联数按总跌落反算。
+
 ## v0.18.0 · 100 项组成，26 个工具组与 14 个独立工具
 
 [离线工作台示例](docs/报告/v0.18.0/工程工作台.html) · [新版使用指南](docs/工作台扩展.md) · [组成清单](docs/报告/v0.18.0/目录.json) · [完整输入](tests/case-110-century/input.json) · [案例验收](docs/验收表.md)
