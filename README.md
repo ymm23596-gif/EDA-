@@ -6,6 +6,14 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
+## 独立数据工具
+
+用 `python -B -X utf8 src/workbench.py tests/case-92-supply/input.json` 查看合成结果。加 `--only T02` 可单独计算库存齐套数。
+
+### [T01 T02 T03](tests/case-92-supply/input.json) · 多板合单、库存齐套与包装补料
+
+合并主板和两块灯板后，每套用 C01 五件、C02 一件。库存可配三套，目标六套时 C01 缺十三件，按包装补二十件。
+
 ## v0.14.1 · 28 个流程模块和 28 个专项包
 
 [打开两版联动报告示例](docs/报告/v0.14.1/工程联动示例.html) · [样例输入](tests/case-91-cross-review/input.json) · [使用说明](docs/工程复核.md)

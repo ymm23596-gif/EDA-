@@ -1,0 +1,66 @@
+{
+  "revision": "混合套件 A · 合成样例",
+  "input_sha256": "a572450d6cf6b1717f2093e6a375716b7e366fe61e4ef81afb808f8520fc24a6",
+  "results": {
+    "T01": {
+      "per_kit": {
+        "C01": 5,
+        "C02": 1
+      },
+      "sources": {
+        "C01": {
+          "主板": {
+            "copies": 1,
+            "refs": [
+              "R1"
+            ]
+          },
+          "灯板": {
+            "copies": 2,
+            "refs": [
+              "R1",
+              "R2"
+            ]
+          }
+        },
+        "C02": {
+          "主板": {
+            "copies": 1,
+            "refs": [
+              "J1"
+            ]
+          }
+        }
+      }
+    },
+    "T02": {
+      "max_kits": 3,
+      "bottlenecks": [
+        "C01"
+      ],
+      "remaining": {
+        "C01": 2,
+        "C02": 5
+      }
+    },
+    "T03": {
+      "kits": 6,
+      "plan": {
+        "C01": {
+          "required": 30,
+          "available": 17,
+          "short": 13,
+          "order": 20,
+          "surplus": 7
+        },
+        "C02": {
+          "required": 6,
+          "available": 8,
+          "short": 0,
+          "order": 0,
+          "surplus": 2
+        }
+      }
+    }
+  }
+}

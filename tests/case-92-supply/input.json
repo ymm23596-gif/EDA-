@@ -1,0 +1,62 @@
+{
+  "revision": "混合套件 A · 合成样例",
+  "tools": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "data": {
+    "supply": {
+      "boards": {
+        "主板": {
+          "copies": 1,
+          "m23": {
+            "variant": "A",
+            "master": {
+              "R1": "C01",
+              "R2": "C01",
+              "J1": "C02"
+            },
+            "bom": {
+              "R1": "C01",
+              "J1": "C02"
+            },
+            "placements": [
+              "R1"
+            ],
+            "manual": [
+              "J1"
+            ],
+            "dnp": [
+              "R2"
+            ]
+          }
+        },
+        "灯板": {
+          "copies": 2,
+          "csv": "位号,料号,数量,不装\n\"R1,R2\",C01,2,否\nR3,C03,1,是"
+        }
+      },
+      "stock": {
+        "C01": {
+          "on_hand": 19,
+          "reserved": 2
+        },
+        "C02": {
+          "on_hand": 8
+        }
+      },
+      "kits": 6,
+      "packs": {
+        "C01": {
+          "moq": 15,
+          "multiple": 10
+        },
+        "C02": {
+          "moq": 5,
+          "multiple": 1
+        }
+      }
+    }
+  }
+}
