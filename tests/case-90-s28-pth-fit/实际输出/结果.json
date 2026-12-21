@@ -10,6 +10,8 @@
         "values": {
           "pins": {
             "J1.1": {
+              "required_pad_mm": 1.62,
+              "required_finished_mm": 0.95,
               "clearance_mm": 0.2,
               "ring_mm": 0.24
             }

@@ -35,6 +35,18 @@ x["pins"][0].update(pin_max_mm=0.95, offset_mm=0.15)
 assert len(inspect(x)["issues"]) == 2
 bad = inspect(x)
 assert not bad["ok"] and bad["issues"], bad
+y = deepcopy(original)
+pin = y["pins"][0]
+pin.update(pin_max_mm=[0.48, 0.64], pin_offset_mm=0.025)
+assert (
+    inspect(y)["ok"]
+    and inspect(y)["values"]["pins"]["J1.1"]["required_finished_mm"] == 1
+)
+pin["pin_offset_mm"] = 0.026
+assert not inspect(y)["ok"]
+pin["pin_max_mm"] = [0.2]
+reject(y)
+
 print(
     json.dumps(
         {"fixture": valid, "blocked": bad["issues"], "invalid_input_rejected": True},
