@@ -38,8 +38,9 @@ INTEGRATION = (
     "case-59-eco-review",
     "case-60-review-records",
     "case-62-rule-alignment",
+    "case-63-prompt-audit",
 )
-MASTER_SHA256 = "d371473b34afc4e092934916e8c3ddd399883026057df17f64793d83fa5b59ba"
+MASTER_SHA256 = "b16ea427cfc430d47fe2d8f2d7f1521332a43362267962803a459e8ee232e828"
 
 
 def _unique(items):
@@ -82,7 +83,7 @@ def master_ok(root):
 
 def engine_digest(root):
     """跨系统统一换行，新增、改名、删除任一依赖均改变指纹。"""
-    paths = [root / name for name in ("AGENTS.md", "GEMINI.md", "skills/pcb-skill/current.json", "skills/eda-dc-scenarios/SKILL.md", "skills/eda-eco-review/SKILL.md")]
+    paths = [root / name for name in ("AGENTS.md", "GEMINI.md", "CLAUDE.md", "QWEN.md", "skills/pcb-skill/current.json", "skills/eda-dc-scenarios/SKILL.md", "skills/eda-eco-review/SKILL.md")]
     for folder in ("src", "modules"):
         paths.extend(
             p

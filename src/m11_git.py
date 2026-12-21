@@ -4,6 +4,7 @@ import re
 import subprocess
 
 from m02 import ROOT
+from repo_guard import before_commit
 
 
 def git(*args, check=True):
@@ -46,6 +47,7 @@ def deliver(state, manifest, save, recheck):
             and git("config", "user.name", check=False)
             else ["-c", "user.name=Codex", "-c", "user.email=codex@localhost.invalid"]
         )
+        before_commit(ROOT, paths)
         git(*identity, "commit", "--only", "-m", title, "--", *paths)
 
     tag = manifest["tag"]

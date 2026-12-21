@@ -1,6 +1,7 @@
 # 机器专属配置、运行缓存与临时产物
 .local/
 .eda-master/local/
+.eda-master/local.json
 projects/s7-local/
 projects/ga-local/
 projects/s13-local/

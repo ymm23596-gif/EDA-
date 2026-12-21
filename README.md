@@ -6,6 +6,10 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
+## v0.11.0 工程规则复核
+
+在仓库根目录运行 `python -B -X utf8 src/prompt_audit.py`，检查主控、18 个流程模块、14 个专项包及共享状态。提交前用 `python -B -X utf8 src/repo_guard.py --staged` 检查已暂存的文本和文件名。M11、M12 内置提交也会检查本次发布范围。压缩包、图片和其他二进制内容仍需单独核对。
+
 ## 用你常用的 AI 开始
 
 **v0.10.0**　[多工况直流复核与故障演练](docs/多工况复核.md) · [离线示例报告](docs/报告/v0.10.0/S14.html) · [S14 技能](skills/eda-dc-scenarios/SKILL.md)

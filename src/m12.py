@@ -208,6 +208,7 @@ def released(state, example):
 
 
 def finalize(state):
+    from repo_guard import before_commit
     check_origin(state["repo_url"])
     if git("branch", "--show-current") != "main":
         raise ValueError("请核对主分支")
@@ -218,6 +219,7 @@ def finalize(state):
     identity = ["-c", "user.name=Codex", "-c", "user.email=codex@localhost.invalid"]
     git("add", "--", *paths)
     if git("diff", "--cached", "--name-only", "--", *paths):
+        before_commit(ROOT, paths)
         git(
             *identity,
             "commit",
@@ -236,6 +238,8 @@ def finalize(state):
             closeout=dict(summary, baseline_commit=baseline),
         )
         save_state(state, updated)
+        git("add", "--", paths[0])
+        before_commit(ROOT, paths[:1])
         git(
             *identity,
             "commit",

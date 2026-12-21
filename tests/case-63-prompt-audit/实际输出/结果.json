@@ -1,0 +1,7 @@
+{
+  "modules": 18,
+  "packs": 14,
+  "negative_cases": 6,
+  "staged_secret_blocked": true,
+  "unstaged_change_blocked": true
+}

@@ -37,7 +37,7 @@ def copy_inputs(root, target):
     for folder in ("src", "modules", "tests"):
         copy(root / folder)
     for folder, names in {
-        "": ("AGENTS.md", "GEMINI.md", "README.md", ".gitignore", ".gitattributes"),
+        "": ("AGENTS.md", "GEMINI.md", "CLAUDE.md", "QWEN.md", "README.md", ".gitignore", ".gitattributes"),
         ".eda-master": ("state.json", "handoff.md"),
         "docs": ("变更日志.md", "验收表.md", "视频脚本.md", "模型接入助手.html"),
         "skills": ("pcbagent-integration-hermes", "pcb-skill/current.json", "eda-dc-scenarios", "eda-eco-review"),

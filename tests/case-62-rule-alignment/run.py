@@ -123,6 +123,7 @@ with (
     patch.object(m12, "git", side_effect=git),
     patch.object(m12, "check_origin"),
     patch.object(m12, "save_state") as save,
+    patch("repo_guard.before_commit") as guard,
 ):
     m12.finalize(
         {
@@ -131,6 +132,7 @@ with (
             "closeout": {"report": "a", "evaluation": "b"},
         }
     )
+    guard.assert_called_once_with(m12.ROOT, [".eda-master/state.json"])
     out = save.call_args.args[1]
     assert (
         out["project_baseline_commit"] == "de10000"
