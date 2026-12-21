@@ -19,10 +19,13 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def fields(obj, names):
-    require(
-        isinstance(obj, dict) and set(obj) == set(names.split()), "字段必须为 " + names
-    )
+def fields(obj, names, optional=""):
+    require(isinstance(obj, dict), "需要对象，字段为 " + names)
+    required = set(names.split())
+    missing = required - obj.keys()
+    extra = obj.keys() - required - set(optional.split())
+    require(not missing, "缺少字段 " + ", ".join(sorted(missing)))
+    require(not extra, "未支持字段 " + ", ".join(sorted(map(str, extra))))
     return obj
 
 
@@ -57,6 +60,13 @@ def num(value, low=0, high=1e15):
         "数值越界或单位不符",
     )
     return value
+
+
+def exact(number):
+    """按 JSON 十进制数值进行边界比较，避免固定 epsilon 掩盖小越界。"""
+    from fractions import Fraction
+
+    return Fraction(str(number))
 
 
 def pos(value):

@@ -11,7 +11,9 @@
           "connections": [
             "A1 → B2",
             "A2 → B1"
-          ]
+          ],
+          "logic_margins": [],
+          "logic_checked": 0
         },
         "issues": []
       }

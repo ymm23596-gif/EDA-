@@ -34,6 +34,25 @@ invalid["checks"]["M19"]["unknown"] = True
 reject(invalid)
 x["wires"][1][1] = "B2"
 assert len(review(changed)["results"]["M19"]["issues"]) >= 4
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["M19"]
+
+
+j = updated()
+cfg = j["checks"]["M19"]
+cfg["left"]["A1"]["logic_v"] = [0.4, 2.4]
+assert not inspect(j)["ok"]
+cfg["right"]["B2"]["logic_v"] = [0.8, 2]
+assert inspect(j)["values"]["logic_margins"][0]["high_v"] == 0.4
+cfg["right"]["B2"]["logic_v"] = [0.8, 2.5]
+assert not inspect(j)["ok"]
+
 print(
     json.dumps(
         {
