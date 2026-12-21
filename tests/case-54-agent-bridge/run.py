@@ -87,6 +87,11 @@ def run():
     reqs.append(("tools/call",{"name":"eda_workbench","arguments":upgraded}))
     century=json.loads((ROOT/"tests/case-110-century/input.json").read_text("utf8"))
     reqs.append(("tools/call",{"name":"eda_workbench","arguments":century}))
+    pair=ROOT/"tests/case-114-bench-compare"
+    job=json.loads((pair/"input.json").read_text("utf8"))
+    prior=json.loads((pair/"baseline.json").read_text("utf8"))
+    for baseline in (prior,"baseline.json"):
+        reqs.append(("tools/call",{"name":"eda_workbench","arguments":dict(job,baseline=baseline,view="summary")}))
     lines = (
         "\n".join(
             json.dumps(
@@ -152,6 +157,8 @@ def run():
         assert json.loads(content(20))["results"]["T14"]["extract"]["rows"][0][-1] == -3
         assert json.loads(content(21))["results"]["G24"]["conflicts"]["rows"][0][-1] == "共享擦除块"
         assert json.loads(content(21))["results"]["T20"]["skew"]["rows"][1][-1] == "时差超限"
+        assert json.loads(content(22)) == json.loads((pair/"实际输出/结果.json").read_text("utf8"))
+        assert rows[23]["result"]["isError"]
         assert json.loads(content(12))["style"] == "传统画法"
         assert (
             json.loads(content(13))["net_mismatch"] == 1

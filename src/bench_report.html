@@ -12,7 +12,11 @@ strong{font-size:13px;letter-spacing:1.8px;color:#99e8cd}
 h1{font-size:clamp(22px,3vw,32px);margin:10px 0 5px}header p{color:#c6dade;margin:0;font-size:14px}
 main{display:grid;grid-template-columns:208px minmax(0,1fr);gap:28px}
 tr.attention td{background:#fff5e6}.why{display:block;font-size:12px;font-weight:600;color:#904000}button[aria-pressed=true]{background:#904000;color:white}
-#focus{margin-bottom:10px;width:100%;font-weight:600}nav{overflow:auto;max-height:calc(100vh - 282px)}aside{align-self:start;position:sticky;top:15px}nav a{display:block;color:#294955;text-decoration:none;padding:8px 5px;font-size:14px}
+.delta{background:#e1f3ef;padding:16px 20px;color:#164e49;margin-bottom:18px;border-left:4px solid #168172;border-radius:6px;overflow-wrap:anywhere}.delta strong{color:#075a50}.delta div{font-weight:600;margin:4px 0}
+details{color:#415c68;font-size:13px}summary{cursor:pointer;padding:4px 0}details td{background:#f6f8f9}
+.badge{color:#455d66;font-size:12px;padding:3px 7px;background:#eef2f4;border-radius:4px;margin-right:10px}
+[data-change=changed] .badge,[data-change=added] .badge{color:#054f6e;background:#dff2ff}
+#changed,#focus{margin-bottom:10px;width:100%;font-weight:600}nav{overflow:auto;max-height:calc(100vh - 335px)}aside{align-self:start;position:sticky;top:15px}nav a{display:block;color:#294955;text-decoration:none;padding:8px 5px;font-size:14px}
 a:hover,a:focus{color:#007361;text-decoration:underline}
 input,button,select{font:inherit;font-size:14px;border:1px solid #bdd0d5;border-radius:6px;padding:8px;background:white;color:inherit}
 input,select{width:100%;margin-bottom:10px}button{cursor:pointer}button:hover{background:#deefeb}
@@ -34,12 +38,12 @@ td,th{padding:3px;font-size:9pt;min-width:0;white-space:normal}tr{break-inside:a
 <main><aside>
 <select id="group" aria-label="工具组"><option value="">全部工具</option>{{options}}<option value="single">独立工具</option></select>
 <input type="search" id="key" placeholder="搜索编号、料号、网名…" aria-label="筛选表格内容">
-<button id="focus" aria-pressed="false">只看待复核</button><br>
+{{toggle}}<button id="focus" aria-pressed="false">只看待复核</button><br>
 <button id="reset">清除筛选</button> <button id="print">打印全部</button>
 <div id="count" role="status"></div>
 <nav>{{links}}</nav>
 </aside>
-<div>{{sections}}<footer>输入指纹 SHA-256　{{digest}}<br>数字显示最多九位有效数字。原始计算结果可查同次 JSON 输出。</footer></div>
+<div>{{panel}}{{sections}}<footer>输入指纹 SHA-256　{{digest}}<br>数字显示最多九位有效数字。原始计算结果可查同次 JSON 输出。</footer></div>
 </main>
 <script>
 const key=document.querySelector('#key'),group=document.querySelector('#group');
@@ -56,7 +60,10 @@ const focusButton=document.querySelector('#focus');
 const marked=document.querySelectorAll('tr.attention').length;
 focusButton.textContent='只看待复核 · '+marked+' 行';
 focusButton.onclick=()=>{focusButton.setAttribute('aria-pressed',focusButton.getAttribute('aria-pressed')!=='true');filter()};
+const changed=document.querySelector('#changed');
+if(changed)changed.onclick=()=>{changed.setAttribute('aria-pressed',changed.getAttribute('aria-pressed')!=='true');filter()};
 function filter(all=false){
+  const delta=!all&&changed?.getAttribute('aria-pressed')==='true';
   const focus=!all&&focusButton.getAttribute('aria-pressed')==='true';
   const singles=!all&&group.value==="single";
   let total=0;
@@ -66,10 +73,10 @@ function filter(all=false){
     const heading=s.querySelector('h2').textContent.toLowerCase().includes(word);
     let count=0,shown=false;
     for(const part of s.querySelectorAll('article')){
-      if(singles&&!part.dataset.single){part.hidden=true;continue;}
+      if((singles&&!part.dataset.single)||(delta&&part.dataset.change==='same')){part.hidden=true;continue;}
       const hit=heading||part.dataset.action.toLowerCase().includes(word)||part.querySelector('p').textContent.toLowerCase().includes(word);
       let matched=0;
-      for(const row of part.querySelectorAll('tbody tr')){
+      for(const row of part.querySelectorAll(':scope > .scroll > table > tbody > tr')){
         row.hidden=(focus&&!row.classList.contains("attention"))||!hit&&![...row.cells].some(c=>c.textContent.toLowerCase().includes(word));
         if(!row.hidden)matched++;
       }
@@ -83,9 +90,10 @@ function filter(all=false){
   document.querySelector('#count').textContent=total?'当前显示 '+total+' 行':'没有匹配的记录';
 }
 key.oninput=group.onchange=()=>filter();
-document.querySelector('#reset').onclick=()=>{key.value=group.value='';focusButton.setAttribute('aria-pressed','false');filter()};
+document.querySelector('#reset').onclick=()=>{key.value=group.value='';changed?.setAttribute('aria-pressed','false');focusButton.setAttribute('aria-pressed','false');filter()};
 document.querySelector('#print').onclick=()=>window.print();
-window.onbeforeprint=()=>filter(true);
-window.onafterprint=()=>filter();
+let closed=[];
+window.onbeforeprint=()=>{closed=[...document.querySelectorAll('details:not([open])')];closed.forEach(x=>x.open=true);filter(true)};
+window.onafterprint=()=>{closed.forEach(x=>x.open=false);filter()};
 filter();
 </script></html>

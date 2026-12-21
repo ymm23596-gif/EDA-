@@ -196,6 +196,20 @@ def input_schema():
         "minItems": 2,
         "maxItems": 2,
     }
+    props["G25"]["properties"]["keepouts"]["additionalProperties"] = props["G25"][
+        "properties"
+    ]["items"]["additionalProperties"]
+    props["G25"]["properties"]["courtyard_mm"]["additionalProperties"] = {
+        "type": "number",
+        "minimum": 0,
+    }
+    props["G26"]["properties"]["mode"]["enum"] = ["greedy", "exact"]
+    props["G26"]["properties"]["mandatory"].update(
+        items={"type": "string"}, uniqueItems=True
+    )
+    props["T20"]["properties"]["extra_ps"]["additionalProperties"] = props["T20"][
+        "properties"
+    ]["pairs_mm"]["additionalProperties"]
     return props
 
 
@@ -282,6 +296,50 @@ def run(job):
     }
 
 
+def request(job, baseline=None, view="full"):
+    """命令行与模型共用入口。基线须是输入对象，禁止从模型参数读取路径。"""
+    from bench_compare import compare, summary
+    from bench_report import attention
+
+    require(
+        view in ("full", "summary", "attention"), "view 仅支持 full、summary、attention"
+    )
+    current = run(job)
+    result = (
+        current
+        if view == "full"
+        else summary(current)
+        if view == "summary"
+        else attention(current)
+    )
+    previous = None
+    if baseline is not None:
+        try:
+            previous = run(baseline)
+        except (ValueError, RecursionError) as exc:
+            raise ValueError(f"对照输入无效 / {exc}") from exc
+        result["comparison"] = compare(current, previous)
+    return result, previous
+
+
+def model_request(args):
+    fields(args, "revision tools data", "baseline view")
+    if "baseline" in args:
+        require(isinstance(args["baseline"], dict), "baseline 必须是输入对象")
+    job = {k: args[k] for k in ("revision", "tools", "data")}
+    return request(job, args.get("baseline"), args.get("view", "full"))[0]
+
+
+def read_input(path):
+    if path is None:
+        raw = sys.stdin.buffer.read(LIMIT + 1)
+    else:
+        with path.open("rb") as f:
+            raw = f.read(LIMIT + 1)
+    require(len(raw) <= LIMIT, "文件超过 1 MiB")
+    return loads(raw.decode("utf-8-sig"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", type=Path, help="省略时从标准输入读入")
@@ -296,9 +354,19 @@ def main():
     parser.add_argument(
         "--attention", action="store_true", help="仅输出需复核的结果行及理由（JSON）"
     )
+    parser.add_argument(
+        "--summary", action="store_true", help="结果摘要和各子项待复核行数"
+    )
+    parser.add_argument(
+        "--baseline",
+        type=Path,
+        help="原版本输入 JSON。和 --only 同用时两版选择相同编号",
+    )
     args = parser.parse_args()
-    if args.html and args.attention:
-        parser.error("--attention 输出 JSON，网页请直接使用待复核筛选")
+    if sum([args.summary, args.html, args.attention, args.catalog, args.list]) > 1:
+        parser.error("请仅选一个输出格式")
+    if (args.catalog or args.list) and (args.baseline or args.only):
+        parser.error("列出目录时无法执行对照或筛选")
     if args.catalog:
         print(json.dumps(catalog(), ensure_ascii=False, indent=2))
         return 0
@@ -306,25 +374,24 @@ def main():
         print(json.dumps(NAMES, ensure_ascii=False, indent=2))
         return 0
     try:
-        if args.input:
-            with args.input.open("rb") as f:
-                raw = f.read(LIMIT + 1)
-        else:
-            raw = sys.stdin.buffer.read(LIMIT + 1)
-        require(len(raw) <= LIMIT, "文件超过 1 MiB")
-        job = loads(raw.decode("utf-8-sig"))
+        job = read_input(args.input)
+        prior = read_input(args.baseline) if args.baseline else None
+        if args.baseline:
+            require(isinstance(prior, dict), "对照输入应为对象")
         if args.only:
-            fields(job, "revision tools data")
-            job["tools"] = args.only
-        result = run(job)
-        if args.attention:
-            from bench_report import attention
-
-            result = attention(result)
+            for obj in (job, prior):
+                if obj is not None:
+                    fields(obj, "revision tools data")
+                    obj["tools"] = args.only
+        result, previous = request(
+            job,
+            prior,
+            "attention" if args.attention else "summary" if args.summary else "full",
+        )
         if args.html:
             from bench_report import render
 
-            sys.stdout.buffer.write(render(result, NAMES).encode("utf8"))
+            sys.stdout.buffer.write(render(result, NAMES, previous).encode("utf8"))
         else:
             print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
     except (ValueError, OSError, RecursionError) as exc:

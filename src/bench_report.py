@@ -279,7 +279,7 @@ def attention(report):
     }
 
 
-def block(key, caption, columns, rows):
+def block(key, caption, columns, rows, change=None, prior=None):
     header = "".join(f'<th scope="col">{escape(x)}</th>' for x in columns.split())
     body = []
     for row in rows:
@@ -297,11 +297,50 @@ def block(key, caption, columns, rows):
     from workbench import STANDALONE
 
     standalone = ' data-single="true"' if key.split(".")[0] in STANDALONE else ""
-    return f"""<article data-action="{escape(key)}"{standalone}><p>{escape(caption)}</p><div class="scroll"><table>
-    <thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div><small>{empty}</small></article>"""
+    attr = badge = history = ""
+    if change:
+        status = change["status"]
+        attr = f' data-change="{status}"'
+        label = {"changed": "有变化", "same": "未变", "added": "新增"}[status]
+        badge = f'<span class="badge">{label}</span>'
+        if status == "changed":
+            headings = "".join(
+                f'<th scope="col">{escape(x)}</th>' for x in prior["columns"].split()
+            )
+            old = "".join(
+                "<tr>" + "".join(f"<td>{cell(v)}</td>" for v in row) + "</tr>"
+                for row in prior["rows"]
+            )
+            history = (
+                f"<details><summary>查看上版全部 {len(prior['rows'])} 行 · 其中 {prior['review']} 行待复核</summary>"
+                f'<div class="scroll"><table><thead><tr>{headings}</tr></thead><tbody>{old}</tbody></table></div></details>'
+            )
+    return f"""<article data-action="{escape(key)}"{standalone}{attr}><p>{badge}{escape(caption)}</p><div class="scroll"><table>
+    <thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div><small>{empty}</small>{history}</article>"""
 
 
-def render(report, names):
+def render(report, names, previous=None):
+    from bench_compare import compare, index
+
+    changes = {}
+    baseline = {}
+    panel = toggle = ""
+    if previous is not None:
+        diff = report.get("comparison") or compare(report, previous)
+        changes = diff["actions"]
+        baseline = index(previous)
+        counts = diff["counts"]
+        omitted = ", ".join(
+            escape(k) for k, v in changes.items() if v["status"] == "omitted"
+        )
+        note = f"<p>本次未运行 {omitted}。这些检查仍需确认。</p>" if omitted else ""
+        panel = (
+            f'<div class="delta"><strong>对照版本　{escape(previous["revision"])}</strong>'
+            f"<div>新增 {counts['added']}　 变化 {counts['changed']}　 未变 {counts['same']}　 本次未运行 {counts['omitted']}</div>"
+            f"{note}<details><summary>上版输入指纹</summary>{escape(previous['input_sha256'])}</details></div>"
+        )
+        toggle = '<button id="changed" aria-pressed="false">只看新增与变化</button>'
+
     from workbench import CHILDREN, GROUPS, LEGACY_NAMES
 
     sections = []
@@ -312,7 +351,10 @@ def render(report, names):
             group = next(key for key, codes in CHILDREN.items() if code in codes)
         title = escape(names[code])
         nav.append(f'<a data-group="{group}" href="#{code}">{code}　{title}</a>')
-        body = "".join(block(*spec) for spec in tables(code, r))
+        body = "".join(
+            block(*spec, changes.get(spec[0]), baseline.get(spec[0]))
+            for spec in tables(code, r)
+        )
         sections.append(
             f'<section id="{code}" data-group="{group}"><h2><b>{code}</b>{title}</h2>{body}</section>'
         )
@@ -322,6 +364,8 @@ def render(report, names):
     )
     parts = {
         "options": options,
+        "panel": panel,
+        "toggle": toggle,
         "title": escape(report["revision"]),
         "links": "".join(nav),
         "sections": "".join(sections),

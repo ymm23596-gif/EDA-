@@ -77,6 +77,8 @@ def schemas():
                                   uniqueItems=True,minItems=1,maxItems=len(NAMES))
             props["data"].update(properties=input_schema(),
                                  additionalProperties=False,minProperties=1)
+            props["baseline"]={"type":"object","properties":dict(props),"additionalProperties":False,"required":list(fields)}
+            props["view"]={"type":"string","enum":["full","summary","attention"]}
         if name == "wiring":
             props["parts"]["items"] = {"type": "object"}
         result.append(
@@ -107,7 +109,7 @@ def call(name, args):
     ):
         raise ValueError("未开放的工具")
     name = name[4:]
-    if name=="engineering":
+    if name in ("engineering","workbench"):
         return run_tool(name,args)
     obj(args, CATALOG[name][1])
     if name == "module":

@@ -36,7 +36,7 @@ for src, fields in spec["data"]["properties"].items():
     assert set(fields.get("required", [])) <= payload.keys()
     for k, sub in fields.get("properties", {}).items():
         nested = sub.get("additionalProperties", {})
-        if "required" in nested:
+        if "required" in nested and k in payload:
             assert all(t.keys() == set(nested["required"]) for t in payload[k].values())
 for code in NAMES:
     parent = next((k for k, v in CHILDREN.items() if code in v), None)

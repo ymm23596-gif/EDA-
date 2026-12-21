@@ -1,0 +1,230 @@
+{
+  "revision": "示例 B · 工程参数复核",
+  "input_sha256": "f1b776eae897d535b2c8f0a7b726c9f29979784769be465fd3b0f1c2428cdf3d",
+  "tables": 28,
+  "rows": 79,
+  "attention": 21,
+  "by_action": {
+    "G19.levels": 1,
+    "G19.drive": 1,
+    "G20.budget": 1,
+    "G21.bank": 2,
+    "G21.droop": 2,
+    "G22.gaps": 1,
+    "G23.budget": 2,
+    "G24.layout": 2,
+    "G24.gaps": 1,
+    "G25.edge": 1,
+    "G25.pairs": 5,
+    "T19.current": 1,
+    "T20.skew": 1
+  },
+  "comparison": {
+    "baseline_revision": "示例 A",
+    "baseline_sha256": "eab740e0d42a75f93a0426cb7d5b504983060370b79a96d646c1eb9b6a5bfd8c",
+    "counts": {
+      "added": 0,
+      "changed": 24,
+      "same": 4,
+      "omitted": 0
+    },
+    "actions": {
+      "G19.drive": {
+        "status": "same",
+        "previous_rows": 2,
+        "current_rows": 2,
+        "previous_attention": 1,
+        "current_attention": 1
+      },
+      "G19.fanout": {
+        "status": "same",
+        "previous_rows": 2,
+        "current_rows": 2,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G19.levels": {
+        "status": "changed",
+        "previous_rows": 2,
+        "current_rows": 2,
+        "previous_attention": 1,
+        "current_attention": 1
+      },
+      "G20.budget": {
+        "status": "changed",
+        "previous_rows": 1,
+        "current_rows": 1,
+        "previous_attention": 1,
+        "current_attention": 1
+      },
+      "G20.scale": {
+        "status": "changed",
+        "previous_rows": 1,
+        "current_rows": 1,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G20.segments": {
+        "status": "changed",
+        "previous_rows": 2,
+        "current_rows": 3,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G21.bank": {
+        "status": "changed",
+        "previous_rows": 3,
+        "current_rows": 3,
+        "previous_attention": 0,
+        "current_attention": 2
+      },
+      "G21.droop": {
+        "status": "changed",
+        "previous_rows": 3,
+        "current_rows": 3,
+        "previous_attention": 2,
+        "current_attention": 2
+      },
+      "G21.hold": {
+        "status": "changed",
+        "previous_rows": 3,
+        "current_rows": 3,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G22.bands": {
+        "status": "changed",
+        "previous_rows": 4,
+        "current_rows": 4,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G22.gaps": {
+        "status": "changed",
+        "previous_rows": 3,
+        "current_rows": 3,
+        "previous_attention": 1,
+        "current_attention": 1
+      },
+      "G22.split": {
+        "status": "changed",
+        "previous_rows": 3,
+        "current_rows": 3,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G23.budget": {
+        "status": "changed",
+        "previous_rows": 2,
+        "current_rows": 4,
+        "previous_attention": 1,
+        "current_attention": 2
+      },
+      "G23.burst": {
+        "status": "changed",
+        "previous_rows": 2,
+        "current_rows": 6,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G23.frames": {
+        "status": "same",
+        "previous_rows": 2,
+        "current_rows": 2,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G24.conflicts": {
+        "status": "changed",
+        "previous_rows": 1,
+        "current_rows": 0,
+        "previous_attention": 1,
+        "current_attention": 0
+      },
+      "G24.gaps": {
+        "status": "changed",
+        "previous_rows": 1,
+        "current_rows": 2,
+        "previous_attention": 0,
+        "current_attention": 1
+      },
+      "G24.layout": {
+        "status": "changed",
+        "previous_rows": 4,
+        "current_rows": 3,
+        "previous_attention": 2,
+        "current_attention": 2
+      },
+      "G25.edge": {
+        "status": "changed",
+        "previous_rows": 4,
+        "current_rows": 4,
+        "previous_attention": 1,
+        "current_attention": 1
+      },
+      "G25.near": {
+        "status": "same",
+        "previous_rows": 4,
+        "current_rows": 4,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G25.pairs": {
+        "status": "changed",
+        "previous_rows": 3,
+        "current_rows": 5,
+        "previous_attention": 3,
+        "current_attention": 5
+      },
+      "G26.matrix": {
+        "status": "changed",
+        "previous_rows": 4,
+        "current_rows": 6,
+        "previous_attention": 1,
+        "current_attention": 0
+      },
+      "G26.plan": {
+        "status": "changed",
+        "previous_rows": 2,
+        "current_rows": 3,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "G26.unused": {
+        "status": "changed",
+        "previous_rows": 1,
+        "current_rows": 1,
+        "previous_attention": 0,
+        "current_attention": 0
+      },
+      "T17.match": {
+        "status": "changed",
+        "previous_rows": 3,
+        "current_rows": 1,
+        "previous_attention": 2,
+        "current_attention": 0
+      },
+      "T18.drift": {
+        "status": "changed",
+        "previous_rows": 3,
+        "current_rows": 3,
+        "previous_attention": 1,
+        "current_attention": 0
+      },
+      "T19.current": {
+        "status": "changed",
+        "previous_rows": 3,
+        "current_rows": 3,
+        "previous_attention": 0,
+        "current_attention": 1
+      },
+      "T20.skew": {
+        "status": "changed",
+        "previous_rows": 2,
+        "current_rows": 2,
+        "previous_attention": 1,
+        "current_attention": 1
+      }
+    }
+  }
+}
