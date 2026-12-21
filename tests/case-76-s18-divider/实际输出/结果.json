@@ -9,23 +9,27 @@
         "ok": true,
         "values": {
           "min_corner": {
-            "output_v": 2.4133127705089303,
-            "input_ma": 0.2462066563852545,
+            "output_v": 2.41331277050893,
+            "input_ma": 0.24620665638525446,
             "vin_v": 4.9,
             "top_ohm": 10100,
             "bottom_ohm": 9900,
-            "load_ohm": 990000
+            "load_ohm": 990000,
+            "leakage_ua": 0
           },
           "max_corner": {
-            "output_v": 2.5628140703517586,
+            "output_v": 2.562814070351759,
             "input_ma": 0.2562814070351759,
             "vin_v": 5.1,
             "top_ohm": 9900,
             "bottom_ohm": 10100,
-            "load_ohm": 1010000
+            "load_ohm": 1010000,
+            "leakage_ua": 0
           },
+          "corner_count": 16,
+          "min_input_ma": 0.24378109452736318,
           "max_input_ma": 0.2588572290064827,
-          "margin_v": 0.03718592964824152
+          "margin_v": 0.0371859296482412
         },
         "issues": []
       }
