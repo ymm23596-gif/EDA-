@@ -1,0 +1,32 @@
+{
+  "revision": "demo-v1",
+  "checks": {
+    "S26": {
+      "allowed_ohm": [
+        114,
+        126
+      ],
+      "stub_max_mm": 60,
+      "nodes": [
+        {
+          "name": "A",
+          "position_mm": 0,
+          "stub_mm": 0,
+          "ohm": 120
+        },
+        {
+          "name": "B",
+          "position_mm": 800,
+          "stub_mm": 30,
+          "ohm": null
+        },
+        {
+          "name": "C",
+          "position_mm": 1500,
+          "stub_mm": 0,
+          "ohm": 120
+        }
+      ]
+    }
+  }
+}
