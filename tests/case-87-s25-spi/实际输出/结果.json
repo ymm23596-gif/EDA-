@@ -1,0 +1,27 @@
+{
+  "fixture": {
+    "revision": "demo-v1",
+    "input_sha256": "c1fa086e08da396dbbd3079d742b3b143a78526d923949fa0dba410ff2455784",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "S25": {
+        "ok": true,
+        "values": {
+          "paths": {
+            "MISO": {
+              "setup_margin_ns": 17.0,
+              "hold_margin_ns": 51.0
+            }
+          },
+          "min_margin_ns": 17.0
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "MISO 建立时间不足"
+  ],
+  "invalid_input_rejected": true
+}

@@ -1,0 +1,24 @@
+{
+  "revision": "demo-v1",
+  "checks": {
+    "S25": {
+      "clock_mhz": 10,
+      "paths": [
+        {
+          "name": "MISO",
+          "data_ns": [
+            6,
+            26
+          ],
+          "sample_pct": 50,
+          "skew_ns": [
+            -2,
+            3
+          ],
+          "setup_ns": 5,
+          "hold_ns": 2
+        }
+      ]
+    }
+  }
+}
