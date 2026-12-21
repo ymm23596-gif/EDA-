@@ -1,0 +1,38 @@
+{
+  "fixture": {
+    "revision": "demo-r1",
+    "input_sha256": "3037dcfdcd47ffe1b3bbebb95b3b6dd5902c62407a12cfec1a3063cb22de059e",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "M21": {
+        "ok": true,
+        "values": {
+          "timing": {
+            "3V3": {
+              "earliest_ms": 1,
+              "latest_ms": 3,
+              "margin_ms": 1
+            },
+            "IO": {
+              "earliest_ms": 2,
+              "latest_ms": 5,
+              "margin_ms": 1
+            },
+            "RESET": {
+              "earliest_ms": 2,
+              "latest_ms": 6,
+              "margin_ms": 1
+            }
+          },
+          "blocked": []
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "RESET 最晚启动超时"
+  ],
+  "invalid_input_rejected": true
+}
