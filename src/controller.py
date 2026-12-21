@@ -47,6 +47,7 @@ INTEGRATION = (
     "case-63-prompt-audit",
     "case-64-probe-export",
     "case-79-engineering",
+    "case-80-engineering-diff",
 )
 MASTER_SHA256 = "fa67f7da5fa71af76229c1a98194559f2931e4b71ab0d1111aff0d1bd163a9d8"
 

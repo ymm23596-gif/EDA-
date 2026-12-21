@@ -104,6 +104,22 @@ def canonical(value):
 
 
 def review(job):
+    if not isinstance(job, dict) or "baseline" not in job:
+        return _one(job)
+    fields(job, "revision checks baseline")
+    require(len(canonical(job)) <= LIMIT, "本版与对照输入合计超过 256 KiB")
+    baseline = job["baseline"]
+    previous = _one(baseline)
+    current = _one({"revision": job["revision"], "checks": job["checks"]})
+    from engineering_diff import compare
+
+    diff = compare(previous, current, baseline["checks"], job["checks"])
+    current["comparison"] = diff
+    current["ok"] = current["ok"] and not diff["omissions"]
+    return current
+
+
+def _one(job):
     fields(job, "revision checks")
     revision = ident(job["revision"])
     checks = job["checks"]
@@ -161,10 +177,15 @@ def closeout(job, state, manifest):
             checks["M23"]["variant"] == manifest["S12"]["variant"],
             "装配变体与 S12 不符",
         )
+    comparison = report.get("comparison")
+    if comparison:
+        require(not comparison["omissions"], "对照版本的检查或需求有遗漏，请核对范围")
     failed = [k for k, v in report["results"].items() if not v["ok"]]
     require(not failed, "工程复核未通过，请查看明细 " + ",".join(failed))
     summary = {k: report[k] for k in ("revision", "input_sha256", "evidence")}
     summary["checks"] = sorted(checks)
+    if comparison:
+        summary["baseline_sha256"] = comparison["input_sha256"]
     if "M26" in checks:
         summary["covered_pct"] = report["results"]["M26"]["values"]["covered_pct"]
     return summary
@@ -174,6 +195,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "input", nargs="?", type=Path, help="复核 JSON 文件，省略时读取标准输入"
+    )
+    parser.add_argument(
+        "--html", action="store_true", help="将离线 HTML 报告输出到标准输出"
     )
     args = parser.parse_args()
     try:
@@ -190,7 +214,12 @@ def main():
             file=sys.stderr,
         )
         return 2
-    print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
+    if args.html:
+        from engineering_report import render
+
+        sys.stdout.buffer.write(render(report).encode("utf8"))
+    else:
+        print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
     return 0 if report["ok"] else 1
 
 

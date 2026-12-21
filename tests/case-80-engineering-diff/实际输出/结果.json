@@ -1,0 +1,12 @@
+{
+  "recomputed": 14,
+  "scope_loss_detected": true,
+  "offline_html_checked": true,
+  "uart_scenarios": 144,
+  "divisors_per_scenario": 80,
+  "cli_codes": [
+    0,
+    1,
+    2
+  ]
+}

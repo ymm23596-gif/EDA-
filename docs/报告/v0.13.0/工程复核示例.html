@@ -1,0 +1,361 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工程复核 · 样例 A → 样例 B</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f6;color:#16303d;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:990px;padding:26px;margin:auto}
+header{background:#102f3c;color:white;padding:28px;border-radius:16px;border-top:5px solid #00beab}
+header small{color:#80e6da;letter-spacing:.08em}
+h1{font-size:clamp(22px,4vw,32px);margin:12px 0;line-height:1.4}
+h2{font-size:20px;margin:25px 0 12px}
+h3{margin:0;font-size:17px}
+a,summary{color:#08675f;cursor:pointer}
+a{text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid #2972c9}
+article,nav,aside{background:white;border:1px solid #dce5e8;border-radius:12px;padding:18px;margin-top:12px;overflow-wrap:anywhere}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+article:target{border-color:#039a8e}
+article.bad,aside{border-left:5px solid #cc522b}
+section{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.tag{padding:1px 9px;border-radius:6px;font-weight:600;font-size:14px}
+.good{color:#006254;background:#ddf6ee}
+.warn{color:#96300e;background:#fff0e8}
+code,pre{font:13px/1.65 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{padding:15px;background:#f1f5f6;border-radius:8px}
+details{margin-top:12px}
+footer{padding:20px 0;overflow-wrap:anywhere}
+label{display:block;padding:14px 0 0}
+main:has(input:checked) article.pass{display:none}
+@media(max-width:600px){main{padding:12px}article,header{padding:16px}}
+@media print{body{background:white}main{padding:0}article{break-inside:avoid}header,header small{background:white;color:#102f3c}nav,label{display:none}main:has(input:checked) article.pass{display:block}}
+</style></head><body><main id="top"><header><small>EDA 智绘大师　/　工程复核</small><h1>样例 A → 样例 B</h1><section><strong>需要复核</strong><span>本版执行 14 项　符合 12 项　异常 2 项</span></section></header><p>仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。</p><p>两版均按当前规则重算。指标改变可能来自输入或限值变化，请核对变更字段。</p><nav><a href="#M26">M26</a><a href="#S19">S19</a><a href="#M19">M19</a><a href="#M20">M20</a><a href="#M21">M21</a><a href="#M22">M22</a><a href="#M23">M23</a><a href="#M24">M24</a><a href="#M25">M25</a><a href="#S15">S15</a><a href="#S16">S16</a><a href="#S17">S17</a><a href="#S18">S18</a><a href="#S20">S20</a></nav><label><input type="checkbox"> 只看异常和遗漏</label><article id="M26" class="bad"><section><h3>M26 · 需求覆盖与未决项汇总</h3><span class="tag warn">异常 → 异常</span></section><div class="warn">REQ-S19 缺失或未通过</div><div>执行率 %　<code>100 → 100</code></div><div>满足率 %　<code>69.23077 → 92.30769</code></div><details><summary>查看本版计算明细</summary><pre>{
+  &quot;matrix&quot;: {
+    &quot;REQ-M19&quot;: {
+      &quot;M19&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-M20&quot;: {
+      &quot;M20&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-M21&quot;: {
+      &quot;M21&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-M22&quot;: {
+      &quot;M22&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-M23&quot;: {
+      &quot;M23&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-M24&quot;: {
+      &quot;M24&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-M25&quot;: {
+      &quot;M25&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-S15&quot;: {
+      &quot;S15&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-S16&quot;: {
+      &quot;S16&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-S17&quot;: {
+      &quot;S17&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-S18&quot;: {
+      &quot;S18&quot;: &quot;符合&quot;
+    },
+    &quot;REQ-S19&quot;: {
+      &quot;S19&quot;: &quot;异常&quot;
+    },
+    &quot;REQ-S20&quot;: {
+      &quot;S20&quot;: &quot;符合&quot;
+    }
+  },
+  &quot;covered_pct&quot;: 92.3076923076923,
+  &quot;executed_pct&quot;: 100.0,
+  &quot;scope&quot;: &quot;declared&quot;,
+  &quot;unmapped_ids&quot;: [],
+  &quot;missing_checks&quot;: [],
+  &quot;unlinked_checks&quot;: [],
+  &quot;complete&quot;: false
+}</pre></details></article><article id="S19" class="bad"><section><h3>S19 · 占空比能耗与续航预算</h3><span class="tag warn">符合 → 异常</span></section><div>变化字段　states</div><div class="warn">发送 输入功率超限</div><div>续航 h　<code>275.8621 → 251.1211</code></div><div>峰值 mW　<code>91 → 101</code></div><details><summary>查看本版计算明细</summary><pre>{
+  &quot;average_input_mw&quot;: 11.15,
+  &quot;available_wh&quot;: 2.8,
+  &quot;runtime_h&quot;: 251.12107623318386,
+  &quot;margin_h&quot;: 51.12107623318386,
+  &quot;share_pct&quot;: {
+    &quot;发送&quot;: 89.68609865470852,
+    &quot;休眠&quot;: 1.345291479820628
+  },
+  &quot;always_on_pct&quot;: 8.968609865470851,
+  &quot;peak_input_mw&quot;: 101.0,
+  &quot;peak_states&quot;: [
+    &quot;发送&quot;
+  ],
+  &quot;required_energy_wh&quot;: 2.7875,
+  &quot;daily_wh&quot;: 0.2676
+}</pre></details></article><article id="M19" class="pass"><section><h3>M19 · 跨板线束逐脚核对</h3><span class="tag good">异常 → 符合</span></section><div>变化字段　right</div><div>逻辑检查线数　<code>1 → 1</code></div><details><summary>查看本版计算明细</summary><pre>{
+  &quot;connections&quot;: [
+    &quot;A1 → B2&quot;,
+    &quot;A2 → B1&quot;
+  ],
+  &quot;logic_margins&quot;: [
+    {
+      &quot;pins&quot;: [
+        &quot;A1&quot;,
+        &quot;B2&quot;
+      ],
+      &quot;low_v&quot;: 0.4,
+      &quot;high_v&quot;: 0.4
+    }
+  ],
+  &quot;logic_checked&quot;: 1
+}</pre></details></article><article id="M20" class="pass"><section><h3>M20 · 引脚复用分配与冲突定位</h3><span class="tag good">符合 → 符合</span></section><details><summary>查看本版计算明细</summary><pre>{
+  &quot;mapping&quot;: {
+    &quot;A_TX&quot;: &quot;PA2&quot;,
+    &quot;DEBUG&quot;: &quot;PA3&quot;,
+    &quot;B_CLK&quot;: &quot;PA1&quot;
+  },
+  &quot;reserved&quot;: [
+    &quot;PA4&quot;
+  ],
+  &quot;conflicts&quot;: {},
+  &quot;selected_profile&quot;: &quot;B&quot;,
+  &quot;profiles&quot;: {
+    &quot;A&quot;: [
+      &quot;B_CLK 无空闲候选脚 PA1&quot;
+    ],
+    &quot;B&quot;: []
+  }
+}</pre></details></article><article id="M21" class="pass"><section><h3>M21 · 上电时序窗口与死锁分析</h3><span class="tag good">符合 → 符合</span></section><details><summary>查看本版计算明细</summary><pre>{
+  &quot;timing&quot;: {
+    &quot;3V3&quot;: {
+      &quot;earliest_ms&quot;: 1.0,
+      &quot;latest_ms&quot;: 3.0,
+      &quot;margin_ms&quot;: 1.0,
+      &quot;critical_path&quot;: [
+        &quot;3V3&quot;
+      ]
+    },
+    &quot;IO&quot;: {
+      &quot;earliest_ms&quot;: 2.0,
+      &quot;latest_ms&quot;: 5.0,
+      &quot;margin_ms&quot;: 1.0,
+      &quot;critical_path&quot;: [
+        &quot;3V3&quot;,
+        &quot;IO&quot;
+      ]
+    },
+    &quot;RESET&quot;: {
+      &quot;earliest_ms&quot;: 2.0,
+      &quot;latest_ms&quot;: 6.0,
+      &quot;margin_ms&quot;: 1.0,
+      &quot;critical_path&quot;: [
+        &quot;3V3&quot;,
+        &quot;IO&quot;,
+        &quot;RESET&quot;
+      ]
+    }
+  },
+  &quot;blocked&quot;: [],
+  &quot;cycles&quot;: [],
+  &quot;waiting&quot;: []
+}</pre></details></article><article id="M22" class="pass"><section><h3>M22 · 装配尺寸链与限高复核</h3><span class="tag good">符合 → 符合</span></section><details><summary>查看本版计算明细</summary><pre>{
+  &quot;chains&quot;: {
+    &quot;盖板余量&quot;: {
+      &quot;min_mm&quot;: 0.95,
+      &quot;max_mm&quot;: 1.85,
+      &quot;margin_mm&quot;: 0.15,
+      &quot;dominant&quot;: &quot;内腔&quot;,
+      &quot;nominal_mm&quot;: 1.4,
+      &quot;shift_window_mm&quot;: [
+        -0.45,
+        0.15
+      ],
+      &quot;excess_spread_mm&quot;: 0.0
+    }
+  }
+}</pre></details></article><article id="M23" class="pass"><section><h3>M23 · 装配变体与不装件核对</h3><span class="tag good">符合 → 符合</span></section><details><summary>查看本版计算明细</summary><pre>{
+  &quot;variant&quot;: &quot;demo-basic&quot;,
+  &quot;groups&quot;: {
+    &quot;addr&quot;: {
+      &quot;expected&quot;: [
+        &quot;R1&quot;
+      ],
+      &quot;bom&quot;: [
+        &quot;R1&quot;
+      ],
+      &quot;allowed&quot;: [
+        1,
+        1
+      ]
+    }
+  },
+  &quot;fitted&quot;: [
+    &quot;J1&quot;,
+    &quot;R1&quot;,
+    &quot;U1&quot;
+  ],
+  &quot;dnp&quot;: [
+    &quot;R2&quot;
+  ],
+  &quot;smt&quot;: [
+    &quot;R1&quot;,
+    &quot;U1&quot;
+  ]
+}</pre></details></article><article id="M24" class="pass"><section><h3>M24 · 治具坐标标定与针距复核</h3><span class="tag good">符合 → 符合</span></section><div>最大残差 mm　<code>0 → 0</code></div><div>最小针距 mm　<code>10 → 10</code></div><div>针距余量 mm　<code>8 → 8</code></div><details><summary>查看本版计算明细</summary><pre>{
+  &quot;fit&quot;: &quot;least_squares&quot;,
+  &quot;max_residual_mm&quot;: 0.0,
+  &quot;residuals_mm&quot;: [
+    0.0,
+    0.0,
+    0.0
+  ],
+  &quot;rms_mm&quot;: 0.0,
+  &quot;worst_anchor&quot;: 1,
+  &quot;closest_indices&quot;: [
+    1,
+    2
+  ],
+  &quot;pitch_margin_mm&quot;: 8.0,
+  &quot;min_pitch_mm&quot;: 10.0,
+  &quot;review_points&quot;: [
+    {
+      &quot;index&quot;: 1,
+      &quot;net&quot;: &quot;VDD&quot;,
+      &quot;xy_mm&quot;: [
+        10.000000000000004,
+        30.0
+      ]
+    },
+    {
+      &quot;index&quot;: 2,
+      &quot;net&quot;: &quot;CLK&quot;,
+      &quot;xy_mm&quot;: [
+        20.000000000000004,
+        30.0
+      ]
+    }
+  ]
+}</pre></details></article><article id="M25" class="pass"><section><h3>M25 · 批次测试记录与一次通过率</h3><span class="tag good">符合 → 符合</span></section><div>已测 %　<code>100 → 100</code></div><div>一次通过率 %　<code>100 → 100</code></div><div>最终通过率 %　<code>100 → 100</code></div><details><summary>查看本版计算明细</summary><pre>{
+  &quot;untested&quot;: [],
+  &quot;recovered&quot;: [],
+  &quot;remaining&quot;: [],
+  &quot;by_test&quot;: {
+    &quot;VDD_V&quot;: {
+      &quot;missing&quot;: 0,
+      &quot;out_of_range&quot;: 0,
+      &quot;affected_units&quot;: 0
+    },
+    &quot;idle_mA&quot;: {
+      &quot;missing&quot;: 0,
+      &quot;out_of_range&quot;: 0,
+      &quot;affected_units&quot;: 0
+    }
+  },
+  &quot;tested_pct&quot;: 100.0,
+  &quot;first_pass_pct&quot;: 100.0,
+  &quot;final_pass_pct&quot;: 100.0,
+  &quot;attempts&quot;: {
+    &quot;A01&quot;: [
+      {}
+    ],
+    &quot;A02&quot;: [
+      {}
+    ]
+  }
+}</pre></details></article><article id="S15" class="pass"><section><h3>S15 · I²C 并联上拉与时序裕量</h3><span class="tag good">异常 → 符合</span></section><div>变化字段　pullups</div><div>上升余量 ns　<code>-102.2133 → 98.89334</code></div><div>灌电流余量 mA　<code>2.376746 → 1.753492</code></div><details><summary>查看本版计算明细</summary><pre>{
+  &quot;allowed_ohm&quot;: [
+    966.6666666666666,
+    3540.658562492624
+  ],
+  &quot;actual_ohm&quot;: [
+    2326.5,
+    2373.5
+  ],
+  &quot;rise_ns&quot;: 201.106655,
+  &quot;rise_margin_ns&quot;: 98.893345,
+  &quot;sink_margin_ma&quot;: 1.7534923705136471,
+  &quot;max_bus_pf&quot;: 149.17457604771954,
+  &quot;parallel_options&quot;: []
+}</pre></details></article><article id="S16" class="pass"><section><h3>S16 · UART 分频与双端时钟偏差</h3><span class="tag good">异常 → 符合</span></section><div>变化字段　configured</div><div>当前配置余量 %　<code>-17.38897 → 0.8247188</code></div><details><summary>查看本版计算明细</summary><pre>{
+  &quot;divisor&quot;: 26,
+  &quot;baud&quot;: 115384.61538461539,
+  &quot;worst_pct&quot;: 0.17528119995743377,
+  &quot;margin_pct&quot;: 0.8247188000425663,
+  &quot;feasible_divisors&quot;: [
+    26,
+    26
+  ],
+  &quot;evaluated_divisor&quot;: 26,
+  &quot;evaluated_margin_pct&quot;: 0.8247188000425663,
+  &quot;error_range_pct&quot;: [
+    0.14523312295923665,
+    0.17528119995743377
+  ]
+}</pre></details></article><article id="S17" class="pass"><section><h3>S17 · ADC 采样建立时间复核</h3><span class="tag good">异常 → 符合</span></section><div>变化字段　sample_cycles</div><div>建立余量 ns　<code>-276.0913 → 223.9087</code></div><div>残余 LSB　<code>7.90714 → 0.05327789</code></div><details><summary>查看本版计算明细</summary><pre>{
+  &quot;tau_ns&quot;: 100.0,
+  &quot;required_ns&quot;: 901.0913347279288,
+  &quot;available_ns&quot;: 1125.0,
+  &quot;min_integer_cycles&quot;: 11,
+  &quot;residual_lsb&quot;: 0.05327789119106097,
+  &quot;margin_ns&quot;: 223.90866527207118,
+  &quot;max_source_ohm&quot;: 11484.860930769877,
+  &quot;max_clock_mhz&quot;: 14.981833116923852,
+  &quot;first_feasible_cycles&quot;: 13.5
+}</pre></details></article><article id="S18" class="pass"><section><h3>S18 · 带负载分压与容差边界</h3><span class="tag good">符合 → 符合</span></section><div>电压余量 V　<code>0.03668844 → 0.03668844</code></div><details><summary>查看本版计算明细</summary><pre>{
+  &quot;min_corner&quot;: {
+    &quot;output_v&quot;: 2.412815332570519,
+    &quot;input_ma&quot;: 0.24625590766628527,
+    &quot;vin_v&quot;: 4.9,
+    &quot;top_ohm&quot;: 10100,
+    &quot;bottom_ohm&quot;: 9900,
+    &quot;load_ohm&quot;: 990000,
+    &quot;leakage_ua&quot;: 0.1
+  },
+  &quot;max_corner&quot;: {
+    &quot;output_v&quot;: 2.563311557788945,
+    &quot;input_ma&quot;: 0.2562311557788945,
+    &quot;vin_v&quot;: 5.1,
+    &quot;top_ohm&quot;: 9900,
+    &quot;bottom_ohm&quot;: 10100,
+    &quot;load_ohm&quot;: 1010000,
+    &quot;leakage_ua&quot;: -0.1
+  },
+  &quot;corner_count&quot;: 32,
+  &quot;min_input_ma&quot;: 0.2437313432835821,
+  &quot;max_input_ma&quot;: 0.2589069802502638,
+  &quot;margin_v&quot;: 0.03668844221105528
+}</pre></details></article><article id="S20" class="pass"><section><h3>S20 · 晶振负载电容窗口与候选排序</h3><span class="tag good">符合 → 符合</span></section><details><summary>查看本版计算明细</summary><pre>{
+  &quot;selected&quot;: &quot;A&quot;,
+  &quot;ranking&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;load_pf&quot;: [
+        11.3,
+        12.7
+      ],
+      &quot;worst_error_pf&quot;: 0.7,
+      &quot;margin_pf&quot;: 0.3,
+      &quot;feasible&quot;: true,
+      &quot;allowed_stray_pf&quot;: [
+        1.5,
+        2.5
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;load_pf&quot;: [
+        8.925,
+        10.075
+      ],
+      &quot;worst_error_pf&quot;: 3.075,
+      &quot;margin_pf&quot;: -2.075,
+      &quot;feasible&quot;: false,
+      &quot;allowed_stray_pf&quot;: [
+        3.875,
+        5.125
+      ]
+    }
+  ],
+  &quot;feasible_ids&quot;: [
+    &quot;A&quot;
+  ]
+}</pre></details></article><footer><a href="#top">回到顶部</a><p>对照输入摘要　<code>2b67239edb1b975a3193c02c5e3ad8146e4bcb501982d15aa4fdd97cf26c91b3</code></p><p>本版输入摘要　<code>30ed87e683339c9f3bdc6c06d1138b0feddae3272ac650ea92c0366d0f7aaa3e</code></p></footer></main></body></html>

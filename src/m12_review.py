@@ -146,6 +146,8 @@ def report(state, record, manifest):
             "输入摘要 " + summary["input_sha256"],
             summary["evidence"],
         ])
+        if "baseline_sha256" in summary:
+            lines.append("对照版本输入摘要 " + summary["baseline_sha256"])
         if "covered_pct" in summary:
             lines.append(f"本次声明的需求覆盖率 {summary['covered_pct']:g}%")
     if not record["batch"] or record["difficulty"] not in (

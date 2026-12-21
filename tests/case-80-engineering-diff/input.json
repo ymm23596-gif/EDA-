@@ -1,0 +1,908 @@
+{
+  "revision": "样例 B",
+  "checks": {
+    "M19": {
+      "left": {
+        "A1": {
+          "signal": "DATA",
+          "role": "source",
+          "volts": [
+            0,
+            3.3
+          ],
+          "logic_v": [
+            0.4,
+            2.4
+          ]
+        },
+        "A2": {
+          "signal": "GND",
+          "role": "ground",
+          "volts": [
+            0,
+            0
+          ]
+        }
+      },
+      "right": {
+        "B1": {
+          "signal": "GND",
+          "role": "ground",
+          "volts": [
+            0,
+            0
+          ]
+        },
+        "B2": {
+          "signal": "DATA",
+          "role": "sink",
+          "volts": [
+            0,
+            3.6
+          ],
+          "logic_v": [
+            0.8,
+            2
+          ]
+        }
+      },
+      "wires": [
+        [
+          "A1",
+          "B2"
+        ],
+        [
+          "A2",
+          "B1"
+        ]
+      ]
+    },
+    "M20": {
+      "candidates": {
+        "A_TX": [
+          "PA1",
+          "PA2"
+        ],
+        "B_CLK": [
+          "PA1"
+        ],
+        "DEBUG": [
+          "PA3",
+          "PA4"
+        ]
+      },
+      "reserved": [
+        "PA4"
+      ],
+      "locked": {
+        "DEBUG": "PA3"
+      },
+      "profiles": {
+        "A": {
+          "A_TX": "PA1"
+        },
+        "B": {
+          "A_TX": "PA2"
+        }
+      }
+    },
+    "M21": {
+      "rails": {
+        "3V3": {
+          "after": [],
+          "delay_ms": [
+            1,
+            3
+          ],
+          "deadline_ms": 4
+        },
+        "IO": {
+          "after": [
+            "3V3"
+          ],
+          "delay_ms": [
+            1,
+            2
+          ],
+          "deadline_ms": 6
+        },
+        "RESET": {
+          "after": [
+            "3V3",
+            "IO"
+          ],
+          "delay_ms": [
+            0,
+            1
+          ],
+          "deadline_ms": 7
+        }
+      }
+    },
+    "M22": {
+      "chains": [
+        {
+          "id": "盖板余量",
+          "terms": [
+            {
+              "part": "内腔",
+              "nominal_mm": 10,
+              "tolerance_mm": 0.2
+            },
+            {
+              "part": "支柱",
+              "nominal_mm": -2,
+              "tolerance_mm": 0.05
+            },
+            {
+              "part": "板厚",
+              "nominal_mm": -1.6,
+              "tolerance_mm": 0.1
+            },
+            {
+              "part": "连接器",
+              "nominal_mm": -5,
+              "tolerance_mm": 0.1
+            }
+          ],
+          "allowed_mm": [
+            0.5,
+            2
+          ]
+        }
+      ]
+    },
+    "M23": {
+      "variant": "demo-basic",
+      "master": {
+        "U1": "MCU-A",
+        "R1": "10K",
+        "R2": "0R",
+        "J1": "HDR"
+      },
+      "bom": {
+        "U1": "MCU-A",
+        "R1": "10K",
+        "J1": "HDR"
+      },
+      "placements": [
+        "U1",
+        "R1"
+      ],
+      "dnp": [
+        "R2"
+      ],
+      "manual": [
+        "J1"
+      ],
+      "groups": [
+        {
+          "name": "addr",
+          "refs": [
+            "R1",
+            "R2"
+          ],
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "M24": {
+      "guide": {
+        "pcb_uuid": "fixture-board",
+        "finish_digest": "demo-r1",
+        "data_kind": "fixture",
+        "datum": "演示单板左下角",
+        "units": "mm",
+        "points": [
+          {
+            "net": "VDD",
+            "xy": [
+              20,
+              30
+            ],
+            "diameter_mm": 1,
+            "side": "top",
+            "access_ref": "demo-1",
+            "ict": true
+          },
+          {
+            "net": "CLK",
+            "xy": [
+              20,
+              20
+            ],
+            "diameter_mm": 1,
+            "side": "top",
+            "access_ref": "demo-2",
+            "ict": true
+          }
+        ],
+        "excluded_couplers": [],
+        "notice": "演示数据"
+      },
+      "pcb_uuid": "fixture-board",
+      "finish_digest": "demo-r1",
+      "side": "top",
+      "mirror_x": false,
+      "anchors": [
+        {
+          "pcb": [
+            0,
+            0
+          ],
+          "fixture": [
+            40,
+            10
+          ]
+        },
+        {
+          "pcb": [
+            10,
+            0
+          ],
+          "fixture": [
+            40,
+            20
+          ]
+        },
+        {
+          "pcb": [
+            0,
+            5
+          ],
+          "fixture": [
+            35,
+            10
+          ]
+        }
+      ],
+      "tolerance_mm": 0.05,
+      "min_pitch_mm": 2,
+      "fit": "least_squares"
+    },
+    "M25": {
+      "expected": [
+        "A01",
+        "A02"
+      ],
+      "limits": {
+        "VDD_V": [
+          3.1,
+          3.5
+        ],
+        "idle_mA": [
+          0,
+          20
+        ]
+      },
+      "records": [
+        {
+          "serial": "A01",
+          "attempt": 1,
+          "values": {
+            "VDD_V": 3.3,
+            "idle_mA": 10
+          }
+        },
+        {
+          "serial": "A02",
+          "attempt": 1,
+          "values": {
+            "VDD_V": 3.2,
+            "idle_mA": 15
+          }
+        }
+      ]
+    },
+    "M26": {
+      "requirements": {
+        "REQ-M19": [
+          "M19"
+        ],
+        "REQ-M20": [
+          "M20"
+        ],
+        "REQ-M21": [
+          "M21"
+        ],
+        "REQ-M22": [
+          "M22"
+        ],
+        "REQ-M23": [
+          "M23"
+        ],
+        "REQ-M24": [
+          "M24"
+        ],
+        "REQ-M25": [
+          "M25"
+        ],
+        "REQ-S15": [
+          "S15"
+        ],
+        "REQ-S16": [
+          "S16"
+        ],
+        "REQ-S17": [
+          "S17"
+        ],
+        "REQ-S18": [
+          "S18"
+        ],
+        "REQ-S19": [
+          "S19"
+        ],
+        "REQ-S20": [
+          "S20"
+        ]
+      }
+    },
+    "S15": {
+      "vdd_max_v": 3.3,
+      "vol_max_v": 0.4,
+      "sink_ma": 3,
+      "bus_max_pf": 100,
+      "rise_limit_ns": 300,
+      "pullups": [
+        [
+          4700,
+          1
+        ],
+        [
+          4700,
+          1
+        ]
+      ]
+    },
+    "S16": {
+      "clock_hz": 48000000,
+      "oversample": 16,
+      "divisors": [
+        1,
+        65535
+      ],
+      "peer_baud": 115200,
+      "local_ppm": 100,
+      "peer_ppm": 50,
+      "limit_pct": 1,
+      "configured": 26
+    },
+    "S17": {
+      "resolution_bits": 12,
+      "source_ohm": 9000,
+      "switch_ohm": 1000,
+      "sample_pf": 10,
+      "clock_mhz": 12,
+      "sample_cycles": 13.5,
+      "cycle_options": [
+        7.5,
+        13.5,
+        28.5
+      ]
+    },
+    "S18": {
+      "vin_v": [
+        4.9,
+        5.1
+      ],
+      "top_ohm": [
+        9900,
+        10100
+      ],
+      "bottom_ohm": [
+        9900,
+        10100
+      ],
+      "load_ohm": [
+        990000,
+        1010000
+      ],
+      "allowed_v": [
+        2.3,
+        2.6
+      ],
+      "leakage_ua": [
+        -0.1,
+        0.1
+      ]
+    },
+    "S19": {
+      "energy_wh": 3.5,
+      "usable_pct": 80,
+      "always_on_mw": 1,
+      "target_h": 200,
+      "period_ms": 1000,
+      "states": [
+        {
+          "name": "发送",
+          "duration_ms": 100,
+          "load_mw": 80,
+          "efficiency_pct": 80
+        },
+        {
+          "name": "休眠",
+          "duration_ms": 900,
+          "load_mw": 0.1,
+          "efficiency_pct": 60
+        }
+      ],
+      "input_limit_mw": 100
+    },
+    "S20": {
+      "target_pf": 12,
+      "allowable_error_pf": 1,
+      "stray_pf": [
+        1.8,
+        2.2
+      ],
+      "selected": "A",
+      "candidates": [
+        {
+          "id": "A",
+          "c1_pf": 20,
+          "c2_pf": 20,
+          "tolerance_pct": 5
+        },
+        {
+          "id": "B",
+          "c1_pf": 15,
+          "c2_pf": 15,
+          "tolerance_pct": 5
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "revision": "样例 A",
+    "checks": {
+      "M19": {
+        "left": {
+          "A1": {
+            "signal": "DATA",
+            "role": "source",
+            "volts": [
+              0,
+              3.3
+            ],
+            "logic_v": [
+              0.4,
+              2.4
+            ]
+          },
+          "A2": {
+            "signal": "GND",
+            "role": "ground",
+            "volts": [
+              0,
+              0
+            ]
+          }
+        },
+        "right": {
+          "B1": {
+            "signal": "GND",
+            "role": "ground",
+            "volts": [
+              0,
+              0
+            ]
+          },
+          "B2": {
+            "signal": "DATA",
+            "role": "sink",
+            "volts": [
+              0,
+              3.6
+            ],
+            "logic_v": [
+              0.8,
+              2.8
+            ]
+          }
+        },
+        "wires": [
+          [
+            "A1",
+            "B2"
+          ],
+          [
+            "A2",
+            "B1"
+          ]
+        ]
+      },
+      "M20": {
+        "candidates": {
+          "A_TX": [
+            "PA1",
+            "PA2"
+          ],
+          "B_CLK": [
+            "PA1"
+          ],
+          "DEBUG": [
+            "PA3",
+            "PA4"
+          ]
+        },
+        "reserved": [
+          "PA4"
+        ],
+        "locked": {
+          "DEBUG": "PA3"
+        },
+        "profiles": {
+          "A": {
+            "A_TX": "PA1"
+          },
+          "B": {
+            "A_TX": "PA2"
+          }
+        }
+      },
+      "M21": {
+        "rails": {
+          "3V3": {
+            "after": [],
+            "delay_ms": [
+              1,
+              3
+            ],
+            "deadline_ms": 4
+          },
+          "IO": {
+            "after": [
+              "3V3"
+            ],
+            "delay_ms": [
+              1,
+              2
+            ],
+            "deadline_ms": 6
+          },
+          "RESET": {
+            "after": [
+              "3V3",
+              "IO"
+            ],
+            "delay_ms": [
+              0,
+              1
+            ],
+            "deadline_ms": 7
+          }
+        }
+      },
+      "M22": {
+        "chains": [
+          {
+            "id": "盖板余量",
+            "terms": [
+              {
+                "part": "内腔",
+                "nominal_mm": 10,
+                "tolerance_mm": 0.2
+              },
+              {
+                "part": "支柱",
+                "nominal_mm": -2,
+                "tolerance_mm": 0.05
+              },
+              {
+                "part": "板厚",
+                "nominal_mm": -1.6,
+                "tolerance_mm": 0.1
+              },
+              {
+                "part": "连接器",
+                "nominal_mm": -5,
+                "tolerance_mm": 0.1
+              }
+            ],
+            "allowed_mm": [
+              0.5,
+              2
+            ]
+          }
+        ]
+      },
+      "M23": {
+        "variant": "demo-basic",
+        "master": {
+          "U1": "MCU-A",
+          "R1": "10K",
+          "R2": "0R",
+          "J1": "HDR"
+        },
+        "bom": {
+          "U1": "MCU-A",
+          "R1": "10K",
+          "J1": "HDR"
+        },
+        "placements": [
+          "U1",
+          "R1"
+        ],
+        "dnp": [
+          "R2"
+        ],
+        "manual": [
+          "J1"
+        ],
+        "groups": [
+          {
+            "name": "addr",
+            "refs": [
+              "R1",
+              "R2"
+            ],
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "M24": {
+        "guide": {
+          "pcb_uuid": "fixture-board",
+          "finish_digest": "demo-r1",
+          "data_kind": "fixture",
+          "datum": "演示单板左下角",
+          "units": "mm",
+          "points": [
+            {
+              "net": "VDD",
+              "xy": [
+                20,
+                30
+              ],
+              "diameter_mm": 1,
+              "side": "top",
+              "access_ref": "demo-1",
+              "ict": true
+            },
+            {
+              "net": "CLK",
+              "xy": [
+                20,
+                20
+              ],
+              "diameter_mm": 1,
+              "side": "top",
+              "access_ref": "demo-2",
+              "ict": true
+            }
+          ],
+          "excluded_couplers": [],
+          "notice": "演示数据"
+        },
+        "pcb_uuid": "fixture-board",
+        "finish_digest": "demo-r1",
+        "side": "top",
+        "mirror_x": false,
+        "anchors": [
+          {
+            "pcb": [
+              0,
+              0
+            ],
+            "fixture": [
+              40,
+              10
+            ]
+          },
+          {
+            "pcb": [
+              10,
+              0
+            ],
+            "fixture": [
+              40,
+              20
+            ]
+          },
+          {
+            "pcb": [
+              0,
+              5
+            ],
+            "fixture": [
+              35,
+              10
+            ]
+          }
+        ],
+        "tolerance_mm": 0.05,
+        "min_pitch_mm": 2,
+        "fit": "least_squares"
+      },
+      "M25": {
+        "expected": [
+          "A01",
+          "A02"
+        ],
+        "limits": {
+          "VDD_V": [
+            3.1,
+            3.5
+          ],
+          "idle_mA": [
+            0,
+            20
+          ]
+        },
+        "records": [
+          {
+            "serial": "A01",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.3,
+              "idle_mA": 10
+            }
+          },
+          {
+            "serial": "A02",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.2,
+              "idle_mA": 15
+            }
+          }
+        ]
+      },
+      "M26": {
+        "requirements": {
+          "REQ-M19": [
+            "M19"
+          ],
+          "REQ-M20": [
+            "M20"
+          ],
+          "REQ-M21": [
+            "M21"
+          ],
+          "REQ-M22": [
+            "M22"
+          ],
+          "REQ-M23": [
+            "M23"
+          ],
+          "REQ-M24": [
+            "M24"
+          ],
+          "REQ-M25": [
+            "M25"
+          ],
+          "REQ-S15": [
+            "S15"
+          ],
+          "REQ-S16": [
+            "S16"
+          ],
+          "REQ-S17": [
+            "S17"
+          ],
+          "REQ-S18": [
+            "S18"
+          ],
+          "REQ-S19": [
+            "S19"
+          ],
+          "REQ-S20": [
+            "S20"
+          ]
+        }
+      },
+      "S15": {
+        "vdd_max_v": 3.3,
+        "vol_max_v": 0.4,
+        "sink_ma": 3,
+        "bus_max_pf": 100,
+        "rise_limit_ns": 300,
+        "pullups": [
+          [
+            4700,
+            1
+          ]
+        ]
+      },
+      "S16": {
+        "clock_hz": 48000000,
+        "oversample": 16,
+        "divisors": [
+          1,
+          65535
+        ],
+        "peer_baud": 115200,
+        "local_ppm": 100,
+        "peer_ppm": 50,
+        "limit_pct": 1,
+        "configured": 22
+      },
+      "S17": {
+        "resolution_bits": 12,
+        "source_ohm": 9000,
+        "switch_ohm": 1000,
+        "sample_pf": 10,
+        "clock_mhz": 12,
+        "sample_cycles": 7.5,
+        "cycle_options": [
+          7.5,
+          13.5,
+          28.5
+        ]
+      },
+      "S18": {
+        "vin_v": [
+          4.9,
+          5.1
+        ],
+        "top_ohm": [
+          9900,
+          10100
+        ],
+        "bottom_ohm": [
+          9900,
+          10100
+        ],
+        "load_ohm": [
+          990000,
+          1010000
+        ],
+        "allowed_v": [
+          2.3,
+          2.6
+        ],
+        "leakage_ua": [
+          -0.1,
+          0.1
+        ]
+      },
+      "S19": {
+        "energy_wh": 3.5,
+        "usable_pct": 80,
+        "always_on_mw": 1,
+        "target_h": 200,
+        "period_ms": 1000,
+        "states": [
+          {
+            "name": "发送",
+            "duration_ms": 100,
+            "load_mw": 72,
+            "efficiency_pct": 80
+          },
+          {
+            "name": "休眠",
+            "duration_ms": 900,
+            "load_mw": 0.1,
+            "efficiency_pct": 60
+          }
+        ],
+        "input_limit_mw": 100
+      },
+      "S20": {
+        "target_pf": 12,
+        "allowable_error_pf": 1,
+        "stray_pf": [
+          1.8,
+          2.2
+        ],
+        "selected": "A",
+        "candidates": [
+          {
+            "id": "A",
+            "c1_pf": 20,
+            "c2_pf": 20,
+            "tolerance_pct": 5
+          },
+          {
+            "id": "B",
+            "c1_pf": 15,
+            "c2_pf": 15,
+            "tolerance_pct": 5
+          }
+        ]
+      }
+    }
+  }
+}

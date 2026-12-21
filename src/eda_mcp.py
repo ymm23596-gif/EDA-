@@ -66,6 +66,9 @@ def schemas():
     result = []
     for name, (description, fields) in CATALOG.items():
         props = {k: {"type": v} for k, v in fields.items()}
+        if name=="engineering":
+            props["baseline"]={"type":"object","required":["revision","checks"],
+                "additionalProperties":False,"properties":{"revision":{"type":"string"},"checks":{"type":"object"}}}
         if name == "module":
             props["code"]["enum"] = list(MODULES)
         if name == "wiring":
@@ -77,7 +80,7 @@ def schemas():
                 "inputSchema": {
                     "type": "object",
                     "properties": props,
-                    "required": list(props),
+                    "required": list(fields),
                     "additionalProperties": False,
                 },
                 "annotations": {
@@ -98,6 +101,8 @@ def call(name, args):
     ):
         raise ValueError("未开放的工具")
     name = name[4:]
+    if name=="engineering":
+        return run_tool(name,args)
     obj(args, CATALOG[name][1])
     if name == "module":
         from model_tools import task_module
