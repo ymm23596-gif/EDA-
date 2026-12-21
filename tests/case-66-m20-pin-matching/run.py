@@ -34,6 +34,25 @@ invalid["checks"]["M20"]["unknown"] = True
 reject(invalid)
 x["reserved"] = ["PA3"]
 assert not review(changed)["ok"]
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["M20"]
+
+
+j = updated()
+c = j["checks"]["M20"]
+c["profiles"] = {"a": {"A_TX": "PA1"}, "b": {"A_TX": "PA2"}}
+assert inspect(j)["values"]["selected_profile"] == "b"
+c["locked"]["A_TX"] = "PA1"
+assert not inspect(j)["ok"] and not inspect(j)["values"]["mapping"]
+c["profiles"]["a"]["B_CLK"] = "PA1"
+reject(j)
+
 print(
     json.dumps(
         {

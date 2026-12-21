@@ -15,7 +15,8 @@
           },
           "reserved": [
             "PA4"
-          ]
+          ],
+          "conflicts": {}
         },
         "issues": []
       }
