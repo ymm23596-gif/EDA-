@@ -1,0 +1,78 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "M24": {
+      "guide": {
+        "pcb_uuid": "fixture-board",
+        "finish_digest": "demo-r1",
+        "data_kind": "fixture",
+        "datum": "演示单板左下角",
+        "units": "mm",
+        "points": [
+          {
+            "net": "VDD",
+            "xy": [
+              20,
+              30
+            ],
+            "diameter_mm": 1,
+            "side": "top",
+            "access_ref": "demo-1",
+            "ict": true
+          },
+          {
+            "net": "CLK",
+            "xy": [
+              20,
+              20
+            ],
+            "diameter_mm": 1,
+            "side": "top",
+            "access_ref": "demo-2",
+            "ict": true
+          }
+        ],
+        "excluded_couplers": [],
+        "notice": "演示数据"
+      },
+      "pcb_uuid": "fixture-board",
+      "finish_digest": "demo-r1",
+      "side": "top",
+      "mirror_x": false,
+      "anchors": [
+        {
+          "pcb": [
+            0,
+            0
+          ],
+          "fixture": [
+            40,
+            10
+          ]
+        },
+        {
+          "pcb": [
+            10,
+            0
+          ],
+          "fixture": [
+            40,
+            20
+          ]
+        },
+        {
+          "pcb": [
+            0,
+            5
+          ],
+          "fixture": [
+            35,
+            10
+          ]
+        }
+      ],
+      "tolerance_mm": 0.05,
+      "min_pitch_mm": 2
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "fixture": {
+    "revision": "demo-r1",
+    "input_sha256": "d0fc0d1c70ebcb1dec96a99fa5d8afc078a651c472a8237e6144ec1e0b940ac0",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "M24": {
+        "ok": true,
+        "values": {
+          "max_residual_mm": 0.0,
+          "min_pitch_mm": 10.0,
+          "review_points": [
+            {
+              "index": 1,
+              "net": "VDD",
+              "xy_mm": [
+                10.0,
+                30.0
+              ]
+            },
+            {
+              "index": 2,
+              "net": "CLK",
+              "xy_mm": [
+                20.0,
+                30.0
+              ]
+            }
+          ]
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "标定残差超限"
+  ],
+  "invalid_input_rejected": true
+}
