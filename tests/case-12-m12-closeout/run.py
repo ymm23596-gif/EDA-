@@ -74,7 +74,9 @@ def run():
     reject(
         "发布后改版", lambda: released(dict(state, layout={"revision": "old"}), True)
     )
-    assert len(inventory(ROOT)) == 31
+    entries=inventory(ROOT)
+    assert set(entries)=={p.stem for p in (ROOT/"modules").glob("*.md") if p.stem[1:].isdigit()}
+    assert "S14" in entries and all(value.startswith("已有入口") for value in entries.values())
     with TemporaryDirectory(dir=CASE) as temp:
         root = Path(temp)
         for name in (

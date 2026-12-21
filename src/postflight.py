@@ -249,10 +249,15 @@ def _simulate(state, plan):
             "status": "未仿真",
             "reason": "请用 --power 提供与 M04 同版的 M15 电源树、负载和模型参数",
         }
+    if plan.get("analysis") == "s14":
+        from s14 import evaluate
+
+        return evaluate(state, plan)
     if plan.get("analysis") == "dc":
         from dc_sim import solve
 
-        return solve(state, plan)
+        epoch = task_mode.ticket()
+        return solve(state, plan, checkpoint=lambda: task_mode.check(epoch))
     if plan.get("analysis") not in (None, "power"):
         raise ValueError("工况类型未识别，请核对 analysis")
     tool = m15.discover()
@@ -408,6 +413,8 @@ def verdict(out):
         "覆盖不足",
     ):
         return "证据不足"
+    if sim.get("fault_observations"):
+        return "故障影响待复核"
     if not any(out["choices"].values()):
         return "已跳过"
     return "仅所选范围通过"
@@ -495,6 +502,13 @@ def summary_text(out):
             for c in item.get("checks", [])
             if c["status"] != "通过"
         )
+    lines.extend(
+        "- 故障演练 · " + msg
+        for msg in out.get("simulate", {}).get("fault_observations", [])
+    )
+    lines.extend(
+        "- 未覆盖 · " + msg for msg in out.get("simulate", {}).get("incomplete", [])
+    )
     if "repair" in out.get("choices", {}):
         lines.append(
             "已申请在副本改图，待执行"
@@ -519,13 +533,19 @@ def main():
     parser.add_argument(
         "--history", action="store_true", help="仅查看同任务同版本的复核记录"
     )
+    parser.add_argument("--html", action="store_true", help="生成 S14 离线报告")
     parser.add_argument("--power", type=Path)
     parser.add_argument("--session")
     parser.add_argument("--schematic-session")
     parser.add_argument("--end", action="store_true", help="结束不走 M12 的独立任务")
     a = parser.parse_args()
     if a.history:
-        if any(getattr(a, k) is not None for k in QUESTIONS) or a.power or a.end:
+        if (
+            any(getattr(a, k) is not None for k in QUESTIONS)
+            or a.power
+            or a.end
+            or a.html
+        ):
             parser.error("--history 仅读取记录，请勿同时指定动作")
         print(
             json.dumps(
@@ -548,12 +568,19 @@ def main():
             session=a.session,
             schematic_session=a.schematic_session,
         )
+        if a.html:
+            if out.get("simulate", {}).get("analysis") == "s14":
+                from s14_report import export
+
+                out["html"] = export(out["simulate"])
+            else:
+                out["html_note"] = "未生成 S14 数据，未导出 HTML"
         if a.end and out["status"] == "选择已记录":
             task_mode.switch("end")
         print(json.dumps(out, ensure_ascii=False, indent=2))
         if out["status"] != "选择已记录":
             return 2
-        return 3 if out["verdict"] in ("发现问题", "证据不足") else 0
+        return 3 if out["verdict"] in ("发现问题", "证据不足", "故障影响待复核") else 0
 
 
 if __name__ == "__main__":

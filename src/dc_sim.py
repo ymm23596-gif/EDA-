@@ -44,7 +44,11 @@ def solve_nodes(edges, fixed):
     return fixed | {k: number(mat[i][-1]) for i, k in enumerate(keys)}
 
 
-def solve(state, plan):
+class FloatingNodes(ValueError):
+    """开路后失去直流电位约束。"""
+
+
+def solve(state, plan, *, opened=(), checkpoint=None):
     sch = state["schematic"]
     if (
         not sch.get("fingerprint")
@@ -87,10 +91,29 @@ def solve(state, plan):
         for ref, row in pins.items()
         if ref not in specs and set(row.values()) & (nodes - set(fixed))
     )
-    if external and not str(plan.get("open_load_basis") or "").strip():
+    if external and (
+        not isinstance(plan.get("open_load_basis"), str)
+        or not plan["open_load_basis"].strip()
+    ):
         raise ValueError("需说明未建模负载的开路依据 " + str(external))
     if any(ref not in specs and re.fullmatch(r"R[0-9]+", ref) for ref in external):
         raise ValueError("内部节点存在漏建的电阻")
+    if set(opened) - set(specs):
+        raise ValueError("开路位号不在模型中")
+    active = {ref: spec for ref, spec in specs.items() if ref not in opened}
+    varying = [ref for ref in varying if ref in active]
+    graph = {net: set() for net in nodes}
+    for a, b, *_ in active.values():
+        graph[a].add(b)
+        graph[b].add(a)
+    seen = set(fixed)
+    todo = list(seen)
+    while todo:
+        fresh = graph[todo.pop()] - seen
+        todo.extend(fresh)
+        seen.update(fresh)
+    if nodes - seen:
+        raise FloatingNodes("浮空节点 " + ", ".join(sorted(nodes - seen)))
     cases = [{}]
     if varying:
         cases.extend(
@@ -98,24 +121,33 @@ def solve(state, plan):
             for v in itertools.product((-1, 1), repeat=len(varying))
         )
     samples = []
-    for corner in cases:
+    for i, corner in enumerate(cases):
+        if checkpoint and i % 16 == 0:
+            checkpoint()
         edges = [
             (a, b, r * (1 + corner.get(ref, 0) * tol))
-            for ref, (a, b, r, tol, _) in specs.items()
+            for ref, (a, b, r, tol, _) in active.items()
         ]
         v = solve_nodes(edges, fixed)
         p = {
             ref: number(1000 * (v[a] - v[b]) ** 2 / r)
-            for ref, (a, b, r) in zip(specs, edges, strict=True)
+            for ref, (a, b, r) in zip(active, edges, strict=True)
         }
+        p.update({ref: 0.0 for ref in opened})
         samples.append((v, p))
     issues = []
     spans = {}
+    voltage_margins = {}
+    critical = {}
     for k, (lo, hi) in plan["limits_v"].items():
         if number(lo) > number(hi):
             raise ValueError(k + " 电压上下限反向")
         values = [v[k] for v, _ in samples]
         spans[k] = [min(values), max(values)]
+        low, high = spans[k]
+        v = low if low - lo <= hi - high else high
+        voltage_margins[k] = number(min(low - lo, hi - high) * 1000)
+        critical[k] = {"v": v, "corner": cases[values.index(v)]}
         if min(values) < lo or max(values) > hi:
             issues.append(f"{k} 电压超出 {lo}–{hi} V")
     peak = {ref: max(p[ref] for _, p in samples) for ref in specs}
@@ -134,5 +166,12 @@ def solve(state, plan):
         "nominal_v": samples[0][0],
         "range_v": spans,
         "peak_mw": peak,
-        "plan_id": digest(plan),
+        "margin_mv": voltage_margins,
+        "margin_mw": {ref: specs[ref][-1] - value for ref, value in peak.items()},
+        "critical_voltage": critical,
+        "critical_power": {
+            ref: cases[max(range(len(samples)), key=lambda i: samples[i][1][ref])]
+            for ref in active
+        },
+        "plan_id": digest([plan, sorted(opened)]) if opened else digest(plan),
     }

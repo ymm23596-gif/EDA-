@@ -8,7 +8,11 @@
 
 ## 用你常用的 AI 开始
 
-**v0.9.0**　[全自动模式、装配选择和完工检查](docs/任务模式.md) · [改版复核技能](skills/eda-eco-review/SKILL.md) · [电源仿真记录](docs/报告/v0.9.0/spice.json)
+**v0.10.0**　[多工况直流复核与故障演练](docs/多工况复核.md) · [离线示例报告](docs/报告/v0.10.0/S14.html) · [S14 技能](skills/eda-dc-scenarios/SKILL.md)
+
+用 `python -B -X utf8 src/s14.py --example --html` 比较 7 种供电、阻值与开路条件。正常超限进入改图决策，演练影响单独列出。完工检查现在支持 `--history` 追溯同版记录。
+
+**任务控制**　[全自动模式、装配选择和完工检查](docs/任务模式.md) · [改版复核技能](skills/eda-eco-review/SKILL.md) · [电源仿真记录](docs/报告/v0.9.0/spice.json)
 
 在任务中说“开启全自动模式”，AI 会持续代选到本次任务结束。**可能误判需求、选错器件或造成返工及打样损失。** 随时说“结束全自动模式”即可恢复逐题确认。简单电路画图前单独选择插件、贴片或混合装配。设计完成后可分别选择校验和仿真。
 
@@ -40,7 +44,7 @@
 
 [查看 v0.5.0 升级与验证报告（PDF）](docs/报告/EDA-Upgrade-v0.5.0.pdf) · [回归记录核验](tests/case-41-regression/输入说明.md) · [按板数预筛物料](tests/case-42-bom/输入说明.md) · [同批交付复核](tests/case-43-release/输入说明.md)
 
-18 个流程模块和 13 个专项包均已接入工具，共有 [59 个工具案例](docs/验收表.md)。验证范围随案例列出。
+18 个流程模块和 14 个专项包均已接入工具，共有 [61 个工具案例](docs/验收表.md)。验证范围随案例列出。
 
 已集成 00 主控、[M01 启动与需求](modules/M01.md)、[M02 方案与选型](modules/M02.md)、[M03 手册研读](modules/M03.md)、[M04 原理图检查](modules/M04.md)、[M05 PCB 前置检查](modules/M05.md)、[M06 布局复核](modules/M06.md)、[M07 布线复核](modules/M07.md)、[M08 板级收尾](modules/M08.md)、[M09 DRC 闭环](modules/M09.md)、[M10 按需外壳](modules/M10.md)、[M11 交付发布](modules/M11.md)、[M12 收尾复盘](modules/M12.md)、[M13 服务器化部署](modules/M13.md)、[M14 脚本化流水线](modules/M14.md)、[M15 电源与仿真验证](modules/M15.md)、[M16 嵌入式软硬件协同](modules/M16.md)、[M17 首板故障联合诊断](modules/M17.md)和 [M18 元件功能手册](modules/M18.md)。两套 STM32 参考板使用 **L2 常规产品级、标准工程执行、A 入口**。当前状态见 [.eda-master/state.json](.eda-master/state.json) 和[交接备忘](.eda-master/handoff.md)。
 

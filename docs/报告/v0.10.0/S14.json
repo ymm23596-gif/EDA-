@@ -1,0 +1,459 @@
+{
+  "analysis": "s14",
+  "plan_id": "2e039f28d6158ef7c5d8de8029151a7505f3ee92e6dedd54f603f6fbafd24f46",
+  "fingerprint": "S14-demo-01",
+  "data_kind": "fixture",
+  "status": "故障影响待复核",
+  "evidence": "节点电压法解析估算，ngspice-47 仅复核各工况标称阻值工作点",
+  "issues": [],
+  "fault_observations": [
+    "R1 漂移 +20% · SENSE 电压超出 1.55–1.75 V",
+    "R1 开路 · SENSE 电压超出 1.55–1.75 V",
+    "R2 开路 · SENSE 电压超出 1.55–1.75 V",
+    "两支路同时开路 · 浮空节点 SENSE"
+  ],
+  "incomplete": [],
+  "scenarios": [
+    {
+      "name": "标称",
+      "kind": "normal",
+      "change": {},
+      "status": "所列直流工况通过",
+      "evidence": "节点电压法解析估算，仅含指定电阻、理想电压源与容差角点",
+      "issues": [],
+      "external_open": [],
+      "basis": null,
+      "cases": 5,
+      "nominal_v": {
+        "VIN": 3.3,
+        "GND": 0,
+        "SENSE": 1.65
+      },
+      "range_v": {
+        "SENSE": [
+          1.6334999999999997,
+          1.6664999999999999
+        ]
+      },
+      "peak_mw": {
+        "R1": 0.27499999999999997,
+        "R2": 0.27499999999999997
+      },
+      "margin_mv": {
+        "SENSE": 83.49999999999969
+      },
+      "margin_mw": {
+        "R1": 4.725,
+        "R2": 4.725
+      },
+      "critical_voltage": {
+        "SENSE": {
+          "v": 1.6334999999999997,
+          "corner": {
+            "R1": 1,
+            "R2": -1
+          }
+        }
+      },
+      "critical_power": {
+        "R1": {
+          "R1": -1,
+          "R2": -1
+        },
+        "R2": {
+          "R1": -1,
+          "R2": -1
+        }
+      },
+      "plan_id": "4318662ea32c0a2379baeb37e6374607e34f399cb5e2937be15d7d1a8e76a68d",
+      "spice": {
+        "tool": "ngspice-47",
+        "deck_id": "3080e6c6fcb30b21bb82bba2e04f03049125ae3fc311ceac373dc0209b8bdc92",
+        "volts": {
+          "GND": 0.0,
+          "SENSE": 1.65,
+          "VIN": 3.3
+        },
+        "max_error_v": 0.0,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "供电下限",
+      "kind": "normal",
+      "change": {
+        "fixed_v": {
+          "VIN": 3.135
+        }
+      },
+      "status": "所列直流工况通过",
+      "evidence": "节点电压法解析估算，仅含指定电阻、理想电压源与容差角点",
+      "issues": [],
+      "external_open": [],
+      "basis": null,
+      "cases": 5,
+      "nominal_v": {
+        "VIN": 3.135,
+        "GND": 0,
+        "SENSE": 1.5675
+      },
+      "range_v": {
+        "SENSE": [
+          1.5518249999999998,
+          1.5831749999999998
+        ]
+      },
+      "peak_mw": {
+        "R1": 0.24818749999999995,
+        "R2": 0.24818749999999995
+      },
+      "margin_mv": {
+        "SENSE": 1.8249999999997435
+      },
+      "margin_mw": {
+        "R1": 4.7518125,
+        "R2": 4.7518125
+      },
+      "critical_voltage": {
+        "SENSE": {
+          "v": 1.5518249999999998,
+          "corner": {
+            "R1": 1,
+            "R2": -1
+          }
+        }
+      },
+      "critical_power": {
+        "R1": {
+          "R1": -1,
+          "R2": -1
+        },
+        "R2": {
+          "R1": -1,
+          "R2": -1
+        }
+      },
+      "plan_id": "01347249728c64768eab672650b5b9f45b0362fd346fb8f8159b2d15f69be302",
+      "spice": {
+        "tool": "ngspice-47",
+        "deck_id": "cc34253eb5c74232433e0a880d4123d2d198cca14da170040d6500246643b8db",
+        "volts": {
+          "GND": 0.0,
+          "SENSE": 1.5675,
+          "VIN": 3.135
+        },
+        "max_error_v": 0.0,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "供电上限",
+      "kind": "normal",
+      "change": {
+        "fixed_v": {
+          "VIN": 3.465
+        }
+      },
+      "status": "所列直流工况通过",
+      "evidence": "节点电压法解析估算，仅含指定电阻、理想电压源与容差角点",
+      "issues": [],
+      "external_open": [],
+      "basis": null,
+      "cases": 5,
+      "nominal_v": {
+        "VIN": 3.465,
+        "GND": 0,
+        "SENSE": 1.7324999999999997
+      },
+      "range_v": {
+        "SENSE": [
+          1.715175,
+          1.749825
+        ]
+      },
+      "peak_mw": {
+        "R1": 0.30318749999999994,
+        "R2": 0.30318749999999994
+      },
+      "margin_mv": {
+        "SENSE": 0.17500000000003624
+      },
+      "margin_mw": {
+        "R1": 4.6968125,
+        "R2": 4.6968125
+      },
+      "critical_voltage": {
+        "SENSE": {
+          "v": 1.749825,
+          "corner": {
+            "R1": -1,
+            "R2": 1
+          }
+        }
+      },
+      "critical_power": {
+        "R1": {
+          "R1": -1,
+          "R2": -1
+        },
+        "R2": {
+          "R1": -1,
+          "R2": -1
+        }
+      },
+      "plan_id": "8c9ccddf68cae7ce34564d96f3bcdbdc8ec19b08092c92006b9c18c1ab3c69e9",
+      "spice": {
+        "tool": "ngspice-47",
+        "deck_id": "f056a0c5b93c6acf4e99466b96e212c5f6985a74dc6852c560e42f6ff33f7c50",
+        "volts": {
+          "GND": 0.0,
+          "SENSE": 1.7325,
+          "VIN": 3.465
+        },
+        "max_error_v": 2.220446049250313e-16,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "R1 漂移 +20%",
+      "kind": "fault",
+      "change": {
+        "ohm": {
+          "R1": 12000
+        }
+      },
+      "status": "发现问题",
+      "evidence": "节点电压法解析估算，仅含指定电阻、理想电压源与容差角点",
+      "issues": [
+        "SENSE 电压超出 1.55–1.75 V"
+      ],
+      "external_open": [],
+      "basis": null,
+      "cases": 5,
+      "nominal_v": {
+        "VIN": 3.3,
+        "GND": 0,
+        "SENSE": 1.4999999999999998
+      },
+      "range_v": {
+        "SENSE": [
+          1.483651226158038,
+          1.516378525932666
+        ]
+      },
+      "peak_mw": {
+        "R1": 0.2727272727272727,
+        "R2": 0.22766374593165595
+      },
+      "margin_mv": {
+        "SENSE": -66.34877384196214
+      },
+      "margin_mw": {
+        "R1": 4.7272727272727275,
+        "R2": 4.772336254068344
+      },
+      "critical_voltage": {
+        "SENSE": {
+          "v": 1.483651226158038,
+          "corner": {
+            "R1": 1,
+            "R2": -1
+          }
+        }
+      },
+      "critical_power": {
+        "R1": {
+          "R1": -1,
+          "R2": -1
+        },
+        "R2": {
+          "R1": -1,
+          "R2": 1
+        }
+      },
+      "plan_id": "bdf998cba8df04e686431d1decb5e135526b6138bbaff7390acd7772f2a1ca63",
+      "spice": {
+        "tool": "ngspice-47",
+        "deck_id": "38e8ca6644040b102072aeef4c4e8134889e957a043b0e7f19c8a839dc1e6077",
+        "volts": {
+          "GND": 0.0,
+          "SENSE": 1.5,
+          "VIN": 3.3
+        },
+        "max_error_v": 2.220446049250313e-16,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "R1 开路",
+      "kind": "fault",
+      "change": {
+        "open": [
+          "R1"
+        ]
+      },
+      "status": "发现问题",
+      "evidence": "节点电压法解析估算，仅含指定电阻、理想电压源与容差角点",
+      "issues": [
+        "SENSE 电压超出 1.55–1.75 V"
+      ],
+      "external_open": [],
+      "basis": null,
+      "cases": 3,
+      "nominal_v": {
+        "VIN": 3.3,
+        "GND": 0,
+        "SENSE": 0.0
+      },
+      "range_v": {
+        "SENSE": [
+          0.0,
+          0.0
+        ]
+      },
+      "peak_mw": {
+        "R1": 0.0,
+        "R2": 0.0
+      },
+      "margin_mv": {
+        "SENSE": -1550.0
+      },
+      "margin_mw": {
+        "R1": 5.0,
+        "R2": 5.0
+      },
+      "critical_voltage": {
+        "SENSE": {
+          "v": 0.0,
+          "corner": {}
+        }
+      },
+      "critical_power": {
+        "R2": {}
+      },
+      "plan_id": "dbc7b9be39768e96300017c1fa22d8e6b487837222a0c78c28c56a39534f855e",
+      "spice": {
+        "tool": "ngspice-47",
+        "deck_id": "2438ef7fe002a75011fd48894d756443254a05eee37f0cda01470bc27ac61a05",
+        "volts": {
+          "GND": 0.0,
+          "SENSE": 0.0,
+          "VIN": 3.3
+        },
+        "max_error_v": 0.0,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "R2 开路",
+      "kind": "fault",
+      "change": {
+        "open": [
+          "R2"
+        ]
+      },
+      "status": "发现问题",
+      "evidence": "节点电压法解析估算，仅含指定电阻、理想电压源与容差角点",
+      "issues": [
+        "SENSE 电压超出 1.55–1.75 V"
+      ],
+      "external_open": [],
+      "basis": null,
+      "cases": 3,
+      "nominal_v": {
+        "VIN": 3.3,
+        "GND": 0,
+        "SENSE": 3.3
+      },
+      "range_v": {
+        "SENSE": [
+          3.2999999999999994,
+          3.3
+        ]
+      },
+      "peak_mw": {
+        "R1": 1.9526260030223065e-32,
+        "R2": 0.0
+      },
+      "margin_mv": {
+        "SENSE": -1549.9999999999998
+      },
+      "margin_mw": {
+        "R1": 5.0,
+        "R2": 5.0
+      },
+      "critical_voltage": {
+        "SENSE": {
+          "v": 3.3,
+          "corner": {}
+        }
+      },
+      "critical_power": {
+        "R1": {
+          "R1": 1
+        }
+      },
+      "plan_id": "f1ac5bf0c16d66f9593b10ca8144e37803e7038edb78ae7c791cb1696f5e3d74",
+      "spice": {
+        "tool": "ngspice-47",
+        "deck_id": "6bd67366e0e748ce6926c5a20afb44930e5d8742d59aeb5fa7f325140823decd",
+        "volts": {
+          "GND": 0.0,
+          "SENSE": 3.3,
+          "VIN": 3.3
+        },
+        "max_error_v": 0.0,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "两支路同时开路",
+      "kind": "fault",
+      "change": {
+        "open": [
+          "R1",
+          "R2"
+        ]
+      },
+      "status": "浮空",
+      "issues": [
+        "浮空节点 SENSE"
+      ],
+      "cases": 0
+    }
+  ],
+  "cases": 26,
+  "spice_runs": 6,
+  "limits_v": {
+    "SENSE": [
+      1.55,
+      1.75
+    ]
+  },
+  "fixed_v": {
+    "VIN": 3.3,
+    "GND": 0
+  },
+  "resistors": {
+    "R1": {
+      "ohm": 10000,
+      "tol": 0.01,
+      "max_mw": 5
+    },
+    "R2": {
+      "ohm": 10000,
+      "tol": 0.01,
+      "max_mw": 5
+    }
+  },
+  "connections": {
+    "R1": {
+      "1": "VIN",
+      "2": "SENSE"
+    },
+    "R2": {
+      "1": "SENSE",
+      "2": "GND"
+    }
+  }
+}

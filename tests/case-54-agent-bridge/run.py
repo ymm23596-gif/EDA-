@@ -146,7 +146,7 @@ def run():
         "scope": "本地标准输入输出与离线网页，未连接外部宿主",
         "tools": 8,
         "unauthorized_rejected": True,
-        "modules": 32,
+        "modules": 33,
     }
 
 

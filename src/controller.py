@@ -6,7 +6,7 @@ import math
 import subprocess
 
 MODULES = {f"M{n:02}": n if n < 18 else 35 for n in range(1, 19)}
-PACKS = {f"S{n}": n + 17 for n in range(1, 14)}
+PACKS = {f"S{n}": n + 17 for n in range(1, 14)} | {"S14":61}
 CASES = {**MODULES, **PACKS, "M00": 36}
 INTEGRATION = (
     "case-31-eda-doctor",
@@ -38,7 +38,7 @@ INTEGRATION = (
     "case-59-eco-review",
     "case-60-review-records",
 )
-MASTER_SHA256 = "8e2ec771f69de28d50263c5592939e75b3ce46e17dce30f762110cea8e0137f5"
+MASTER_SHA256 = "d371473b34afc4e092934916e8c3ddd399883026057df17f64793d83fa5b59ba"
 
 
 def _unique(items):
@@ -81,7 +81,7 @@ def master_ok(root):
 
 def engine_digest(root):
     """跨系统统一换行，新增、改名、删除任一依赖均改变指纹。"""
-    paths = [root / name for name in ("AGENTS.md", "GEMINI.md", "skills/pcb-skill/current.json")]
+    paths = [root / name for name in ("AGENTS.md", "GEMINI.md", "skills/pcb-skill/current.json", "skills/eda-dc-scenarios/SKILL.md", "skills/eda-eco-review/SKILL.md")]
     for folder in ("src", "modules"):
         paths.extend(
             p

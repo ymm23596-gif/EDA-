@@ -1177,6 +1177,15 @@
     "offline_page": "docs/模型接入助手.html",
     "mcp_tools": 8
   },
+  "scenario_upgrade": {
+    "version": "v0.10.0",
+    "pack": "S14",
+    "entry": "src/s14.py",
+    "skill": "skills/eda-dc-scenarios/SKILL.md",
+    "guide": "docs/多工况复核.md",
+    "fixture": "docs/报告/v0.10.0/S14.json",
+    "cases": [60, 61]
+  },
   "task_control_upgrade": {
     "version": "v0.9.0",
     "default": "逐题确认",

@@ -1,0 +1,72 @@
+{
+  "data_kind": "fixture",
+  "analysis": "s14",
+  "fingerprint": "S14-demo-01",
+  "fixed_v": {
+    "VIN": 3.3,
+    "GND": 0
+  },
+  "resistors": {
+    "R1": {
+      "ohm": 10000,
+      "tol": 0.01,
+      "max_mw": 5
+    },
+    "R2": {
+      "ohm": 10000,
+      "tol": 0.01,
+      "max_mw": 5
+    }
+  },
+  "limits_v": {
+    "SENSE": [
+      1.55,
+      1.75
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "供电下限",
+      "kind": "normal",
+      "fixed_v": {
+        "VIN": 3.135
+      }
+    },
+    {
+      "name": "供电上限",
+      "kind": "normal",
+      "fixed_v": {
+        "VIN": 3.465
+      }
+    },
+    {
+      "name": "R1 漂移 +20%",
+      "kind": "fault",
+      "ohm": {
+        "R1": 12000
+      }
+    },
+    {
+      "name": "R1 开路",
+      "kind": "fault",
+      "open": [
+        "R1"
+      ]
+    },
+    {
+      "name": "R2 开路",
+      "kind": "fault",
+      "open": [
+        "R2"
+      ]
+    },
+    {
+      "name": "两支路同时开路",
+      "kind": "fault",
+      "open": [
+        "R1",
+        "R2"
+      ]
+    }
+  ]
+}

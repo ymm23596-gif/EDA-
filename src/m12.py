@@ -339,6 +339,13 @@ def main():
             "scenario": "跨板移植 · "+transfer["grade"], "before": 0,
             "after": len(state["schematic"]["handoff"]["S13"]["components"]),
             "unit": "移入器件数", "unmet": ["实板验证单独归档"]}
+    if not args.example and post.get("simulate",{}).get("analysis")=="s14":
+        sim=post["simulate"]
+        record["triggered"]=sorted(set(record.get("triggered",[]))|{"S14"})
+        record.setdefault("matrix",{})["S14"]={
+            "scenario":"直流多工况 · "+sim["status"],"before":1,
+            "after":len(sim["scenarios"]),"unit":"工况数",
+            "unmet":sim["issues"]+sim["fault_observations"]+sim["incomplete"]}
     result = report(state, record, manifest)
     if transfer:
         result["report"] += f"\n## S13 子系统移植\n\n参考级。回归记录 {transfer['binding']}。\n"

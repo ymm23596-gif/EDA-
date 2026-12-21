@@ -1,0 +1,23 @@
+{
+  "schematic": {
+    "data_kind": "fixture",
+    "fingerprint": "S14-demo-01",
+    "handoff": {
+      "pin_nets": {
+        "R1": {
+          "1": "VIN",
+          "2": "SENSE"
+        },
+        "R2": {
+          "1": "SENSE",
+          "2": "GND"
+        }
+      },
+      "networks": {
+        "VIN": {},
+        "SENSE": {},
+        "GND": {}
+      }
+    }
+  }
+}

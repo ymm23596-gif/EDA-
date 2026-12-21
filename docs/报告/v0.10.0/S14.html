@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>S14 · 直流工况与故障复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Microsoft YaHei',sans-serif;background:#eff3f3;color:#17333e;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:4% 3%;overflow-wrap:anywhere}header{background:#102f38;color:#fff;border-radius:20px;padding:4% 5%}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.top span{color:var(--accent,#89e8cc);font-weight:bold}h1{font-size:clamp(25px,4vw,39px);margin:24px 0 0}
+.metrics,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}.metrics{border-top:1px solid #467177;padding-top:18px;color:#c7dfe3}
+.metrics strong{display:block;font-size:30px;color:#a1efcb}h2{margin:32px 0 12px;font-size:21px}h3{margin:10px 0;font-size:20px}
+article,footer,.note{background:white;border:1px solid #d7e4e5;padding:22px;border-radius:14px;break-inside:avoid}
+.alert,.note{--accent:#b14520}.ok{--accent:#006c60}article p,.note{color:var(--accent);font-weight:bold}
+small,.caption{color:#526b74;font-weight:400}summary{cursor:pointer;color:#255569}details{border-top:1px solid #ebeeee;padding-top:12px}details div{padding-top:12px}
+.rail{height:12px;margin:10px 0 4px;width:100%;position:relative;background:#f4f4f4;overflow:hidden}.rail i,.rail b{position:absolute;height:100%;background:#cce6e3}.rail b{background:var(--accent);height:6px;top:3px}
+table{font-size:13px;width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:6px 4px;border-top:1px solid #dce8ea}hr{border:0;border-top:1px solid #d7e4e5}
+@media print{body{background:white}header,.rail{print-color-adjust:exact}details>div{display:block}summary{display:none}}
+</style>
+    <main><header><div class="top"><b>EDA 智绘大师　/　S14</b><span>合成案例</span></div>
+    <h1>直流工况与故障复核</h1><p>故障影响待复核　·　26 组解析计算　·　6 个 SPICE 工作点</p>
+    <div class="metrics"><div>正常工况最小电压余量<strong>0.175 mV</strong>供电上限 / SENSE</div>
+    <div>正常工况最小功耗余量<strong>4.696813 mW</strong>供电上限 / R1</div></div></header>
+    <p class="caption">浅色带为允许范围，深色条为采样范围，各图按本工况缩放。负余量表示越限。故障演练单独评估。</p>
+    <h2>正常工况 <small> / 03</small></h2><div class="grid"><article class="ok"><div class="top"><span>正常工况</span><small>5 组计算 · ngspice-47 最大偏差 0 V</small></div>
+    <h3>标称</h3><div class="chart"><strong>SENSE</strong>　1.6335 – 1.6665 V
+         <div class="rail"><i style="left:0.0000%;width:100.0000%"></i>
+         <b style="left:clamp(0px,41.7500%,calc(100% - 3px));width:max(3px,16.5000%)"></b></div>
+         <small>验收范围 1.55 – 1.75 V</small></div>
+    <p>所列阈值内</p>
+    <details><summary>查看工况和余量</summary><div>采用基准参数<table><tr><th>对象</th><th>临界结果</th><th>余量</th><th>依据</th></tr><tr><td>SENSE</td><td>1.6335 V</td><td>83.5 mV</td><td>R1 上限、R2 下限</td></tr><tr><td>R1</td><td>0.275 mW</td><td>4.725 mW</td><td>采样峰值</td></tr><tr><td>R2</td><td>0.275 mW</td><td>4.725 mW</td><td>采样峰值</td></tr></table></div></details></article><article class="ok"><div class="top"><span>正常工况</span><small>5 组计算 · ngspice-47 最大偏差 0 V</small></div>
+    <h3>供电下限</h3><div class="chart"><strong>SENSE</strong>　1.551825 – 1.583175 V
+         <div class="rail"><i style="left:0.0000%;width:100.0000%"></i>
+         <b style="left:clamp(0px,0.9125%,calc(100% - 3px));width:max(3px,15.6750%)"></b></div>
+         <small>验收范围 1.55 – 1.75 V</small></div>
+    <p>所列阈值内</p>
+    <details><summary>查看工况和余量</summary><div>VIN = 3.135 V<table><tr><th>对象</th><th>临界结果</th><th>余量</th><th>依据</th></tr><tr><td>SENSE</td><td>1.551825 V</td><td>1.825 mV</td><td>R1 上限、R2 下限</td></tr><tr><td>R1</td><td>0.2481875 mW</td><td>4.751812 mW</td><td>采样峰值</td></tr><tr><td>R2</td><td>0.2481875 mW</td><td>4.751812 mW</td><td>采样峰值</td></tr></table></div></details></article><article class="ok"><div class="top"><span>正常工况</span><small>5 组计算 · ngspice-47 最大偏差 2.220446e-16 V</small></div>
+    <h3>供电上限</h3><div class="chart"><strong>SENSE</strong>　1.715175 – 1.749825 V
+         <div class="rail"><i style="left:0.0000%;width:100.0000%"></i>
+         <b style="left:clamp(0px,82.5875%,calc(100% - 3px));width:max(3px,17.3250%)"></b></div>
+         <small>验收范围 1.55 – 1.75 V</small></div>
+    <p>所列阈值内</p>
+    <details><summary>查看工况和余量</summary><div>VIN = 3.465 V<table><tr><th>对象</th><th>临界结果</th><th>余量</th><th>依据</th></tr><tr><td>SENSE</td><td>1.749825 V</td><td>0.175 mV</td><td>R1 下限、R2 上限</td></tr><tr><td>R1</td><td>0.3031875 mW</td><td>4.696813 mW</td><td>采样峰值</td></tr><tr><td>R2</td><td>0.3031875 mW</td><td>4.696813 mW</td><td>采样峰值</td></tr></table></div></details></article></div><h2>故障演练 <small> / 04</small></h2><div class="grid"><article class="alert"><div class="top"><span>故障演练</span><small>5 组计算 · ngspice-47 最大偏差 2.220446e-16 V</small></div>
+    <h3>R1 漂移 +20%</h3><div class="chart"><strong>SENSE</strong>　1.483651 – 1.516379 V
+         <div class="rail"><i style="left:24.9105%;width:75.0895%"></i>
+         <b style="left:clamp(0px,0.0000%,calc(100% - 3px));width:max(3px,12.2874%)"></b></div>
+         <small>验收范围 1.55 – 1.75 V</small></div>
+    <p>SENSE 电压超出 1.55–1.75 V</p>
+    <details><summary>查看工况和余量</summary><div>R1 = 12000 Ω<table><tr><th>对象</th><th>临界结果</th><th>余量</th><th>依据</th></tr><tr><td>SENSE</td><td>1.483651 V</td><td>-66.34877 mV</td><td>R1 上限、R2 下限</td></tr><tr><td>R1</td><td>0.2727273 mW</td><td>4.727273 mW</td><td>采样峰值</td></tr><tr><td>R2</td><td>0.2276637 mW</td><td>4.772336 mW</td><td>采样峰值</td></tr></table></div></details></article><article class="alert"><div class="top"><span>故障演练</span><small>3 组计算 · ngspice-47 最大偏差 0 V</small></div>
+    <h3>R1 开路</h3><div class="chart"><strong>SENSE</strong>　0 – 0 V
+         <div class="rail"><i style="left:88.5714%;width:11.4286%"></i>
+         <b style="left:clamp(0px,0.0000%,calc(100% - 3px));width:max(3px,0.0000%)"></b></div>
+         <small>验收范围 1.55 – 1.75 V</small></div>
+    <p>SENSE 电压超出 1.55–1.75 V</p>
+    <details><summary>查看工况和余量</summary><div>R1 开路<table><tr><th>对象</th><th>临界结果</th><th>余量</th><th>依据</th></tr><tr><td>SENSE</td><td>0 V</td><td>-1550 mV</td><td>标称阻值</td></tr><tr><td>R1</td><td>0 mW</td><td>5 mW</td><td>采样峰值</td></tr><tr><td>R2</td><td>0 mW</td><td>5 mW</td><td>采样峰值</td></tr></table></div></details></article><article class="alert"><div class="top"><span>故障演练</span><small>3 组计算 · ngspice-47 最大偏差 0 V</small></div>
+    <h3>R2 开路</h3><div class="chart"><strong>SENSE</strong>　3.3 – 3.3 V
+         <div class="rail"><i style="left:0.0000%;width:11.4286%"></i>
+         <b style="left:clamp(0px,100.0000%,calc(100% - 3px));width:max(3px,0.0000%)"></b></div>
+         <small>验收范围 1.55 – 1.75 V</small></div>
+    <p>SENSE 电压超出 1.55–1.75 V</p>
+    <details><summary>查看工况和余量</summary><div>R2 开路<table><tr><th>对象</th><th>临界结果</th><th>余量</th><th>依据</th></tr><tr><td>SENSE</td><td>3.3 V</td><td>-1550 mV</td><td>标称阻值</td></tr><tr><td>R1</td><td>1.952626e-32 mW</td><td>5 mW</td><td>采样峰值</td></tr><tr><td>R2</td><td>0 mW</td><td>5 mW</td><td>采样峰值</td></tr></table></div></details></article><article class="alert"><div class="top"><span>故障演练</span><small>0 组计算</small></div>
+    <h3>两支路同时开路</h3>
+    <p>浮空节点 SENSE</p>
+    <details><summary>查看工况和余量</summary><div>R1 开路 · R2 开路</div></details></article></div>
+    <h2>模型与证据</h2><footer>VIN 3.3 V<br>GND 0 V<br>R1 10000 Ω ±1% · VIN ↔ SENSE · 上限 5 mW<br>R2 10000 Ω ±1% · SENSE ↔ GND · 上限 5 mW<hr>节点电压法解析估算，ngspice-47 仅复核各工况标称阻值工作点。仅覆盖指定线性电阻和理想电压源，容差取标称及角点组合。功耗按采样值统计。报告不代表实板测试或生产放行。<p>原理图指纹 S14-demo-01<br>工况指纹 2e039f28d6158ef7c5d8de8029151a7505f3ee92e6dedd54f603f6fbafd24f46</p></footer></main></html>

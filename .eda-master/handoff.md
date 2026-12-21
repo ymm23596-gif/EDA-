@@ -1,3 +1,7 @@
+# v0.10.0 · S14 多工况复核
+
+S14 已接入可选完工检查、M12 技能矩阵和模型模块目录。执行前读取 skills/eda-dc-scenarios/SKILL.md。仅正常超限进入改图决策，演练影响、工具缺失和实测缺口单列。合成案例和复现步骤见 docs/多工况复核.md。本轮没有接管或改动既有工程。
+
 # v0.9.0 · 任务委托与完工检查
 
 本轮只升级工具。实际委托以 src/task_mode.py status 为准，随时 off 恢复逐题。设计结束后用 src/postflight.py 按选择核对工程，缺会话或模型要列明未验证项。改版读取 skills/eda-eco-review/SKILL.md。用法及测试范围见 docs/任务模式.md。
