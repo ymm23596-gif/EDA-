@@ -1,0 +1,58 @@
+{
+  "revision": "T17–T20 阻值匹配、双时钟漂移、分流测流与差分时差 · 合成算例",
+  "tools": [
+    "T17",
+    "T18",
+    "T19",
+    "T20"
+  ],
+  "data": {
+    "T17": {
+      "targets_ohm": [
+        109,
+        120,
+        140
+      ],
+      "stocked_ohm": [
+        100,
+        118,
+        122
+      ],
+      "allowed_pct": 5
+    },
+    "T18": {
+      "clock_a_ppm": 20,
+      "clock_b_ppm": 30,
+      "seconds": [
+        10,
+        60,
+        3600
+      ],
+      "budget_ms": 3
+    },
+    "T19": {
+      "shunt_mohm": 10,
+      "tolerance_pct": 1,
+      "offset_uv": 50,
+      "readings_mv": [
+        -10,
+        0,
+        10
+      ]
+    },
+    "T20": {
+      "pairs_mm": {
+        "RX": [
+          10,
+          10.5
+        ],
+        "TX": [
+          15.4,
+          14
+        ]
+      },
+      "delay_ps_mm": 6,
+      "limit_ps": 3
+    }
+  }
+}
