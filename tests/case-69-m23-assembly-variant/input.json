@@ -1,0 +1,29 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "M23": {
+      "variant": "demo-basic",
+      "master": {
+        "U1": "MCU-A",
+        "R1": "10K",
+        "R2": "0R",
+        "J1": "HDR"
+      },
+      "bom": {
+        "U1": "MCU-A",
+        "R1": "10K",
+        "J1": "HDR"
+      },
+      "placements": [
+        "U1",
+        "R1"
+      ],
+      "dnp": [
+        "R2"
+      ],
+      "manual": [
+        "J1"
+      ]
+    }
+  }
+}
