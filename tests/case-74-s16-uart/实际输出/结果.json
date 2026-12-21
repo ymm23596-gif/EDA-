@@ -10,8 +10,18 @@
         "values": {
           "divisor": 26,
           "baud": 115384.61538461539,
-          "worst_pct": 0.1752811999574444,
-          "margin_pct": 0.8247188000425556
+          "worst_pct": 0.17528119995743377,
+          "margin_pct": 0.8247188000425663,
+          "feasible_divisors": [
+            26,
+            26
+          ],
+          "evaluated_divisor": 26,
+          "evaluated_margin_pct": 0.8247188000425663,
+          "error_range_pct": [
+            0.14523312295923665,
+            0.17528119995743377
+          ]
         },
         "issues": []
       }

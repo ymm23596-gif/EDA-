@@ -34,6 +34,32 @@ invalid["checks"]["S16"]["unknown"] = True
 reject(invalid)
 x["divisors"] = [10, 5]
 reject(changed)
+
+
+def updated():
+    return deepcopy(job)
+
+
+def inspect(data):
+    return review(data)["results"]["S16"]
+
+
+j = updated()
+c = j["checks"]["S16"]
+c.update(
+    clock_hz=16160000,
+    peer_baud=1000000,
+    local_ppm=0,
+    peer_ppm=0,
+    divisors=[1, 10],
+    limit_pct=1,
+)
+assert inspect(j)["ok"] and inspect(j)["values"]["feasible_divisors"] == [1, 1]
+c["configured"] = 2
+assert not inspect(j)["ok"]
+c["limit_pct"] = 0.99999
+assert inspect(j)["values"]["feasible_divisors"] is None
+
 print(
     json.dumps(
         {
