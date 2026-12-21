@@ -35,6 +35,16 @@ x["vin_v"] = [3.5, 10]
 assert len(inspect(x)["issues"]) == 2
 bad = inspect(x)
 assert not bad["ok"] and bad["issues"], bad
+w = read_json(next(CASE.parent.glob("case-83-*/input.json")))["checks"]["S21"]
+w["supply_max_v"] = 5.2
+j = {
+    "revision": "test",
+    "checks": {"S21": w, "S22": dict(original, feed_branch="CTRL")},
+}
+assert review(j)["ok"] and v["thermal_limit_ma"] > 200
+w["branches"][0]["loop_mohm"] = 400
+assert review(j)["results"]["S21"]["ok"] and not review(j)["results"]["S22"]["ok"]
+
 print(
     json.dumps(
         {"fixture": valid, "blocked": bad["issues"], "invalid_input_rejected": True},

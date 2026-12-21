@@ -8,6 +8,8 @@
       "S22": {
         "ok": true,
         "values": {
+          "thermal_limit_ma": 455.73333333333335,
+          "ambient_max_c": 80.688,
           "dropout_margin_v": 1.0,
           "loss_mw": 405.2,
           "junction_c": 74.312,
