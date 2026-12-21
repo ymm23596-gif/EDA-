@@ -1,0 +1,31 @@
+{
+  "fixture": {
+    "revision": "demo-r1",
+    "input_sha256": "c0a63a5e6e3add321aceee9609abd68762e870a8d0b4f3a465d49980deac292c",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "S15": {
+        "ok": true,
+        "values": {
+          "allowed_ohm": [
+            966.6666666666666,
+            3540.658562492624
+          ],
+          "actual_ohm": [
+            2326.5,
+            2373.5
+          ],
+          "rise_ns": 201.106655,
+          "rise_margin_ns": 98.89334500000001,
+          "sink_margin_ma": 1.7534923705136471
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "上升时间超限"
+  ],
+  "invalid_input_rejected": true
+}

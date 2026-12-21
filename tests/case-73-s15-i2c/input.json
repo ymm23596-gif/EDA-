@@ -1,0 +1,22 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "S15": {
+      "vdd_max_v": 3.3,
+      "vol_max_v": 0.4,
+      "sink_ma": 3,
+      "bus_max_pf": 100,
+      "rise_limit_ns": 300,
+      "pullups": [
+        [
+          4700,
+          1
+        ],
+        [
+          4700,
+          1
+        ]
+      ]
+    }
+  }
+}
