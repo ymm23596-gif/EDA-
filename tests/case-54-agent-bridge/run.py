@@ -85,6 +85,8 @@ def run():
     reqs.append(("tools/call",{"name":"eda_workbench","arguments":full}))
     upgraded=json.loads((ROOT/"tests/case-106-bench-review/input.json").read_text("utf8"))
     reqs.append(("tools/call",{"name":"eda_workbench","arguments":upgraded}))
+    century=json.loads((ROOT/"tests/case-110-century/input.json").read_text("utf8"))
+    reqs.append(("tools/call",{"name":"eda_workbench","arguments":century}))
     lines = (
         "\n".join(
             json.dumps(
@@ -148,6 +150,8 @@ def run():
         assert json.loads(content(19))["results"]["T16"]["ratios"]["rows"][2][1] == 10
         assert json.loads(content(20))["results"]["G06"]["buffer"]["rows"][0][-2] == 41206
         assert json.loads(content(20))["results"]["T14"]["extract"]["rows"][0][-1] == -3
+        assert json.loads(content(21))["results"]["G24"]["conflicts"]["rows"][0][-1] == "共享擦除块"
+        assert json.loads(content(21))["results"]["T20"]["skew"]["rows"][1][-1] == "时差超限"
         assert json.loads(content(12))["style"] == "传统画法"
         assert (
             json.loads(content(13))["net_mismatch"] == 1

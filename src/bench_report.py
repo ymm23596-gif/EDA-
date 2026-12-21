@@ -180,6 +180,28 @@ def tables(code, r):
 
 # 只检查事先约定的状态、数值列。位号、网名中的同名文字不触发规则。
 def reason(key, row):
+    # 这些表的末列由工具生成，不使用自由输入字段判定。
+    if key in {
+        "G19.levels",
+        "G19.drive",
+        "G20.budget",
+        "G21.droop",
+        "G22.gaps",
+        "G23.budget",
+        "G24.layout",
+        "G24.conflicts",
+        "G25.edge",
+        "G25.pairs",
+        "G26.matrix",
+        "T17.match",
+        "T18.drift",
+        "T20.skew",
+    }:
+        return (
+            None
+            if row[-1] in {"有裕量", "未超出", "可分", "范围内且对齐", "未超限", "覆盖"}
+            else row[-1]
+        )
     if key == "T03" and row[3] > 0:
         return "备料有缺口"
     if key == "T05" and row[1] == "声明范围内无路径":
@@ -266,7 +288,10 @@ def block(key, caption, columns, rows):
         body.append(('<tr class="attention">' if why else "<tr>") + cells + "</tr>")
     body = "".join(body)
     empty = "" if rows else "没有对应记录"
-    return f"""<article><p>{escape(caption)}</p><div class="scroll"><table>
+    from workbench import STANDALONE
+
+    standalone = ' data-single="true"' if key.split(".")[0] in STANDALONE else ""
+    return f"""<article data-action="{escape(key)}"{standalone}><p>{escape(caption)}</p><div class="scroll"><table>
     <thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div><small>{empty}</small></article>"""
 
 

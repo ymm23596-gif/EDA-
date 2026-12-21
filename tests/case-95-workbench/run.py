@@ -38,7 +38,7 @@ for n in (92, 93, 94):
     assert read_json(other / "实际输出/结果.json")["results"] == {
         c: doc["results"][c] for c in sample["tools"]
     }
-for wrong in (["M00"], ["T01", "T01"], [], ["S1"], ["T17"]):
+for wrong in (["M00"], ["T01", "T01"], [], ["S1"], ["T21"]):
     try:
         call("eda_workbench", dict(job, tools=wrong))
     except ValueError:

@@ -18,8 +18,10 @@ job = read_json(CASE / "input.json")
 before = deepcopy(job)
 report = run(job)
 assert report == call("eda_workbench", job) and job == before
-assert set(GROUPS) <= report["results"].keys()
-assert len(STANDALONE) == 10 and set(OPTIONAL) == job["data"].keys()
+legacy_groups = {f"G{i:02d}" for i in range(1, 19)}
+legacy_single = {f"T{i:02d}" for i in (1, 4, 7, *range(10, 17))}
+assert legacy_groups <= report["results"].keys() and legacy_groups <= GROUPS.keys()
+assert legacy_single <= STANDALONE.keys() and set(OPTIONAL) == job["data"].keys()
 props = next(t for t in schemas() if t["name"] == "eda_workbench")["inputSchema"][
     "properties"
 ]["data"]["properties"]
@@ -36,7 +38,8 @@ for n in range(101, 106):
     other = read_json(d / "实际输出/结果.json")["results"]
     assert all(report["results"][k] == v for k, v in other.items())
 
-for parent, codes in CHILDREN.items():
+for parent in legacy_groups:
+    codes = CHILDREN[parent]
     full = report["results"][parent]
     individual = run(dict(job, tools=codes))["results"]
     if parent in ORIGINAL:
@@ -45,7 +48,7 @@ for parent, codes in CHILDREN.items():
         assert all(
             v == {k.split(".")[1]: full[k.split(".")[1]]} for k, v in individual.items()
         )
-for k in STANDALONE:
+for k in legacy_single:
     assert call("eda_workbench", dict(job, tools=[k])) == run(dict(job, tools=[k]))
 summary = attention(report)
 assert summary == read_json(CASE / "实际输出/结果.json")
@@ -85,8 +88,8 @@ print(
         {
             "passed": True,
             "review_rows": summary["count"],
-            "groups": len(GROUPS),
-            "standalone": len(STANDALONE),
+            "groups": len(legacy_groups),
+            "standalone": len(legacy_single),
         }
     )
 )

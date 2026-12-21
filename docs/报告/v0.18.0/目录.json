@@ -1,0 +1,455 @@
+{
+  "parts": {
+    "主控": [
+      "M00"
+    ],
+    "流程模块": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28"
+    ],
+    "专项包": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8",
+      "S9",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27",
+      "S28"
+    ],
+    "工具组": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G22",
+      "G23",
+      "G24",
+      "G25",
+      "G26"
+    ],
+    "独立工具": [
+      "T01",
+      "T04",
+      "T07",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "T19",
+      "T20"
+    ],
+    "共享入口": [
+      "src/workbench.py",
+      "src/eda_mcp.py",
+      "src/bench_report.py"
+    ]
+  },
+  "total": 100,
+  "groups": {
+    "G01": {
+      "name": "备料",
+      "source": "supply",
+      "actions": [
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    "G02": {
+      "name": "查线",
+      "source": "trace",
+      "actions": [
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    "G03": {
+      "name": "台架复测",
+      "source": "lab",
+      "actions": [
+        "T07",
+        "T08",
+        "T09"
+      ]
+    },
+    "G04": {
+      "name": "双电阻选配",
+      "source": "G04",
+      "actions": [
+        "G04.series",
+        "G04.parallel",
+        "G04.best"
+      ]
+    },
+    "G05": {
+      "name": "RC 频响",
+      "source": "G05",
+      "actions": [
+        "G05.corner",
+        "G05.low",
+        "G05.high"
+      ]
+    },
+    "G06": {
+      "name": "连续采集预算",
+      "source": "G06",
+      "actions": [
+        "G06.stream",
+        "G06.storage",
+        "G06.buffer"
+      ]
+    },
+    "G07": {
+      "name": "ADC 码值换算",
+      "source": "G07",
+      "actions": [
+        "G07.scale",
+        "G07.decode",
+        "G07.encode"
+      ]
+    },
+    "G08": {
+      "name": "线性标定",
+      "source": "G08",
+      "actions": [
+        "G08.fit",
+        "G08.residual",
+        "G08.predict"
+      ]
+    },
+    "G09": {
+      "name": "采样波形",
+      "source": "G09",
+      "actions": [
+        "G09.measure",
+        "G09.edges",
+        "G09.pulses"
+      ]
+    },
+    "G10": {
+      "name": "坐标变换",
+      "source": "G10",
+      "actions": [
+        "G10.map",
+        "G10.bounds",
+        "G10.edge"
+      ]
+    },
+    "G11": {
+      "name": "矩形拼板试排",
+      "source": "G11",
+      "actions": [
+        "G11.grid",
+        "G11.spare",
+        "G11.yield"
+      ]
+    },
+    "G12": {
+      "name": "圆孔间距",
+      "source": "G12",
+      "actions": [
+        "G12.edge",
+        "G12.nearest",
+        "G12.conflicts"
+      ]
+    },
+    "G13": {
+      "name": "连接器针序",
+      "source": "G13",
+      "actions": [
+        "G13.pins",
+        "G13.orientation",
+        "G13.lookup"
+      ]
+    },
+    "G14": {
+      "name": "I²C 地址规划",
+      "source": "G14",
+      "actions": [
+        "G14.bytes",
+        "G14.collision",
+        "G14.free"
+      ]
+    },
+    "G15": {
+      "name": "线材下料",
+      "source": "G15",
+      "actions": [
+        "G15.plan",
+        "G15.scraps",
+        "G15.usage"
+      ]
+    },
+    "G16": {
+      "name": "贴片换料",
+      "source": "G16",
+      "actions": [
+        "G16.changes",
+        "G16.reuse",
+        "G16.extra"
+      ]
+    },
+    "G17": {
+      "name": "测试工位排程",
+      "source": "G17",
+      "actions": [
+        "G17.timeline",
+        "G17.load",
+        "G17.span"
+      ]
+    },
+    "G18": {
+      "name": "缺陷统计",
+      "source": "G18",
+      "actions": [
+        "G18.pareto",
+        "G18.repeat",
+        "G18.rate"
+      ]
+    },
+    "G19": {
+      "name": "逻辑电平与扇出",
+      "source": "G19",
+      "actions": [
+        "G19.levels",
+        "G19.drive",
+        "G19.fanout"
+      ]
+    },
+    "G20": {
+      "name": "走线直流压降",
+      "source": "G20",
+      "actions": [
+        "G20.segments",
+        "G20.budget",
+        "G20.scale"
+      ]
+    },
+    "G21": {
+      "name": "负载阶跃储能",
+      "source": "G21",
+      "actions": [
+        "G21.bank",
+        "G21.droop",
+        "G21.hold"
+      ]
+    },
+    "G22": {
+      "name": "ADC 电阻按键",
+      "source": "G22",
+      "actions": [
+        "G22.bands",
+        "G22.gaps",
+        "G22.split"
+      ]
+    },
+    "G23": {
+      "name": "总线负载与突发",
+      "source": "G23",
+      "actions": [
+        "G23.frames",
+        "G23.burst",
+        "G23.budget"
+      ]
+    },
+    "G24": {
+      "name": "Flash 分区检查",
+      "source": "G24",
+      "actions": [
+        "G24.layout",
+        "G24.conflicts",
+        "G24.gaps"
+      ]
+    },
+    "G25": {
+      "name": "器件平面干涉",
+      "source": "G25",
+      "actions": [
+        "G25.edge",
+        "G25.pairs",
+        "G25.near"
+      ]
+    },
+    "G26": {
+      "name": "测试覆盖选排",
+      "source": "G26",
+      "actions": [
+        "G26.plan",
+        "G26.matrix",
+        "G26.unused"
+      ]
+    }
+  },
+  "standalone": {
+    "T01": "多板用料合并",
+    "T04": "引脚与网络反查",
+    "T07": "批次读数统计",
+    "T10": "电阻标识解码",
+    "T11": "电容标识解码",
+    "T12": "位号区间展开",
+    "T13": "PCB 长度换算",
+    "T14": "寄存器位域提取",
+    "T15": "字节序解读",
+    "T16": "分贝与倍率换算",
+    "T17": "库存阻值匹配",
+    "T18": "双时钟漂移",
+    "T19": "分流测流换算",
+    "T20": "差分长度与时差"
+  },
+  "parameters": {
+    "G04": "values_ohm:array target_ohm:number tolerance_pct:number",
+    "G05": "r_ohm:number c_nf:number frequencies_hz:array",
+    "G06": "channels:integer rate_hz:integer bytes_per_sample:integer seconds:integer buffer_bytes:integer link_bytes_s:integer",
+    "G07": "bits:integer vref_v:number codes:array inputs_v:array",
+    "G08": "samples:array predict:array",
+    "G09": "samples:array threshold:number",
+    "G10": "points_mm:object board_mm:array rotation_deg:integer mirror_x:boolean offset_mm:array",
+    "G11": "sheet_mm:array unit_mm:array gap_mm:number margin_mm:number",
+    "G12": "board_mm:array centers_mm:object diameters_mm:object clearance_mm:number",
+    "G13": "expected:array observed:array",
+    "G14": "devices:object candidates:array",
+    "G15": "stock_mm:integer kerf_mm:integer lengths_mm:array",
+    "G16": "before:object after:object",
+    "G17": "jobs_s:object stations:integer budget_s:integer",
+    "G18": "serials:array events:array",
+    "G19": "voh_min_v:number vol_max_v:number source_ma:number sink_ma:number receivers:object",
+    "G20": "segments:object current_a:number resistivity_ohm_mm2_m:number budget_mv:number",
+    "G21": "step_a:number duration_us:number allowed_mv:number capacitors:object",
+    "G22": "bits:integer pullup_ohm:number tolerance_pct:number error_codes:integer keys_ohm:object",
+    "G23": "bitrate_bps:integer window_us:integer max_pct:number messages:object",
+    "G24": "capacity_b:integer erase_b:integer partitions:object",
+    "G25": "board_mm:array edge_mm:number gap_mm:number items:object",
+    "G26": "requirements:object tests:object budget_s:integer",
+    "T10": "marks:array",
+    "T11": "codes:array",
+    "T12": "ranges:array",
+    "T13": "unit:string values:array",
+    "T14": "bits:integer value:integer fields:object",
+    "T15": "hex_bytes:string",
+    "T16": "db:array",
+    "T17": "targets_ohm:array stocked_ohm:array allowed_pct:number",
+    "T18": "clock_a_ppm:number clock_b_ppm:number seconds:array budget_ms:number",
+    "T19": "shunt_mohm:number tolerance_pct:number offset_uv:number readings_mv:array",
+    "T20": "pairs_mm:object delay_ps_mm:number limit_ps:number"
+  },
+  "nested": {
+    "G19": {
+      "receivers": "vih_min_v:number vil_max_v:number high_ua:number low_ua:number count:integer"
+    },
+    "G20": {
+      "segments": "length_mm:number width_mm:number thickness_um:number"
+    },
+    "G21": {
+      "capacitors": "effective_uf:number esr_mohm:number count:integer"
+    },
+    "G23": {
+      "messages": "payload_bytes:integer overhead_bits:integer period_us:integer retries:integer gap_us:integer"
+    },
+    "G24": {
+      "partitions": "offset_b:integer length_b:integer"
+    },
+    "G25": {
+      "items": "center_mm:array body_mm:array side:string rotation_deg:integer"
+    },
+    "G26": {
+      "tests": "seconds:integer covers:array"
+    }
+  },
+  "optional": {
+    "T10": "tolerance_pct:number",
+    "T11": "tolerance_pct:number",
+    "T12": "exclude:array",
+    "T13": "grid_mm:number",
+    "T14": "signed:array",
+    "T15": "offset:integer length:integer",
+    "T16": "input_v:number",
+    "G14": "excluded:array",
+    "G15": "remnants_mm:array",
+    "G16": "no_reuse:array",
+    "G17": "setup_s:integer",
+    "G18": "target_pct:integer",
+    "G09": "fall_threshold:number",
+    "G10": "bodies_mm:object",
+    "G11": "mixed:boolean",
+    "G12": "edge_mm:number",
+    "G13": "pin_labels:array",
+    "supply": "spares_per_kit:object",
+    "trace": "blocked:array",
+    "lab": "robust:boolean drift_basis:string",
+    "G04": "max_error_pct:number",
+    "G05": "tolerances_pct:array",
+    "G06": "overhead_bytes:integer pause_ms:integer",
+    "G07": "lower_v:number",
+    "G08": "max_residual:number"
+  }
+}

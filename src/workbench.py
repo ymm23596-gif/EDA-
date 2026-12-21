@@ -6,10 +6,13 @@ import json
 import sys
 from pathlib import Path
 
+from bench_electric import ELECTRIC
 from bench_factory import FACTORY
 from bench_lab import lab
+from bench_planning import PLANNING
+from bench_quick import QUICK
 from bench_signal import SIGNAL
-from bench_single import SINGLE
+from bench_single import SINGLE as ORIGINAL_SINGLE
 from bench_spatial import SPATIAL
 from bench_supply import supply
 from bench_trace import trace
@@ -33,7 +36,8 @@ LEGACY_NAMES = {
     "T09": "复测队列",
 }
 LIMIT = 1024 * 1024
-FAMILIES = {**SIGNAL, **SPATIAL, **FACTORY}
+FAMILIES = {**SIGNAL, **SPATIAL, **FACTORY, **ELECTRIC, **PLANNING}
+SINGLE = {**ORIGINAL_SINGLE, **QUICK}
 ORIGINAL = {
     "G01": ("备料", "supply"),
     "G02": ("查线", "trace"),
@@ -69,6 +73,14 @@ PARAMS = {
     "G16": "before:object after:object",
     "G17": "jobs_s:object stations:integer budget_s:integer",
     "G18": "serials:array events:array",
+    "G19": "voh_min_v:number vol_max_v:number source_ma:number sink_ma:number receivers:object",
+    "G20": "segments:object current_a:number resistivity_ohm_mm2_m:number budget_mv:number",
+    "G21": "step_a:number duration_us:number allowed_mv:number capacitors:object",
+    "G22": "bits:integer pullup_ohm:number tolerance_pct:number error_codes:integer keys_ohm:object",
+    "G23": "bitrate_bps:integer window_us:integer max_pct:number messages:object",
+    "G24": "capacity_b:integer erase_b:integer partitions:object",
+    "G25": "board_mm:array edge_mm:number gap_mm:number items:object",
+    "G26": "requirements:object tests:object budget_s:integer",
     "T10": "marks:array",
     "T11": "codes:array",
     "T12": "ranges:array",
@@ -76,6 +88,10 @@ PARAMS = {
     "T14": "bits:integer value:integer fields:object",
     "T15": "hex_bytes:string",
     "T16": "db:array",
+    "T17": "targets_ohm:array stocked_ohm:array allowed_pct:number",
+    "T18": "clock_a_ppm:number clock_b_ppm:number seconds:array budget_ms:number",
+    "T19": "shunt_mohm:number tolerance_pct:number offset_uv:number readings_mv:array",
+    "T20": "pairs_mm:object delay_ps_mm:number limit_ps:number",
 }
 
 
@@ -108,6 +124,23 @@ OPTIONAL = {
 }
 
 
+NESTED = {
+    "G19": (
+        "receivers",
+        "vih_min_v:number vil_max_v:number high_ua:number low_ua:number count:integer",
+    ),
+    "G20": ("segments", "length_mm:number width_mm:number thickness_um:number"),
+    "G21": ("capacitors", "effective_uf:number esr_mohm:number count:integer"),
+    "G23": (
+        "messages",
+        "payload_bytes:integer overhead_bits:integer period_us:integer retries:integer gap_us:integer",
+    ),
+    "G24": ("partitions", "offset_b:integer length_b:integer"),
+    "G25": ("items", "center_mm:array body_mm:array side:string rotation_deg:integer"),
+    "G26": ("tests", "seconds:integer covers:array"),
+}
+
+
 def input_schema():
     props = {k: {"type": "object"} for k in LEGACY}
     for k, spec in PARAMS.items():
@@ -127,6 +160,30 @@ def input_schema():
         for item in spec.split():
             field, kind = item.split(":")
             choices[field] = {"type": kind}
+    for name, (field, spec) in NESTED.items():
+        members = {
+            k: {"type": t} for k, t in (item.split(":") for item in spec.split())
+        }
+        props[name]["properties"][field]["additionalProperties"] = {
+            "type": "object",
+            "properties": members,
+            "required": list(members),
+            "additionalProperties": False,
+        }
+    props["G22"]["properties"]["keys_ohm"]["additionalProperties"] = {
+        "type": ["number", "null"]
+    }
+    props["G26"]["properties"]["requirements"]["additionalProperties"] = {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32,
+    }
+    props["T20"]["properties"]["pairs_mm"]["additionalProperties"] = {
+        "type": "array",
+        "items": {"type": "number"},
+        "minItems": 2,
+        "maxItems": 2,
+    }
     return props
 
 
@@ -152,6 +209,7 @@ def catalog():
         },
         "standalone": STANDALONE,
         "parameters": PARAMS,
+        "nested": {k: {field: spec} for k, (field, spec) in NESTED.items()},
         "optional": OPTIONAL,
     }
 

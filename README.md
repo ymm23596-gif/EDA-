@@ -6,7 +6,13 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
-## v0.18.0 · 工作台扩展
+## v0.18.0 · 100 项组成，26 个工具组与 14 个独立工具
+
+[离线工作台示例](docs/报告/v0.18.0/工程工作台.html) · [新版使用指南](docs/工作台扩展.md) · [组成清单](docs/报告/v0.18.0/目录.json) · [完整输入](tests/case-110-century/input.json) · [案例验收](docs/验收表.md)
+
+本轮新增 G19–G26 与 T17–T20。组成清单沿用上版计数方式，包含 1 个主控、28 个流程模块、28 个专项包、26 个工具组、14 个独立工具以及命令行、模型接入、离线报告三个共享入口。
+
+在仓库根目录执行 `python -B -X utf8 src/workbench.py tests/case-110-century/input.json --only G24.conflicts T20`，查看分区共用擦除块和差分对内时差。下载 HTML 后可在本机选择分组或独立工具，按编号搜索、筛选待复核行、打印全部数据。所有样例使用合成输入。
 
 - [G19–G22 电平、走线压降、储能与按键码窗](tests/case-107-electric/input.json)　示例回路压降 100 mV，K2 与 K3 码窗重叠。
 
