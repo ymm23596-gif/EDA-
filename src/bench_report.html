@@ -11,7 +11,7 @@ header{background:#0b333c;color:white;border-bottom:4px solid #3fc0a6}
 strong{font-size:13px;letter-spacing:1.8px;color:#99e8cd}
 h1{font-size:clamp(22px,3vw,32px);margin:10px 0 5px}header p{color:#c6dade;margin:0;font-size:14px}
 main{display:grid;grid-template-columns:208px minmax(0,1fr);gap:28px}
-aside{align-self:start;position:sticky;top:15px}nav a{display:block;color:#294955;text-decoration:none;padding:8px 5px;font-size:14px}
+nav{overflow:auto;max-height:calc(100vh - 225px)}aside{align-self:start;position:sticky;top:15px}nav a{display:block;color:#294955;text-decoration:none;padding:8px 5px;font-size:14px}
 a:hover,a:focus{color:#007361;text-decoration:underline}
 input,button,select{font:inherit;font-size:14px;border:1px solid #bdd0d5;border-radius:6px;padding:8px;background:white;color:inherit}
 input,select{width:100%;margin-bottom:10px}button{cursor:pointer}button:hover{background:#deefeb}
@@ -25,13 +25,13 @@ td{min-width:4em;overflow-wrap:anywhere;border-bottom:1px solid #e4eaec}tr:hover
 td:first-child{font-weight:600}small{color:#805100}footer{font-size:12px}
 @media(max-width:770px){main{display:block}aside{position:static}nav{display:none}section{padding:12px}}
 @media print{aside{display:none}body,header{background:white;color:black}main{display:block;padding:0}
-header p,strong{color:#234}section{break-inside:avoid;padding:6px}.scroll{overflow:visible}
+header p,strong{color:#234}article{break-inside:avoid}section{break-inside:auto;padding:6px}.scroll{overflow:visible}
 td,th{padding:3px;font-size:9pt;min-width:0;white-space:normal}tr{break-inside:avoid}}
 </style>
-<header><div class="wrap"><strong>EDA 智绘大师　/　独立工具</strong>
+<header><div class="wrap"><strong>EDA 智绘大师　/　工程工作台</strong>
 <h1>{{title}}</h1><p>本地数据分析 · 只读　结果取决于输入记录，不代表实板验收或采购授权。</p></div></header>
 <main><aside>
-<select id="group" aria-label="工具组"><option value="">全部工具</option><option value="0">备料</option><option value="1">查线</option><option value="2">台架复测</option></select>
+<select id="group" aria-label="工具组"><option value="">全部工具</option>{{options}}<option value="single">独立换算工具</option></select>
 <input type="search" id="key" placeholder="搜索料号、板号、网名…" aria-label="筛选表格内容">
 <button id="reset">清除筛选</button> <button id="print">打印全部</button>
 <div id="count" role="status"></div>
@@ -52,12 +52,19 @@ function filter(all=false){
   blocks.forEach((s,i)=>{
     const ok=all||!group.value||s.dataset.group===group.value;
     const heading=s.querySelector('h2').textContent.toLowerCase().includes(word);
-    let count=0;
-    for(const row of s.querySelectorAll('tbody tr')){
-      row.hidden=!heading&&![...row.cells].some(c=>c.textContent.toLowerCase().includes(word));
-      if(!row.hidden)count++;
+    let count=0,shown=false;
+    for(const part of s.querySelectorAll('article')){
+      const hit=heading||part.querySelector('p').textContent.toLowerCase().includes(word);
+      let matched=0;
+      for(const row of part.querySelectorAll('tbody tr')){
+        row.hidden=!hit&&![...row.cells].some(c=>c.textContent.toLowerCase().includes(word));
+        if(!row.hidden)matched++;
+      }
+      part.hidden=!hit&&!matched;
+      if(!part.hidden)shown=true;
+      count+=matched;
     }
-    s.hidden=links[i].hidden=!ok||(!heading&&!count);
+    s.hidden=links[i].hidden=!ok||!shown;
     if(!s.hidden)total+=count;
   });
   document.querySelector('#count').textContent=total?'当前显示 '+total+' 行':'没有匹配的记录';

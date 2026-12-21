@@ -72,10 +72,10 @@ def schemas():
         if name == "module":
             props["code"]["enum"] = list(MODULES)
         if name == "workbench":
-            from workbench import NAMES, GROUPS
+            from workbench import NAMES, input_schema
             props["tools"].update(items={"type":"string","enum":list(NAMES)},
                                   uniqueItems=True,minItems=1,maxItems=len(NAMES))
-            props["data"].update(properties={k:{"type":"object"} for k in GROUPS},
+            props["data"].update(properties=input_schema(),
                                  additionalProperties=False,minProperties=1)
         if name == "wiring":
             props["parts"]["items"] = {"type": "object"}

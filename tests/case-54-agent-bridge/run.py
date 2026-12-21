@@ -81,6 +81,8 @@ def run():
     bench=json.loads((ROOT/"tests/case-95-workbench/input.json").read_text("utf8"))
     reqs.append(("tools/call",{"name":"eda_workbench","arguments":bench}))
     reqs.append(("tools/call",{"name":"eda_workbench","arguments":dict(bench,tools=["M00"])}))
+    full=json.loads((ROOT/"tests/case-100-catalog/input.json").read_text("utf8"))
+    reqs.append(("tools/call",{"name":"eda_workbench","arguments":full}))
     lines = (
         "\n".join(
             json.dumps(
@@ -140,6 +142,8 @@ def run():
         assert json.loads(content(15))["results"]["M26"]["values"]["covered_pct"] == 100
         assert rows[16]["result"]["isError"] and rows[18]["result"]["isError"]
         assert json.loads(content(17))["results"]["T02"]["max_kits"] == 3
+        assert json.loads(content(19))["results"]["G17"]["span"]["rows"][0][2] == -1
+        assert json.loads(content(19))["results"]["T16"]["ratios"]["rows"][2][1] == 10
         assert json.loads(content(12))["style"] == "传统画法"
         assert (
             json.loads(content(13))["net_mismatch"] == 1

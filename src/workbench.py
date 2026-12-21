@@ -6,18 +6,22 @@ import json
 import sys
 from pathlib import Path
 
+from bench_factory import FACTORY
 from bench_lab import lab
+from bench_signal import SIGNAL
+from bench_single import SINGLE
+from bench_spatial import SPATIAL
 from bench_supply import supply
 from bench_trace import trace
-from controller import loads
+from controller import MODULES, PACKS, loads
 from engineering import canonical, fields, ident, require, unique
 
-GROUPS = {
+LEGACY = {
     "lab": (("T07", "T08", "T09"), lab),
     "trace": (("T04", "T05", "T06"), trace),
     "supply": (("T01", "T02", "T03"), supply),
 }
-NAMES = {
+LEGACY_NAMES = {
     "T01": "多板用料合并",
     "T02": "库存齐套",
     "T03": "整包补料",
@@ -29,29 +33,146 @@ NAMES = {
     "T09": "复测队列",
 }
 LIMIT = 1024 * 1024
+FAMILIES = {**SIGNAL, **SPATIAL, **FACTORY}
+ORIGINAL = {
+    "G01": ("备料", "supply"),
+    "G02": ("查线", "trace"),
+    "G03": ("台架复测", "lab"),
+}
+GROUPS = {k: v[0] for k, v in {**ORIGINAL, **FAMILIES}.items()}
+STANDALONE = {k: LEGACY_NAMES[k] for k in ("T01", "T04", "T07")} | {
+    k: v[0] for k, v in SINGLE.items()
+}
+CHILDREN = {k: list(LEGACY[src][0]) for k, (_, src) in ORIGINAL.items()} | {
+    k: [k + "." + op for op in ops.split()] for k, (_, _, ops) in FAMILIES.items()
+}
+NAMES = {**LEGACY_NAMES, **STANDALONE, **GROUPS}
+for parent in FAMILIES:
+    for sub in CHILDREN[parent]:
+        NAMES[sub] = GROUPS[parent] + " · " + sub.split(".")[1]
+SOURCES = {**{k: k for k in LEGACY}, **{k: k for k in FAMILIES | SINGLE}}
+
+
+PARAMS = {
+    "G04": "values_ohm:array target_ohm:number tolerance_pct:number",
+    "G05": "r_ohm:number c_nf:number frequencies_hz:array",
+    "G06": "channels:integer rate_hz:integer bytes_per_sample:integer seconds:integer buffer_bytes:integer link_bytes_s:integer",
+    "G07": "bits:integer vref_v:number codes:array inputs_v:array",
+    "G08": "samples:array predict:array",
+    "G09": "samples:array threshold:number",
+    "G10": "points_mm:object board_mm:array rotation_deg:integer mirror_x:boolean offset_mm:array",
+    "G11": "sheet_mm:array unit_mm:array gap_mm:number margin_mm:number",
+    "G12": "board_mm:array centers_mm:object diameters_mm:object clearance_mm:number",
+    "G13": "expected:array observed:array",
+    "G14": "devices:object candidates:array",
+    "G15": "stock_mm:integer kerf_mm:integer lengths_mm:array",
+    "G16": "before:object after:object",
+    "G17": "jobs_s:object stations:integer budget_s:integer",
+    "G18": "serials:array events:array",
+    "T10": "marks:array",
+    "T11": "codes:array",
+    "T12": "ranges:array",
+    "T13": "unit:string values:array",
+    "T14": "bits:integer value:integer fields:object",
+    "T15": "hex_bytes:string",
+    "T16": "db:array",
+}
+
+
+def input_schema():
+    props = {k: {"type": "object"} for k in LEGACY}
+    for k, spec in PARAMS.items():
+        properties = {}
+        for item in spec.split():
+            field, kind = item.split(":")
+            properties[field] = {"type": kind}
+        props[k] = {
+            "type": "object",
+            "description": NAMES[k],
+            "properties": properties,
+            "required": list(properties),
+            "additionalProperties": False,
+        }
+    return props
+
+
+def catalog():
+    sections = {
+        "主控": ["M00"],
+        "流程模块": list(MODULES),
+        "专项包": list(PACKS),
+        "工具组": list(GROUPS),
+        "独立工具": list(STANDALONE),
+        "共享入口": ["src/workbench.py", "src/eda_mcp.py", "src/bench_report.py"],
+    }
+    return {
+        "parts": sections,
+        "total": sum(map(len, sections.values())),
+        "groups": {
+            k: {
+                "name": title,
+                "source": ORIGINAL[k][1] if k in ORIGINAL else k,
+                "actions": CHILDREN[k],
+            }
+            for k, title in GROUPS.items()
+        },
+        "standalone": STANDALONE,
+        "parameters": PARAMS,
+    }
+
+
+def evaluate(data, tools):
+    output = {}
+    for key, (codes, fn) in LEGACY.items():
+        parent = next(k for k, (_, source) in ORIGINAL.items() if source == key)
+        selected = tools.intersection(codes)
+        if parent in tools or selected:
+            require(key in data, "缺少 " + key + " 数据")
+            require(
+                not (parent in tools and selected),
+                "请勿同时提交工具组与组内工具 " + parent,
+            )
+            try:
+                results = fn(data[key], set(codes) if parent in tools else selected)
+            except ValueError as exc:
+                raise ValueError(key + " / " + str(exc)) from exc
+            if parent in tools:
+                output[parent] = results
+            else:
+                output.update(results)
+    for k, (_, fn, ops) in (FAMILIES | SINGLE).items():
+        selected = tools.intersection(CHILDREN.get(k, []))
+        if k not in tools and not selected:
+            continue
+        require(not (k in tools and selected), "请勿重复选择整组与子项 " + k)
+        require(k in data, "缺少 data." + k)
+        try:
+            tables = fn(data[k])
+        except (ValueError, ArithmeticError) as exc:
+            raise ValueError(k + " / " + str(exc)) from exc
+        require(list(tables) == ops.split(), k + " 输出与目录不一致")
+        if selected:
+            for code in selected:
+                op = code.split(".")[1]
+                output[code] = {op: tables[op]}
+        else:
+            output[k] = tables
+    return output
 
 
 def run(job):
     fields(job, "revision tools data")
     revision = ident(job["revision"])
-    tools = unique(job["tools"], 9)
+    tools = unique(job["tools"], len(NAMES))
     data = job["data"]
-    require(len(canonical(job)) <= LIMIT, "输入超过 1 MiB")
-    known = {k for codes, _ in GROUPS.values() for k in codes}
-    require(set(tools) <= known, "未知工具编号")
-    fields(data, "", " ".join(GROUPS))
-    output = {}
-    for group, (codes, fn) in GROUPS.items():
-        selected = set(tools).intersection(codes)
-        if selected:
-            require(group in data, "缺少 " + group + " 数据")
-            try:
-                output.update(fn(data[group], selected))
-            except ValueError as exc:
-                raise ValueError(group + " / " + str(exc)) from exc
+    payload = canonical(job)
+    require(len(payload) <= LIMIT, "输入超过 1 MiB")
+    require(set(tools) <= NAMES.keys(), "未知工具编号")
+    fields(data, "", " ".join(SOURCES))
+    output = evaluate(data, set(tools))
     return {
         "revision": revision,
-        "input_sha256": hashlib.sha256(canonical(job)).hexdigest(),
+        "input_sha256": hashlib.sha256(payload).hexdigest(),
         "results": {key: output[key] for key in tools},
     }
 
@@ -63,8 +184,14 @@ def main():
     parser.add_argument(
         "--html", action="store_true", help="向标准输出写入可筛选的离线报告"
     )
-    parser.add_argument("--list", action="store_true", help="列出独立工具")
+    parser.add_argument("--list", action="store_true", help="列出所有可调用编号")
+    parser.add_argument(
+        "--catalog", action="store_true", help="查看组成清单和工具组子项"
+    )
     args = parser.parse_args()
+    if args.catalog:
+        print(json.dumps(catalog(), ensure_ascii=False, indent=2))
+        return 0
     if args.list:
         print(json.dumps(NAMES, ensure_ascii=False, indent=2))
         return 0

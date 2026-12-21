@@ -12,10 +12,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from bench_report import render
 from controller import MODULES, PACKS, read_json
 from eda_mcp import call, schemas
-from workbench import GROUPS, NAMES, run
+from workbench import LEGACY, LEGACY_NAMES, NAMES, run
 
-assert len(MODULES) == len(PACKS) == 28 and len(GROUPS) == 3 and len(NAMES) == 9
-assert len({"M00", *MODULES, *PACKS, *NAMES}) == 66
+assert len(MODULES) == len(PACKS) == 28 and len(LEGACY) == 3 and len(LEGACY_NAMES) == 9
+assert len({"M00", *MODULES, *PACKS, *LEGACY_NAMES}) == 66
 job = read_json(CASE / "input.json")
 original = deepcopy(job)
 doc = run(job)
@@ -26,7 +26,7 @@ assert schema["inputSchema"]["properties"]["tools"]["items"]["enum"] == list(NAM
 assert schema["annotations"]["readOnlyHint"]
 html = render(doc, NAMES)
 assert html.count("<section id=") == 9 and "default-src 'none'" in html
-for code in NAMES:
+for code in LEGACY_NAMES:
     single = dict(job, tools=[code])
     one = call("eda_workbench", single)
     assert one["results"] == {code: doc["results"][code]}
@@ -38,7 +38,7 @@ for n in (92, 93, 94):
     assert read_json(other / "实际输出/结果.json")["results"] == {
         c: doc["results"][c] for c in sample["tools"]
     }
-for wrong in (["M00"], ["T01", "T01"], [], ["S1"], ["T10"]):
+for wrong in (["M00"], ["T01", "T01"], [], ["S1"], ["T17"]):
     try:
         call("eda_workbench", dict(job, tools=wrong))
     except ValueError:
@@ -71,4 +71,4 @@ assert cli("--html").stdout.decode() == html
 assert list(json.loads(cli("--only", "T04").stdout)["results"]) == ["T04"]
 assert cli(body=b'{"revision":"a","revision":"b"}').returncode == 2
 assert cli(body=b"x" * 1048577).returncode == 2
-print(json.dumps({"passed": True, "tools": len(NAMES), "total": 66, "offline": True}))
+print(json.dumps({"passed": True, "tools": len(LEGACY_NAMES), "total": 66, "offline": True}))

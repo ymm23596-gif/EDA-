@@ -148,24 +148,52 @@ def cell(v):
     return "—" if v is None else escape(str(v))
 
 
+def tables(code, r):
+    from workbench import LEGACY_NAMES, ORIGINAL
+
+    if code in LEGACY_NAMES:
+        yield describe(code, r)
+    elif code in ORIGINAL:
+        for child, v in r.items():
+            caption, cols, rows = describe(child, v)
+            yield child + " " + LEGACY_NAMES[child] + " · " + caption, cols, rows
+    else:
+        for op, item in r.items():
+            yield op + " · " + item["title"], " ".join(item["columns"]), item["rows"]
+
+
+def block(caption, columns, rows):
+    header = "".join(f'<th scope="col">{escape(x)}</th>' for x in columns.split())
+    body = "".join(
+        "<tr>" + "".join("<td>" + cell(v) + "</td>" for v in row) + "</tr>"
+        for row in rows
+    )
+    empty = "" if rows else "没有对应记录"
+    return f"""<article><p>{escape(caption)}</p><div class="scroll"><table>
+    <thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div><small>{empty}</small></article>"""
+
+
 def render(report, names):
+    from workbench import CHILDREN, GROUPS, LEGACY_NAMES
+
     sections = []
     nav = []
     for code, r in report["results"].items():
-        caption, columns, rows = describe(code, r)
-        group = (int(code[1:]) - 1) // 3
+        group = code.split(".")[0] if code.startswith("G") else "single"
+        if code in LEGACY_NAMES:
+            group = next(key for key, codes in CHILDREN.items() if code in codes)
         title = escape(names[code])
-        header = "".join(f'<th scope="col">{x}</th>' for x in columns.split())
-        body = "".join(
-            "<tr>" + "".join("<td>" + cell(v) + "</td>" for v in row) + "</tr>"
-            for row in rows
-        )
         nav.append(f'<a data-group="{group}" href="#{code}">{code}　{title}</a>')
-        sections.append(f"""<section id="{code}" data-group="{group}"><h2><b>{code}</b>{title}</h2>
-        <p>{escape(caption)}</p><div class="scroll"><table><thead><tr>{header}</tr></thead>
-        <tbody>{body}</tbody></table></div><small>{"没有对应记录" if not rows else ""}</small></section>""")
+        body = "".join(block(*spec) for spec in tables(code, r))
+        sections.append(
+            f'<section id="{code}" data-group="{group}"><h2><b>{code}</b>{title}</h2>{body}</section>'
+        )
     template = Path(__file__).with_name("bench_report.html").read_text("utf8")
+    options = "".join(
+        f'<option value="{k}">{k} {escape(v)}</option>' for k, v in GROUPS.items()
+    )
     parts = {
+        "options": options,
         "title": escape(report["revision"]),
         "links": "".join(nav),
         "sections": "".join(sections),

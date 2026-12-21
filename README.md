@@ -6,7 +6,13 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
-## v0.16.0 · 工具组和独立工具
+## v0.16.0 · 18 个工具组、10 个独立工具
+
+[下载离线工作台示例](docs/报告/v0.16.0/工程工作台.html) · [工具目录与输入规则](docs/工具目录.md) · [完整输入](tests/case-100-catalog/input.json) · [验收记录](docs/验收表.md)
+
+本版在原 66 项上增加 15 个工具组及 7 个独立工具。按新目录统计，主控 1、流程模块 28、专项包 28、工具组 18、独立工具 10 加上命令行、模型接入与离线报告 3 个已有入口，合计 88 项。原有 T01–T09 仍可单独调用。
+
+用 `python -B -X utf8 src/workbench.py --catalog` 查看清单。在仓库根目录用 `python -B -X utf8 src/workbench.py tests/case-100-catalog/input.json --only G05.low T13` 查看低通频响和长度换算。以下样例均使用合成数据。
 
 - [G04–G08 电阻选配、频响、采集、ADC 与标定](tests/case-96-signal/input.json)　低通在截止点的幅值比约 0.707，样例缓冲区 4 秒填满，标定外推有标识。
 
