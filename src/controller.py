@@ -10,7 +10,7 @@ PACKS = {f"S{n}": n + 17 for n in range(1, 14)} | {"S14":61}
 # 编号与案例的映射同时供主控、模型和回归执行器使用。
 EXTENSIONS = {f"M{i}": i + 46 for i in range(19, 27)} | {
     f"S{i}": i + 58 for i in range(15, 21)
-}
+} | {"M27":81,"M28":82} | {f"S{i}":i+62 for i in range(21,29)}
 MODULES.update({code: n for code, n in EXTENSIONS.items() if code.startswith("M")})
 PACKS.update({code: n for code, n in EXTENSIONS.items() if code.startswith("S")})
 CASES = {**MODULES, **PACKS, "M00": 36}

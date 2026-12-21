@@ -1,0 +1,24 @@
+{
+  "revision": "demo-v1",
+  "checks": {
+    "M27": {
+      "before": {
+        "U1.1": "LED",
+        "R1.1": "LED",
+        "R1.2": "OUT",
+        "D1.A": "OUT",
+        "U1.2": null
+      },
+      "after": {
+        "U1.1": "LED_EN",
+        "R1.1": "LED_EN",
+        "R1.2": "OUT",
+        "D1.A": "OUT",
+        "U1.2": null
+      },
+      "renames": {
+        "LED": "LED_EN"
+      }
+    }
+  }
+}

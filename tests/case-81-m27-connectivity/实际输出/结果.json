@@ -1,0 +1,29 @@
+{
+  "fixture": {
+    "revision": "demo-v1",
+    "input_sha256": "d63202554621d354bafc8a84a1e7953ddf76c39273dffe7d777a78abe1c86c5e",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "M27": {
+        "ok": true,
+        "values": {
+          "changed": [],
+          "added": [],
+          "removed": [],
+          "split": {},
+          "merged": {},
+          "changed_count": 0
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "LED 改名前后端点不一致",
+    "LED 网络拆分",
+    "OUT 网络合并",
+    "连接变化或未登记改名"
+  ],
+  "invalid_input_rejected": true
+}
