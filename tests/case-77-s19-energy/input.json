@@ -1,0 +1,26 @@
+{
+  "revision": "demo-r1",
+  "checks": {
+    "S19": {
+      "energy_wh": 3.5,
+      "usable_pct": 80,
+      "always_on_mw": 1,
+      "target_h": 200,
+      "period_ms": 1000,
+      "states": [
+        {
+          "name": "发送",
+          "duration_ms": 100,
+          "load_mw": 80,
+          "efficiency_pct": 80
+        },
+        {
+          "name": "休眠",
+          "duration_ms": 900,
+          "load_mw": 0.1,
+          "efficiency_pct": 60
+        }
+      ]
+    }
+  }
+}

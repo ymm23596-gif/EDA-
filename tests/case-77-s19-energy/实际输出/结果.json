@@ -1,0 +1,29 @@
+{
+  "fixture": {
+    "revision": "demo-r1",
+    "input_sha256": "1aefc89df05d7284a73735bca47c7f526ca1434ce865a9a440cec65c9da73c78",
+    "evidence": "仅复核所给数据和模型假设，不证明实物合格，不能替代 ERC、DRC 或交付授权。",
+    "ok": true,
+    "results": {
+      "S19": {
+        "ok": true,
+        "values": {
+          "average_input_mw": 11.15,
+          "available_wh": 2.8,
+          "runtime_h": 251.12107623318386,
+          "margin_h": 51.12107623318386,
+          "share_pct": {
+            "发送": 89.68609865470853,
+            "休眠": 1.345291479820628
+          },
+          "always_on_pct": 8.968609865470851
+        },
+        "issues": []
+      }
+    }
+  },
+  "blocked": [
+    "预计续航低于目标"
+  ],
+  "invalid_input_rejected": true
+}
