@@ -6,7 +6,13 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
-## 独立数据工具
+## v0.15.0 · 66 个组成部分
+
+1 个主控 + 28 个流程模块 + 28 个专项包 + 9 个独立工具。T01–T09 无需启动 EDA 或连接模型，单独运行不会改变工程、流程进度或验收状态。
+
+[离线报告示例](docs/报告/v0.15.0/独立工具示例.html) · [使用指南及字段说明](docs/独立工具.md) · [三组合成样例](tests/case-95-workbench/input.json)
+
+在仓库根目录运行 `python -B -X utf8 src/workbench.py tests/case-95-workbench/input.json` 查看三组结果。报告示例下载后用浏览器打开，支持按组查看、搜索和打印全部记录。
 
 用 `python -B -X utf8 src/workbench.py tests/case-92-supply/input.json` 查看合成结果。加 `--only T02` 可单独计算库存齐套数。
 

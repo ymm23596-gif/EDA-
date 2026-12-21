@@ -1,0 +1,173 @@
+{
+  "revision": "备料、查线与复测 · 三组合成样例",
+  "tools": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09"
+  ],
+  "data": {
+    "supply": {
+      "boards": {
+        "主板": {
+          "copies": 1,
+          "m23": {
+            "variant": "A",
+            "master": {
+              "R1": "C01",
+              "R2": "C01",
+              "J1": "C02"
+            },
+            "bom": {
+              "R1": "C01",
+              "J1": "C02"
+            },
+            "placements": [
+              "R1"
+            ],
+            "manual": [
+              "J1"
+            ],
+            "dnp": [
+              "R2"
+            ]
+          }
+        },
+        "灯板": {
+          "copies": 2,
+          "csv": "位号,料号,数量,不装\n\"R1,R2\",C01,2,否\nR3,C03,1,是"
+        }
+      },
+      "stock": {
+        "C01": {
+          "on_hand": 19,
+          "reserved": 2
+        },
+        "C02": {
+          "on_hand": 8
+        }
+      },
+      "kits": 6,
+      "packs": {
+        "C01": {
+          "moq": 15,
+          "multiple": 10
+        },
+        "C02": {
+          "moq": 5,
+          "multiple": 1
+        }
+      }
+    },
+    "trace": {
+      "pins": {
+        "U1.1": "LED_EN",
+        "U1.2": "GND",
+        "U1.3": null,
+        "J1.1": "LED_EN",
+        "J1.2": "LINK",
+        "J2.1": "LINK",
+        "J2.2": "OUT",
+        "D1.A": "OUT",
+        "D1.K": "GND",
+        "TP1.1": "GND"
+      },
+      "query": {
+        "ref": "U1"
+      },
+      "links": [
+        [
+          "J1.1",
+          "J1.2"
+        ],
+        [
+          "J2.2",
+          "J2.1"
+        ]
+      ],
+      "ends": [
+        "U1.1",
+        "D1.A"
+      ],
+      "required": [
+        "LED_EN",
+        "OUT",
+        "GND",
+        "VREF"
+      ],
+      "accessible": [
+        "J1.1",
+        "TP1.1"
+      ]
+    },
+    "lab": {
+      "thresholds": {
+        "VDD_V": 0.1,
+        "idle_mA": 1
+      },
+      "m25": {
+        "expected": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "limits": {
+          "VDD_V": [
+            3.1,
+            3.5
+          ],
+          "idle_mA": [
+            0,
+            20
+          ]
+        },
+        "records": [
+          {
+            "serial": "A",
+            "attempt": 3,
+            "values": {
+              "VDD_V": 3.3,
+              "idle_mA": 11
+            }
+          },
+          {
+            "serial": "D",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.2
+            }
+          },
+          {
+            "serial": "A",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.4,
+              "idle_mA": 10
+            }
+          },
+          {
+            "serial": "A",
+            "attempt": 2,
+            "values": {
+              "VDD_V": 3.6
+            }
+          },
+          {
+            "serial": "B",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.6,
+              "idle_mA": 8
+            }
+          }
+        ]
+      }
+    }
+  }
+}

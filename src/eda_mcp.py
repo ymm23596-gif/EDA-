@@ -71,6 +71,12 @@ def schemas():
                 "additionalProperties":False,"properties":{"revision":{"type":"string"},"checks":{"type":"object"}}}
         if name == "module":
             props["code"]["enum"] = list(MODULES)
+        if name == "workbench":
+            from workbench import NAMES, GROUPS
+            props["tools"].update(items={"type":"string","enum":list(NAMES)},
+                                  uniqueItems=True,minItems=1,maxItems=len(NAMES))
+            props["data"].update(properties={k:{"type":"object"} for k in GROUPS},
+                                 additionalProperties=False,minProperties=1)
         if name == "wiring":
             props["parts"]["items"] = {"type": "object"}
         result.append(

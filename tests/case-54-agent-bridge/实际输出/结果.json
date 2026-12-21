@@ -1,7 +1,7 @@
 {
   "passed": true,
   "scope": "本地标准输入输出与离线网页，未连接外部宿主",
-  "tools": 9,
+  "tools": 10,
   "unauthorized_rejected": true,
   "modules": 57
 }

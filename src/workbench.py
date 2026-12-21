@@ -17,6 +17,17 @@ GROUPS = {
     "trace": (("T04", "T05", "T06"), trace),
     "supply": (("T01", "T02", "T03"), supply),
 }
+NAMES = {
+    "T01": "多板用料合并",
+    "T02": "库存齐套",
+    "T03": "整包补料",
+    "T04": "引脚与网络反查",
+    "T05": "最少跨接路径",
+    "T06": "测点覆盖",
+    "T07": "批次读数统计",
+    "T08": "相邻轮次漂移",
+    "T09": "复测队列",
+}
 LIMIT = 1024 * 1024
 
 
@@ -49,7 +60,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", type=Path, help="省略时从标准输入读入")
     parser.add_argument("--only", nargs="+", help="仅运行指定编号，例如 T01 T02")
+    parser.add_argument(
+        "--html", action="store_true", help="向标准输出写入可筛选的离线报告"
+    )
+    parser.add_argument("--list", action="store_true", help="列出独立工具")
     args = parser.parse_args()
+    if args.list:
+        print(json.dumps(NAMES, ensure_ascii=False, indent=2))
+        return 0
     try:
         if args.input:
             with args.input.open("rb") as f:
@@ -62,7 +80,12 @@ def main():
             fields(job, "revision tools data")
             job["tools"] = args.only
         result = run(job)
-        print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
+        if args.html:
+            from bench_report import render
+
+            sys.stdout.buffer.write(render(result, NAMES).encode("utf8"))
+        else:
+            print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
     except (ValueError, OSError, RecursionError) as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2

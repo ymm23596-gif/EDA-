@@ -51,10 +51,11 @@ def route(pins, links, ends):
 def trace(data, selected):
     fields(data, "pins", "query links ends required accessible")
     pins = data["pins"]
-    nets = groups(pins)
+    require(isinstance(pins, dict) and pins, "需要非空逐脚网表")
+    nets = groups(pins) if any(v is not None for v in pins.values()) else {}
     by_ref = defaultdict(list)
     for pin in pins:
-        ref, sep, number = pin.rpartition(".")
+        ref, sep, number = ident(pin).rpartition(".")
         require(sep and ident(ref) and ident(number), "端点应为 位号.脚号")
         by_ref[ref].append(pin)
     out = {}

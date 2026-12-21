@@ -28,6 +28,14 @@ def rejected(change):
     raise AssertionError("错误输入未被拒绝")
 
 
+nc = run(
+    {
+        "revision": "NC",
+        "tools": ["T04"],
+        "data": {"trace": {"pins": {"U1.1": None}, "query": {"ref": "U1"}}},
+    }
+)
+assert nc["results"]["T04"] == {"matches": {"U1.1": None}, "members": {}}
 a, b, c = results.values()
 assert a["matches"]["U1.3"] is None and a["members"]["GND"] == ["D1.K", "TP1.1", "U1.2"]
 assert b["found"] and [h["via"] for h in b["hops"]] == [

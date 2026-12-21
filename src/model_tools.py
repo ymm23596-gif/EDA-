@@ -11,7 +11,7 @@ import schematic_style
 from m05 import estimate
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.14.1"
+VERSION = "0.15.0"
 MODULES = ("M00", *controller.MODULES, *controller.PACKS)
 POLICY = (
     """你是 EDA 智绘大师的规划助手。当前阶段仅规划、解释或请求本地核对。不得声称已操作工程、通过实测或代替用户授权。
@@ -61,6 +61,10 @@ def pinmap(data):
 
 
 TOOLS = {
+    "workbench": (
+        "独立数据工具。revision 标识版本，tools 指定编号。data.supply 为 boards（各含 copies 和 m23 或 csv）、stock、kits、packs，对应 T01 合料/T02 齐套/T03 补料。data.trace 含 pins 和所选工具的 query 或 ends、links 或 required、accessible，对应 T04 查线/T05 跨接/T06 测点。data.lab 含 m25 和 T08 用的 thresholds，对应 T07 统计/T08 漂移/T09 复测。只传对应组的脱敏数据，禁止补造。",
+        {"revision":"string","tools":"array","data":"object"},
+    ),
     "engineering": (
         "按需复核 M19 至 M28、S15 至 S28。revision 为版本字符串，checks 为编号到参数的对象，可选 baseline 对象包含上版 revision 和 checks，按模块说明提供，禁止补造实参。",
         {"revision": "string", "checks": "object"},
@@ -109,6 +113,9 @@ def run_tool(name, args):
             raise ValueError("参数类型不匹配")
     if name == "styles":
         return schematic_style.question()
+    if name == "workbench":
+        from workbench import run
+        return run(args)
     if name == "engineering":
         from engineering import review
         return review(args)

@@ -24,7 +24,7 @@ def run():
             shutil.copyfile(f, tmp / "src" / f.name)
         config = eda_mcp.create_config(tmp)
         result = eda_mcp.check_stdio(tmp)
-        assert result["passed"] and result["tools"] == 9
+        assert result["passed"] and result["tools"] == len(eda_mcp.CATALOG) == 10
         data = json.loads(config.read_text("utf8"))
         data["mcpServers"]["eda-master"]["args"].append("ignored")
         config.write_text(json.dumps(data), encoding="utf8")
