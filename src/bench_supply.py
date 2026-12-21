@@ -35,7 +35,7 @@ def index(table, codes, label):
 
 
 def supply(data, selected):
-    fields(data, "boards", "kits stock packs")
+    fields(data, "boards", "kits stock packs spares_per_kit")
     boards = data["boards"]
     require(isinstance(boards, dict) and 0 < len(boards) <= 128, "需要 1 至 128 种板")
     parts = defaultdict(dict)
@@ -53,6 +53,13 @@ def supply(data, selected):
         code: sum(boards[n]["copies"] * len(refs) for n, refs in sources.items())
         for code, sources in sorted(parts.items())
     }
+    spares = data.get("spares_per_kit", {})
+    require(
+        isinstance(spares, dict) and spares.keys() <= need.keys(),
+        "备件须引用本套件已装料号",
+    )
+    for code, count in spares.items():
+        need[code] += integer(count, 0, 10**6)
     out = {}
     if "T01" in selected:
         out["T01"] = {
@@ -65,6 +72,8 @@ def supply(data, selected):
                 for code, sources in parts.items()
             },
         }
+        if spares:
+            out["T01"]["spares_per_kit"] = spares
     if not selected & {"T02", "T03"}:
         return out
     stock = data.get("stock")

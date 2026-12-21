@@ -58,6 +58,7 @@ INTEGRATION = (
     "case-98-factory",
     "case-99-single",
     "case-100-catalog",
+    "case-101-bench-core",
 )
 MASTER_SHA256 = "3f9608dfc416f69fe4d9e07d3b1bc902644c0a1c049936922c53646c1fd7e69c"
 

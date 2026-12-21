@@ -7,7 +7,7 @@ import m25
 from engineering import exact, fields, num, require
 
 
-def stats(history, limits):
+def stats(history, limits, robust):
     latest = {k: v[-1] for k, v in history.items() if v}
     metrics = {}
     for key, (lo, hi) in limits.items():
@@ -28,10 +28,18 @@ def stats(history, limits):
             "min_margin": float(worst) if worst is not None else None,
             "worst_units": [s for s, m in margins.items() if m == worst],
         }
+        if robust:
+            median = statistics.median(values) if values else None
+            metrics[key].update(
+                median=median,
+                mad=statistics.median(abs(x - median) for x in values)
+                if values
+                else None,
+            )
     return metrics
 
 
-def drift(history, limits, thresholds):
+def drift(history, limits, thresholds, basis):
     require(
         isinstance(thresholds, dict) and thresholds.keys() == limits.keys(),
         "每个测试项目都需要绝对漂移阈值",
@@ -44,13 +52,15 @@ def drift(history, limits, thresholds):
             insufficient.append(serial)
             continue
         for i, (a, b) in enumerate(pairwise(attempts), 1):
+            if basis == "initial":
+                a = attempts[0]
             for key, bound in bounds.items():
                 delta = exact(b[key]) - exact(a[key]) if key in a and key in b else None
                 rows.append(
                     {
                         "serial": serial,
                         "test": key,
-                        "attempts": [i, i + 1],
+                        "attempts": [1 if basis == "initial" else i, i + 1],
                         "delta": float(delta) if delta is not None else None,
                         "limit": thresholds[key],
                         "status": "缺读数"
@@ -102,7 +112,11 @@ def queue(history, limits):
 
 
 def lab(data, selected):
-    fields(data, "m25", "thresholds")
+    fields(data, "m25", "thresholds robust drift_basis")
+    basis = data.get("drift_basis", "previous")
+    require(basis in ("previous", "initial"), "漂移基准须为 previous 或 initial")
+    robust = data.get("robust", False)
+    require(type(robust) is bool, "robust 必须为布尔值")
     batch = fields(data["m25"], "expected limits records")
     limits = batch["limits"]
     require(
@@ -122,9 +136,11 @@ def lab(data, selected):
         history[row["serial"]].append(row["values"])
     out = {}
     if "T07" in selected:
-        out["T07"] = stats(history, limits)
+        out["T07"] = stats(history, limits, robust)
     if "T08" in selected:
-        out["T08"] = drift(history, limits, data.get("thresholds"))
+        out["T08"] = drift(history, limits, data.get("thresholds"), basis)
+        if basis == "initial":
+            out["T08"]["basis"] = basis
     if "T09" in selected:
         out["T09"] = {"tasks": queue(history, limits)}
     return out

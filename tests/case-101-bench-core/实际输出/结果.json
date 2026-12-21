@@ -1,0 +1,292 @@
+{
+  "revision": "备料查线与复测 · B",
+  "input_sha256": "563d851d3da803936fa1cacae7eb9316236320e295550e4a595fead25a517e46",
+  "results": {
+    "G01": {
+      "T01": {
+        "per_kit": {
+          "C01": 6,
+          "C02": 1
+        },
+        "sources": {
+          "C01": {
+            "主板": {
+              "copies": 1,
+              "refs": [
+                "R1"
+              ]
+            },
+            "灯板": {
+              "copies": 2,
+              "refs": [
+                "R1",
+                "R2"
+              ]
+            }
+          },
+          "C02": {
+            "主板": {
+              "copies": 1,
+              "refs": [
+                "J1"
+              ]
+            }
+          }
+        },
+        "spares_per_kit": {
+          "C01": 1
+        }
+      },
+      "T02": {
+        "max_kits": 2,
+        "bottlenecks": [
+          "C01"
+        ],
+        "remaining": {
+          "C01": 5,
+          "C02": 6
+        }
+      },
+      "T03": {
+        "kits": 6,
+        "plan": {
+          "C01": {
+            "required": 36,
+            "available": 17,
+            "short": 19,
+            "order": 20,
+            "surplus": 1
+          },
+          "C02": {
+            "required": 6,
+            "available": 8,
+            "short": 0,
+            "order": 0,
+            "surplus": 2
+          }
+        }
+      }
+    },
+    "G02": {
+      "T04": {
+        "matches": {
+          "D1.A": "OUT",
+          "U1.1": "LED_EN",
+          "U1.3": null
+        },
+        "members": {
+          "LED_EN": [
+            "J1.1",
+            "U1.1"
+          ],
+          "OUT": [
+            "D1.A",
+            "J2.2"
+          ]
+        }
+      },
+      "T05": {
+        "ends": [
+          "U1.1",
+          "D1.A"
+        ],
+        "net_pair": [
+          "LED_EN",
+          "OUT"
+        ],
+        "found": false,
+        "hops": [],
+        "ignored_links": 1
+      },
+      "T06": {
+        "unknown_nets": [
+          "VREF"
+        ],
+        "inaccessible": [
+          "LED_EN",
+          "OUT"
+        ],
+        "points": {
+          "LED_EN": [],
+          "OUT": [],
+          "GND": [
+            "TP1.1"
+          ],
+          "VREF": []
+        },
+        "covered": 1,
+        "total": 4
+      }
+    },
+    "G03": {
+      "T07": {
+        "VDD_V": {
+          "count": 3,
+          "missing": 1,
+          "min": 3.2,
+          "max": 3.6,
+          "mean": 3.3666666666666667,
+          "sample_sd": 0.20816659994661327,
+          "min_margin": -0.1,
+          "worst_units": [
+            "B"
+          ],
+          "median": 3.3,
+          "mad": 0.09999999999999964
+        },
+        "idle_mA": {
+          "count": 2,
+          "missing": 2,
+          "min": 8,
+          "max": 11,
+          "mean": 9.5,
+          "sample_sd": 2.1213203435596424,
+          "min_margin": 8.0,
+          "worst_units": [
+            "B"
+          ],
+          "median": 9.5,
+          "mad": 1.5
+        }
+      },
+      "T08": {
+        "unpaired": [
+          "B",
+          "C",
+          "D"
+        ],
+        "comparisons": [
+          {
+            "serial": "A",
+            "test": "VDD_V",
+            "attempts": [
+              1,
+              2
+            ],
+            "delta": 0.2,
+            "limit": 0.1,
+            "status": "超限"
+          },
+          {
+            "serial": "A",
+            "test": "idle_mA",
+            "attempts": [
+              1,
+              2
+            ],
+            "delta": null,
+            "limit": 1,
+            "status": "缺读数"
+          },
+          {
+            "serial": "A",
+            "test": "VDD_V",
+            "attempts": [
+              1,
+              3
+            ],
+            "delta": -0.1,
+            "limit": 0.1,
+            "status": "范围内"
+          },
+          {
+            "serial": "A",
+            "test": "idle_mA",
+            "attempts": [
+              1,
+              3
+            ],
+            "delta": 1.0,
+            "limit": 1,
+            "status": "范围内"
+          }
+        ],
+        "basis": "initial"
+      },
+      "T09": {
+        "tasks": [
+          {
+            "serial": "B",
+            "test": "VDD_V",
+            "reason": "超限复测",
+            "last": 3.6,
+            "limits": [
+              3.1,
+              3.5
+            ],
+            "missing": [],
+            "outside": [
+              1
+            ]
+          },
+          {
+            "serial": "D",
+            "test": "idle_mA",
+            "reason": "补测",
+            "last": null,
+            "limits": [
+              0,
+              20
+            ],
+            "missing": [
+              1
+            ],
+            "outside": []
+          },
+          {
+            "serial": "C",
+            "test": "VDD_V",
+            "reason": "未测",
+            "last": null,
+            "limits": [
+              3.1,
+              3.5
+            ],
+            "missing": [],
+            "outside": []
+          },
+          {
+            "serial": "C",
+            "test": "idle_mA",
+            "reason": "未测",
+            "last": null,
+            "limits": [
+              0,
+              20
+            ],
+            "missing": [],
+            "outside": []
+          },
+          {
+            "serial": "A",
+            "test": "VDD_V",
+            "reason": "恢复待复核",
+            "last": 3.3,
+            "limits": [
+              3.1,
+              3.5
+            ],
+            "missing": [],
+            "outside": [
+              2
+            ]
+          },
+          {
+            "serial": "A",
+            "test": "idle_mA",
+            "reason": "恢复待复核",
+            "last": 11,
+            "limits": [
+              0,
+              20
+            ],
+            "missing": [
+              2
+            ],
+            "outside": []
+          }
+        ]
+      }
+    }
+  }
+}

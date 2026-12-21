@@ -8,8 +8,9 @@ from pathlib import Path
 def describe(code, r):
     if code == "T01":
         return (
-            "按每套用量归并，已排除不装件。",
-            "料号 每套用量 板名与位号",
+            "按每套用量归并，已排除不装件。"
+            + ("总数含每套备件。" if "spares_per_kit" in r else ""),
+            "料号 每套用量 板名与位号" + (" 其中备件" if "spares_per_kit" in r else ""),
             [
                 [
                     k,
@@ -18,6 +19,7 @@ def describe(code, r):
                         f"{name} × {item['copies']}　" + ", ".join(item["refs"])
                         for name, item in r["sources"][k].items()
                     ),
+                    *([r["spares_per_kit"].get(k, 0)] if "spares_per_kit" in r else []),
                 ]
                 for k, v in r["per_kit"].items()
             ],
@@ -63,7 +65,8 @@ def describe(code, r):
             " → ".join(r["ends"])
             + " · "
             + state
-            + "。仅按所给跨接寻路，实际导通待测。",
+            + "。仅按所给跨接寻路，实际导通待测。"
+            + (f"已排除 {r['ignored_links']} 条跨接。" if "ignored_links" in r else ""),
             "起始网络 跨接端点 到达网络",
             [[item["from"], " → ".join(item["via"]), item["to"]] for item in r["hops"]]
             or [[r["net_pair"][0], state, r["net_pair"][1]]],
@@ -86,9 +89,11 @@ def describe(code, r):
             ],
         )
     if code == "T07":
+        robust = any("median" in v for v in r.values())
         return (
             "每块板取最后一轮。负裕量表示越界，少于两个读数时不算样本标准差。",
-            "项目 有效 缺测 最小 最大 均值 标准差 最小裕量 对应板号",
+            "项目 有效 缺测 最小 最大 均值 标准差 最小裕量 对应板号"
+            + (" 中位数 绝对偏差中位数" if robust else ""),
             [
                 [
                     k,
@@ -100,13 +105,19 @@ def describe(code, r):
                     v["sample_sd"],
                     v["min_margin"],
                     ", ".join(v["worst_units"]) or None,
+                    *([v["median"], v["mad"]] if robust else []),
                 ]
                 for k, v in r.items()
             ],
         )
     if code == "T08":
         return (
-            "变化量按后一次减前一次计算。轮次不足的板号为 "
+            (
+                "按首轮计算累计漂移。"
+                if r.get("basis") == "initial"
+                else "变化量按后一次减前一次计算。"
+            )
+            + "轮次不足的板号为 "
             + ("、".join(r["unpaired"]) or "无")
             + "。",
             "板号 项目 轮次 变化量 绝对限值 状态",
@@ -124,7 +135,7 @@ def describe(code, r):
         )
     if code == "T09":
         return (
-            "按规格限值和缺测排队，保留已恢复项。相邻漂移请另看 T08。",
+            "按规格限值和缺测排队，保留已恢复项。漂移请另看 T08。",
             "板号 项目 最近读数 规格范围 漏测轮次 越界轮次 处理",
             [
                 [
