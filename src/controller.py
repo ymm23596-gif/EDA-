@@ -3,6 +3,8 @@
 import hashlib
 import json
 import math
+import re
+from collections import Counter
 import subprocess
 
 MODULES = {f"M{n:02}": n if n < 18 else 35 for n in range(1, 19)}
@@ -72,8 +74,9 @@ INTEGRATION = (
     "case-112-planning-plus",
     "case-113-quick-plus",
     "case-114-bench-compare",
+    "case-115-component-scope",
 )
-MASTER_SHA256 = "3f9608dfc416f69fe4d9e07d3b1bc902644c0a1c049936922c53646c1fd7e69c"
+MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 
 
 def _unique(items):
@@ -116,7 +119,9 @@ def master_ok(root):
 
 def engine_digest(root):
     """跨系统统一换行，新增、改名、删除任一依赖均改变指纹。"""
-    paths = [root / name for name in ("AGENTS.md", "GEMINI.md", "CLAUDE.md", "QWEN.md", "skills/pcb-skill/current.json", "skills/eda-dc-scenarios/SKILL.md", "skills/eda-eco-review/SKILL.md")]
+    paths = [root / name for name in ("AGENTS.md", "GEMINI.md", "CLAUDE.md", "QWEN.md", "skills/pcb-skill/current.json", "skills/eda-dc-scenarios/SKILL.md", "skills/eda-eco-review/SKILL.md",
+        "skills/eda-master/SKILL.md", "skills/pcbagent-integration-hermes/SKILL.md",
+        "skills/pcbagent-integration-hermes/agents/openai.yaml")]
     for folder in ("src", "modules"):
         paths.extend(
             p
@@ -147,6 +152,14 @@ def test_inputs(root):
     return result
 
 
+def generated_digest(root):
+    # 接入页嵌入 engine_digest，产物须独立核验，不能回填程序指纹。
+    path=root/"docs/模型接入助手.html"
+    if not path.is_file():
+        return None
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def regression_status(root):
     """本地证据的完整性和时效检查，不依赖文档提交哈希。"""
     path = root / ".eda-master/local/checkup-full.json"
@@ -166,6 +179,8 @@ def regression_status(root):
             return status(False, "需要新版全量报告")
         if not master_ok(root) or data.get("engine") != engine_digest(root):
             return status(False, "主控、模块或工具依赖已变更")
+        if data.get("generated") != generated_digest(root):
+            return status(False, "离线接入页发生变化，请重新验证")
         saved = data.get("inputs")
         if not isinstance(saved, dict):
             return status(False, "缺少案例输入指纹")
@@ -239,6 +254,14 @@ def coverage(names):
         if len(matching) != 1 or not matching[0].startswith(prefix + module.lower() + "-"):
             missing.append(module)
     missing.extend(case for case in INTEGRATION if case not in names)
+    numbers = []
+    for name in names:
+        found = re.fullmatch(r"case-([0-9]{2,6})-.+", name)
+        if not found:
+            missing.append(name)
+        else:
+            numbers.append(int(found[1]))
+    missing.extend(f"案例重号 {n:02}" for n,total in Counter(numbers).items() if total>1)
     return missing
 
 

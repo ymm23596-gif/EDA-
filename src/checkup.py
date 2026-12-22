@@ -40,7 +40,7 @@ def copy_inputs(root, target):
         "": ("AGENTS.md", "GEMINI.md", "CLAUDE.md", "QWEN.md", "README.md", ".gitignore", ".gitattributes"),
         ".eda-master": ("state.json", "handoff.md"),
         "docs": ("变更日志.md", "验收表.md", "视频脚本.md", "模型接入助手.html"),
-        "skills": ("pcbagent-integration-hermes", "pcb-skill/current.json", "eda-dc-scenarios", "eda-eco-review"),
+        "skills": ("eda-master", "pcbagent-integration-hermes", "pcb-skill/current.json", "eda-dc-scenarios", "eda-eco-review"),
     }.items():
         base = root / folder
         if base.is_dir():
@@ -82,10 +82,13 @@ def run_case(folder, env, timeout, cwd=ROOT):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--timeout", type=int, default=180, help="每个案例的秒数上限")
     parser.add_argument("--jobs", type=int, default=1, choices=range(1, 9), help="并发进程上限")
-    parser.add_argument(
+    scope=parser.add_mutually_exclusive_group()
+    scope.add_argument("--parts",nargs="+",type=str.upper,help="按组成编号运行直接案例与联查案例，例如 M04 S15 G14 T20 MCP")
+    parser.add_argument("--plan",action="store_true",help="只列出组成与验证案例，不执行测试。可用 --parts 限定范围")
+    scope.add_argument(
         "--modules",
         nargs="+",
         type=str.upper,
@@ -103,11 +106,13 @@ def main():
     )
     args = parser.parse_args()
     if args.verify:
-        if args.modules or args.report or args.isolated:
+        if args.modules or args.parts or args.plan or args.report or args.isolated:
             parser.error("--verify 单独使用")
         status = controller.regression_status(ROOT)
         print(json.dumps(status, ensure_ascii=False))
         raise SystemExit(0 if status["passed"] is True else 1)
+    if args.plan and (args.modules or args.isolated or args.report):
+        parser.error("--plan 仅可与 --parts 配合")
     if args.timeout < 1:
         parser.error("超时应为正整数")
     cases = sorted(d for d in (ROOT / "tests").glob("case-*") if d.is_dir())
@@ -116,6 +121,17 @@ def main():
         raise SystemExit(
             "主控或案例基线不完整，请核对 " + "、".join(gaps or ["AGENTS.md", "GEMINI.md"])
         )
+    if args.parts or args.plan:
+        import component_index
+        try:
+            plan = component_index.plan(ROOT,args.parts)
+        except (ValueError,OSError) as exc:
+            parser.error(str(exc))
+        if args.plan:
+            print(json.dumps(plan,ensure_ascii=False,indent=2))
+            return
+        wanted=set(plan["cases"])
+        cases=[p for p in cases if p.name in wanted]
     if args.modules:
         prefixes = tuple(f"case-{controller.CASES[k]:02d}-" for k in [*args.modules, "M00"])
         cases = [
@@ -128,6 +144,7 @@ def main():
     env.pop("PYTHONOPTIMIZE", None)
     start = time.monotonic()
     engine = controller.engine_digest(ROOT)
+    generated=controller.generated_digest(ROOT)
     inputs = controller.test_inputs(ROOT)
     materials = controller.audit_digest(ROOT)
 
@@ -172,10 +189,12 @@ def main():
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             results = list(pool.map(execute, cases))
         stable = controller.engine_digest(work) == engine and controller.test_inputs(work) == inputs
+        stable = stable and controller.generated_digest(work) == generated
     failed = [r["case"] for r in results if not r["passed"]]
     unchanged = (
         stable
         and controller.engine_digest(ROOT) == engine
+        and controller.generated_digest(ROOT) == generated
         and controller.audit_digest(ROOT) == materials
         and controller.test_inputs(ROOT) == inputs
     )
@@ -189,8 +208,9 @@ def main():
                     "inputs": inputs,
                     "engine": engine,
                     "materials": materials,
+                    "generated": generated,
                     "unchanged": unchanged,
-                    "scope": args.modules or "full",
+                    "scope": args.modules or args.parts or "full",
                     "jobs": args.jobs,
                     "isolated": args.isolated,
                     "elapsed_ms": round((time.monotonic() - start) * 1000),
@@ -201,7 +221,7 @@ def main():
                 indent=2,
             )
         Path(f.name).replace(
-            local / ("checkup-selected.json" if args.modules else "checkup-full.json")
+            local / ("checkup-selected.json" if args.modules or args.parts else "checkup-full.json")
         )
     if not unchanged:
         raise SystemExit("回归期间主控、工具、提交或验收材料发生变化，本轮结果失效")

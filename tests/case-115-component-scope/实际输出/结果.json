@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "parts": 100,
+  "all_cases_mapped": true,
+  "duplicates_blocked": true,
+  "scope": [
+    "M04",
+    "S10",
+    "G26",
+    "T07",
+    "MCP",
+    "HTML"
+  ]
+}
