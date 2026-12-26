@@ -67,8 +67,10 @@ def schemas():
     for name, (description, fields) in CATALOG.items():
         props = {k: {"type": v} for k, v in fields.items()}
         if name=="engineering":
+            from project_limits import schema
+            props["limits"]=schema()
             props["baseline"]={"type":"object","required":["revision","checks"],
-                "additionalProperties":False,"properties":{"revision":{"type":"string"},"checks":{"type":"object"}}}
+                "additionalProperties":False,"properties":dict(props)}
         if name == "module":
             props["code"]["enum"] = list(MODULES)
         if name == "workbench":

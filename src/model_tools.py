@@ -66,7 +66,7 @@ TOOLS = {
         {"revision":"string","tools":"array","data":"object"},
     ),
     "engineering": (
-        "按需复核 M19 至 M28、S15 至 S28。revision 为版本字符串，checks 为编号到参数的对象，可选 baseline 对象包含上版 revision 和 checks，按模块说明提供，禁止补造实参。",
+        "按需复核 M19 至 M28、S15 至 S28。revision 为版本字符串，checks 为编号到参数的对象，可选 baseline 对象包含上版 revision 和 checks，可选 limits 按编号及指标传 min 或 max，禁止补造实参。",
         {"revision": "string", "checks": "object"},
     ),
     "bom": ("检查 BOM 数量和位号，csv 为有表头的文本", {"csv": "string"}),
@@ -100,6 +100,8 @@ def run_tool(name, args):
         from workbench import model_request
         return model_request(args)
     fields = TOOLS[name][1]
+    if name=="engineering" and isinstance(args,dict) and "limits" in args:
+        fields={**fields,"limits":"object"}
     if name=="engineering" and isinstance(args,dict) and "baseline" in args:
         fields={**fields,"baseline":"object"}
     obj(args, fields)

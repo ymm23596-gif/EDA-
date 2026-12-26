@@ -106,27 +106,31 @@ def canonical(value):
 def review(job):
     if not isinstance(job, dict) or "baseline" not in job:
         return _one(job)
-    fields(job, "revision checks baseline")
+    fields(job, "revision checks baseline","limits")
     require(len(canonical(job)) <= LIMIT, "本版与对照输入合计超过 256 KiB")
     baseline = job["baseline"]
     previous = _one(baseline)
-    current = _one({"revision": job["revision"], "checks": job["checks"]})
+    current = _one({k:v for k,v in job.items() if k!="baseline"})
     from engineering_diff import compare
 
     diff = compare(previous, current, baseline["checks"], job["checks"])
+    from project_limits import relaxations
+    diff["omissions"].extend(relaxations(baseline.get("limits",{}),job.get("limits",{})))
     current["comparison"] = diff
     current["ok"] = current["ok"] and not diff["omissions"]
     return current
 
 
 def _one(job):
-    fields(job, "revision checks")
+    fields(job, "revision checks","limits")
     revision = ident(job["revision"])
     checks = job["checks"]
     require(
         isinstance(checks, dict) and checks and checks.keys() <= EXTENSIONS.keys(),
         "未提供检查或编号未登记",
     )
+    limits=job.get("limits",{})
+    require(isinstance(limits,dict) and limits.keys()<=checks.keys() and ("limits" not in job or limits),"限值只能绑定本次已选检查且不可为空")
     data = canonical(job)
     require(len(data) <= LIMIT, "输入超过 256 KiB")
     results = {}
@@ -143,6 +147,9 @@ def _one(job):
                         module.link_issues(checks, {**results, code: row})
                     )
                     row["ok"] = not row["issues"]
+            if code in limits:
+                from project_limits import apply
+                apply(code,row,limits[code])
             canonical(row)
         except (ArithmeticError, KeyError, ValueError, TypeError, IndexError) as exc:
             raise ValueError(f"{code} 输入无效，{exc}") from exc
@@ -209,7 +216,14 @@ def main():
     parser.add_argument(
         "--html", action="store_true", help="将离线 HTML 报告输出到标准输出"
     )
+    parser.add_argument("--metrics",action="store_true",help="列出各项可设上下限的指标")
     args = parser.parse_args()
+    if args.metrics:
+        if args.input or args.html:
+            parser.error("--metrics 需单独使用")
+        from project_limits import METRICS
+        print(json.dumps({k:v.split() for k,v in METRICS.items()},indent=2))
+        return 0
     try:
         if args.input:
             with args.input.open("rb") as file:

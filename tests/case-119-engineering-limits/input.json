@@ -1,0 +1,648 @@
+{
+  "revision": "本版 · 提高示例验收下限",
+  "checks": {
+    "M23": {
+      "variant": "demo-basic",
+      "master": {
+        "U1": "MCU-A",
+        "R1": "10K",
+        "R2": "0R",
+        "J1": "HDR"
+      },
+      "bom": {
+        "U1": "MCU-A",
+        "R1": "10K",
+        "J1": "HDR"
+      },
+      "placements": [
+        "U1",
+        "R1"
+      ],
+      "dnp": [
+        "R2"
+      ],
+      "manual": [
+        "J1"
+      ]
+    },
+    "M25": {
+      "expected": [
+        "A01",
+        "A02"
+      ],
+      "limits": {
+        "VDD_V": [
+          3.1,
+          3.5
+        ],
+        "idle_mA": [
+          0,
+          20
+        ]
+      },
+      "records": [
+        {
+          "serial": "A01",
+          "attempt": 1,
+          "values": {
+            "VDD_V": 3.3,
+            "idle_mA": 10
+          }
+        },
+        {
+          "serial": "A02",
+          "attempt": 1,
+          "values": {
+            "VDD_V": 3.2,
+            "idle_mA": 15
+          }
+        }
+      ]
+    },
+    "M27": {
+      "before": {
+        "U1.1": "LED",
+        "R1.1": "LED",
+        "R1.2": "OUT",
+        "D1.A": "OUT",
+        "U1.2": null
+      },
+      "after": {
+        "U1.1": "LED_EN",
+        "R1.1": "LED_EN",
+        "R1.2": "OUT",
+        "D1.A": "OUT",
+        "U1.2": null
+      },
+      "renames": {
+        "LED": "LED_EN"
+      },
+      "protected": [
+        "OUT"
+      ]
+    },
+    "M28": {
+      "variant": "demo-basic",
+      "serials": [
+        "A01",
+        "A02"
+      ],
+      "bom": {
+        "U1": "MCU-A",
+        "R1": "10K",
+        "J1": "HDR"
+      },
+      "lots": {
+        "L1": "MCU-A",
+        "L2": "10K",
+        "L3": "HDR",
+        "L4": "MCU-A"
+      },
+      "boards": {
+        "A01": {
+          "U1": "L1",
+          "R1": "L2",
+          "J1": "L3"
+        },
+        "A02": {
+          "U1": "L4",
+          "R1": "L2",
+          "J1": "L3"
+        }
+      },
+      "held": []
+    },
+    "S21": {
+      "supply_v": 5,
+      "shared_mohm": 50,
+      "branches": [
+        {
+          "name": "CTRL",
+          "current_ma": 500,
+          "loop_mohm": 180,
+          "min_v": 4.7
+        },
+        {
+          "name": "AUX",
+          "current_ma": 300,
+          "loop_mohm": 200,
+          "min_v": 4.7
+        }
+      ],
+      "supply_max_v": 5.15,
+      "current_limit_ma": 1000
+    },
+    "S22": {
+      "vin_v": [
+        4.8,
+        5.2
+      ],
+      "vout_v": [
+        3.2,
+        3.4
+      ],
+      "dropout_v": 0.4,
+      "load_ma": 200,
+      "ground_ma": 1,
+      "ambient_c": 50,
+      "theta_c_w": 60,
+      "limit_c": 105,
+      "feed_branch": "CTRL"
+    },
+    "S23": {
+      "supply_v": [
+        3.2,
+        3.4
+      ],
+      "vf_v": [
+        1.8,
+        2.2
+      ],
+      "resistor_ohm": 330,
+      "tolerance_pct": 1,
+      "allowed_ma": [
+        2,
+        6
+      ],
+      "power_limit_mw": 50,
+      "from_ldo": true,
+      "driver_v": [
+        0.1,
+        0.3
+      ]
+    },
+    "S24": {
+      "from_v": 0,
+      "to_v": 3.3,
+      "threshold_v": [
+        1.6,
+        2.2
+      ],
+      "r_ohm": [
+        9900,
+        10100
+      ],
+      "c_nf": [
+        90,
+        110
+      ],
+      "window_us": [
+        500,
+        1500
+      ]
+    },
+    "S25": {
+      "clock_mhz": 10,
+      "paths": [
+        {
+          "name": "MISO",
+          "data_ns": [
+            6,
+            26
+          ],
+          "sample_pct": 50,
+          "skew_ns": [
+            -2,
+            3
+          ],
+          "setup_ns": 5,
+          "hold_ns": 2,
+          "jitter_ns": 1
+        }
+      ]
+    },
+    "S26": {
+      "allowed_ohm": [
+        114,
+        126
+      ],
+      "stub_max_mm": 60,
+      "nodes": [
+        {
+          "name": "A",
+          "position_mm": 0,
+          "stub_mm": 0,
+          "ohm": 120,
+          "tolerance_pct": 1
+        },
+        {
+          "name": "B",
+          "position_mm": 800,
+          "stub_mm": 30,
+          "ohm": null
+        },
+        {
+          "name": "C",
+          "position_mm": 1500,
+          "stub_mm": 0,
+          "ohm": 120,
+          "tolerance_pct": 1
+        }
+      ],
+      "load_ohm": [
+        58,
+        62
+      ]
+    },
+    "S27": {
+      "clock_hz": 48000000,
+      "divisor": 2,
+      "period_ticks": 1200,
+      "high_ticks": 300,
+      "frequency_hz": [
+        19800,
+        20200
+      ],
+      "duty_pct": [
+        24,
+        26
+      ],
+      "min_ticks": 500,
+      "clock_ppm": 1000,
+      "search": {
+        "divisors": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "max_ticks": 65536
+      }
+    },
+    "S28": {
+      "pins": [
+        {
+          "id": "J1.1",
+          "pin_max_mm": [
+            0.48,
+            0.64
+          ],
+          "finished_min_mm": 1,
+          "drill_max_mm": 1.1,
+          "pad_min_mm": 1.7,
+          "offset_mm": 0.06,
+          "pin_offset_mm": 0.02
+        }
+      ],
+      "clearance_mm": 0.15,
+      "ring_mm": 0.2
+    },
+    "M26": {
+      "requirements": {
+        "REQ-01": [
+          "M27"
+        ],
+        "REQ-02": [
+          "M23",
+          "M25",
+          "M28"
+        ],
+        "REQ-03": [
+          "S21",
+          "S22",
+          "S23"
+        ],
+        "REQ-04": [
+          "S24",
+          "S25",
+          "S26",
+          "S27"
+        ],
+        "REQ-05": [
+          "S28"
+        ]
+      }
+    }
+  },
+  "limits": {
+    "S22": {
+      "thermal_margin_c": {
+        "min": 100
+      }
+    }
+  },
+  "baseline": {
+    "revision": "合成板 B",
+    "checks": {
+      "M23": {
+        "variant": "demo-basic",
+        "master": {
+          "U1": "MCU-A",
+          "R1": "10K",
+          "R2": "0R",
+          "J1": "HDR"
+        },
+        "bom": {
+          "U1": "MCU-A",
+          "R1": "10K",
+          "J1": "HDR"
+        },
+        "placements": [
+          "U1",
+          "R1"
+        ],
+        "dnp": [
+          "R2"
+        ],
+        "manual": [
+          "J1"
+        ]
+      },
+      "M25": {
+        "expected": [
+          "A01",
+          "A02"
+        ],
+        "limits": {
+          "VDD_V": [
+            3.1,
+            3.5
+          ],
+          "idle_mA": [
+            0,
+            20
+          ]
+        },
+        "records": [
+          {
+            "serial": "A01",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.3,
+              "idle_mA": 10
+            }
+          },
+          {
+            "serial": "A02",
+            "attempt": 1,
+            "values": {
+              "VDD_V": 3.2,
+              "idle_mA": 15
+            }
+          }
+        ]
+      },
+      "M27": {
+        "before": {
+          "U1.1": "LED",
+          "R1.1": "LED",
+          "R1.2": "OUT",
+          "D1.A": "OUT",
+          "U1.2": null
+        },
+        "after": {
+          "U1.1": "LED_EN",
+          "R1.1": "LED_EN",
+          "R1.2": "OUT",
+          "D1.A": "OUT",
+          "U1.2": null
+        },
+        "renames": {
+          "LED": "LED_EN"
+        },
+        "protected": [
+          "OUT"
+        ]
+      },
+      "M28": {
+        "variant": "demo-basic",
+        "serials": [
+          "A01",
+          "A02"
+        ],
+        "bom": {
+          "U1": "MCU-A",
+          "R1": "10K",
+          "J1": "HDR"
+        },
+        "lots": {
+          "L1": "MCU-A",
+          "L2": "10K",
+          "L3": "HDR",
+          "L4": "MCU-A"
+        },
+        "boards": {
+          "A01": {
+            "U1": "L1",
+            "R1": "L2",
+            "J1": "L3"
+          },
+          "A02": {
+            "U1": "L4",
+            "R1": "L2",
+            "J1": "L3"
+          }
+        },
+        "held": []
+      },
+      "S21": {
+        "supply_v": 5,
+        "shared_mohm": 50,
+        "branches": [
+          {
+            "name": "CTRL",
+            "current_ma": 500,
+            "loop_mohm": 180,
+            "min_v": 4.7
+          },
+          {
+            "name": "AUX",
+            "current_ma": 300,
+            "loop_mohm": 200,
+            "min_v": 4.7
+          }
+        ],
+        "supply_max_v": 5.15,
+        "current_limit_ma": 1000
+      },
+      "S22": {
+        "vin_v": [
+          4.8,
+          5.2
+        ],
+        "vout_v": [
+          3.2,
+          3.4
+        ],
+        "dropout_v": 0.4,
+        "load_ma": 200,
+        "ground_ma": 1,
+        "ambient_c": 50,
+        "theta_c_w": 60,
+        "limit_c": 105,
+        "feed_branch": "CTRL"
+      },
+      "S23": {
+        "supply_v": [
+          3.2,
+          3.4
+        ],
+        "vf_v": [
+          1.8,
+          2.2
+        ],
+        "resistor_ohm": 330,
+        "tolerance_pct": 1,
+        "allowed_ma": [
+          2,
+          6
+        ],
+        "power_limit_mw": 50,
+        "from_ldo": true,
+        "driver_v": [
+          0.1,
+          0.3
+        ]
+      },
+      "S24": {
+        "from_v": 0,
+        "to_v": 3.3,
+        "threshold_v": [
+          1.6,
+          2.2
+        ],
+        "r_ohm": [
+          9900,
+          10100
+        ],
+        "c_nf": [
+          90,
+          110
+        ],
+        "window_us": [
+          500,
+          1500
+        ]
+      },
+      "S25": {
+        "clock_mhz": 10,
+        "paths": [
+          {
+            "name": "MISO",
+            "data_ns": [
+              6,
+              26
+            ],
+            "sample_pct": 50,
+            "skew_ns": [
+              -2,
+              3
+            ],
+            "setup_ns": 5,
+            "hold_ns": 2,
+            "jitter_ns": 1
+          }
+        ]
+      },
+      "S26": {
+        "allowed_ohm": [
+          114,
+          126
+        ],
+        "stub_max_mm": 60,
+        "nodes": [
+          {
+            "name": "A",
+            "position_mm": 0,
+            "stub_mm": 0,
+            "ohm": 120,
+            "tolerance_pct": 1
+          },
+          {
+            "name": "B",
+            "position_mm": 800,
+            "stub_mm": 30,
+            "ohm": null
+          },
+          {
+            "name": "C",
+            "position_mm": 1500,
+            "stub_mm": 0,
+            "ohm": 120,
+            "tolerance_pct": 1
+          }
+        ],
+        "load_ohm": [
+          58,
+          62
+        ]
+      },
+      "S27": {
+        "clock_hz": 48000000,
+        "divisor": 2,
+        "period_ticks": 1200,
+        "high_ticks": 300,
+        "frequency_hz": [
+          19800,
+          20200
+        ],
+        "duty_pct": [
+          24,
+          26
+        ],
+        "min_ticks": 500,
+        "clock_ppm": 1000,
+        "search": {
+          "divisors": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "max_ticks": 65536
+        }
+      },
+      "S28": {
+        "pins": [
+          {
+            "id": "J1.1",
+            "pin_max_mm": [
+              0.48,
+              0.64
+            ],
+            "finished_min_mm": 1,
+            "drill_max_mm": 1.1,
+            "pad_min_mm": 1.7,
+            "offset_mm": 0.06,
+            "pin_offset_mm": 0.02
+          }
+        ],
+        "clearance_mm": 0.15,
+        "ring_mm": 0.2
+      },
+      "M26": {
+        "requirements": {
+          "REQ-01": [
+            "M27"
+          ],
+          "REQ-02": [
+            "M23",
+            "M25",
+            "M28"
+          ],
+          "REQ-03": [
+            "S21",
+            "S22",
+            "S23"
+          ],
+          "REQ-04": [
+            "S24",
+            "S25",
+            "S26",
+            "S27"
+          ],
+          "REQ-05": [
+            "S28"
+          ]
+        }
+      }
+    },
+    "limits": {
+      "S22": {
+        "thermal_margin_c": {
+          "min": 1
+        }
+      }
+    }
+  }
+}

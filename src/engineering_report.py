@@ -134,6 +134,13 @@ def render(report):
                 "<li>" + escape(issue) + "</li>" for issue in old["before_issues"]
             )
             parts.append("</ul></details>")
+        if row.get("limits"):
+            parts.append("<h3>项目限值</h3>")
+            for name,limit in row["limits"].items():
+                bound=" 至 ".join(str(limit.get(k,"不限")) for k in ("min","max"))
+                value=limit["value"] if limit["value"] is not None else "无数据"
+                margin=limit["margin"] if limit["margin"] is not None else "待复核"
+                parts.append("<p>"+escape(f"{name}　{value}　允许范围 {bound}　余量 {margin}")+"</p>")
         for issue in row["issues"]:
             parts.append('<div class="warn">' + escape(issue) + "</div>")
         for key in METRICS.get(code, ()):
