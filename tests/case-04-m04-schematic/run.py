@@ -118,7 +118,7 @@ def run():
     # 验证会话、图页身份和返回值处理。此分支使用模拟的 CLI 响应。
     native_pages = [[drawing["uuid"], p["uuid"], p["name"]] for p in drawing["pages"]]
     responses = [
-        {"connected": True, "versionMatch": True}, [{"sessionId": "test", "origin": "cli", "status": "alive"}],
+        {"connected": True, "versionMatch": True, "resultChannel": True}, [{"sessionId": "test", "origin": "cli", "status": "alive"}],
         {"example": "waitForAllDocsConsistent"}, {"example": "getCurrentSchematicAllSchematicPagesInfo"},
         {"example": "check(true, false, true)"}, {"pages": native_pages, "violations": []},
     ]

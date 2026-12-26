@@ -125,25 +125,72 @@ def query(client, *args):
 
 
 def _query(client, *args):
-    proc = subprocess.run([client, *args], capture_output=True, timeout=30,
-                          encoding="utf-8-sig", errors="strict", check=True)
+    # 出错时不回显参数、客户端私有输出或内联工程内容。
+    try:
+        proc = subprocess.run([client, *args], capture_output=True, timeout=30,
+                              encoding="utf-8-sig", errors="strict", check=True)
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError(f"EDA CLI {args[0]} 超时，请核对客户端状态和会话归属") from exc
+    except subprocess.CalledProcessError as exc:
+        raise ValueError(f"EDA CLI {args[0]} 失败，退出码 {exc.returncode}，请检查桥接和权限") from exc
     reply = controller.loads(proc.stdout)
-    if reply.get("ok") is not True:
-        raise ValueError("EDA CLI 调用失败：" + args[0])
+    if not isinstance(reply, dict) or reply.get("ok") is not True or "value" not in reply:
+        raise ValueError("EDA CLI 调用失败或缺少回读值：" + args[0])
     return reply["value"]
+
+
+def bridge_issues(bridge):
+    if not isinstance(bridge, dict):
+        return ["doctor 未返回对象"]
+    if bridge.get("connected") is not True:
+        return ["客户端未连接"]
+    fields = {"versionMatch": "桥接版本不匹配或未确认", "resultChannel": "未确认结果回传通道"}
+    return [reason for key, reason in fields.items() if bridge.get(key) is not True]
+
+
+def sessions_by_id(rows):
+    if not isinstance(rows, list):
+        raise ValueError("CLI 会话清单异常")
+    indexed = {}
+    for row in rows:
+        sid = row.get("sessionId") if isinstance(row, dict) else None
+        if type(sid) not in (str, int) or not str(sid).strip() or str(sid) != str(sid).strip():
+            raise ValueError("CLI 会话编号缺失或非法")
+        if str(sid) in indexed:
+            raise ValueError("CLI 会话编号重复，无法确认唯一归属")
+        indexed[str(sid)] = row
+    return indexed
+
+
+def require_session(ask, client, session):
+    if type(session) not in (str, int) or not str(session).strip():
+        raise ValueError("缺少目标 CLI 会话")
+    errors = bridge_issues(ask(client, "doctor"))
+    if errors:
+        raise ValueError("，".join(errors))
+    row = sessions_by_id(ask(client, "session", "list")).get(str(session), {})
+    if row.get("origin") != "cli" or row.get("status") != "alive":
+        raise ValueError("未找到指定的活动 CLI 会话")
 
 
 def probe(client):
     bridge = query(client, "doctor")
-    connected = bridge.get("connected") is True
-    ready = connected and bridge.get("versionMatch") is True and bridge.get("resultChannel", True) is True
-    sessions = query(client, "session", "list") if ready else []
+    problems = bridge_issues(bridge)
+    if not isinstance(bridge, dict):
+        bridge = {}
+    sessions = []
+    if not problems:
+        try:
+            sessions = list(sessions_by_id(query(client, "session", "list")).values())
+        except ValueError as exc:
+            problems.append(str(exc))
     return {
-        "connected": connected,
-        "ready": ready,
-        "result_channel": bridge.get("resultChannel"),
+        "connected": bridge.get("connected") is True,
+        "ready": not problems,
+        "issues": problems,
+        "result_channel": bridge.get("resultChannel") is True,
         "bridge_version": bridge.get("bridgeVersion"),
-        "version_match": bridge.get("versionMatch"),
+        "version_match": bridge.get("versionMatch") is True,
         "sessions": [{"origin": session.get("origin"), "status": session.get("status")}
                      for session in sessions],
     }

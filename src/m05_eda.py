@@ -23,13 +23,8 @@ return {uuid:first.uuid, stack, rules, netRules, netlist};
 def check_session(client, session, uuid):
     if not text_value(uuid):
         raise ValueError("缺少目标 PCB UUID")
-    bridge = query(client, "doctor")
-    if bridge.get("connected") is not True or bridge.get("versionMatch") is not True:
-        raise ValueError("请先复核桥接连接和版本")
-    sessions = query(client, "session", "list")
-    if not any(s.get("sessionId") == session and s.get("origin") == "cli"
-               and s.get("status") == "alive" for s in sessions):
-        raise ValueError("未找到当前任务指定的活动 CLI 会话")
+    from m01 import require_session
+    require_session(query, client, session)
 
 
 def readback(client, session, uuid):

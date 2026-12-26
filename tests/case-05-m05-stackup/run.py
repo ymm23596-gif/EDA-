@@ -145,7 +145,7 @@ def run():
     require(paired["review_ready"], paired["issues"])
     del pair_pcb["rules"]["impedance"]["D_P"]["calculator_ref"]
     reject("差分缺计算记录", assess(coupled, pair_pcb), "含耦合")
-    replies = [{"connected": True, "versionMatch": True},
+    replies = [{"connected": True, "versionMatch": True, "resultChannel": True},
                [{"sessionId": "test", "origin": "cli", "status": "alive"}],
                *[{"params": [], "returns": {"type": "object"}} for _ in range(5)],
                {"uuid": "demo", "stack": {"n": 4}, "rules": {"unit": "mm"},

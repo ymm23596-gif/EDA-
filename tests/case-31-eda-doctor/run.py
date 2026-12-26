@@ -7,12 +7,14 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from m01 import probe
+from m01 import probe, require_session
 from m01_check import temporary
 
 
 def run():
+    good={"connected":True, "versionMatch":True, "resultChannel":True}
     for bridge in (
+        {},dict(good,resultChannel=1),{"connected":True,"versionMatch":True},
         {"connected": False},
         {"connected": True, "versionMatch": False},
         {"connected": True, "versionMatch": True, "resultChannel": False},
@@ -20,6 +22,16 @@ def run():
         with patch("m01.query", return_value=bridge) as q:
             assert probe("test")["ready"] is False
             assert q.call_count == 1
+    live={"sessionId":7, "origin":"cli", "status":"alive"}
+    for rows in (None,[],[{}],[dict(live,origin="user")],[dict(live,status="closed")],[live,dict(live,sessionId="7")]):
+        with patch("m01.query",side_effect=[good,rows]) as ask:
+            try:
+                require_session(ask,"test","7")
+            except ValueError:
+                continue
+            raise AssertionError(rows)
+    with patch("m01.query",side_effect=[good,[live]]) as ask:
+        require_session(ask,"test","7")
     results = []
     for mode in ("normal", "user", "project", "bad_echo", "library_error", "close_error"):
         current = [{"sessionId": "old", "origin": "user", "status": "alive", "headless": False}]
@@ -66,7 +78,7 @@ def run():
             assert closed == ([] if mode in ("user", "project") else ["new"])
             assert current[0]["status"] == "alive"
             results.append(mode)
-    return {"bridge_blocks": 3, "session_checks": results, "scope": "离线模拟，未连接客户端"}
+    return {"bridge_blocks": 6, "session_blocks": 6, "session_checks": results, "scope": "离线模拟，未连接客户端"}
 
 
 if __name__ == "__main__":

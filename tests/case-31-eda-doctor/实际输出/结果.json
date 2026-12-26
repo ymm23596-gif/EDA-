@@ -1,5 +1,6 @@
 {
-  "bridge_blocks": 3,
+  "bridge_blocks": 6,
+  "session_blocks": 6,
   "session_checks": [
     "normal",
     "user",

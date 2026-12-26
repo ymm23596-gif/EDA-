@@ -18,13 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def library_search(client, session, keyword, offset):
     """只读查询当前 CLI 会话。查询参数通过 JSON 传递，结果保留原始库标识。"""
-    bridge = query(client, "doctor")
-    if bridge.get("connected") is not True or bridge.get("versionMatch") is not True:
-        raise ValueError("EDA 桥接未连通或版本不匹配")
-    sessions = query(client, "session", "list")
-    if not any(s.get("sessionId") == session and s.get("origin") == "cli"
-               and s.get("status") == "alive" for s in sessions):
-        raise ValueError("未找到指定的活动 CLI 会话")
+    from m01 import require_session
+    require_session(query, client, session)
     doc = query(client, "doc", "api", "--class-name", "LIB_Device",
                 "--method-name", "batchSearchDevices")
     if "eda.lib_Device.batchSearchDevices" not in doc.get("example", ""):

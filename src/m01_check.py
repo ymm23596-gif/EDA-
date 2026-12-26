@@ -4,7 +4,7 @@ import json
 import re
 import subprocess
 
-from m01 import query
+from m01 import query, sessions_by_id
 
 # 下列数值为项目调用传入的参数个数。签名检查与实际业务测试分开。
 CHECKS = {
@@ -56,14 +56,14 @@ def signatures(client):
                         re.search(r"check\(true,\s*false,\s*true\)", doc.get("example", ""))
                     )
                 rows[cls + "." + method] = "通过" if ok else "待复核"
-            except (KeyError, ValueError, TypeError, subprocess.CalledProcessError):
+            except (KeyError, ValueError, TypeError, subprocess.SubprocessError, OSError):
                 rows[cls + "." + method] = "未取得签名"
     return rows
 
 
 def temporary(client):
     def sessions():
-        return {str(s["sessionId"]): s for s in query(client, "session", "list")}
+        return sessions_by_id(query(client, "session", "list"))
 
     before = sessions()
     info = query(client, "open", "--headless", "true")

@@ -61,7 +61,7 @@ def run(root):
     def cli(cmd, **kwargs):
         assert cmd[0] == "lceda-pro"
         if cmd[1] == "doctor":
-            value = {"connected": True, "versionMatch": True}
+            value = {"connected": True, "versionMatch": True, "resultChannel": True}
         elif cmd[1] == "session":
             value = [{"sessionId": "S", "origin": "cli", "status": "alive"}]
         elif cmd[1] == "doc":

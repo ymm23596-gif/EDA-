@@ -278,7 +278,7 @@ python -B -X utf8 src/m12.py --audit --online
 
 ## M01 的运行命令
 
-启动专业版后运行 `python -B -X utf8 src/m01.py doctor --self-test`，核对接口并在隐藏空会话做中文读回和查库。运行 `python -B -X utf8 tests/case-31-eda-doctor/run.py` 复现离线故障测试。[案例 31 和实机结果](tests/case-31-eda-doctor/输入说明.md)。
+先用 `python -B -X utf8 src/m01.py doctor` 确认连接、版本与结果通道。缺失回传能力、重复编号和非 CLI 所有的会话会阻止后续工程读取。启动专业版后运行 `python -B -X utf8 src/m01.py doctor --self-test`，核对接口并在隐藏空会话做中文读回和查库。运行 `python -B -X utf8 tests/case-31-eda-doctor/run.py` 复现离线故障测试。[案例 31 和实机结果](tests/case-31-eda-doctor/输入说明.md)。
 
 
 本地工具使用 Python 3.11 或以上版本，工程专用依赖见各模块。以下命令均在仓库根目录运行。客户端未加入 PATH 时，可在 doctor 命令后用 `--client` 指定其可执行文件。

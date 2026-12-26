@@ -27,13 +27,8 @@ return {pages: after, violations};
 
 
 def native_check(client, session, schematic):
-    bridge = query(client, "doctor")
-    if bridge.get("connected") is not True or bridge.get("versionMatch") is not True:
-        raise ValueError("请先复核 EDA 桥接与客户端版本")
-    sessions = query(client, "session", "list")
-    if not any(s.get("sessionId") == session and s.get("origin") == "cli"
-               and s.get("status") == "alive" for s in sessions):
-        raise ValueError("指定 CLI 会话未处于活动状态")
+    from m01 import require_session
+    require_session(query, client, session)
     for cls, method in METHODS.items():
         doc = query(client, "doc", "api", "--class-name", cls, "--method-name", method)
         if method not in doc.get("example", ""):
