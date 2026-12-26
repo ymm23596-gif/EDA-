@@ -14,6 +14,8 @@
 
 [案例 117 · PCB 交接、分级审查与发布证据复核](tests/case-117-release-scope/run.py)
 
+[案例 118 · S1–S14 专项识别与证据更新](tests/case-118-special-chain/run.py)
+
 ## v0.19.0 · 工作台深度复核
 
 [打开离线对照示例](docs/报告/v0.19.0/工作台版本对照.html) · [使用说明与 12 项增强参数](docs/工作台版本对照.md) · [对照案例](tests/case-114-bench-compare/实际输出/结果.json)

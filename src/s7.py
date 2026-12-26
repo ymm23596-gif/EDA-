@@ -166,7 +166,7 @@ def bench(state, row):
     require(row.get("unpowered") is True and text(row.get("limits_ref")), "缺断电阻抗记录或受控限值依据")
     rails = row["rails"]
     nets = state["schematic"]["handoff"]["networks"]
-    require(rails and set(rails) == {n for n,s in nets.items() if s.get("kind") == "power"},
+    require(rails and set(rails) == {n for n,s in nets.items() if s.get("kind") in ("power","adc_supply")},
             "逐电源网阻抗记录不齐")
     for rail in rails.values():
         require(numeric(rail["ohm"]) >= numeric(rail["minimum_ohm"]) > 0, "阻抗不满足项目下限")

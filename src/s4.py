@@ -28,7 +28,13 @@ def evidence(row, names):
 
 
 def detect(spec):
-    key = str(spec.get("protocol", "")).upper().replace("-", "").replace(" ", "")
+    from unicodedata import normalize
+    key = normalize("NFKC",str(spec.get("protocol",""))).upper()
+    key = "".join(c for c in key if c not in "-_ ‑–")
+    if key.startswith(("TYPEC","USBC")) and key[4 if key.startswith("USBC") else 5:] in ("PD","USB2","USB3","2.0","3.0"):
+        return "Type-C"
+    if key in ("100BASETX","1000BASET","10BASET"):
+        return "Ethernet"
     if key.startswith("USB") and key[3:4].isdigit():
         return "USB"
     return ALIASES.get(key)

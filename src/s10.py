@@ -21,6 +21,7 @@ def binding(state, review):
     return digest([state.get("requirements_baseline"), state["rigor_level"],
                    state.get("manual_review"), state.get("schematic"), state.get("power_review"),
                    review.get("pcb_uuid"), review.get("finish_digest"),
+                   review.get("checks"),review.get("erc"),review.get("rounds"),review.get("drc_count"),
                    (review.get("handoff") or {}).get("M11"),
                    file_digest(Path(__file__)), file_digest(Path(__file__).with_name("s10_checks.py"))])
 

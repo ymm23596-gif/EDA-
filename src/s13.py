@@ -178,8 +178,9 @@ def guard(state):
 def qualify(move, state, bench=None):
     proof = guard(state)
     need(proof and proof["id"] == move["id"], "缺本次完整回归")
-    if not bench:
+    if bench is None:
         return proof
+    need(isinstance(bench,dict) and bool(bench),"实板证据为空")
     kind = move["data_kind"]
     row = validate_bench(bench, kind, proof["binding"], proof["version"], move["name"])
     if kind == "project":

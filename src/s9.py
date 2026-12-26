@@ -66,7 +66,7 @@ def prepare(root, name):
             "入口或通道不符")
     require(ticket["agent"].strip().casefold() not in ("hermesagent", "openclaw", "clawbot", "planner", HERMES),
             "集成入口、通道或规划者不能代替执行 GA")
-    require(isinstance(ticket["commands"], list) and set(ticket["commands"]) == COMMANDS,
+    require(isinstance(ticket["commands"], list) and len(ticket["commands"])==len(COMMANDS) and set(ticket["commands"]) == COMMANDS,
             "CLI 白名单不符")
     require(ticket["gates"] == ["session", "signature", "readback"]
             and ticket["criteria"] == {"M04": "erc_zero", "M05": "same_snapshot",

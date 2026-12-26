@@ -39,6 +39,8 @@ def compare(old, part, requirements):
 def remap(ref, old, new, nets):
     def by_role(part):
         roles = {p["role"]:k for k,p in part["pins"].items()}
+        need(bool(roles) and all(text_value(r) and r==r.strip() for r in roles)
+             and len({r.casefold() for r in roles})==len(roles),ref+" 功能名为空或有大小写歧义")
         need(len(roles)==len(part["pins"]) and all(text_value(r) for r in roles),
              ref+" 功能名歧义，同类电源脚需逐脚编号")
         return roles

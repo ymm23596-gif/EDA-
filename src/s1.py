@@ -58,6 +58,10 @@ def triggers(state, record=None):
     scope = state.get("safety_scope") or {}
     nets = ((state.get("schematic") or {}).get("handoff") or {}).get("networks", {})
     r = record or {}
+    for obj in (scope,state,r):
+        for k in FLAGS:
+            if k in obj and type(obj[k]) is not bool:
+                raise ValueError("安规标记必须为明确布尔值 "+k)
     flags = {
         k
         for k in FLAGS
@@ -78,7 +82,9 @@ def triggers(state, record=None):
                 ("高压", "high_voltage"),
                 ("隔离", "isolation"),
             ):
-                if token in value and scope.get(flag) is not False:
+                import re
+                english={"mains":"mains","high_voltage":r"high[ _-]?voltage","isolation":"galvanic isolation"}
+                if (token in value or re.search(r"\b"+english[flag]+r"\b",value,re.I)) and scope.get(flag) is not False:
                     flags.add(flag)
 
     scan(state.get("requirements_baseline"))

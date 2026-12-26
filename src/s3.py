@@ -39,9 +39,11 @@ def text(x):
 
 
 def plan(source, pcb):
+    from unicodedata import normalize
     specs = pcb.get("bga", {})
+    require(isinstance(specs,dict),"BGA 球距表须按位号索引")
     detected = {
-        ref for ref, name in source["packages"].items() if "BGA" in str(name).upper()
+        ref for ref, name in source["packages"].items() if "BGA" in normalize("NFKC",str(name)).upper().replace(" ","")
     }
     require(
         detected <= set(specs) and set(specs) <= set(source["packages"]),

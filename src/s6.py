@@ -48,6 +48,13 @@ def number(x, positive=False):
 
 def protocol(spec):
     name = str(spec.get("protocol", "")).upper().replace("-", "").replace(" ", "")
+    name=name.replace("_","").replace("–","")
+    if name.startswith(("MIPICSI","MIPIDSI")):
+        return "display"
+    if name.startswith(("PCIE","PCIEXPRESS")):
+        return "pcie"
+    if name in ("TYPECPD","USBPOWERDELIVERY"):
+        return "pd"
     return "memory" if name.startswith(("DDR", "LPDDR")) else PROTOCOLS.get(name)
 
 
@@ -77,9 +84,10 @@ def evidence(active, rows, index):
 
 def budget(values, name, parts):
     limit = number(values["limit"], True)
-    used = sum(number(values[k]) for k in parts)
-    check(used <= limit + 1e-10, name + " 超预算")
-    return round(limit-used, 9)
+    from engineering import exact
+    used = sum(exact(number(values[k])) for k in parts)
+    check(used <= exact(limit), name + " 超预算")
+    return float(exact(limit)-used)
 
 
 def plan(source, pcb, ports, flex):

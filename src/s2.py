@@ -56,7 +56,8 @@ def triggers(state, layout=None):
             or net.get("kind") in ("rf", "differential")
         ):
             flags.add("高速")
-        if net.get("interface"):
+        from s4 import detect
+        if net.get("interface") or detect(net):
             flags.add("接口")
     if any(
         re.fullmatch(r"(J|CN|USB|CON|P)\d+", r, re.IGNORECASE)

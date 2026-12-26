@@ -58,12 +58,13 @@ def variants(plan):
         if (
             not isinstance(name, str)
             or not name.strip()
-            or name.strip() in names
+            or name.strip().casefold() in names
+            or not name.strip().isprintable()
             or len(name) > 64
         ):
             raise ValueError("工况名为空、过长或重复")
         name = name.strip()
-        names.add(name)
+        names.add(name.casefold())
         if kind not in ("normal", "fault"):
             raise ValueError("请明确 normal 或 fault")
         voltages = change.get("fixed_v", {})

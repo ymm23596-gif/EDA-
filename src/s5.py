@@ -27,7 +27,9 @@ def plan(source, pcb):
     tags = [process.get("board_type", ""), pcb.get("board_type", ""), *process.get("special", [])]
     types = {"FPC": "FPC", "柔性板": "FPC", "软板": "FPC", "RIGID-FLEX": "rigid-flex",
              "刚挠结合板": "rigid-flex", "软硬结合板": "rigid-flex", "刚挠板": "rigid-flex"}
-    declared = {types[str(t).upper()] for t in tags if str(t).upper() in types}
+    tags=[str(t).strip().upper().replace("_","-").replace(" ","-") for t in tags]
+    types.update({"RIGIDFLEX":"rigid-flex","FLEX":"FPC","柔性电路板":"FPC"})
+    declared = {types[t] for t in tags if t in types}
     if not declared and "s5" not in pcb:
         return {}
     kind = p.get("kind")

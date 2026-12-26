@@ -189,7 +189,13 @@ def crosscheck(model):
     pads = model["footprint"]["pads"]
     need(len(symbols) == len(pads) == len(pins) and set(pins) == set(pads) ==
          {n for n,g,p in symbols}, "手册、符号、焊盘脚数或编号不一致")
+    centers=set()
     for n,g,p in symbols:
+        point=(pads[n]["x"],pads[n]["y"])
+        need(point not in centers,n+" 与另一焊盘中心重合")
+        centers.add(point)
+        positive(pads[n]["w"])
+        positive(pads[n]["h"])
         need(p == pins[n] and g == p["group"], n+" 名称、复用、分组或电气类型不一致")
     return digest(model)
 

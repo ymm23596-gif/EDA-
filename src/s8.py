@@ -22,6 +22,8 @@ def inspect(parts, bom, issues):
     eol = []
     for part, row in zip(parts, bom, strict=True):
         code = part["code"]
+        if row.get("code")!=code or row.get("mpn")!=part.get("mpn") or row.get("quantity")!=part.get("quantity"):
+            issues.append(f"S8 {code} 与选型 BOM 身份或用量不一致")
         status = part.get("lifecycle")
         row["lifecycle"] = status
         if status not in STATES:
