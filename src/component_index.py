@@ -13,6 +13,7 @@ SHARED = {
 }
 ENTRY_NAMES = {"CLI": "命令行", "MCP": "本地模型接口", "HTML": "离线报告"}
 EXTRA = {
+    126: "M04 M09 M27",
     125: "M07 M08 M09 S4",
     124: "M01 M09 M11 M14 S10 S13 CLI",
     123: "M01 M04 M06 M07 M08 M09 HTML",
