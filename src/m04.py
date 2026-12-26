@@ -199,7 +199,8 @@ def check_pin(item, number, pin, pin_type, page, issues):
         issues.append(f"{location} 裸露悬空或连网同时标 NC")
     if nc and not text_value(pin.get("nc_basis")):
         issues.append(f"{location} NC 缺少手册依据")
-    if pin_type.lower() in ("nc", "no_connect") and not nc:
+    pin_type = pin_type.strip().lower()
+    if pin_type in ("nc", "no_connect") and not nc:
         issues.append(f"{location} 手册 NC 引脚须打叉")
     if pin.get("requires_bias") or pin.get("unused_input") or (nc and pin_type in ("input", "power_in")):
         if nc or not text_value(pin.get("bias_ref")) or not text_value(net):
@@ -353,14 +354,20 @@ def evaluate(context, plan, evidence, drawing, now, session=None, client="lceda-
             if "decoupling_nf" not in pin:
                 continue
             values = []
-            for cap_ref in pin.get("capacitors", []):
+            refs=pin.get("capacitors", [])
+            if len(set(refs)) != len(refs):
+                issues.append(f"{ref}.{number} 去耦器件重复引用")
+            for cap_ref in set(refs):
                 cap = components.get(cap_ref, {})
                 nets = {p.get("net") for p in cap.get("pins", {}).values()}
                 if (cap.get("code") in capacitors and pin.get("net") in nets
                         and cap.get("group_ref") == pin.get("group_ref")
                         and any(drawing["nets"].get(n, {}).get("kind") == "ground" for n in nets)):
                     values.append(cap.get("value_nf"))
-            if not set(pin["decoupling_nf"]).issubset(values):
+            from collections import Counter
+            expected=pin["decoupling_nf"]
+            if (any(type(v) not in (int,float) or v<=0 for v in [*expected,*values])
+                    or Counter(expected)-Counter(values) or len(values)!=len(refs)):
                 issues.append(f"{ref}.{number} 去耦器件、分组或电源地连接不符")
 
     violations = None

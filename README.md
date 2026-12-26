@@ -10,6 +10,8 @@
 
 [案例 115 · 100 项组成与定向联查](tests/case-115-component-scope/run.py)
 
+[案例 116 · 选型数量、研读范围和去耦逐颗核对](tests/case-116-handoff-evidence/run.py)
+
 ## v0.19.0 · 工作台深度复核
 
 [打开离线对照示例](docs/报告/v0.19.0/工作台版本对照.html) · [使用说明与 12 项增强参数](docs/工作台版本对照.md) · [对照案例](tests/case-114-bench-compare/实际输出/结果.json)

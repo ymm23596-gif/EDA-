@@ -81,6 +81,24 @@ def check_manual(part, record, teaching, errors):
         errors.append("缺少手册版本")
     if source == "网络检索" and not text_value(doc.get("scope")):
         errors.append("网络资料须声明证明边界")
+    if "total_pages" in doc or "read_ranges" in record:
+        total=doc.get("total_pages")
+        ranges=record.get("read_ranges")
+        end=0
+        if type(total) is not int or total<1 or not isinstance(ranges,list):
+            errors.append("手册缺少有效总页数或研读范围")
+        else:
+            for pair in ranges:
+                if (not isinstance(pair,list) or len(pair)!=2 or any(type(n) is not int for n in pair)
+                        or not 1<=pair[0]<=end+1 or not pair[0]<=pair[1]<=total):
+                    errors.append(f"研读范围不连续或越界，请从第 {end+1} 页核对")
+                    break
+                end=max(end,pair[1])
+            if end<total:
+                errors.append(f"研读范围未覆盖第 {end+1} 至 {total} 页")
+            for topic, note in record.get("notes",{}).items():
+                if "page" in note and (type(note["page"]) is not int or not 1<=note["page"]<=total):
+                    errors.append(f"{topic} 引用页超出手册范围")
     if record.get("read_complete") is not True:
         errors.append("手册未读完")
     notes = record.get("notes", {})
@@ -93,7 +111,8 @@ def check_manual(part, record, teaching, errors):
     if teaching and not text_value(record.get("page_guide")):
         errors.append("陪练模式需说明如何定位关键页与典型电路")
     return {"code": part["code"], "mpn": part["mpn"], "source": source,
-            "ref": doc.get("ref"), "revision": doc.get("revision"), "scope": doc.get("scope")}
+            "ref": doc.get("ref"), "revision": doc.get("revision"), "scope": doc.get("scope"),
+            **({"total_pages":doc["total_pages"],"read_ranges":record.get("read_ranges")} if "total_pages" in doc else {})}
 
 
 def check_parameters(part, record, level, errors):
@@ -160,7 +179,7 @@ def assess(context, plan, evidence, now):
             manual = check_manual(part, record, teaching, errors)
             if identity_ok and not errors:
                 manuals.append(manual)
-                summary = {"mpn": part["mpn"], "summary": record["summary"]}
+                summary = {"mpn": part["mpn"], "summary": record["summary"], "document":manual}
                 if "mcu" in record:
                     summary["mcu"] = record["mcu"]
                 if context["rigor_level"] != "L1":

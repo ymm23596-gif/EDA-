@@ -62,9 +62,13 @@ def advance(previous, n, result):
         raise ValueError("需要已确认的工程基线，案例不得写入工程状态")
     if previous.get("active_module") not in (None, f"M{n:02}"):
         raise ValueError("有其他模块处于活动状态")
+    if type(n) is not int or n not in STAGES:
+        raise ValueError("未知的工程阶段")
+    if result.get("review_ready") is True and (result.get("issues") or result.get("questions")):
+        raise ValueError("仍有未解决问题，不能放行")
     if n > 2:
         prior = previous[STAGES[n - 1]]
-        if prior.get("data_kind") != "project" or prior.get("review_ready") is not True:
+        if prior.get("data_kind") != "project" or prior.get("review_ready") is not True or prior.get("issues"):
             raise ValueError("缺少上游工程放行记录")
     if n in (3, 4) and result["review_ready"]:
         key = result["proposal_id"] if n == 3 else result["handoff"]["proposal_id"]

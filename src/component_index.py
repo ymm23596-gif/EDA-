@@ -12,6 +12,9 @@ SHARED = {
     "HTML": "src/bench_report.py",
 }
 ENTRY_NAMES = {"CLI": "命令行", "MCP": "本地模型接口", "HTML": "离线报告"}
+EXTRA = {
+    116: "M02 M03 M04 M05 M06 M07 M08 M09",
+}
 CROSS = {
     "M00": (34, 38, 41, 51, 57, 62, 63, 115),
     "M01": (31, 32, 38, 57),
@@ -90,6 +93,7 @@ def case_numbers(code):
         else:
             cases.update((99, 105) if n <= 16 else (109, 113))
     cases.update(CROSS.get(code, ()))
+    cases.update(n for n, ids in EXTRA.items() if code in ids.split())
     return sorted(cases)
 
 

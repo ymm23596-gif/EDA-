@@ -111,6 +111,18 @@ def reading_level(part):
     return "必读"
 
 
+def procurement(supply, needed):
+    """损耗按批计，采购总数向上取整至包装倍数。"""
+    stock = int(number(supply["stock"], "库存", integer=True))
+    moq = int(number(supply["moq"], "MOQ", integer=True, minimum=1))
+    step = int(number(supply.get("order_multiple", 1), "包装倍数", integer=True, minimum=1))
+    loss = int(number(supply.get("attrition_qty", 0), "批次损耗数", integer=True))
+    demand = int(needed) + loss
+    order = ((max(demand, moq) + step - 1) // step) * step
+    return {"installed": int(needed), "with_attrition": demand, "rounded": order,
+            "shortage": max(0, order-stock), "surplus": order-demand}
+
+
 def check_supply(part, needed, start, now):
     supply = part.get("supply", {})
     required = ("stock", "moq", "queried_at")
@@ -119,14 +131,16 @@ def check_supply(part, needed, start, now):
             or not text_value(supply.get("source"))):
         return ["缺少与所选料号对应的库存、MOQ 或查询证据"]
     checked = timestamp(supply["queried_at"])
-    stock = number(supply["stock"], "库存", integer=True)
+    quantities = procurement(supply, needed)
     moq = number(supply["moq"], "MOQ", integer=True, minimum=1)
     problems = []
     if not start <= checked <= now:
         problems.append("库存采集时间不在本次选型复核区间")
-    if stock < max(needed, moq):
+    if "valid_until" in supply and timestamp(supply["valid_until"]) < now:
+        problems.append("库存与起订量核对依据已过期")
+    if quantities["shortage"]:
         problems.append("可购库存不足")
-    if moq > needed:
+    if moq > quantities["with_attrition"]:
         problems.append("MOQ 高于本次需求")
     return problems
 
@@ -239,9 +253,9 @@ def review(context, plan, now):
     seen = set()
     for part in plan["parts"]:
         code = part["code"]
-        if not text_value(code) or code in seen:
+        if not text_value(code) or code.strip()!=code or code.casefold() in seen:
             raise ValueError("每个采购料号须唯一，重复器件请汇总用量")
-        seen.add(code)
+        seen.add(code.casefold())
         needed = boards * number(part["quantity"], "单板用量", integer=True, minimum=1)
         if not text_value(part.get("role")) or not text_value(part.get("mpn")):
             issues.append(f"{code} 器件型号或用途缺失")
@@ -256,6 +270,9 @@ def review(context, plan, now):
             issues.append(f"{code} 尚未核实 SMT 库类别")
         faults = check_supply(part, needed, start, now)
         snap=supply_snapshot(part,faults)
+        supply=part.get("supply") or {}
+        if {"order_multiple","attrition_qty"} & supply.keys() and all(supply.get(k) is not None for k in ("moq","stock")):
+            snap["quantity_check"]=procurement(supply,needed)
         inventory.append(snap)
         if snap["risk"]:
             notes.append(f"{code} {snap['lifecycle']} · {snap['risk']}，请复核厂商生命周期通知与 S12 替代路径")
@@ -279,7 +296,7 @@ def review(context, plan, now):
             issues.append(f"{code} 未判定是否为关键物料")
         if level != "L1" and part.get("critical") is True:
             avl = [a for a in part.get("avl", []) if text_value(a.get("manufacturer"))
-                   and text_value(a.get("mpn")) and a["mpn"] != part.get("mpn")
+                   and text_value(a.get("mpn")) and a["mpn"].strip().casefold() != str(part.get("mpn")).strip().casefold()
                    and a.get("pin_to_pin") is True and text_value(a.get("evidence"))]
             if (len({a["manufacturer"].strip().casefold() for a in avl}) < 2
                     or len({a["mpn"].strip().casefold() for a in avl}) < 2):
@@ -319,8 +336,8 @@ def review(context, plan, now):
     digest = proposal_id(context, plan)
     project=plan.get("data_kind")=="project"
     previous=context.get("selection") or {}
-    saved=previous.get("automatic_confirmation") and previous.get("confirmed_id")==digest
-    auto=project and (qa.mode.active() or bool(saved))
+    saved=project and previous.get("automatic_confirmation") is True and previous.get("confirmed_id")==digest
+    auto=project and qa.mode.active()
     decisions=[]
     if auto:
         for q in questions:
@@ -331,12 +348,12 @@ def review(context, plan, now):
     assembly=None
     if project:
         from mounting import evaluate
-        assembly=evaluate(plan,auto)
+        assembly=evaluate(plan,auto or saved)
         issues.extend(assembly["issues"])
         if assembly["question"]:
             questions.append(assembly["question"])
     confirmed=text_value(plan.get("confirmation_ref")) and plan.get("confirmed_id")==digest
-    if not auto and not confirmed:
+    if not auto and not saved and not confirmed:
         questions.append({"subject": "方案卡", "options": ["核对后确认 ⭐", "调整选型", "补充需求", "其它"]})
     card = {"selections": bom, "inventory":inventory}
     if assembly:
@@ -349,7 +366,7 @@ def review(context, plan, now):
         card["architecture_explanation"] = plan.get("architecture_explanation")
     return {
         **({"automatic_actions":decisions} if decisions else {}),
-        **({"automatic_confirmation":True} if auto and not issues and not questions else {}),
+        **({"automatic_confirmation":True} if (auto or saved) and not issues and not questions else {}),
         "review_ready": not issues and not questions,
         **({"S12": variant} if variant else {}),
         **({"S13": transfer} if transfer else {}),
