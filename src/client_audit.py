@@ -159,7 +159,9 @@ def pcb_snapshot(key):
     if invoke(key, OPEN, id=data["id"], uuid=uid) is not True:
         raise ValueError("活动 PCB 不符")
     positions = m06_eda.positions(CLIENT, key, uid)
-    pins = net_map(invoke(key, NET, uuid=uid))
+    pins = net_map(
+        m11_source.transfer(CLIENT, key, m11_source.net_source("pcb"), uuid=uid)
+    )
     if tree(key) != data or pins.keys() - positions.keys():
         raise ValueError("工程树变化或存在未定位的网表位号")
     return positions, pins
@@ -228,21 +230,14 @@ def collect(key, *, compare=False, reference=None):
         erc = m04_eda.native_check(
             CLIENT, key, {"uuid": pages[0]["parentSchematicUuid"], "pages": pages}
         )
-        schematic = invoke(
-            key,
-            """
-const current=async ()=>(await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid;
-if(await current()!==__CLI__.args.uuid) throw Error("当前图页不符");
-const net=await eda.sch_Netlist.getNetlist("Protel2");
-if(await current()!==__CLI__.args.uuid) throw Error("图页已切换");
-return net;""",
-            uuid=pages[0]["uuid"],
+        schematic = m11_source.transfer(
+            CLIENT, key, m11_source.net_source("sch"), uuid=pages[0]["uuid"]
         )
     activate(uid)
     src = document(key, uid)
     digest = m11_source.source_digest(src)
     raw = m05_eda.readback(CLIENT, key, uid)["readback"]
-    net = invoke(key, NET, uuid=uid)
+    net = m11_source.transfer(CLIENT, key, m11_source.net_source("pcb"), uuid=uid)
     pcb = nc.pcb_readback(src, raw["stack"], net, uid)
     if compare:
         if tree(key) != data or m11_source.source_digest(document(key, uid)) != digest:
