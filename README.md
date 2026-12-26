@@ -16,6 +16,8 @@
 
 [案例 124 · 超长文档回读、标识校验与临时目录清理](tests/case-124-large-source/run.py)
 
+[案例 125 · 同名异拼与实际铜区接触分开核对](tests/case-125-copper-contact/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)
