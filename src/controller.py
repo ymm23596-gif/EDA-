@@ -89,6 +89,7 @@ INTEGRATION = (
     "case-127-pair-screen",
     "case-128-net-utf8",
     "case-129-grid-contact",
+    "case-130-assembly-review",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 

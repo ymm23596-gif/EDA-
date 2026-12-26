@@ -273,8 +273,27 @@ def collect(key, *, compare=False, reference=None):
     )
     board["source_sha256"] = digest
     board["pages"] = len(pages)
+    from assembly_review import audit as check_materials
+
     issues = board["issues"]
+    try:
+        material = check_materials(schematic, net)
+    except ValueError:
+        issues["material_readback"] = ["器件块不完整，供货封装未能核对"]
+        material_counts = {"available": False}
+    else:
+        issues["material_fields"] = material["cross_side"]
+        issues["package_conflicts"] = material["package_conflicts"]
+        issues["mixed_land_patterns"] = material["mixed_land_patterns"]
+        material_counts = {
+            "available": True,
+            "refs": material["refs"],
+            **{k: len(v) for k, v in material.items() if isinstance(v, (list, dict))},
+        }
+        board["assembly"] = material
+    board["clear"] = not any(issues.values())
     summary = {
+        "assembly": material_counts,
         "pages": len(pages),
         "components": len(placements),
         "connected_refs": len(board["pins"]),
