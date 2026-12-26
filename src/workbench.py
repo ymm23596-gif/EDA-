@@ -302,14 +302,16 @@ def request(job, baseline=None, view="full"):
     from bench_report import attention
 
     require(
-        view in ("full", "summary", "attention"), "view 仅支持 full、summary、attention"
+        view in ("full", "summary", "attention", "changes"),
+        "view 仅支持 full、summary、attention、changes",
     )
+    require(view != "changes" or baseline is not None, "逐行对照需要 baseline")
     current = run(job)
     result = (
         current
         if view == "full"
         else summary(current)
-        if view == "summary"
+        if view in ("summary", "changes")
         else attention(current)
     )
     previous = None
@@ -319,6 +321,10 @@ def request(job, baseline=None, view="full"):
         except (ValueError, RecursionError) as exc:
             raise ValueError(f"对照输入无效 / {exc}") from exc
         result["comparison"] = compare(current, previous)
+        if view == "changes":
+            from bench_rows import changes
+
+            result["row_changes"] = changes(current, previous)
     return result, previous
 
 
@@ -362,8 +368,25 @@ def main():
         type=Path,
         help="原版本输入 JSON。和 --only 同用时两版选择相同编号",
     )
+    parser.add_argument(
+        "--changes",
+        action="store_true",
+        help="按行比较标识、变化字段和数值差，须提供 --baseline",
+    )
     args = parser.parse_args()
-    if sum([args.summary, args.html, args.attention, args.catalog, args.list]) > 1:
+    if (
+        sum(
+            [
+                args.changes,
+                args.summary,
+                args.html,
+                args.attention,
+                args.catalog,
+                args.list,
+            ]
+        )
+        > 1
+    ):
         parser.error("请仅选一个输出格式")
     if (args.catalog or args.list) and (args.baseline or args.only):
         parser.error("列出目录时无法执行对照或筛选")
@@ -386,7 +409,13 @@ def main():
         result, previous = request(
             job,
             prior,
-            "attention" if args.attention else "summary" if args.summary else "full",
+            "changes"
+            if args.changes
+            else "attention"
+            if args.attention
+            else "summary"
+            if args.summary
+            else "full",
         )
         if args.html:
             from bench_report import render

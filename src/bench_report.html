@@ -16,7 +16,8 @@ tr.attention td{background:#fff5e6}.why{display:block;font-size:12px;font-weight
 details{color:#415c68;font-size:13px}summary{cursor:pointer;padding:4px 0}details td{background:#f6f8f9}
 .badge{color:#455d66;font-size:12px;padding:3px 7px;background:#eef2f4;border-radius:4px;margin-right:10px}
 [data-change=changed] .badge,[data-change=added] .badge{color:#054f6e;background:#dff2ff}
-#changed,#focus{margin-bottom:10px;width:100%;font-weight:600}nav{overflow:auto;max-height:calc(100vh - 335px)}aside{align-self:start;position:sticky;top:15px}nav a{display:block;color:#294955;text-decoration:none;padding:8px 5px;font-size:14px}
+.rowtag,.change{display:block;color:#005c7d;font-size:12px;font-weight:600;white-space:nowrap}.rowtag{color:#006857}.delta ul{max-height:14rem;overflow:auto;padding-left:20px}
+#rowsOnly,#changed,#focus{margin-bottom:10px;width:100%;font-weight:600}nav{overflow:auto;max-height:calc(100vh - 390px)}aside{align-self:start;position:sticky;top:15px}nav a{display:block;color:#294955;text-decoration:none;padding:8px 5px;font-size:14px}
 a:hover,a:focus{color:#007361;text-decoration:underline}
 input,button,select{font:inherit;font-size:14px;border:1px solid #bdd0d5;border-radius:6px;padding:8px;background:white;color:inherit}
 input,select{width:100%;margin-bottom:10px}button{cursor:pointer}button:hover{background:#deefeb}
@@ -29,7 +30,7 @@ th{white-space:nowrap;background:#ecf2f4;color:#385963;font-weight:600}th,td{pad
 td{min-width:4em;overflow-wrap:anywhere;border-bottom:1px solid #e4eaec}tr:hover td{background:#f5fbf9}
 td:first-child{font-weight:600}small{color:#805100}footer{font-size:12px}
 @media(max-width:770px){main{display:block}aside{position:static}nav{display:none}section{padding:12px}}
-@media print{aside{display:none}body,header{background:white;color:black}main{display:block;padding:0}
+@media print{.delta ul{max-height:none;overflow:visible}.change{white-space:normal}aside{display:none}body,header{background:white;color:black}main{display:block;padding:0}
 header p,strong{color:#234}article{break-inside:avoid}section{break-inside:auto;padding:6px}.scroll{overflow:visible}
 td,th{padding:3px;font-size:9pt;min-width:0;white-space:normal}tr{break-inside:avoid}}
 </style>
@@ -60,9 +61,12 @@ const focusButton=document.querySelector('#focus');
 const marked=document.querySelectorAll('tr.attention').length;
 focusButton.textContent='只看待复核 · '+marked+' 行';
 focusButton.onclick=()=>{focusButton.setAttribute('aria-pressed',focusButton.getAttribute('aria-pressed')!=='true');filter()};
+const rowsOnly=document.querySelector('#rowsOnly');
+if(rowsOnly)rowsOnly.onclick=()=>{rowsOnly.setAttribute('aria-pressed',rowsOnly.getAttribute('aria-pressed')!=='true');filter()};
 const changed=document.querySelector('#changed');
 if(changed)changed.onclick=()=>{changed.setAttribute('aria-pressed',changed.getAttribute('aria-pressed')!=='true');filter()};
 function filter(all=false){
+  const rowMode=!all&&rowsOnly?.getAttribute('aria-pressed')==='true';
   const delta=!all&&changed?.getAttribute('aria-pressed')==='true';
   const focus=!all&&focusButton.getAttribute('aria-pressed')==='true';
   const singles=!all&&group.value==="single";
@@ -77,10 +81,10 @@ function filter(all=false){
       const hit=heading||part.dataset.action.toLowerCase().includes(word)||part.querySelector('p').textContent.toLowerCase().includes(word);
       let matched=0;
       for(const row of part.querySelectorAll(':scope > .scroll > table > tbody > tr')){
-        row.hidden=(focus&&!row.classList.contains("attention"))||!hit&&![...row.cells].some(c=>c.textContent.toLowerCase().includes(word));
+        row.hidden=(rowMode&&!row.querySelector('.rowtag'))||(focus&&!row.classList.contains("attention"))||!hit&&![...row.cells].some(c=>c.textContent.toLowerCase().includes(word));
         if(!row.hidden)matched++;
       }
-      part.hidden=(focus||!hit)&&!matched;
+      part.hidden=(rowMode||focus||!hit)&&!matched;
       if(!part.hidden)shown=true;
       count+=matched;
     }
@@ -90,7 +94,7 @@ function filter(all=false){
   document.querySelector('#count').textContent=total?'当前显示 '+total+' 行':'没有匹配的记录';
 }
 key.oninput=group.onchange=()=>filter();
-document.querySelector('#reset').onclick=()=>{key.value=group.value='';changed?.setAttribute('aria-pressed','false');focusButton.setAttribute('aria-pressed','false');filter()};
+document.querySelector('#reset').onclick=()=>{key.value=group.value='';rowsOnly?.setAttribute('aria-pressed','false');changed?.setAttribute('aria-pressed','false');focusButton.setAttribute('aria-pressed','false');filter()};
 document.querySelector('#print').onclick=()=>window.print();
 let closed=[];
 window.onbeforeprint=()=>{closed=[...document.querySelectorAll('details:not([open])')];closed.forEach(x=>x.open=true);filter(true)};

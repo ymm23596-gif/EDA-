@@ -62,7 +62,7 @@ def pinmap(data):
 
 TOOLS = {
     "workbench": (
-        "只读数据工具。可附 baseline 旧版输入对象对照输出，view 选 full、summary 或 attention。G01–G03 为原三组整组调用。G04–G26 和 T10–T20 的输入按编号放在 data 对象中。可传 G05.low 等子项。revision 标识版本，tools 指定编号。data.supply 为 boards（各含 copies 和 m23 或 csv）、stock、kits、packs，对应 T01 合料/T02 齐套/T03 补料。data.trace 含 pins 和所选工具的 query 或 ends、links 或 required、accessible，对应 T04 查线/T05 跨接/T06 测点。data.lab 含 m25 和 T08 用的 thresholds，对应 T07 统计/T08 漂移/T09 复测。只传对应组的脱敏数据，禁止补造。G19 至 G26 依次为电平、走线压降、储能、按键、总线、Flash、干涉、测试覆盖。T17 至 T20 为阻值匹配、漂移、分流测流、差分时差。字段与边界见 docs/工作台扩展.md。旧版数据可直接使用。omitted 表示本次没有运行。",
+        "只读数据工具。可附 baseline 旧版输入对象对照输出，view 选 full、summary、attention 或 changes 逐行对照（需 baseline）。G01–G03 为原三组整组调用。G04–G26 和 T10–T20 的输入按编号放在 data 对象中。可传 G05.low 等子项。revision 标识版本，tools 指定编号。data.supply 为 boards（各含 copies 和 m23 或 csv）、stock、kits、packs，对应 T01 合料/T02 齐套/T03 补料。data.trace 含 pins 和所选工具的 query 或 ends、links 或 required、accessible，对应 T04 查线/T05 跨接/T06 测点。data.lab 含 m25 和 T08 用的 thresholds，对应 T07 统计/T08 漂移/T09 复测。只传对应组的脱敏数据，禁止补造。G19 至 G26 依次为电平、走线压降、储能、按键、总线、Flash、干涉、测试覆盖。T17 至 T20 为阻值匹配、漂移、分流测流、差分时差。字段与边界见 docs/工作台扩展.md。旧版数据可直接使用。omitted 表示本次没有运行。",
         {"revision":"string","tools":"array","data":"object"},
     ),
     "engineering": (

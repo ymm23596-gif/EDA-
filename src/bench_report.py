@@ -279,19 +279,40 @@ def attention(report):
     }
 
 
-def block(key, caption, columns, rows, change=None, prior=None):
+def block(key, caption, columns, rows, change=None, prior=None, edits=None):
     header = "".join(f'<th scope="col">{escape(x)}</th>' for x in columns.split())
     body = []
-    for row in rows:
+    edits = edits or {}
+    labels = {"changed": "已变", "added": "新增", "ambiguous": "待配对"}
+    for number, row in enumerate(rows, 1):
+        item = edits.get((key, number), {})
         why = reason(key, row)
         mark = (
             f'<span class="why">{escape(why)}</span>' if why and why != row[-1] else ""
         )
-        cells = "".join(
-            "<td>" + cell(v) + (mark if i == len(row) - 1 else "") + "</td>"
-            for i, v in enumerate(row)
+        cells = []
+        for i, (title, v) in enumerate(zip(columns.split(), row, strict=True)):
+            badge = ""
+            if i == 0 and item:
+                badge = '<span class="rowtag">' + labels[item["status"]] + "</span>"
+            info = item.get("cells", {}).get(title)
+            hint = ""
+            if info:
+                hint = "上版 " + cell(info["before"]) if "before" in info else "新增列"
+                if "delta" in info:
+                    hint += f"　差 {info['delta']:+.6g}"
+                hint = f'<span class="change">{hint}</span>'
+            cells.append(
+                "<td>"
+                + badge
+                + cell(v)
+                + hint
+                + (mark if i == len(row) - 1 else "")
+                + "</td>"
+            )
+        body.append(
+            ('<tr class="attention">' if why else "<tr>") + "".join(cells) + "</tr>"
         )
-        body.append(('<tr class="attention">' if why else "<tr>") + cells + "</tr>")
     body = "".join(body)
     empty = "" if rows else "没有对应记录"
     from workbench import STANDALONE
@@ -323,9 +344,45 @@ def render(report, names, previous=None):
     from bench_compare import compare, index
 
     changes = {}
+    edits = {}
     baseline = {}
     panel = toggle = ""
     if previous is not None:
+        from bench_rows import changes as compare_rows
+
+        delta = compare_rows(report, previous)
+        counts_by_row = delta["counts"]
+        att = delta["attention"]
+        edits = {(x["action"], x["row"]): x for x in delta["items"] if "row" in x}
+        removed = []
+        for item in delta["items"]:
+            if "row" in item:
+                continue
+            cause = {
+                "missing": "本版缺行",
+                "omitted": "本版未运行",
+                "ambiguous": "标识重复",
+            }[item["status"]]
+            text = " / ".join(f"{k} {v}" for k, v in item["key"].items()) or "汇总行"
+            reason_text = item.get("previous_attention") or "无上版复核标记"
+            removed.append(
+                "<li>"
+                + escape(
+                    f"{cause}　{item['action']}　{text}　上版第 {item['previous_row']} 行　{reason_text}"
+                )
+                + "</li>"
+            )
+        previous_only = (
+            (
+                "<details><summary>上版未配对记录 · "
+                + str(len(removed))
+                + " 行</summary><ul>"
+                + "".join(removed)
+                + "</ul></details>"
+            )
+            if removed
+            else ""
+        )
         diff = report.get("comparison") or compare(report, previous)
         changes = diff["actions"]
         baseline = index(previous)
@@ -337,9 +394,13 @@ def render(report, names, previous=None):
         panel = (
             f'<div class="delta"><strong>对照版本　{escape(previous["revision"])}</strong>'
             f"<div>新增 {counts['added']}　 变化 {counts['changed']}　 未变 {counts['same']}　 本次未运行 {counts['omitted']}</div>"
+            f"<p>本版新增 {counts_by_row['added']} 行　数值或字段变化 {counts_by_row['changed']} 行　未变 {counts_by_row['same']} 行</p>"
+            f"<p>已配对的复核标记　新增 {att['new']}　持续 {att['persistent']}　消失 {att['cleared']}（仍需核实原因）</p>"
+            f"<p>未配对的复核标记　本版 {att['unmatched_current']}　上版 {att['unmatched_previous']}　·　两版重名待辨 {counts_by_row['ambiguous']} 行</p>"
+            f"{previous_only}"
             f"{note}<details><summary>上版输入指纹</summary>{escape(previous['input_sha256'])}</details></div>"
         )
-        toggle = '<button id="changed" aria-pressed="false">只看新增与变化</button>'
+        toggle = '<button id="rowsOnly" aria-pressed="false">只看变动行</button><button id="changed" aria-pressed="false">只看新增与变化</button>'
 
     from workbench import CHILDREN, GROUPS, LEGACY_NAMES
 
@@ -352,7 +413,7 @@ def render(report, names, previous=None):
         title = escape(names[code])
         nav.append(f'<a data-group="{group}" href="#{code}">{code}　{title}</a>')
         body = "".join(
-            block(*spec, changes.get(spec[0]), baseline.get(spec[0]))
+            block(*spec, changes.get(spec[0]), baseline.get(spec[0]), edits)
             for spec in tables(code, r)
         )
         sections.append(

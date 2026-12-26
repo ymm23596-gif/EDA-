@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "tables": 89,
+  "self_rows": 222,
+  "counts": {
+    "same": 18,
+    "changed": 34,
+    "added": 27,
+    "missing": 18,
+    "ambiguous": 0,
+    "omitted": 0
+  },
+  "attention": {
+    "new": 4,
+    "persistent": 11,
+    "cleared": 2,
+    "unmatched_current": 6,
+    "unmatched_previous": 6
+  },
+  "example": {
+    "action": "G19.levels",
+    "key": {
+      "接收端": "U2"
+    },
+    "status": "changed",
+    "row": 1,
+    "attention": null,
+    "previous_row": 1,
+    "previous_attention": null,
+    "cells": {
+      "低裕量V": {
+        "before": 0.4,
+        "after": 0.15,
+        "delta": -0.25
+      },
+      "高裕量V": {
+        "before": 0.8,
+        "after": 0.55,
+        "delta": -0.25
+      }
+    }
+  }
+}

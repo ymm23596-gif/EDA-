@@ -80,7 +80,7 @@ def schemas():
             props["data"].update(properties=input_schema(),
                                  additionalProperties=False,minProperties=1)
             props["baseline"]={"type":"object","properties":dict(props),"additionalProperties":False,"required":list(fields)}
-            props["view"]={"type":"string","enum":["full","summary","attention"]}
+            props["view"]={"type":"string","enum":["full","summary","attention","changes"]}
         if name == "wiring":
             props["parts"]["items"] = {"type": "object"}
         result.append(
@@ -173,8 +173,9 @@ def dispatch(req, state):
                 if isinstance(data, str)
                 else json.dumps(data, ensure_ascii=False, allow_nan=False)
             )
-            if len(text) > LIMIT:
-                raise ValueError("结果过大")
+            if len(text.encode("utf8")) > LIMIT:
+                result={"isError":True,"content":[{"type":"text","text":"结果超过 512 KiB。请缩小检查范围，或用工作台 summary 查看摘要。"}]}
+                return {**base,"result":result}
             result = {"content": [{"type": "text", "text": text}], "isError": False}
         except (
             KeyError,

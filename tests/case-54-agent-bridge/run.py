@@ -92,6 +92,9 @@ def run():
     prior=json.loads((pair/"baseline.json").read_text("utf8"))
     for baseline in (prior,"baseline.json"):
         reqs.append(("tools/call",{"name":"eda_workbench","arguments":dict(job,baseline=baseline,view="summary")}))
+    reqs.append(("tools/call",{"name":"eda_workbench","arguments":dict(job,baseline=prior,view="changes")}))
+    limits=json.loads((ROOT/"tests/case-119-engineering-limits/input.json").read_text("utf8"))
+    reqs.append(("tools/call",{"name":"eda_engineering","arguments":limits}))
     lines = (
         "\n".join(
             json.dumps(
@@ -159,6 +162,8 @@ def run():
         assert json.loads(content(21))["results"]["T20"]["skew"]["rows"][1][-1] == "时差超限"
         assert json.loads(content(22)) == json.loads((pair/"实际输出/结果.json").read_text("utf8"))
         assert rows[23]["result"]["isError"]
+        assert json.loads(content(24))["row_changes"]["counts"]["changed"] == 34
+        assert json.loads(content(25))["results"]["M26"]["values"]["covered_pct"] == 80
         assert json.loads(content(12))["style"] == "传统画法"
         assert (
             json.loads(content(13))["net_mismatch"] == 1
