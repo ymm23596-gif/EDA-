@@ -30,6 +30,8 @@
 
 [案例 131 · 局部改版与重铺覆铜复核](tests/case-131-eco-scope/run.py)
 
+[案例 132 · 反馈分压与不装位复核](tests/case-132-feedback-review/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)

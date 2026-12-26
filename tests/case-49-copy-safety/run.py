@@ -16,6 +16,9 @@ from review_html import prepare
 
 def run(root):
     failures = []
+    relative = Path("sample.eprj3")
+    assert not ca.bound({"path": str(relative)}, relative.resolve())
+    assert ca.bound({"path": str(relative.resolve())}, relative.resolve())
 
     def reject(name, action):
         try:

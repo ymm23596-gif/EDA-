@@ -81,7 +81,9 @@ def active():
 
 
 def bound(row, path):
-    return bool(row.get("path")) and Path(row["path"]).resolve() == path
+    # 客户端和检查进程的工作目录可能不同，不能用本进程解释客户端相对路径。
+    raw = row.get("path")
+    return bool(raw) and Path(raw).is_absolute() and Path(raw).resolve() == path
 
 
 @contextmanager
@@ -94,6 +96,8 @@ def isolated(path):
     ):
         raise ValueError("请提供工作仓库内的 .eprj2 或 .eprj3 测试副本")
     before = active()
+    if any(r.get("path") and not Path(r["path"]).is_absolute() for r in before.values()):
+        raise ValueError("现有会话使用相对路径，无法排除工程已打开")
     if any(bound(r, path) for r in before.values()):
         raise ValueError("此副本已有活动会话")
     new = cli("open", "--path", str(path), "--headless", "true")
