@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全体系导航 · EDA 智绘大师</title>
+<style>
+*{box-sizing:border-box}body{--ink:#102e40;--sea:#00695b;margin:0;background:#f3f6f8;color:var(--ink);font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+header{background:#102f42;color:white;padding:30px 0 26px;border-bottom:4px solid #18bf9e}
+.wrap{width:min(1320px,93%);margin:auto}header .wrap,nav,.tools,footer,label,.cmd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header .wrap,.tools{justify-content:space-between}h1{font-size:30px;margin:5px 0}header b{color:#8cf5d8;letter-spacing:2px;font-size:14px}header p{margin:0;color:#cee3ec}header strong{font-size:29px;padding:0 6px 0 16px;color:#8cf5d8}
+button,input,textarea{font:inherit;color:inherit}button,input[type=search]{padding:7px 12px;border:1px solid #c5d3da;background:white;border-radius:7px;cursor:pointer}button:hover,article:hover{border-color:#018475}button[aria-pressed=true],#copy{color:white;background:var(--sea);border-color:var(--sea)}
+button:disabled{opacity:.55;cursor:default}button b{font:13px monospace}nav{gap:6px}input[type=search]{width:min(310px,100%);cursor:text}
+.tools{margin:22px 0 14px}#selection{background:#e0f2ee;border-left:4px solid var(--sea);padding:14px 18px;border-radius:6px;margin-bottom:18px}
+.cmd{margin-top:8px}.cmd textarea{font:14px/1.6 Consolas,monospace;background:#fff;border:1px solid #abc9c4;border-radius:6px;resize:vertical;flex:1 1 340px;padding:7px;min-width:0}
+#status{font-weight:700}small,#note{color:#516777;font-size:13px}#note{margin-left:10px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:14px;padding-bottom:30px}
+article{background:#fff;border:1px solid #d6e0e5;padding:18px;border-radius:10px;display:flex;flex-direction:column;overflow-wrap:anywhere}
+article:has(:checked){box-shadow:inset 0 0 0 2px #008776;background:#f7fffc}
+[hidden]{display:none!important}label{cursor:pointer;gap:5px 10px}label span{flex-basis:100%;font-weight:700;font-size:18px}
+label strong,code{color:var(--sea);font:700 15px Consolas,monospace}code{font-size:14px;background:#edf8f6;padding:2px 4px}label small{margin-left:auto}input[type=checkbox]{accent-color:var(--sea);width:17px;height:17px;margin:0}
+article p{font-size:14px;color:#385568;margin:10px 0 16px}footer{margin-top:auto;padding-top:10px;border-top:1px solid #dae4ea;font-size:14px}
+a{color:#00695b;text-underline-offset:4px}summary{cursor:pointer;color:#245d83}details{margin-left:auto}details[open]{width:100%}details a{display:inline-block;margin-right:7px}
+@media screen and (min-width:980px) and (min-height:620px){#selection{position:sticky;top:0;z-index:1;box-shadow:0 4px 10px #0d30400d}article{scroll-margin-top:146px}}
+@media print{header{background:white}header *,header b,header strong,header p{color:#111}button,#note,.tools,.cmd{display:none}article{break-inside:avoid}main{display:block}}
+</style>
+<header><div class="wrap"><div><b>EDA 智绘大师　/　工程验证</b><h1>全体系导航</h1>
+<p>勾选需要复查的部分，合并相关案例。源码和案例链接随完整仓库离线使用。</p></div>
+<div><strong>100</strong> 组成部分 <strong>@count@</strong> 测试案例</div></div></header>
+<div class="wrap"><div class="tools"><nav aria-label="分类"><button data-cat="" aria-pressed="true">全部</button>@buttons@</nav>
+<input id="query" type="search" aria-label="搜索" placeholder="查编号、名称、字段或案例号"></div>
+<div id="selection"><span id="status" role="status"></span><span id="note">在仓库根目录运行。默认仅列计划，页面不会执行命令。</span>
+<div class="cmd"><button id="add">勾选当前结果</button><button id="clear">清空选择</button>
+<button id="mode" aria-pressed="false">隔离运行</button><textarea rows="2" aria-label="复查命令" id="command" readonly></textarea><button id="copy">复制命令</button></div></div>
+<noscript>启用 JavaScript 后可以筛选和生成命令。</noscript>
+<main>@cards@</main><p id="empty" hidden>没有匹配项，请换个关键词或选择全部分类。</p></div>
+<script>
+const el=id=>document.getElementById(id), cards=[...document.querySelectorAll('article')],tabs=[...document.querySelectorAll('nav button')];
+const rows=cards.map(c=>({c,box:c.querySelector('input'),text:c.textContent.toLowerCase(),cases:c.dataset.tests.split(' ')}));
+let cat='',run=false;
+function update(){
+ const words=el('query').value.trim().toLowerCase().split(/\s+/);
+ let shown=0,ids=[],tests=new Set();
+ for(const {c,box,text,cases} of rows){
+   c.hidden=!!(cat&&cat!==c.dataset.kind)||!words.every(x=>text.includes(x));
+   if(!c.hidden)shown++;
+   if(box.checked){ids.push(box.value);cases.forEach(test=>tests.add(test))}
+ }
+ el('empty').hidden=shown!==0;
+ el('status').textContent='显示 '+shown+' 项　已选 '+ids.length+' 项　合并后 '+tests.size+' 个案例';
+ el('add').disabled=!shown;
+ el('command').value=ids.length?'python -B src/checkup.py '+(run?'--isolated --jobs 4':'--plan')+' --parts '+ids.join(' '):'';
+ el('copy').disabled=el('clear').disabled=!ids.length;
+ el('copy').textContent='复制命令';
+}
+tabs.forEach(t=>t.onclick=()=>{cat=t.dataset.cat;tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===t)));update()});
+el('query').oninput=update;
+rows.forEach(({box})=>box.onchange=update);
+el('add').onclick=()=>{rows.forEach(({c,box})=>{if(!c.hidden)box.checked=true});update()};
+el('clear').onclick=()=>{rows.forEach(({box})=>box.checked=false);update()};
+el('mode').onclick=()=>{run=!run;el('mode').setAttribute('aria-pressed',String(run));update()};
+el('copy').onclick=async()=>{let cmd=el('command');cmd.select();try{await navigator.clipboard.writeText(cmd.value);el('copy').textContent='已复制'}catch{el('copy').textContent='请手动复制'}};
+update();
+</script></html>

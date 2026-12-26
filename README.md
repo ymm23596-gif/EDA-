@@ -8,6 +8,10 @@
 
 ## v0.20.0 · 全流程复核
 
+[全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)
+
+下载仓库后双击导航页，按名称、编号或参数搜索，勾选任意组合即可生成去重的测试计划。也可在仓库根目录运行 `python -B src/checkup.py --plan --parts M04 S10`。导航页只生成命令，不会修改图纸。
+
 [案例 115 · 100 项组成与定向联查](tests/case-115-component-scope/run.py)
 
 [案例 116 · 选型数量、研读范围和去耦逐颗核对](tests/case-116-handoff-evidence/run.py)
@@ -19,6 +23,8 @@
 [案例 119 · 24 项工程复核的项目限值与改版对照](tests/case-119-engineering-limits/run.py)
 
 [案例 120 · 89 项结果逐行核对与复核标记追踪](tests/case-120-bench-rows/run.py)
+
+[案例 121 · 离线导航与定向测试计划一致性](tests/case-121-component-page/run.py)
 
 ## v0.19.0 · 工作台深度复核
 
