@@ -318,6 +318,9 @@ def assess(upstream, layout, board=None, anchors=None):
         raise ValueError("M05 尚未放行")
     source = upstream["handoff"]["M06"]
     routing = upstream["handoff"]["M07"]
+    for field in ("pcb_uuid","rigor_level","networks","pin_nets","stack"):
+        if field in routing and routing[field]!=source.get(field):
+            raise ValueError("M05 两路交接数据不一致 " + field)
     if source.get("S12"):
         from s12 import layout as check_variant_layout
         check_variant_layout(source["S12"], layout)

@@ -86,6 +86,7 @@ with TemporaryDirectory(dir=ROOT) as folder, patch.object(mode, "ROOT", Path(fol
     stale = deepcopy(state)
     stale["schematic"]["fingerprint"] = "new"
     assert len(pf.run(stale, {}, scope="schematic", prior=fail)["questions"]) == 2
+    from m09_scope import keys
     state.update(
         {
             "finishing": {
@@ -103,7 +104,7 @@ with TemporaryDirectory(dir=ROOT) as folder, patch.object(mode, "ROOT", Path(fol
                 "drc_count": 0,
                 "rounds": [[]],
                 "erc": {"violations": [], "warnings": []},
-                "checks": {"all": {"status": "pass"}},
+                "checks": {k: {"status": "pass", "evidence":"模拟记录 "+k} for k in keys("L2")},
                 "handoff": {"M12": {"finish_digest": "abc"}},
             },
         }

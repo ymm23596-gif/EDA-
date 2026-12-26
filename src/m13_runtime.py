@@ -98,15 +98,18 @@ def plan(root):
         if not isinstance(args, list) or not all(isinstance(x, str) for x in args):
             raise ValueError("参数必须是本地预设字符串列表")
         if any(
-            x in ("--publish", "--finalize", "--panel", "--client")
-            or x.startswith("--client=")
+            x.split("=",1)[0] in ("--publish", "--finalize", "--panel", "--client")
+            or ("=" in x and (Path(x.split("=",1)[1]).is_absolute() or ".." in Path(x.split("=",1)[1]).parts))
             or Path(x).is_absolute()
             or ".." in Path(x).parts
             for x in args
         ):
             raise ValueError("计划含越界参数或需人工处理的操作")
         inputs = {}
-        for name in stage["inputs"]:
+        names=stage["inputs"]
+        if not isinstance(names,list) or not all(isinstance(n,str) and n for n in names) or len(set(names))!=len(names):
+            raise ValueError("输入清单须为不重复的文件列表")
+        for name in names:
             p = (root / name).resolve()
             if (
                 not p.is_relative_to(root)

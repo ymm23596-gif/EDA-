@@ -119,7 +119,14 @@ def audit(root, online=False):
         if match:
             commits.setdefault(match[3], []).append(match[1] + " " + match[2])
     regression = controller.regression_status(root)
+    import component_index
+    try:
+        plan=component_index.plan(root)
+        mapping={"parts":len(plan["parts"]),"unmapped":sorted(set(folders)-set(plan["cases"]))}
+    except (OSError,ValueError) as exc:
+        mapping={"parts":0,"issue":str(exc)}
     checks = {
+        "100 项与案例联查":mapping["parts"]==100 and not mapping["unmapped"],
         "同版全量回归": regression["passed"],
         "主控双入口": controller.master_ok(root),
         "主控与各模块案例覆盖": not controller.coverage(cases),
@@ -144,6 +151,7 @@ def audit(root, online=False):
         "checks": checks,
         "regression": regression,
         "cases": cases,
+        "component_scope":mapping,
         "coverage_gaps": controller.coverage(cases),
         "commits": commits,
         "video": links,

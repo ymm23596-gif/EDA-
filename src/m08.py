@@ -55,6 +55,8 @@ def source(u, r):
         or not text_value(u["routing_digest"])
         or r["routing_digest"] != u["routing_digest"]
         or s["routing_digest"] != u["routing_digest"]
+        or not text_value(s["layout_digest"])
+        or not text_value(s["pcb_uuid"])
         or s["layout_digest"] != u["layout_digest"]
         or s["rigor_level"] not in ("L1", "L2", "L3")
         or s["rebuild_copper"] is not True

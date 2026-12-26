@@ -53,7 +53,8 @@ def input_data(board, stage):
 
 
 def checked(out):
-    if out.get("review_ready") is not True:
+    if (out.get("review_ready") is not True or out.get("questions")
+            or any(not isinstance(row,dict) or row.get("level")!="风险" for row in out.get("issues",[]))):
         raise ValueError(str(out.get("issues", "未放行"))[:600])
     return out
 

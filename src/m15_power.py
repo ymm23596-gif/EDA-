@@ -44,7 +44,12 @@ def tree(sch, manual, plan):
         require(value in h["networks"], site + " 无网络")
         return value
 
-    sources = {net(site): pos(v) for site, v in plan["sources"].items()}
+    sources = {}
+    for site,v in plan["sources"].items():
+        rail=net(site)
+        voltage=pos(v)
+        require(rail not in sources or sources[rail]==voltage,rail+" 同网输入电压互相矛盾")
+        sources[rail]=voltage
     stages = {}
     pg = {}
     for a in plan["stages"]:

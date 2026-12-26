@@ -73,6 +73,9 @@ def enrich(parts, options, model=None):
         cross = options.get("cross", {}).get(ref, [])
         if isinstance(cross, str):
             cross = [cross]
+        if not isinstance(cross,list) or not all(isinstance(x,str) and x.strip() for x in cross):
+            pending.append("跨域清单格式待确认")
+            cross=[]
         for name in dict.fromkeys(cross):
             if name in domains and name != p["domain"][0]:
                 p["cross"].append(name)
@@ -103,7 +106,7 @@ def enrich(parts, options, model=None):
                 ):
                     pending.append(key + " 作用说明缺失或句数不符")
                     note[key] = {}
-                if not all(note[key].get(k) for k in ("function", "debug", "test")):
+                if not all(isinstance(note[key].get(k),str) and note[key][k].strip() for k in ("function", "debug", "test")):
                     pending.append(key + " 缺少不装影响")
             if not note["pro"].get("basis") or not note["pro"].get("page"):
                 pending.append("缺少计算依据或手册页码")
@@ -184,11 +187,12 @@ def print_pdf(source, target, engine, work):
 def engines():
     yield "weasyprint"
     paths = [shutil.which(x) for x in ("msedge", "google-chrome", "chrome", "chromium")]
-    paths += [
-        "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-        "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
-        "C:/Program Files/Google/Chrome/Application/chrome.exe",
-    ]
+    import os
+    for variable in ("ProgramFiles(x86)", "ProgramFiles", "ProgramW6432","LOCALAPPDATA"):
+        base=os.environ.get(variable)
+        if base and Path(base).is_absolute():
+            paths.extend(str(Path(base)/relative) for relative in
+                         ("Microsoft/Edge/Application/msedge.exe","Google/Chrome/Application/chrome.exe"))
     yield from dict.fromkeys(p for p in paths if p and Path(p).is_file())
 
 

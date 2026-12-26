@@ -56,6 +56,7 @@ def ask(items):
 
 def analyze(state, case, base, kind):
     require(kind == case["data_kind"] and kind in ("fixture", "project"), "来源不符")
+    require(all(isinstance(case.get(k),str) and case[k].strip() for k in ("sample","site","version")), "板号、测点和版本不能为空")
     gate = safety(state, case, kind)
     require(state["rigor_level"] in ("L1", "L2", "L3"), "级别不明")
     light = state["rigor_level"] == "L1"

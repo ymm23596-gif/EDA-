@@ -76,6 +76,7 @@ INTEGRATION = (
     "case-114-bench-compare",
     "case-115-component-scope",
     "case-116-handoff-evidence",
+    "case-117-release-scope",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 

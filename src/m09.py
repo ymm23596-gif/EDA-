@@ -19,22 +19,7 @@ from m08_eda import snapshot
 from m09_eda import Native, identifier
 from m10 import OPTIONS, QUESTION
 
-# 编号对应模块正文的组内顺序。L1 复核三个组的核心项目。
-CORE = {1: {1, 2, 3, 4, 5, 6, 7, 10}, 3: {1, 2, 3, 4, 6, 9, 10, 11, 13}, 4: {1, 2, 3, 9}}
-NOTICE = "DRC 清零后仍须复核回流、拓扑、散热和 EMC。执行 M03 至 M08 和适用专项检查、人工复查、可用时的仿真和打样测试，L2/L3 用 K25 验证矩阵补证。"
-
-
-def catalog():
-    body = (ROOT / "modules/M09.md").read_text(encoding="utf-8")
-    groups = {}
-    for g, icon in enumerate("①②③④⑤", 1):
-        row = next(line.strip() for line in body.splitlines() if line.strip().startswith(icon))
-        title, items = row[1:].split("：", 1)
-        for i, item in enumerate(items.rstrip("。").split("｜"), 1):
-            groups[f"{g}.{i}"] = (title, item)
-    line = next(line for line in body.splitlines() if line.startswith("4.现象"))
-    hints = dict(pair.split("→", 1) for pair in line.split("：", 1)[1].rstrip("。").split("｜"))
-    return groups, hints
+from m09_scope import CORE, NOTICE, catalog
 
 
 class Fixture:
@@ -142,6 +127,8 @@ def gate(u, r):
         or r["finish_digest"] != s["finish_digest"]
         or u["finish_digest"] != s["finish_digest"]
         or not text_value(s["finish_digest"])
+        or not text_value(s["pcb_uuid"])
+        or s.get("routing_digest") != u.get("routing_digest")
         or r["pcb_uuid"] != s["pcb_uuid"]
         or s["rigor_level"] not in ("L1", "L2", "L3")
         or type(r["high_voltage"]) is not bool
@@ -256,6 +243,8 @@ def assess(u, r, engine, erc, *, root=ROOT, final_check=None, remember=None, tea
         "review_ready": ready,
         "pcb_uuid": s["pcb_uuid"],
         "finish_digest": s["finish_digest"],
+        "rigor_level": s["rigor_level"],
+        "high_voltage": r["high_voltage"],
         "rounds": rounds,
         "repairs": fixes,
         "blacklist_types": sorted(names),

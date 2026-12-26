@@ -17,6 +17,9 @@ METHODS = {"卡扣": "snap", "螺丝柱": "screw", "滑轨": "rail"}
 
 
 def eligible(review):
+    from m09_scope import complete
+    if not isinstance(review,dict) or review.get("review_ready") is not True or not complete(review):
+        return False
     erc = review.get("erc") or {}
     history = review.get("rounds") or []
     return bool(
@@ -26,7 +29,9 @@ def eligible(review):
         and review["drc_count"] == 0
         and isinstance(history, list)
         and history
+        and all(isinstance(row,list) for row in history)
         and history[-1] == []
+        and type(erc.get("errors",0)) is int and erc.get("errors",0)==0
         and erc.get("violations") == []
         and erc.get("warnings") == []
         and not review.get("issues")

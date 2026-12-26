@@ -49,10 +49,11 @@ def prerequisites(schematic, power):
     erc = schematic.get("erc") or {}
     handoff = schematic.get("handoff") or {}
     origin = "fixture" if schematic.get("data_kind") == "fixture" else "SCH_Drc.check"
-    if (schematic.get("review_ready") is not True or not text_value(schematic.get("fingerprint"))
+    if (schematic.get("review_ready") is not True or schematic.get("issues") or not text_value(schematic.get("fingerprint"))
             or erc.get("origin") != origin or type(erc.get("errors")) is not int or erc["errors"] != 0
             or not isinstance(erc.get("violations"), list)
-            or any(v.get("type") != "warn" for v in erc["violations"])):
+            or any(not isinstance(v,dict) or v.get("type") != "warn" for v in erc["violations"])
+            or ("warnings" in erc and (type(erc["warnings"]) is not int or erc["warnings"]!=len(erc["violations"])))):
         return "等待 M04 放行及本版原理图 ERC 零错误"
     if (not handoff.get("pin_nets") or not handoff.get("process")
             or handoff.get("rigor_level") not in ("L1", "L2", "L3")

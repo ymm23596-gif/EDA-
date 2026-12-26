@@ -131,6 +131,8 @@ def assess(upstream, record, snap=None):
     if upstream.get("review_ready") is not True or not upstream.get("handoff"):
         raise ValueError("M06 尚未放行")
     s = upstream["handoff"]["M07"]
+    if any(not isinstance(row,dict) or row.get("level")!="风险" for row in upstream.get("issues",[])):
+        raise ValueError("M06 存在未处置的缺陷或缺失")
     kind = upstream["data_kind"]
     if (
         kind not in ("fixture", "project")

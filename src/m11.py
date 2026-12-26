@@ -133,7 +133,8 @@ def fixture():
 
 def gate(state, record, kind):
     f, r = state["finishing"], state["drc_review"]
-    if not eligible(r) or not f.get("review_ready") or f.get("issues"):
+    from m09_scope import complete
+    if not eligible(r) or not complete(r,state["rigor_level"]) or f.get("review_ready") is not True or f.get("issues"):
         raise ValueError("等待 M08、M09 完成并清零")
     m = f["handoff"]["M09"]
     if (

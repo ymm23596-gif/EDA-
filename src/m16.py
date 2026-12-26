@@ -59,20 +59,20 @@ def verify_lab(model, files, lab):
         "固件镜像不一致",
     )
     check(
-        build["exit"] == flash["exit"] == 0 and flash["verified"] is True,
+        type(build["exit"]) is int and type(flash["exit"]) is int and build["exit"] == flash["exit"] == 0 and flash["verified"] is True,
         "编译或烧录失败",
     )
     check(readback["clock_hz"] == model["clock"]["hz"], "时钟频率不符")
     for pad in model["rows"]:
         pin = pad["selected"]
         if pin and "level" in pin:
-            check(readback["levels"][pin["pad"]] == int(pin["level"]), "启动电平不符")
+            check(type(readback["levels"][pin["pad"]]) is int and readback["levels"][pin["pad"]] == int(pin["level"]), "启动电平不符")
     for name, dev in model["devices"].items():
         if dev["kind"] == "GPIO":
             for role, pin in dev["pins"].items():
                 value = readback["levels"][pin["pad"]]
                 check(
-                    value in (0, 1) and (role != "OUT" or value == dev["initial"]),
+                    type(value) is int and value in (0, 1) and (role != "OUT" or value == dev["initial"]),
                     "GPIO 回读不符",
                 )
         elif dev["kind"] == "ADC":

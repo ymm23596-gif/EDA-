@@ -40,8 +40,9 @@ def assess(state, plan, tool=None):
             / (pos(a["l_min_uh"]) * 1e-6 * pos(a["fs_min_hz"]))
         )
         peak = current + ripple / 2
+        require(ripple>=0 and peak>0,rail+" 降压拓扑输入输出或峰值电流不符")
         ratio = pos(a["isat_a"]) / peak
-        row = margins[rail] = {"ref": ref, "peak_a": peak, "isat_ratio": ratio}
+        row = margins[rail] = {"ref": ref, "peak_a": peak, "isat_ratio": ratio, "ripple_pp_a":ripple, "valley_a":current-ripple/2, "isat_margin_a":a["isat_a"]-1.3*peak}
         if ratio < 1.3:
             issues.append(rail + " " + a["inductor"] + " 饱和电流不足")
         if level == "L1":

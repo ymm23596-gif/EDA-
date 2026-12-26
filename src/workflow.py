@@ -57,6 +57,13 @@ def invalidate_after(state, n):
             state["module_results"].pop(key)
 
 
+def blocking(stage, item):
+    return bool(item.get("questions") or any(
+        stage != 6 or not isinstance(row,dict) or row.get("level") != "风险"
+        for row in item.get("issues",[])
+    ))
+
+
 def advance(previous, n, result):
     if not previous.get("requirements_baseline") or result.get("data_kind") != "project":
         raise ValueError("需要已确认的工程基线，案例不得写入工程状态")
@@ -64,11 +71,11 @@ def advance(previous, n, result):
         raise ValueError("有其他模块处于活动状态")
     if type(n) is not int or n not in STAGES:
         raise ValueError("未知的工程阶段")
-    if result.get("review_ready") is True and (result.get("issues") or result.get("questions")):
+    if result.get("review_ready") is True and blocking(n,result):
         raise ValueError("仍有未解决问题，不能放行")
     if n > 2:
         prior = previous[STAGES[n - 1]]
-        if prior.get("data_kind") != "project" or prior.get("review_ready") is not True or prior.get("issues"):
+        if prior.get("data_kind") != "project" or prior.get("review_ready") is not True or blocking(n-1,prior):
             raise ValueError("缺少上游工程放行记录")
     if n in (3, 4) and result["review_ready"]:
         key = result["proposal_id"] if n == 3 else result["handoff"]["proposal_id"]
