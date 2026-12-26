@@ -117,3 +117,34 @@ def audit(schematic, pcb):
         "mixed_land_patterns": groups,
         "release": False,
     }
+
+
+def verify_reopened(before, after):
+    """同一端、同一版本重开后仅允许器件内部属性调序。网络段保留逐字比较。"""
+    from m18_facts import net_map
+
+    old, new = devices(before), devices(after)
+    if list(old) != list(new) or old != new:
+        raise ValueError("重开后位号顺序或器件属性发生变化")
+    if net_map(before, strict=True) != net_map(after, strict=True):
+        raise ValueError("重开后网表端点发生变化")
+
+    def exterior(source):
+        # 器件属性已按位号、字段名和值逐项比完，仅跳过这些行。
+        result = []
+        inside = False
+        for line in source.splitlines(keepends=True):
+            marker = line.rstrip("\r\n")
+            if marker == "[":
+                inside = True
+                result.append(line)
+            elif marker == "]":
+                inside = False
+                result.append(line)
+            elif not inside:
+                result.append(line)
+        return result
+
+    if exterior(before) != exterior(after):
+        raise ValueError("网表头、网络记录或器件块边界发生变化")
+    return [ref for ref in old if list(old[ref]) != list(new[ref])]

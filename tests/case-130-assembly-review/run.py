@@ -5,7 +5,7 @@ from pathlib import Path
 CASE = Path(__file__).resolve().parent
 ROOT = CASE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from assembly_review import audit, devices
+from assembly_review import audit, devices, verify_reopened
 
 
 def item(ref, land, package, include="yes", code="C123"):
@@ -55,4 +55,23 @@ for bad in [
     except ValueError:
         continue
     raise AssertionError
-print(json.dumps({"passed": True, "conflicts": 1, "invalid": 4}))
+
+raw = "PROTEL NETLIST 2.0\r\n" + s + "(\r\nGND\r\nC1-1\r\nC2-1\r\n)\r\n"
+ordered = raw.replace(
+    "FOOTPRINT\r\nC0201\r\nSupplier Part\r\nC123",
+    "Supplier Part\r\nC123\r\nFOOTPRINT\r\nC0201",
+)
+assert verify_reopened(raw, ordered) == ["C1"]
+assert verify_reopened(raw, raw) == []
+for drift in [
+    ordered.replace("C0201", "C0402"),
+    ordered.replace("C1-1", "C1-2"),
+    ordered.replace("C1-1", "C1-1 changed"),
+    ordered.replace("C1-1", "C2-1"),
+]:
+    try:
+        verify_reopened(raw, drift)
+    except ValueError:
+        continue
+    raise AssertionError("不应放过属性和连接变化")
+print(json.dumps({"passed": True, "conflicts": 1, "invalid": 4, "reopen_checks": 6}))
