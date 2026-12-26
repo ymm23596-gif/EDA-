@@ -6,6 +6,14 @@
 
 [观看 60 秒宣传片](https://raw.githubusercontent.com/ymm23596-gif/EDA-/main/docs/%E5%AE%A3%E4%BC%A0%E7%89%87/EDA-Promo.mp4) · [项目与赛事介绍](docs/宣传片/README.md)
 
+## 大型工程复核 · 泰山派 4M
+
+[原生复核与问题定位](docs/报告/Taishan4M/README.md) · [100 项联查导航](docs/报告/Taishan4M/全体系导航.html)
+
+[案例 122 · 大工程延迟加载、网名分组与布线别名](tests/case-122-large-board/run.py)
+
+[案例 123 · 多页预览空白、重复与重取保护](tests/case-123-preview-recovery/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)

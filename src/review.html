@@ -62,7 +62,7 @@ for(const [ref,table] of obj(pins))for(const [pin,net] of obj(table)){
 for(const n of keys(routes))if(!nets.has(n))nets.set(n,[]);
 const graph=obj(routes), route=n=>own(routes,n)?routes[n]:{lines:[],arcs:[],vias:[]};
 const count=k=>sum(graph.map(([,r])=>r[k].length)), changed=new Set((delta?.routes||[]).map(r=>r.net));
-const metrics=[['元件',keys(anchors).length],['逻辑端点',sum([...nets.values()].map(a=>a.length))],['网络',nets.size],
+const metrics=[['元件',keys(anchors).length],['逻辑端点',sum([...nets.values()].map(a=>a.length))],['PCB 网表',new Set(obj(pins).flatMap(([,p])=>Object.values(p))).size],
  ['直线段',count('lines')],['过孔',count('vias')],['铜层',data.stack.filter(r=>r[1]==='copper').length]];
 for(const [k,v] of metrics){const box=add($('metrics'),'div');add(box,'span',k);add(box,'strong',v)}
 $('title').textContent=data.title;document.title=data.title+' · EDA 智绘大师';
@@ -75,13 +75,26 @@ for(const [id,kind,t,m,dk] of data.stack){
  const tr=add(document.querySelector('tbody'),'tr');
  for(const v of [id,{copper:'铜层',dielectric:'介质',other:'其他'}[kind]||kind,(t*.0254).toFixed(5),m||'—',dk||'—'])add(tr,'td',v)
 }
-const labels={pad_differences:'焊盘网名',pad_conflicts:'同脚异网',layer_differences:'物理层',unfilled:'无有效填充的覆铜',orphan_fills:'无归属的填充',
+const labels={previews:'空白或重复的图页预览',splits:'同一原理图网名对应多个 PCB 网名',merges:'多个原理图网名对应同一 PCB 网名',case_variants:'大小写变体',pad_differences:'焊盘网名',pad_conflicts:'同脚异网',layer_differences:'物理层',unfilled:'无有效填充的覆铜',orphan_fills:'无归属的填充',
  unknown_routes:'网表外布线',anchor_differences:'元件锚点',unstable:'读回变化',placement_only:'仅布局',netlist_only:'仅网表',net_differences:'原理图与 PCB 端点',
  erc:'ERC',drc:'DRC',ratlines:'飞线',stack:'叠层',holes:'孔位',mask:'阻焊颜色',outlines:'板框指纹',models:'器件属性',anchors:'位号位置',
  pad_counts:'物理焊盘',pins:'引脚网络',routes:'网络布线',silk:'丝印'};
 function report(title,rows,open){
  const box=add($('extra'),'details');add(box,'summary',title);box.open=open;
  for(const [k,v] of rows){add(box,'h3',labels[k]||k);add(box,'pre',JSON.stringify(v,null,2))}
+}
+if(issues.case_variants?.length){
+ const box=add($('extra'),'details');box.open=true;
+ add(box,'summary','网名大小写复核　·　'+issues.case_variants.length+' 组');
+ add(box,'p','数字为原理图和 PCB 的端点数。按原词定位，不自动合并。不同拼写无法单独证明实物开路或短路。');
+ for(const group of issues.case_variants){
+  const row=add(box,'p');
+  for(const item of group){
+   const b=add(row,'button',item.name+'　'+item.schematic+' → '+item.pcb+(item.routed?'　含布线记录':''));
+   b.disabled=!nets.has(item.name);
+   b.onclick=()=>{select('nets',item.name);$('focus').click();$('map').scrollIntoView({block:'center'})};
+  }
+ }
 }
 const pending=obj(issues).filter(([,v])=>v&&(typeof v!=='object'||keys(v).length));
 if(pending.length)report('待核清单　·　'+pending.length+' 类',pending,true);

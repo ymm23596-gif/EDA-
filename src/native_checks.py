@@ -1,9 +1,9 @@
 """嘉立创 CLI 读回结果的独立核对。输入是 API 返回值，不打开工程文件。"""
 
-from collections import Counter, defaultdict
 import hashlib
 import json
 import math
+from collections import Counter, defaultdict
 
 from controller import loads
 from m18_facts import net_map
@@ -48,7 +48,12 @@ def details(rows, category="DRC"):
                     f"{category} 分组数量不符",
                 )
         else:
-            kind = row.get("errorType") or row.get("rule") or row.get("ruleName") or row.get("type")
+            kind = (
+                row.get("errorType")
+                or row.get("rule")
+                or row.get("ruleName")
+                or row.get("type")
+            )
             result.append(name(kind, category + " 违规类型"))
 
     for row in rows:
@@ -70,7 +75,10 @@ def ratlines(page, fetch=None):
         )
         if "total" in page:
             n = page["total"]
-            require(type(n) is int and n >= 0 and total in (None, n), "飞线总数无效或发生变化")
+            require(
+                type(n) is int and n >= 0 and total in (None, n),
+                "飞线总数无效或发生变化",
+            )
             total = n
         count += len(page["items"])
         if not page["hasMore"]:
@@ -78,7 +86,10 @@ def ratlines(page, fetch=None):
             return count
         cursor = name(page.get("nextCursor"), "飞线下一页游标")
         require(
-            fetch and cursor not in seen and page["items"] and (total is None or count < total),
+            fetch
+            and cursor not in seen
+            and page["items"]
+            and (total is None or count < total),
             "飞线分页不完整或重复",
         )
         seen.add(cursor)
@@ -92,7 +103,9 @@ def changes(left, right):
         a, b = left.get(ref, {}), right.get(ref, {})
         for pin in sorted(a.keys() | b.keys()):
             if a.get(pin) != b.get(pin):
-                result.append({"ref": ref, "pin": pin, "before": a.get(pin), "after": b.get(pin)})
+                result.append(
+                    {"ref": ref, "pin": pin, "before": a.get(pin), "after": b.get(pin)}
+                )
     return result
 
 
@@ -104,13 +117,18 @@ def records(source):
         if not line.strip():
             continue
         header, sep, body = line.partition("||")
-        require(sep and (body.endswith("|") or index == len(lines) - 1), "文档源行被截断")
+        require(
+            sep and (body.endswith("|") or index == len(lines) - 1), "文档源行被截断"
+        )
         header, body = loads(header), loads(body.removesuffix("|"))
-        require(isinstance(header, dict) and isinstance(body, dict), "文档源记录格式无效")
+        require(
+            isinstance(header, dict) and isinstance(body, dict), "文档源记录格式无效"
+        )
         kind = name(header.get("type"), "图元类型")
         uid = header.get("id")
         require(
-            isinstance(uid, (str, type(None))) and (kind, uid) not in seen, "图元标识重复或无效"
+            isinstance(uid, (str, type(None))) and (kind, uid) not in seen,
+            "图元标识重复或无效",
         )
         if not seen:
             require(
@@ -140,9 +158,14 @@ def stackup(stack, physical):
         uid = layer["layerId"]
         thickness = number(layer["thickness"], "层厚")
         kind = name(layer["kind"], "层类型")
-        require(type(uid) is int and uid not in ids and thickness >= 0, "叠层重复或厚度无效")
+        require(
+            type(uid) is int and uid not in ids and thickness >= 0, "叠层重复或厚度无效"
+        )
         z = layer.get("zIndex")
-        require(type(z) is int and (previous is None or previous < z), "叠层顺序或层序号异常")
+        require(
+            type(z) is int and (previous is None or previous < z),
+            "叠层顺序或层序号异常",
+        )
         previous = z
         ids.add(uid)
         if kind in ("copper", "dielectric"):
@@ -188,7 +211,8 @@ def geometry(rows, copper):
         if kind in ("LINE", "ARC") and item.get("layerId") in copper:
             net = item["netName"]
             a, b = (
-                [number(item[end + axis], "线段坐标") for axis in "XY"] for end in ("start", "end")
+                [number(item[end + axis], "线段坐标") for axis in "XY"]
+                for end in ("start", "end")
             )
             width = number(item["width"], "线宽")
             require(width > 0 and type(item["layerId"]) is int, "走线层或线宽无效")
@@ -211,7 +235,9 @@ def geometry(rows, copper):
                 for k in ("centerX", "centerY", "viaDiameter", "holeDiameter")
             ]
             require(0 < via[3] < via[2], "过孔内外径异常")
-            by_net[item["netName"]]["vias"].append([*via, name(item.get("viaType"), "过孔类型")])
+            by_net[item["netName"]]["vias"].append(
+                [*via, name(item.get("viaType"), "过孔类型")]
+            )
         elif kind == "POUR":
             owners[name(uid, "覆铜 ID")] = item
         elif kind == "POURED":
@@ -238,7 +264,9 @@ def geometry(rows, copper):
         zones = fills.get(uid, [])
         positive = [z for z in zones if z.get("fill") is True and z.get("path")]
         complete = bool(positive) and all(
-            isinstance(z.get("path"), list) and z["path"] and type(z.get("fill")) is bool
+            isinstance(z.get("path"), list)
+            and z["path"]
+            and type(z.get("fill")) is bool
             for z in zones
         )
         net, layer = item["netName"], item["layerId"]
@@ -246,7 +274,9 @@ def geometry(rows, copper):
             missing.append([layer, net])
         plane_rows.append([layer, net, complete])
         # 跳过自动生成的填充区 ID，保留真实边界、挖空、层、所属网络与孤岛设置。
-        shapes = sorted(signature([z["path"], z["fill"], z.get("strokeWidth")]) for z in zones)
+        shapes = sorted(
+            signature([z["path"], z["fill"], z.get("strokeWidth")]) for z in zones
+        )
         by_net[net]["planes"].append(
             [layer, signature([item["path"], item.get("keepIsland"), shapes])]
         )
@@ -294,7 +324,10 @@ def anchors_and_pads(rows):
     for kind, uid, b in rows:
         if kind == "PAD_NET":
             owner, pin, _ = compound(uid, kind, 4)
-            require(owner in refs and isinstance(b.get("padNet"), str), "焊盘缺少所属器件或网名")
+            require(
+                owner in refs and isinstance(b.get("padNet"), str),
+                "焊盘缺少所属器件或网名",
+            )
             ref, net = refs[owner], b["padNet"]
             if not net and not pin:
                 continue
@@ -311,7 +344,8 @@ def anchors_and_pads(rows):
         "pads": connected,
         "pad_rows": physical,
         "pad_counts": {
-            ref: [[p, n, count] for (p, n), count in sorted(c.items())] for ref, c in counts.items()
+            ref: [[p, n, count] for (p, n), count in sorted(c.items())]
+            for ref, c in counts.items()
         },
         "conflicts": sorted(map(list, conflicts)),
     }
@@ -400,15 +434,65 @@ def board_delta(before, after):
     return diff
 
 
+def net_relations(left, right, routes=()):
+    """按两侧共同的端点分组。名称折叠只用于提示，绝不改变原始连接。"""
+    forward = defaultdict(Counter)
+    reverse = defaultdict(Counter)
+    variants = defaultdict(set)
+    seen = {}
+    for label, mapping in (("schematic", left), ("pcb", right)):
+        seen[label] = Counter(n for row in mapping.values() for n in row.values())
+        for n in seen[label]:
+            variants[n.casefold()].add(n)
+    route_names = set(routes)
+    for n in route_names:
+        if n:
+            variants[n.casefold()].add(n)
+    for ref in left.keys() & right.keys():
+        for pin in left[ref].keys() & right[ref].keys():
+            a, b = left[ref][pin], right[ref][pin]
+            forward[a][b] += 1
+            reverse[b][a] += 1
+
+    def groups(edges):
+        return {
+            key: dict(sorted(v.items()))
+            for key, v in sorted(edges.items())
+            if len(v) > 1
+        }
+
+    aliases = []
+    for _, group in sorted(variants.items()):
+        if len(group) > 1:
+            aliases.append(
+                [
+                    {
+                        "name": n,
+                        "schematic": seen["schematic"][n],
+                        "pcb": seen["pcb"][n],
+                        "routed": n in route_names,
+                    }
+                    for n in sorted(group)
+                ]
+            )
+    return {
+        "splits": groups(forward),
+        "merges": groups(reverse),
+        "case_variants": aliases,
+    }
+
+
 def checked_board(pcb, schematic, erc, drc, rats, *, stable, positions=None):
     require(type(stable) is bool, "需明确本批次前后读回状态")
     require(type(rats) is int and rats >= 0, "飞线数量不合法")
     issues = dict(pcb["issues"])
+    pins = net_map(schematic, strict=True)
+    issues.update(net_relations(pins, pcb["pins"], pcb.get("routes", {})))
     issues.update(
         erc=details(erc, "ERC"),
         drc=details(drc),
         ratlines=rats,
-        net_differences=changes(net_map(schematic, strict=True), pcb["pins"]),
+        net_differences=changes(pins, pcb["pins"]),
         unstable=not stable,
     )
     if positions is not None:
@@ -423,6 +507,8 @@ def checked_board(pcb, schematic, erc, drc, rats, *, stable, positions=None):
             )
 
         issues["anchor_differences"] = sorted(
-            k for k in a.keys() | b.keys() if k not in a or k not in b or not same(a[k], b[k])
+            k
+            for k in a.keys() | b.keys()
+            if k not in a or k not in b or not same(a[k], b[k])
         )
     return {**pcb, "issues": issues, "clear": not any(issues.values())}

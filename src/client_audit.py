@@ -6,13 +6,10 @@ import subprocess
 import sys
 import time
 from collections import Counter
-import native_checks as nc
-from review_copy import working_copy
 from contextlib import contextmanager
 from pathlib import Path
 
 import m01
-from parts_table import compare_pins
 import m04_eda
 import m05_eda
 import m06_eda
@@ -20,16 +17,22 @@ import m07_eda
 import m08_eda
 import m09_eda
 import m11_source
+import native_checks as nc
 from m13_runtime import write_session
 from m18_facts import net_map
+from parts_table import compare_pins
+from review_copy import working_copy
 
 CLIENT = "lceda-pro"
 TREE = """
 const p=eda.dmt_Project,id=(await p.getCurrentProjectInfo())?.uuid;
-if (!id || !await p.waitForReady(id,2000)) return null;
+if (!id) return null;
+const status=await p.getReadyState(id);
+if(status==="failed") throw Error("工程加载失败");
+if (status!=="ready" || !await p.waitForReady(id,2000)) return {pending:id};
 const pages=await eda.dmt_Schematic.getAllSchematicPagesInfo();
 const boards=await eda.dmt_Pcb.getAllPcbsInfo();
-if (!pages?.length || !boards?.length) return null;
+if (!pages?.length || !boards?.length) return {pending:id};
 if ((await p.getCurrentProjectInfo())?.uuid!==id) throw Error("工程切换");
 return {id, pages:pages.map(({uuid,name,parentSchematicUuid})=>({uuid,name,parentSchematicUuid})),
  boards:boards.map(({uuid,parentProjectUuid})=>({uuid,parentProjectUuid}))};
@@ -38,7 +41,7 @@ OPEN = """
 const {id,uuid}=__CLI__.args,c=eda.dmt_EditorControl;
 if((await eda.dmt_Project.getCurrentProjectInfo())?.uuid!==id) throw Error("工程切换");
 const tab=await c.openDocument(uuid);
-if(!tab || !await c.waitForDocumentReady(tab,12000)) throw Error("画布未就绪");
+if(!tab || !await c.activateDocument(tab) || !await c.waitForDocumentReady(tab,20000)) throw Error("画布未就绪");
 const doc=await eda.dmt_SelectControl.getCurrentDocumentInfo();
 return doc?.uuid===uuid && doc?.parentProjectUuid===id;
 """
@@ -57,7 +60,15 @@ def cli(*args):
 
 def invoke(key, code, **args):
     return cli(
-        "invoke", "--session", key, "--timeout", "25000", "--code", code, "--args", json.dumps(args)
+        "invoke",
+        "--session",
+        key,
+        "--timeout",
+        "25000",
+        "--code",
+        code,
+        "--args",
+        json.dumps(args),
     )
 
 
@@ -111,8 +122,17 @@ def isolated(path):
 
 
 def tree(key):
-    for _ in range(16):
+    deadline = time.monotonic() + 180
+    expected = None
+    while time.monotonic() < deadline:
         value = invoke(key, TREE)
+        if value:
+            found = value.get("pending") or value.get("id")
+            if expected and expected != found:
+                raise ValueError("等待期间工程切换")
+            expected = found
+            if time.monotonic() >= deadline:
+                break
         if value and value.get("pages") and value.get("boards"):
             if len(value["boards"]) != 1:
                 raise ValueError("仅支持独立单板副本")
@@ -182,7 +202,9 @@ def endpoint_summary(diff):
     return {
         "schematic_only": sum(c["after"] is None for c in diff),
         "pcb_only": sum(c["before"] is None for c in diff),
-        "net_mismatch": sum(c["before"] is not None and c["after"] is not None for c in diff),
+        "net_mismatch": sum(
+            c["before"] is not None and c["after"] is not None for c in diff
+        ),
     }
 
 
@@ -204,7 +226,7 @@ def collect(key, *, compare=False, reference=None):
         activate(pages[0]["uuid"])
         baseline = source()
         erc = m04_eda.native_check(
-            CLIENT, key, dict(uuid=pages[0]["parentSchematicUuid"], pages=pages)
+            CLIENT, key, {"uuid": pages[0]["parentSchematicUuid"], "pages": pages}
         )
         schematic = invoke(
             key,
@@ -230,9 +252,11 @@ return net;""",
             "clear": not any(pcb["issues"].values()),
         }, pcb
     placements = m06_eda.positions(CLIENT, key, uid)
-    routing = m07_eda.snapshot(CLIENT, key, dict(pcb_uuid=uid, native_positions=placements))["data"]
+    routing = m07_eda.snapshot(
+        CLIENT, key, {"pcb_uuid": uid, "native_positions": placements}
+    )["data"]
     final = invoke(key, m08_eda.READ, uuid=uid)
-    drc = m09_eda.Native(CLIENT, key, dict(pcb_uuid=uid)).scan()
+    drc = m09_eda.Native(CLIENT, key, {"pcb_uuid": uid}).scan()
 
     def fetch(cursor=None):
         return invoke(key, RATS, uuid=uid, cursor=cursor)
@@ -246,9 +270,12 @@ return net;""",
         and digest == baseline[uid]
         and baseline == source()
         and raw["netlist"] == routing["netlist"]
-        and Counter(map(nc.signature, final["violations"])) == Counter(map(nc.signature, drc))
+        and Counter(map(nc.signature, final["violations"]))
+        == Counter(map(nc.signature, drc))
     )
-    board = nc.checked_board(pcb, schematic, erc, drc, rats, stable=stable, positions=placements)
+    board = nc.checked_board(
+        pcb, schematic, erc, drc, rats, stable=stable, positions=placements
+    )
     board["source_sha256"] = digest
     board["pages"] = len(pages)
     issues = board["issues"]
@@ -258,6 +285,9 @@ return net;""",
         "connected_refs": len(board["pins"]),
         "endpoints": sum(len(v) for v in board["pins"].values()),
         "pin_differences": endpoint_summary(issues["net_differences"]),
+        "net_relations": {
+            k: len(issues[k]) for k in ("splits", "merges", "case_variants")
+        },
         "placement_only": len(issues["placement_only"]),
         "netlist_only": len(issues["netlist_only"]),
         "copper_layers": sum(x[1] == "copper" for x in board["stack"]),
@@ -291,10 +321,18 @@ def audit(key):
     return collect(key)[0]
 
 
-def signatures():
+def signatures(previews=False):
     required = {
-        "DMT_Project": {"getCurrentProjectInfo": 0, "waitForReady": 2},
-        "DMT_EditorControl": {"openDocument": 1, "waitForDocumentReady": 2},
+        "DMT_Project": {
+            "getCurrentProjectInfo": 0,
+            "waitForReady": 2,
+            "getReadyState": 1,
+        },
+        "DMT_EditorControl": {
+            "openDocument": 1,
+            "activateDocument": 1,
+            "waitForDocumentReady": 2,
+        },
         "DMT_SelectControl": {"getCurrentDocumentInfo": 0},
         "DMT_Schematic": {"getAllSchematicPagesInfo": 0},
         "DMT_Pcb": {"getAllPcbsInfo": 0, "getCurrentPcbInfo": 0},
@@ -307,28 +345,46 @@ def signatures():
         "PCB_PrimitivePour": {"getAll": 0},
         "PCB_PrimitivePoured": {"getAll": 0},
     }
+    if previews:
+        required["DMT_EditorControl"]["getCurrentRenderedAreaImage"] = 1
+        required["SYS_FileSystem"] = {
+            "saveFileToFileSystem": 2,
+            "existsPathInFileSystem": 1,
+        }
+        required["SCH_Document"] = {"waitForAllDocsConsistent": 1}
     for cls, methods in required.items():
         for method, n in methods.items():
             doc = cli("doc", "api", "--class-name", cls, "--method-name", method)
-            if not doc.get("returns") or not sum(p["required"] for p in doc["params"]) <= n <= len(
-                doc["params"]
-            ):
+            if not doc.get("returns") or not sum(
+                p["required"] for p in doc["params"]
+            ) <= n <= len(doc["params"]):
                 raise ValueError(f"请核对接口 {cls}.{method}")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("copies", nargs="+", type=Path)
-    ap.add_argument("--compare-pcb", action="store_true", help="只比较首板与后续副本，不作放行检查")
-    ap.add_argument("--report", type=Path, help="在 .local 直属的新目录保存离线 HTML 和 JSON")
+    ap.add_argument(
+        "--compare-pcb", action="store_true", help="只比较首板与后续副本，不作放行检查"
+    )
+    ap.add_argument(
+        "--report", type=Path, help="在 .local 直属的新目录保存离线 HTML 和 JSON"
+    )
+    ap.add_argument(
+        "--previews",
+        action="store_true",
+        help="配合 --report 抽取原理图预览并核对空白和重复页",
+    )
     args = ap.parse_args()
+    if args.previews and (not args.report or args.compare_pcb):
+        ap.error("原理图预览需要 --report，不能与 --compare-pcb 混用")
     if args.compare_pcb and len(args.copies) < 2:
         ap.error("对照模式至少需要两份同源 PCB 副本")
     bridge = m01.probe(CLIENT)
     if not bridge["ready"] or bridge["result_channel"] is not True:
         raise ValueError("客户端桥接、版本或返回通道未就绪")
-    signatures()
-    from review_html import prepare, payload, save
+    signatures(args.previews)
+    from review_html import payload, prepare, save
 
     out = prepare(m01.ROOT, args.report) if args.report else None
     baseline = None
@@ -338,6 +394,36 @@ def main():
         delta = None
         with write_session(), working_copy(m01.ROOT, path) as tmp, isolated(tmp) as key:
             result, board = collect(key, compare=args.compare_pcb)
+            if args.previews:
+                from preview_audit import recapture
+
+                snapshot = tree(key)
+                folder = out / f"pages-{number:02}"
+                folder.mkdir()
+
+                def capture(code, **kw):
+                    return invoke(key, code, **kw)
+
+                paths, previews = recapture(
+                    capture, snapshot["id"], snapshot["pages"], {}, folder, attempts=3
+                )
+                if tree(key) != snapshot:
+                    raise ValueError("生成预览时工程已变化")
+                result["previews"] = {
+                    "count": len(paths),
+                    "pending": len(previews["pending"]),
+                }
+                for item in snapshot["pages"]:
+                    uid = item["uuid"]
+                    previews["previews"][uid].update(
+                        name=item["name"], file=paths[uid].name
+                    )
+                with (folder / "index.json").open("x", encoding="utf8") as stream:
+                    json.dump(previews, stream, ensure_ascii=False, indent=2)
+                if not previews["complete"]:
+                    board["issues"]["previews"] = previews["pending"]
+                    result["pending"].append("previews")
+                    result["clear"] = board["clear"] = False
         if args.compare_pcb:
             if baseline is None:
                 baseline = board
@@ -347,7 +433,9 @@ def main():
             result.update(
                 baseline=number == 1,
                 differences=compare_boards(before, after),
-                changes={k: len(v) if isinstance(v, list) else 1 for k, v in delta.items()},
+                changes={
+                    k: len(v) if isinstance(v, list) else 1 for k, v in delta.items()
+                },
                 pending=[k for k, v in board["issues"].items() if v],
             )
             if delta:
@@ -357,7 +445,12 @@ def main():
             save(out, number, payload(path.stem, result, board, delta))
         print(
             json.dumps(
-                dict(result, index=number, bridge=bridge["bridge_version"], session_closed=True),
+                dict(
+                    result,
+                    index=number,
+                    bridge=bridge["bridge_version"],
+                    session_closed=True,
+                ),
                 ensure_ascii=False,
             ),
             flush=True,
@@ -370,7 +463,13 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (ValueError, TypeError, KeyError, OSError, subprocess.SubprocessError) as exc:
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        OSError,
+        subprocess.SubprocessError,
+    ) as exc:
         print(
             "客户端检查未完成",
             type(exc).__name__,
