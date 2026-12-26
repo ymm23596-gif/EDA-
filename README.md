@@ -32,6 +32,10 @@
 
 [案例 132 · 反馈分压与不装位复核](tests/case-132-feedback-review/run.py)
 
+[案例 133 · 手册额定值与双端改动范围](tests/case-133-rating-review/run.py)
+
+[案例 134 · 串阻两侧差分路径联查](tests/case-134-series-pair/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)

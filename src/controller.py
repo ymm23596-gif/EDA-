@@ -92,6 +92,8 @@ INTEGRATION = (
     "case-130-assembly-review",
     "case-131-eco-scope",
     "case-132-feedback-review",
+    "case-133-rating-review",
+    "case-134-series-pair",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 
