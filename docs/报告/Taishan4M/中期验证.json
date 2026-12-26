@@ -1,0 +1,682 @@
+{
+  "scope": "本地独立复刻工程，不作生产放行",
+  "application": "4.1.140.8cc86230",
+  "readback": {
+    "pages": 42,
+    "components": 1497,
+    "connected_refs": 1492,
+    "endpoints": 5729,
+    "source_refs": 1497,
+    "schematic_nets": 1010,
+    "pcb_nets": 1011,
+    "copper_layers": 12,
+    "thickness_mm": 1.6001,
+    "pad_rows": 6067,
+    "line_primitives": 37432,
+    "vias": 3477,
+    "pours": 99,
+    "erc": {
+      "ATTRMATCHCODE": 3,
+      "GLOBALNETSHORTED": 2,
+      "NETOBJECTONGRID": 17,
+      "OBJECTOUTSIDESHEET": 9
+    },
+    "erc_severity": {
+      "warn": 31
+    },
+    "drc": 0,
+    "ratlines": 0,
+    "verify": {
+      "pages": true,
+      "pcb": true,
+      "tree": true,
+      "schematic_net": true,
+      "pcb_net": true,
+      "drc": true,
+      "erc": true,
+      "ratlines": true
+    },
+    "clear": false,
+    "scope": "官方开源工程离线复刻 · 两轮专业版读回。网名差异需要复查。此处不签发打样或量产许可"
+  },
+  "trace": {
+    "endpoint_count": 5729,
+    "M27_changed": 3,
+    "T05_schematic": true,
+    "T05_board": false,
+    "MCP_local_equal": true
+  },
+  "preview": {
+    "first_blank": 12,
+    "recaptured": 12,
+    "distinct_nonempty": 42
+  },
+  "regression": {
+    "engine": "dcf7229acacdac9956deda7974efea7dc89e513d8f5d9f025af81e900983c5f3",
+    "isolated": true,
+    "passed": true,
+    "elapsed_ms": 30797,
+    "results": [
+      {
+        "case": "case-01-m01-startup",
+        "passed": true,
+        "ms": 250
+      },
+      {
+        "case": "case-02-m02-selection",
+        "passed": true,
+        "ms": 141
+      },
+      {
+        "case": "case-03-m03-manuals",
+        "passed": true,
+        "ms": 172
+      },
+      {
+        "case": "case-04-m04-schematic",
+        "passed": true,
+        "ms": 297
+      },
+      {
+        "case": "case-05-m05-stackup",
+        "passed": true,
+        "ms": 265
+      },
+      {
+        "case": "case-06-m06-layout",
+        "passed": true,
+        "ms": 2219
+      },
+      {
+        "case": "case-07-m07-routing",
+        "passed": true,
+        "ms": 797
+      },
+      {
+        "case": "case-08-m08-finishing",
+        "passed": true,
+        "ms": 969
+      },
+      {
+        "case": "case-09-m09-drc",
+        "passed": true,
+        "ms": 469
+      },
+      {
+        "case": "case-10-m10-enclosure",
+        "passed": true,
+        "ms": 28078
+      },
+      {
+        "case": "case-100-catalog",
+        "passed": true,
+        "ms": 640
+      },
+      {
+        "case": "case-101-bench-core",
+        "passed": true,
+        "ms": 125
+      },
+      {
+        "case": "case-102-signal-plus",
+        "passed": true,
+        "ms": 156
+      },
+      {
+        "case": "case-103-spatial-plus",
+        "passed": true,
+        "ms": 156
+      },
+      {
+        "case": "case-104-factory-plus",
+        "passed": true,
+        "ms": 141
+      },
+      {
+        "case": "case-105-single-plus",
+        "passed": true,
+        "ms": 156
+      },
+      {
+        "case": "case-106-bench-review",
+        "passed": true,
+        "ms": 391
+      },
+      {
+        "case": "case-107-electric",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-108-planning",
+        "passed": true,
+        "ms": 109
+      },
+      {
+        "case": "case-109-quick",
+        "passed": true,
+        "ms": 79
+      },
+      {
+        "case": "case-11-m11-release",
+        "passed": true,
+        "ms": 4687
+      },
+      {
+        "case": "case-110-century",
+        "passed": true,
+        "ms": 672
+      },
+      {
+        "case": "case-111-electric-plus",
+        "passed": true,
+        "ms": 187
+      },
+      {
+        "case": "case-112-planning-plus",
+        "passed": true,
+        "ms": 125
+      },
+      {
+        "case": "case-113-quick-plus",
+        "passed": true,
+        "ms": 141
+      },
+      {
+        "case": "case-114-bench-compare",
+        "passed": true,
+        "ms": 1062
+      },
+      {
+        "case": "case-115-component-scope",
+        "passed": true,
+        "ms": 890
+      },
+      {
+        "case": "case-116-handoff-evidence",
+        "passed": true,
+        "ms": 235
+      },
+      {
+        "case": "case-117-release-scope",
+        "passed": true,
+        "ms": 406
+      },
+      {
+        "case": "case-118-special-chain",
+        "passed": true,
+        "ms": 156
+      },
+      {
+        "case": "case-119-engineering-limits",
+        "passed": true,
+        "ms": 531
+      },
+      {
+        "case": "case-12-m12-closeout",
+        "passed": true,
+        "ms": 329
+      },
+      {
+        "case": "case-120-bench-rows",
+        "passed": true,
+        "ms": 531
+      },
+      {
+        "case": "case-121-component-page",
+        "passed": true,
+        "ms": 438
+      },
+      {
+        "case": "case-122-large-board",
+        "passed": true,
+        "ms": 375
+      },
+      {
+        "case": "case-123-preview-recovery",
+        "passed": true,
+        "ms": 172
+      },
+      {
+        "case": "case-124-large-source",
+        "passed": true,
+        "ms": 343
+      },
+      {
+        "case": "case-13-m13-server",
+        "passed": true,
+        "ms": 406
+      },
+      {
+        "case": "case-14-m14-authoring",
+        "passed": true,
+        "ms": 3110
+      },
+      {
+        "case": "case-15-m15-power",
+        "passed": true,
+        "ms": 156
+      },
+      {
+        "case": "case-16-m16-bsp",
+        "passed": true,
+        "ms": 359
+      },
+      {
+        "case": "case-17-m17-diagnosis",
+        "passed": true,
+        "ms": 235
+      },
+      {
+        "case": "case-18-s1-safety",
+        "passed": true,
+        "ms": 187
+      },
+      {
+        "case": "case-19-s2-emc",
+        "passed": true,
+        "ms": 391
+      },
+      {
+        "case": "case-20-s3-bga",
+        "passed": true,
+        "ms": 328
+      },
+      {
+        "case": "case-21-s4-highspeed",
+        "passed": true,
+        "ms": 375
+      },
+      {
+        "case": "case-22-s5-flex",
+        "passed": true,
+        "ms": 390
+      },
+      {
+        "case": "case-23-s6-applications",
+        "passed": true,
+        "ms": 625
+      },
+      {
+        "case": "case-24-s7-safety",
+        "passed": true,
+        "ms": 344
+      },
+      {
+        "case": "case-25-s8-supply",
+        "passed": true,
+        "ms": 344
+      },
+      {
+        "case": "case-26-s9-agents",
+        "passed": true,
+        "ms": 1360
+      },
+      {
+        "case": "case-27-s10-margins",
+        "passed": true,
+        "ms": 562
+      },
+      {
+        "case": "case-28-s11-library",
+        "passed": true,
+        "ms": 5625
+      },
+      {
+        "case": "case-29-s12-variants",
+        "passed": true,
+        "ms": 1328
+      },
+      {
+        "case": "case-30-s13-reuse",
+        "passed": true,
+        "ms": 984
+      },
+      {
+        "case": "case-31-eda-doctor",
+        "passed": true,
+        "ms": 282
+      },
+      {
+        "case": "case-32-workflow",
+        "passed": true,
+        "ms": 2828
+      },
+      {
+        "case": "case-33-cli-source",
+        "passed": true,
+        "ms": 422
+      },
+      {
+        "case": "case-34-checkup",
+        "passed": true,
+        "ms": 328
+      },
+      {
+        "case": "case-35-m18-manual",
+        "passed": true,
+        "ms": 1047
+      },
+      {
+        "case": "case-36-m00-controller",
+        "passed": true,
+        "ms": 328
+      },
+      {
+        "case": "case-37-release-manual",
+        "passed": true,
+        "ms": 625
+      },
+      {
+        "case": "case-38-state-guard",
+        "passed": true,
+        "ms": 250
+      },
+      {
+        "case": "case-39-catalog",
+        "passed": true,
+        "ms": 109
+      },
+      {
+        "case": "case-40-assembly",
+        "passed": true,
+        "ms": 266
+      },
+      {
+        "case": "case-41-regression",
+        "passed": true,
+        "ms": 1047
+      },
+      {
+        "case": "case-42-bom",
+        "passed": true,
+        "ms": 109
+      },
+      {
+        "case": "case-43-release",
+        "passed": true,
+        "ms": 266
+      },
+      {
+        "case": "case-44-native",
+        "passed": true,
+        "ms": 312
+      },
+      {
+        "case": "case-45-client-audit",
+        "passed": true,
+        "ms": 641
+      },
+      {
+        "case": "case-46-print-and-nets",
+        "passed": true,
+        "ms": 437
+      },
+      {
+        "case": "case-47-native-evidence",
+        "passed": true,
+        "ms": 109
+      },
+      {
+        "case": "case-48-batch-guard",
+        "passed": true,
+        "ms": 532
+      },
+      {
+        "case": "case-49-copy-safety",
+        "passed": true,
+        "ms": 485
+      },
+      {
+        "case": "case-50-review-map",
+        "passed": true,
+        "ms": 109
+      },
+      {
+        "case": "case-51-one-choice",
+        "passed": true,
+        "ms": 235
+      },
+      {
+        "case": "case-52-schematic-style",
+        "passed": true,
+        "ms": 312
+      },
+      {
+        "case": "case-53-model-api",
+        "passed": true,
+        "ms": 265
+      },
+      {
+        "case": "case-54-agent-bridge",
+        "passed": true,
+        "ms": 1156
+      },
+      {
+        "case": "case-55-model-compare",
+        "passed": true,
+        "ms": 531
+      },
+      {
+        "case": "case-56-model-workbench",
+        "passed": true,
+        "ms": 1016
+      },
+      {
+        "case": "case-57-task-mode",
+        "passed": true,
+        "ms": 250
+      },
+      {
+        "case": "case-58-postflight",
+        "passed": true,
+        "ms": 766
+      },
+      {
+        "case": "case-59-eco-review",
+        "passed": true,
+        "ms": 312
+      },
+      {
+        "case": "case-60-review-records",
+        "passed": true,
+        "ms": 297
+      },
+      {
+        "case": "case-61-s14-scenarios",
+        "passed": true,
+        "ms": 391
+      },
+      {
+        "case": "case-62-rule-alignment",
+        "passed": true,
+        "ms": 250
+      },
+      {
+        "case": "case-63-prompt-audit",
+        "passed": true,
+        "ms": 359
+      },
+      {
+        "case": "case-64-probe-export",
+        "passed": true,
+        "ms": 594
+      },
+      {
+        "case": "case-65-m19-harness",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-66-m20-pin-matching",
+        "passed": true,
+        "ms": 78
+      },
+      {
+        "case": "case-67-m21-power-timing",
+        "passed": true,
+        "ms": 78
+      },
+      {
+        "case": "case-68-m22-fit",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-69-m23-assembly-variant",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-70-m24-probe-fit",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-71-m25-batch",
+        "passed": true,
+        "ms": 78
+      },
+      {
+        "case": "case-72-m26-coverage",
+        "passed": true,
+        "ms": 109
+      },
+      {
+        "case": "case-73-s15-i2c",
+        "passed": true,
+        "ms": 109
+      },
+      {
+        "case": "case-74-s16-uart",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-75-s17-adc",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-76-s18-divider",
+        "passed": true,
+        "ms": 93
+      },
+      {
+        "case": "case-77-s19-energy",
+        "passed": true,
+        "ms": 109
+      },
+      {
+        "case": "case-78-s20-crystal",
+        "passed": true,
+        "ms": 109
+      },
+      {
+        "case": "case-79-engineering",
+        "passed": true,
+        "ms": 328
+      },
+      {
+        "case": "case-80-engineering-diff",
+        "passed": true,
+        "ms": 672
+      },
+      {
+        "case": "case-81-m27-connectivity",
+        "passed": true,
+        "ms": 79
+      },
+      {
+        "case": "case-82-m28-lot-trace",
+        "passed": true,
+        "ms": 93
+      },
+      {
+        "case": "case-83-s21-wire-drop",
+        "passed": true,
+        "ms": 78
+      },
+      {
+        "case": "case-84-s22-ldo",
+        "passed": true,
+        "ms": 79
+      },
+      {
+        "case": "case-85-s23-led",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-86-s24-rc-window",
+        "passed": true,
+        "ms": 93
+      },
+      {
+        "case": "case-87-s25-spi",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-88-s26-termination",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-89-s27-pwm",
+        "passed": true,
+        "ms": 141
+      },
+      {
+        "case": "case-90-s28-pth-fit",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-91-cross-review",
+        "passed": true,
+        "ms": 734
+      },
+      {
+        "case": "case-92-supply",
+        "passed": true,
+        "ms": 140
+      },
+      {
+        "case": "case-93-trace",
+        "passed": true,
+        "ms": 141
+      },
+      {
+        "case": "case-94-lab",
+        "passed": true,
+        "ms": 125
+      },
+      {
+        "case": "case-95-workbench",
+        "passed": true,
+        "ms": 844
+      },
+      {
+        "case": "case-96-signal",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-97-spatial",
+        "passed": true,
+        "ms": 94
+      },
+      {
+        "case": "case-98-factory",
+        "passed": true,
+        "ms": 78
+      },
+      {
+        "case": "case-99-single",
+        "passed": true,
+        "ms": 94
+      }
+    ]
+  }
+}

@@ -83,6 +83,7 @@ INTEGRATION = (
     "case-121-component-page",
     "case-122-large-board",
     "case-123-preview-recovery",
+    "case-124-large-source",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 

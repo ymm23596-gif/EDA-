@@ -195,7 +195,7 @@ return page;
 
 
 def document(key, uid):
-    return invoke(key, m11_source.SOURCE, uuid=uid, allowed=[uid])
+    return m11_source.transfer(CLIENT, key, m11_source.SOURCE, uuid=uid, allowed=[uid])
 
 
 def endpoint_summary(diff):
@@ -345,12 +345,12 @@ def signatures(previews=False):
         "PCB_PrimitivePour": {"getAll": 0},
         "PCB_PrimitivePoured": {"getAll": 0},
     }
+    required["SYS_FileSystem"] = {
+        "saveFileToFileSystem": 2,
+        "existsPathInFileSystem": 1,
+    }
     if previews:
         required["DMT_EditorControl"]["getCurrentRenderedAreaImage"] = 1
-        required["SYS_FileSystem"] = {
-            "saveFileToFileSystem": 2,
-            "existsPathInFileSystem": 1,
-        }
         required["SCH_Document"] = {"waitForAllDocsConsistent": 1}
     for cls, methods in required.items():
         for method, n in methods.items():

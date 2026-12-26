@@ -3,8 +3,8 @@
 import hashlib
 import json
 
-from m01 import query
 from controller import loads
+from m01 import query
 
 
 def source_digest(raw):
@@ -16,14 +16,23 @@ def source_digest(raw):
     if line.startswith(prefix) and sep and rest.strip():
         text = line.rstrip(b"\r")
         if text.endswith(b"|"):
-            header = loads(text[len(prefix):-1])
-            if (isinstance(header,dict) and header.get("uuid") and header.get("docType")
-                    and type(header.get("updateTime")) is int
-                    and header.get("version")==str(header["updateTime"])
-                    and isinstance(header.get("client"),str)):
-                for key in ("client","version","updateTime"):
+            header = loads(text[len(prefix) : -1])
+            if (
+                isinstance(header, dict)
+                and header.get("uuid")
+                and header.get("docType")
+                and type(header.get("updateTime")) is int
+                and header.get("version") == str(header["updateTime"])
+                and isinstance(header.get("client"), str)
+            ):
+                for key in ("client", "version", "updateTime"):
                     del header[key]
-                raw = prefix + json.dumps(header,sort_keys=True,separators=(",",":")).encode() + b"|\n" + rest
+                raw = (
+                    prefix
+                    + json.dumps(header, sort_keys=True, separators=(",", ":")).encode()
+                    + b"|\n"
+                    + rest
+                )
     return hashlib.sha256(raw).hexdigest()
 
 
@@ -56,18 +65,7 @@ def active_source(client, session, project, uuid):
         doc = query(client, "doc", "api", "--class-name", cls, "--method-name", method)
         if not doc.get("returns") or any(p["required"] for p in doc["params"]):
             raise ValueError("请复核文档源接口 " + cls + "." + method)
-    source = query(
-        client,
-        "invoke",
-        "--session",
-        session,
-        "--timeout",
-        "25000",
-        "--code",
-        ACTIVE,
-        "--args",
-        json.dumps({"project": project, "uuid": uuid}),
-    )
+    source = transfer(client, session, ACTIVE, project=project, uuid=uuid)
     if not isinstance(source, str) or not source.strip():
         raise ValueError("文档源为空")
     return source.encode("utf8")
@@ -95,17 +93,36 @@ try {
 """
 
 
-def sources(client, pcb_session, sch_session, uuid, pages):
-    ids = [p["uuid"] for p in pages]
-    if not ids or uuid in ids or len(set(ids)) != len(ids):
-        raise ValueError("原理图页集合无效")
-    result = {}
-    for target in [uuid, *sorted(ids)]:
-        session, allowed = (pcb_session, [uuid]) if target == uuid else (sch_session, ids)
-        if pcb_session == sch_session:
-            # 单窗口中依次激活同板 PCB 与各图页，SOURCE 的 finally 会恢复原标签。
-            allowed = [uuid, *ids]
-        source = query(
+# 安全余量覆盖 JSON 外层和转义，只有超过阈值才使用临时文件。
+TRANSFER = """
+async function transmit(source) {
+ if (typeof source!=="string" || !source.length) throw Error("文档源为空");
+ if (source.length<1000000 || new Blob([JSON.stringify(source)]).size<6291456) return source;
+ const fs=eda.sys_FileSystem, target=__CLI__.args.transfer;
+ if(!target||await fs.existsPathInFileSystem(target))throw Error("临时目标无效");
+ const blob=new Blob([source],{type:"text/plain"});
+ if(!await fs.saveFileToFileSystem(target,blob))throw Error("文档传输失败");
+ return {bytes:blob.size,doc:__CLI__.args.uuid};
+}
+"""
+
+
+def transfer(client, session, script, **args):
+    """大文档在仓库独占的临时目录内交接。只接受指定 UUID 的完整读回。"""
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from m01 import ROOT
+    from review_copy import plain, workspace
+
+    if script not in (SOURCE, ACTIVE) or not args.get("uuid"):
+        raise ValueError("无效的文档取源请求")
+    with TemporaryDirectory(prefix="readback-", dir=workspace(ROOT)) as tmp:
+        path = Path(tmp) / "source.txt"
+        code = TRANSFER + script.replace(
+            "return source;", "return await transmit(source);"
+        )
+        value = query(
             client,
             "invoke",
             "--session",
@@ -113,9 +130,50 @@ def sources(client, pcb_session, sch_session, uuid, pages):
             "--timeout",
             "25000",
             "--code",
-            SOURCE,
+            code,
             "--args",
-            json.dumps({"uuid": target, "allowed": allowed}),
+            json.dumps(dict(args, transfer=path.as_posix()), ensure_ascii=False),
         )
+        if isinstance(value, str):
+            if not value.strip():
+                raise ValueError("文档源为空")
+            return value
+        if (
+            not isinstance(value, dict)
+            or value.get("doc") != args["uuid"]
+            or type(value.get("bytes")) is not int
+            or value["bytes"] <= 0
+            or not path.is_file()
+        ):
+            raise ValueError("文档传输回执无效")
+        stat = plain(path)
+        if stat.st_nlink != 1 or stat.st_size != value["bytes"]:
+            raise ValueError("文档传输长度不符")
+        raw = path.read_bytes()
+        if len(raw) != value["bytes"]:
+            raise ValueError("文档读取不完整")
+        line = raw.split(b"\n", 1)[0].rstrip(b"\r")
+        prefix = b'{"type":"DOCHEAD"}||'
+        if not line.startswith(prefix) or not line.endswith(b"|"):
+            raise ValueError("缺少文档头")
+        doc = loads(line[len(prefix) : -1])
+        if not isinstance(doc, dict) or doc.get("uuid") != args["uuid"]:
+            raise ValueError("返回了其他文档")
+        return raw.decode("utf8")
+
+
+def sources(client, pcb_session, sch_session, uuid, pages):
+    ids = [p["uuid"] for p in pages]
+    if not ids or uuid in ids or len(set(ids)) != len(ids):
+        raise ValueError("原理图页集合无效")
+    result = {}
+    for target in [uuid, *sorted(ids)]:
+        session, allowed = (
+            (pcb_session, [uuid]) if target == uuid else (sch_session, ids)
+        )
+        if pcb_session == sch_session:
+            # 单窗口中依次激活同板 PCB 与各图页，SOURCE 的 finally 会恢复原标签。
+            allowed = [uuid, *ids]
+        source = transfer(client, session, SOURCE, uuid=target, allowed=allowed)
         result[target] = source_digest(source)
     return result
