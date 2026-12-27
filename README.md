@@ -40,6 +40,8 @@
 
 [案例 136 · 核对工程库、放置焊盘与封装内过孔](tests/case-136-footprint-review/run.py)
 
+[案例 137 · 手册供电模式与 NC 交叉检查](tests/case-137-supply-pins/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)
