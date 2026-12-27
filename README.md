@@ -42,6 +42,8 @@
 
 [案例 137 · 手册供电模式与 NC 交叉检查](tests/case-137-supply-pins/run.py)
 
+[案例 138 · 跨页复核可见属性位置与内容](tests/case-138-schematic-labels/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)
