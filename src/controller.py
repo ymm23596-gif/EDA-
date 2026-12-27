@@ -98,6 +98,7 @@ INTEGRATION = (
     "case-136-footprint-review",
     "case-137-supply-pins",
     "case-138-schematic-labels",
+    "case-139-pin-inventory",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 
