@@ -38,6 +38,8 @@
 
 [案例 135 · 按实际覆铜和热焊盘辐条复查参考层](tests/case-135-plane-projection/run.py)
 
+[案例 136 · 核对工程库、放置焊盘与封装内过孔](tests/case-136-footprint-review/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)
