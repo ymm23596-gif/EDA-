@@ -141,3 +141,125 @@ def review_labels(pairs, expected):
         "expressions": sum(len(p["text_edits"]) for p in pages.values()),
         "release": False,
     }
+
+
+def _bounds(box):
+    require(isinstance(box, (list, tuple)) and len(box) == 4, "需要完整的图元包围盒")
+    a, b, c, d = (number(v, "包围盒坐标") for v in box)
+    require(a < c and b < d, "包围盒为空或倒置")
+    return a, b, c, d
+
+
+def _crosses(box, line, margin):
+    # Liang–Barsky 裁切。线段以源文件坐标给出，源数据与 API 的 Y 轴方向相反。
+    a, b, c, d = box
+    lo, hi = 0.0, 1.0
+    for axis, sign, lower, upper in [("X", 1, a, c), ("Y", -1, b, d)]:
+        x = sign * number(line.get("start" + axis), "起点")
+        y = sign * number(line.get("end" + axis), "终点")
+        if x == y:
+            if not lower - margin <= x <= upper + margin:
+                return False
+        else:
+            p, q = sorted(
+                ((lower - margin - x) / (y - x), (upper + margin - x) / (y - x))
+            )
+            lo = max(lo, p)
+            hi = min(hi, q)
+            if lo > hi:
+                return False
+    return True
+
+
+def screen_labels(source, *, uuid, targets, boxes, margin):
+    """用本页 API 包围盒筛查选定标注。margin 为导线中心线以外的检查范围，单位 10 mil。
+
+    只对照随附的器件、文本和属性框及本页 LINE。相交为复查候选，仍需目视复核。
+    """
+    pg, rows = sheet(source)
+    require(pg == name(uuid, "图页标识"), "不能混用图页")
+    require(
+        isinstance(boxes, dict) and boxes and isinstance(targets, list) and targets,
+        "需提供文字及其邻近图元",
+    )
+    require(number(margin, "导线留量") >= 0, "留量不能为负")
+    require(
+        len(set(targets)) == len(targets) and set(targets) <= boxes.keys(),
+        "标注重复或坐标不全",
+    )
+    bounds = {}
+    empty = []
+    for key, box in boxes.items():
+        require(
+            name(key, "图元 ID") in rows
+            and rows[key][0] in ("COMPONENT", "ATTR", "TEXT"),
+            "图元缺失或类型不支持",
+        )
+        kind, data = rows[key]
+        if (
+            key not in targets
+            and kind == "ATTR"
+            and data.get("value") in (None, "")
+            and not data.get("keyVisible")
+            and isinstance(box, (list, tuple))
+            and len(box) == 4
+            and all(number(v, "邻近图元边界") == 0 for v in box)
+        ):
+            empty.append(key)
+            continue
+        bounds[key] = _bounds(box)
+    wires = [(key, r) for key, (kind, r) in rows.items() if kind == "LINE"]
+    for key, line in wires:
+        name(key, "导线图元")
+        for field in ("startX", "startY", "endX", "endY"):
+            number(line.get(field), "线段坐标")
+    hits = []
+    seen = set()
+    for key in targets:
+        kind, label = rows[key]
+        require(
+            kind == "ATTR"
+            and (label.get("keyVisible") is True or label.get("valueVisible") is True),
+            "目标不是可见属性",
+        )
+        require(
+            label.get("parentId") in bounds
+            and rows[label["parentId"]][0] == "COMPONENT",
+            "缺少所属器件包围盒",
+        )
+        a, b, c, d = bounds[key]
+        for other, (e, f, g, h) in bounds.items():
+            if other == key or (other, key) in seen:
+                continue
+            w, t = min(c, g) - max(a, e), min(d, h) - max(b, f)
+            if w > 1e-6 and t > 1e-6:
+                seen.add((key, other))
+                hits.append(
+                    {
+                        "label": key,
+                        "other": other,
+                        "kind": rows[other][0],
+                        "width": w,
+                        "height": t,
+                    }
+                )
+        for wire, s in wires:
+            if _crosses((a, b, c, d), s, margin):
+                hits.append(
+                    {
+                        "label": key,
+                        "other": wire,
+                        "kind": "LINE",
+                        "group": s.get("lineGroup"),
+                    }
+                )
+    return {
+        "page": pg,
+        "targets": len(targets),
+        "boxes": len(boxes),
+        "lines": len(wires),
+        "margin": margin,
+        "empty_neighbors": empty,
+        "candidates": hits,
+        "release": False,
+    }

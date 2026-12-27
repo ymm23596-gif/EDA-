@@ -46,6 +46,8 @@
 
 [案例 139 · 全页引脚、空脚与实体焊盘核对](tests/case-139-pin-inventory/run.py)
 
+[案例 140 · 原理图文字遮挡与导线相交筛查](tests/case-140-label-clearance/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)
