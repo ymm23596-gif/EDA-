@@ -100,6 +100,7 @@ INTEGRATION = (
     "case-138-schematic-labels",
     "case-139-pin-inventory",
     "case-140-label-clearance",
+    "case-141-pin-explorer",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 

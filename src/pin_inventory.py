@@ -123,7 +123,14 @@ def _lands(placements, parts):
 
 
 def audit_pin_inventory(
-    schematic, pcb, manifest, snapshots, placements, *, no_pins=None
+    schematic,
+    pcb,
+    manifest,
+    snapshots,
+    placements,
+    *,
+    no_pins=None,
+    include_details=False,
 ):
     """按位号和脚号核对。无引脚的机械件需逐项列明原因。网络名大小写差异不得自动消除。"""
     left, right = devices(schematic), devices(pcb)
@@ -156,6 +163,8 @@ def audit_pin_inventory(
             "网表包含未回读端点",
         )
     findings = []
+    details = []
+    order = {page: idx for idx, page in enumerate(manifest, 1)}
     for (ref, n), (pg, mark, label, x, y) in sorted(pins.items()):
         p = a.get(ref, {}).get(n, "")
         q = b.get(ref, {}).get(n, "")
@@ -171,6 +180,10 @@ def audit_pin_inventory(
         wrong = [key for key, net in pads[ref, n] if net != q]
         if wrong:
             errors.append("焊盘网络不一致")
+        if include_details:
+            details.append(
+                [order[pg], ref, n, label, mark, p, q, x, y, len(pads[ref, n]), errors]
+            )
         if errors:
             findings.append(
                 {
@@ -187,6 +200,9 @@ def audit_pin_inventory(
                 }
             )
     return {
+        **(
+            {"details": details, "manifest": manifest.copy()} if include_details else {}
+        ),
         "pages": len(manifest),
         "refs": len(left),
         "units": units,
