@@ -52,6 +52,8 @@
 
 [案例 142 · 网络改名的端点、覆铜与规则复核](tests/case-142-net-case-review/run.py)
 
+[案例 143 · 重建覆铜后的逐轮廓校验](tests/case-143-pour-regression/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)

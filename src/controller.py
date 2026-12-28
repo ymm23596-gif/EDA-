@@ -102,6 +102,7 @@ INTEGRATION = (
     "case-140-label-clearance",
     "case-141-pin-explorer",
     "case-142-net-case-review",
+    "case-143-pour-regression",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 
