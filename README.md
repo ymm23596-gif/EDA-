@@ -56,6 +56,8 @@
 
 [案例 144 · 单脚 NC 接口与整件读回交叉检查](tests/case-144-pin-readback/run.py)
 
+[案例 145 · ECO 区分 NC、已连接和缺脚](tests/case-145-eco-nc-snapshots/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)

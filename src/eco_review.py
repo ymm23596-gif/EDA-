@@ -75,6 +75,82 @@ def compare(old, new):
     }
 
 
+def compare_pin_snapshots(before, after):
+    """比较两次官方 API 快照。用图页、器件引脚和实放焊盘区分 NC 与缺脚。
+
+    输出仅供 ECO 复核。发现跨端冲突时仍列出原理图变化，同时保留各自未决项。
+    """
+    from assembly_review import devices
+    from native_checks import name, require
+    from pin_inventory import audit_pin_inventory
+
+    def prepare(data):
+        fields = (
+            "board",
+            "schematic",
+            "pcb",
+            "manifest",
+            "snapshots",
+            "placements",
+            "data_kind",
+        )
+        require(
+            isinstance(data, dict) and all(k in data for k in fields),
+            "两版均需完整图页、网表和焊盘快照",
+        )
+        board = name(data["board"], "板标识")
+        kind = name(data["data_kind"], "证据类型")
+        inventory = audit_pin_inventory(
+            data["schematic"],
+            data["pcb"],
+            data["manifest"],
+            data["snapshots"],
+            data["placements"],
+            no_pins=data.get("no_pins"),
+            single_reads=data.get("single_reads"),
+            include_details=True,
+        )
+        parts = devices(data["schematic"])
+        table = {r: {} for r in parts}
+        for _, ref, pin, _, nc, net, other, *_ in inventory.pop("details"):
+            require(
+                (not nc and net) or (nc and not net and not other),
+                f"{ref}.{pin} 的连接状态不能确定，禁止把断线或冲突写成 NC",
+            )
+            table[ref][pin] = None if nc else net
+        entry = {
+            "board": board,
+            "pin_nets": table,
+            "packages": {r: v["FOOTPRINT"] for r, v in parts.items()},
+        }
+        return {
+            "handoff": entry,
+            "data_kind": kind,
+            "fingerprint": digest([entry, inventory, data["schematic"], data["pcb"]]),
+        }, inventory
+
+    old, left = prepare(before)
+    new, right = prepare(after)
+    result = compare(old, new)
+    for row in result["pins"]:
+        for key, entry in (("before", old), ("after", new)):
+            pins = entry["handoff"]["pin_nets"].get(row["ref"], {})
+            row[key + "_state"] = (
+                "缺脚"
+                if row["pin"] not in pins
+                else ("NC" if pins[row["pin"]] is None else "已连接")
+            )
+    result.update(
+        {
+            "inventory_before": left,
+            "inventory_after": right,
+            "release": False,
+            "interpretation": "引脚变化取原理图。null 为图上确认的 NC。跨端差异与单脚抽查冲突见相应清单。",
+        }
+    )
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("old", type=Path)
