@@ -4,6 +4,7 @@
 以及与 footprint_review 相同的 placements。支持跨页多单元和同号多焊盘。
 rows 每行是 [位号, 图元 ID, Unique ID, 引脚行]，每个引脚行依次为
 编号、名称、noConnected、X、Y、引脚图元 ID、类型。空脚也须回读。
+可选 single_reads 每行依次为图页 UUID、位号、脚号、引脚图元 ID、单脚接口读到的 noConnected。
 """
 
 from collections import Counter, defaultdict
@@ -41,6 +42,7 @@ def _schematic(manifest, snapshots, parts):
         seen.add(pg)
         target = {}
         nc = set()
+        explicit = set()
         for k, r in rows.values():
             if k != "ATTR":
                 continue
@@ -55,13 +57,17 @@ def _schematic(manifest, snapshots, parts):
                 target[owner] = r["value"]
             if (
                 r.get("key") == "NO_CONNECT"
-                and r.get("value") == "yes"
                 and isinstance(owner, str)
                 and "-" in owner
                 and owner not in rows
             ):
-                require(owner not in nc, "不连接标记重复")
-                nc.add(owner)
+                require(
+                    owner not in explicit and r.get("value") in ("yes", "no"),
+                    "不连接标记重复或无效",
+                )
+                explicit.add(owner)
+                if r["value"] == "yes":
+                    nc.add(owner)
         visited = set()
         actual = set()
         for ref, owner, uid, group in _rows(data.get("rows"), 4):
@@ -92,8 +98,10 @@ def _schematic(manifest, snapshots, parts):
                     and mark == (key in nc),
                     "NC 标记与引脚回读不符或记录损坏",
                 )
-                pins[endpoint] = (pg, mark, label, number(x, "X"), number(y, "Y"))
-        require(visited == target.keys() and nc <= actual, "图页漏读器件或 NC 孤立")
+                pins[endpoint] = (pg, mark, label, number(x, "X"), number(y, "Y"), key)
+        require(
+            visited == target.keys() and explicit <= actual, "图页漏读器件或 NC 孤立"
+        )
     require(
         seen == expected and refs == parts.keys() and pins, "图页、位号或引脚回读不全"
     )
@@ -131,6 +139,7 @@ def audit_pin_inventory(
     *,
     no_pins=None,
     include_details=False,
+    single_reads=None,
 ):
     """按位号和脚号核对。无引脚的机械件需逐项列明原因。网络名大小写差异不得自动消除。"""
     left, right = devices(schematic), devices(pcb)
@@ -162,13 +171,27 @@ def audit_pin_inventory(
             all((r, n) in pins for r, v in netlist.items() for n in v),
             "网表包含未回读端点",
         )
+    singles = {}
+    for page, ref, number_, key, value in _rows(
+        [] if single_reads is None else single_reads, 5
+    ):
+        endpoint = name(ref, "抽查位号"), name(number_, "抽查脚号")
+        require(endpoint in pins and endpoint not in singles, "抽查引脚未知或重复")
+        require(
+            (page, key) == (pins[endpoint][0], pins[endpoint][5])
+            and type(value) is bool,
+            "单脚抽查串页、图元不符或结果异常",
+        )
+        singles[endpoint] = value
     findings = []
     details = []
     order = {page: idx for idx, page in enumerate(manifest, 1)}
-    for (ref, n), (pg, mark, label, x, y) in sorted(pins.items()):
+    for (ref, n), (pg, mark, label, x, y, key) in sorted(pins.items()):
         p = a.get(ref, {}).get(n, "")
         q = b.get(ref, {}).get(n, "")
         errors = []
+        if singles.get((ref, n), mark) != mark:
+            errors.append("单脚接口与器件引脚的 NC 状态不一致，需复核")
         if not p and not mark:
             errors.append("悬空未标 NC")
         if mark and (p or q):
@@ -197,12 +220,18 @@ def audit_pin_inventory(
                     "pcb": q,
                     "wrong_pads": wrong,
                     "issues": errors,
+                    **(
+                        {"single_noConnected": singles[ref, n], "primitive": key}
+                        if (ref, n) in singles
+                        else {}
+                    ),
                 }
             )
     return {
         **(
             {"details": details, "manifest": manifest.copy()} if include_details else {}
         ),
+        **({"single_reads": len(singles)} if single_reads is not None else {}),
         "pages": len(manifest),
         "refs": len(left),
         "units": units,

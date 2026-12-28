@@ -7,7 +7,16 @@ from pin_inventory import audit_pin_inventory
 
 
 def build_explorer(
-    schematic, pcb, pages, snapshots, placements, *, title, no_pins=None, notes=None
+    schematic,
+    pcb,
+    pages,
+    snapshots,
+    placements,
+    *,
+    title,
+    no_pins=None,
+    notes=None,
+    single_reads=None,
 ):
     """pages 为专业版工程树的图页清单。notes 可给 (位号, 引脚号) 附加手册复核提示。"""
     require(
@@ -24,6 +33,7 @@ def build_explorer(
         placements,
         no_pins=no_pins,
         include_details=True,
+        single_reads=single_reads,
     )
     rows = inventory.pop("details")
     inventory.pop("manifest")
@@ -95,6 +105,7 @@ document.title=$("title").textContent=title;
 const fmt=n=>n.toLocaleString("zh-CN");
 $("summary").textContent=[audit.pages+" 张图页",fmt(audit.refs)+" 个位号",fmt(audit.pins)+" 个引脚",fmt(audit.pads)+" 个焊盘",fmt(audit.pending)+" 个比对差异"].join("　·　");
 $("extra").textContent="数据来自本版工程树、图页引脚和 NC 标记、原理图及 PCB 网表、放置后的实体焊盘。手册附注仅限已列引脚。无引脚器件共 "+Object.keys(audit.no_pins).length+" 个。"+Object.entries(audit.no_pins).map(([k,v])=>k+"（"+v+"）").join("、");
+if(audit.single_reads!==undefined)$("extra").textContent+="。单脚接口另行抽查 "+audit.single_reads+" 脚。若结果与器件引脚列表冲突，请结合图页标记及两端网表复核。";
 pages.forEach((s,i)=>$("page").add(new Option((i+1)+" · "+s,String(i+1))));
 const collator=new Intl.Collator("zh-CN",{numeric:true});
 items.sort((a,b)=>a[0]-b[0]||collator.compare(a[1],b[1])||collator.compare(a[2],b[2]));
