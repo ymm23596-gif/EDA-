@@ -106,6 +106,12 @@ INTEGRATION = (
     "case-144-pin-readback",
     "case-145-eco-nc-snapshots",
     "case-146-symbol-strokes",
+    "case-147-coordinate-review",
+    "case-148-sheet-atlas",
+    "case-149-symbol-envelope",
+    "case-150-reopen-review",
+    "case-151-preview-reopen",
+    "case-152-annotation-clearance",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 

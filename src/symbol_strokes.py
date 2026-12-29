@@ -1,6 +1,6 @@
 """对照专业版原理图 SVG 与原生引脚，复核两符号共用的水平或竖直笔画。
 
-不渲染或执行 SVG。只核查矩形和折线中心线，不能替代 ERC、重叠检查和人工看图。
+不渲染或执行 SVG。同时回读矩形、正交折线和椭圆的笔画边界，不能替代 ERC、重叠检查和人工看图。
 """
 
 import hashlib
@@ -172,6 +172,71 @@ def _read_part(g, uid, binding):
     return sorted(set(lines)), dict(omitted)
 
 
+def _envelope(g, uid):
+    """对带斜纹的电阻、直线符号、矩形外框和圆形定位点计算含线宽轴对齐边界。"""
+    boxes = []
+
+    def collect(n, owner):
+        ident = n.get("id", owner)
+        if n.get("c_partid") in ("part_attr", "part_pin"):
+            return True
+        props = _plain(n)
+        if n.tag == SVG + "g":
+            if props.get("stroke-width") or props.get("stroke"):
+                return False
+            return all(collect(c, ident) for c in n)
+        if not ident or not ident.startswith(uid + "-") or props.get("stroke") is None:
+            return False
+        if any(
+            props.get(k) for k in ("marker", "marker-start", "marker-mid", "marker-end")
+        ):
+            return False
+        if props.get("stroke") == "none":
+            if props.get("fill") == "none":
+                return True
+            half = 0
+        else:
+            if (
+                "stroke-width" not in props
+                or props.get("vector-effect", "none") != "none"
+            ):
+                return False
+            half = _scalar(props["stroke-width"]) / 2
+            if half <= 0:
+                return False
+        if n.tag == SVG + "ellipse":
+            cx, cy, rx, ry = (_scalar(n.get(k)) for k in ("cx", "cy", "rx", "ry"))
+            require(rx > 0 and ry > 0, "无效定位点")
+            x, y, x1, y1 = cx - rx, cy - ry, cx + rx, cy + ry
+        elif n.tag == SVG + "rect":
+            x, y, w, h = (_scalar(n.get(k)) for k in ["x", "y", "width", "height"])
+            require(w > 0 and h > 0, "无效矩形")
+            x1, y1 = x + w, y + h
+        elif n.tag == SVG + "polyline":
+            vals = list(map(_scalar, n.get("points", "").replace(",", " ").split()))
+            if len(vals) < 4 or len(vals) % 2:
+                return False
+            xs, ys = vals[::2], vals[1::2]
+            if any(a != c and b != d for (a, b), (c, d) in pairwise(zip(xs, ys))):
+                return False
+            x, x1 = min(xs), max(xs)
+            y, y1 = min(ys), max(ys)
+        else:
+            return False
+        boxes.append((x - half, -y1 - half, x1 + half, -y + half))
+        return True
+
+    if not collect(g, None) or not boxes:
+        return None
+    return [op(col) for op, col in zip((min, min, max, max), zip(*boxes))]
+
+
+def _separation(a, b):
+    if a is None or b is None:
+        return None
+    return round(max(0, b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3]), 6)
+
+
 def _common(a, b):
     require(len(a) * len(b) <= 300000, "单对笔画数量超出上限")
     matches = defaultdict(list)
@@ -267,20 +332,25 @@ def review_strokes(svg, bindings, pairs):
             node = parent[node]
             require(node is root or node.tag == SVG + "g", "不支持嵌套的符号容器")
             _plain(node)
-        by_part[uid] = _read_part(g, uid, bindings[uid])
+        by_part[uid] = (*_read_part(g, uid, bindings[uid]), _envelope(g, uid))
     require(set(by_part) == wanted, "SVG 缺少器件")
     result = []
     for u, v in todo:
-        a, loss_a = by_part[u]
-        b, loss_b = by_part[v]
+        a, loss_a, box_a = by_part[u]
+        b, loss_b, box_b = by_part[v]
+        distance = _separation(box_a, box_b)
         shared = _common(a, b)
         status = (
             "coincident"
             if shared
             else ("partial" if loss_a or loss_b or not a or not b else "no_shared_axis")
         )
+        if distance is not None and distance > EPS and not shared:
+            status = "separate_envelopes"
         result.append(
             {
+                "stroke_boxes": [box_a, box_b],
+                "axis_gap": distance,
                 "ids": [u, v],
                 "refs": [bindings[i]["ref"] for i in [u, v]],
                 "status": status,

@@ -60,6 +60,18 @@
 
 [案例 146 · 原理图矢量笔画重合复核](tests/case-146-symbol-strokes/run.py)
 
+[案例 147 · 独立保存对照与线端复核](tests/case-147-coordinate-review/run.py)
+
+[案例 148 · 原理图离线看图与跨版定位](tests/case-148-sheet-atlas/run.py)
+
+[案例 149 · 带圆形标记的符号边界核对](tests/case-149-symbol-envelope/run.py)
+
+[案例 150 · 独立副本复开差异复核](tests/case-150-reopen-review/run.py)
+
+[案例 151 · 复开前后矢量图逐节点比对](tests/case-151-preview-reopen/run.py)
+
+[案例 152 · 说明圈、器件笔画和圈外标注间隙](tests/case-152-annotation-clearance/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)
