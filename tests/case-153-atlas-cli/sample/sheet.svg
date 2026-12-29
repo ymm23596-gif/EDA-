@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -160 380 160">
+<rect x="5" y="-155" width="370" height="150" fill="white" stroke="#6994a3"/>
+<g c_partid="part" id="a"><text x="88" y="-119" fill="#116476" font-size="12">U1</text><rect x="85" y="-109" width="70" height="70" stroke="#067575" fill="#effafa"/>
+<g id="a-1" c_partid="part_pin" noconnect="0"><path class="pin-bar" d="M 70 -90 h 15" stroke="#941a32"/><text x="61" y="-87" fill="#3d5271" text-anchor="end" font-size="11">VCC</text><text x="92" y="-87" fill="#1b4157" font-size="10">1</text></g>
+<g id="a-2" c_partid="part_pin" noconnect="1"><path class="pin-bar" d="M 70 -60 h 15" stroke="#941a32"/><text x="61" y="-57" fill="#3d5271" text-anchor="end" font-size="11">NC</text><text x="92" y="-57" fill="#1b4157" font-size="10">2</text></g>
+</g>
+<g c_partid="part" id="b"><text x="263" y="-119" fill="#116476" font-size="12">U2</text><rect x="260" y="-109" width="70" height="70" stroke="#067575" fill="#effafa"/>
+<g id="b-1" c_partid="part_pin" noconnect="0"><path class="pin-bar" d="M 245 -90 h 15" stroke="#941a32"/><text x="236" y="-87" fill="#3d5271" text-anchor="end" font-size="11">vcc</text><text x="267" y="-87" fill="#1b4157" font-size="10">1</text></g>
+</g>
+</svg>

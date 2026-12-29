@@ -49,6 +49,18 @@ article{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-
 .marker i{position:absolute;top:-23px;left:-2px;color:#fff;background:#007b70;padding:2px 7px;font:600 12px/16px Consolas,monospace;border-radius:4px;white-space:nowrap}
 .marker.prior{border-color:#d7621c;background:#eb83210a}.marker.prior i{background:#b84b0f}
 .marker.point{border-radius:50%;border-color:#f06b1f;background:#ff983728}
+.marker:not(.point){border:0;border-radius:0;box-shadow:none;color:#00897c;background:
+linear-gradient(currentColor,currentColor) left top/15px 2px,
+linear-gradient(currentColor,currentColor) left bottom/15px 2px,
+linear-gradient(currentColor,currentColor) right top/15px 2px,
+linear-gradient(currentColor,currentColor) right bottom/15px 2px,
+linear-gradient(currentColor,currentColor) left top/2px 12px,
+linear-gradient(currentColor,currentColor) right top/2px 12px,
+linear-gradient(currentColor,currentColor) left bottom/2px 12px,
+linear-gradient(currentColor,currentColor) right bottom/2px 12px;
+background-repeat:no-repeat;background-color:#00948709}
+.marker.prior:not(.point){color:#d7621c;background-color:#eb83210a}
+.marker:not(.point) i{display:none}
 .zoom{position:absolute;right:17px;bottom:17px;background:#fff;border:var(--line);padding:5px;display:flex;box-shadow:0 3px 18px #113b4a15;align-items:center;gap:4px;border-radius:10px;font-size:13px;cursor:auto}
 .zoom button{padding:4px 8px;border-color:transparent}.zoom .bar{height:20px;border-left:var(--line)}#scale{width:52px;text-align:center;color:#245668}.zoom button[aria-pressed=false]{color:var(--light)}
 #guide{display:flex;align-items:center;gap:12px;min-width:0;min-height:46px;background:#fff;border-top:var(--line);padding:5px 18px;color:#5e7683;font-size:12px}
@@ -96,7 +108,7 @@ dialog #credit,dialog #finger{font-size:12px;color:#647b86;overflow-wrap:anywher
 <footer id="guide"><span id="detail" class="trunc" aria-live="polite"></span><span class="spacer"></span><button id="pinlist" hidden>查看引脚</button><button id="same" hidden>同网定位</button><span class="wide">滚轮缩放 · 拖动平移</span></footer>
 </article>
 </main>
-<dialog id="info"><h2>查看原理图</h2><p>输入位号或“位号.脚号”定位器件。也可按网络检索，点击结果跳到对应端点。图中点选引脚附近可查看所在器件。</p><p>选择“改动对照”可逐对查看符号。切换版本时，图面保持同一位置和比例。青色标注当前版，橙色标注改动前。</p><p><kbd>/</kbd> 检索　<kbd>←</kbd> <kbd>→</kbd> 翻页　<kbd>0</kbd> 整页　<kbd>B</kbd> 对照　<kbd>Esc</kbd> 收起</p><p>预览来自专业版。图面、网络与引脚索引仅用于复核，不能替代原生设计检查或实物测试。</p><p id="credit"></p><p id="finger" class="mono"></p><button id="done">知道了</button></dialog>
+<dialog id="info"><h2>查看原理图</h2><p>输入位号或“位号.脚号”定位器件。普通搜索忽略大小写。点击“同网定位”只列出网名完全相同的端点，区分大小写。图中点选引脚附近可查看所在器件。</p><p>选择“改动对照”可逐对查看符号。切换版本时，图面保持同一位置和比例。青色标注当前版，橙色标注改动前。</p><p><kbd>/</kbd> 检索　<kbd>←</kbd> <kbd>→</kbd> 翻页　<kbd>0</kbd> 整页　<kbd>B</kbd> 对照　<kbd>Esc</kbd> 收起</p><p>预览来自专业版。图面、网络与引脚索引仅用于复核，不能替代原生设计检查或实物测试。</p><p id="credit"></p><p id="finger" class="mono"></p><button id="done">知道了</button></dialog>
 <script type="application/json" id="payload">@@DATA@@</script>
 <script>
 'use strict';
@@ -125,7 +137,7 @@ function forPin(i,row,k){return {i,uid:row[1],pin:k,label:row[0]+'.'+row[3][k][0
 function forPart(i,row){return {i,uid:row[1],label:row[0],note:atlas(i).name,badge:row[3].length?row[3].length+' 脚':'无引脚'}}
 const pairs=sheets.flatMap((s,i)=>s.pairs.map(z=>forPair(i,z)));
 function search(q,netOnly=false){
- q=q.trim().toUpperCase();
+ const literal=q; q=netOnly?literal:q.trim().toUpperCase();
  if(!q)return [];
  let exact=[],pinExact=[],net=[],maybe=[],pg=[];
  for(let i=0;i<sheets.length;i++){
@@ -138,7 +150,7 @@ function search(q,netOnly=false){
    row[3].forEach((p,k)=>{
     const label=(ref+'.'+p[0]).toUpperCase(),signal=p[2].toUpperCase();
     if(!netOnly&&label===q)pinExact.push(forPin(i,row,k));
-    else if(signal===q)net.push(forPin(i,row,k));
+    else if(netOnly?p[2]===literal:signal===q)net.push(forPin(i,row,k));
     else if(!netOnly&&(signal.includes(q)||p[1].toUpperCase().includes(q)||(q==='NC'&&p[3])))maybe.push(forPin(i,row,k));
    });
   }
@@ -149,7 +161,7 @@ function same(a,b){return !!a&&!!b&&a.i===b.i&&a.uid===b.uid&&a.pin===b.pin&&a.s
 function renderMenu(scroll=false){
  for(const id of ['pages','changes','matches'])$(id).setAttribute('aria-pressed',String(id===mode));
  const shown=mode==='pages'?sheets.map((s,i)=>pageItem(i)):mode==='changes'?pairs:results;
- text('summary',mode==='pages'?'全部图页 · 右侧数字为原重叠对数':mode==='changes'?fmt(pairs.length)+' 对符号 · 点击定位并切换版本':input.value?fmt(results.length)+' 项结果 · 回车定位首项':'按位号、脚号、网络名或图页检索');
+ text('summary',mode==='pages'?'全部图页 · 右侧数字为原重叠对数':mode==='changes'?fmt(pairs.length)+' 对符号 · 点击定位并切换版本':input.value?fmt(results.length)+(exactNetwork?' 个同网端点 · 区分大小写':' 项结果 · 回车定位首项'):'按位号、脚号、网络名或图页检索');
  list.replaceChildren();let active=null;
  for(const item of shown.slice(0,cap)){
   const on=mode==='pages'?item.i===idx:same(chosen,item);
@@ -167,7 +179,9 @@ function renderMenu(scroll=false){
  if(!shown.length)list.append(el('div',input.value?'没有匹配项。请核对位号、脚号或网络拼写。':'输入关键词，或在图中点选器件引脚。','nothing'));
  if(scroll&&active)active.scrollIntoView({block:'nearest'});
 }
+let exactNetwork=false;
 function tab(value,onlyNet=false){
+ exactNetwork=onlyNet;
  mode=value;cap=125;if(mode==='matches')results=search(input.value,onlyNet);
  renderMenu(true);if(mode==='matches'&&!input.value)input.focus();
 }
@@ -343,9 +357,14 @@ new ResizeObserver(()=>{
 }).observe(stage);
 function route(){
  const q=new URLSearchParams(location.hash.slice(1)),i=Number(q.get('page'))-1;
- if(q.get('q')){
-  input.value=q.get('q');tab('matches');
+ prior=false;
+ if(q.get('q')||q.get('net')){
+  input.value=q.get('net')||q.get('q');tab('matches',!!q.get('net'));
   if(results.length){choose(results.find(item=>item.i===i)??results[0]);return}
+  choose(pageItem(Number.isInteger(i)&&i>=0&&i<sheets.length?i:0));
+  text('detail','没有匹配项，当前仅显示图页。请核对检索内容。');
+  $('main').classList.add('open');
+  return;
  }
  if(q.get('pair')){
   const row=pairs[Number(q.get('pair'))-1];

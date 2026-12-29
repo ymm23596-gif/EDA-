@@ -1,0 +1,70 @@
+{
+  "schema": "sheet-atlas/1",
+  "title": "双网名检索示例",
+  "version": "A1",
+  "expected": {
+    "pages": 1,
+    "refs": 2,
+    "units": 2,
+    "pins": 3,
+    "pairs": 0
+  },
+  "pages": [
+    {
+      "name": "示例页",
+      "current": {
+        "svg": "sheet.svg",
+        "sha256": "35104da824776825c808d2002d110ac4e53d78cfbf1fa0a6ef353d3e16acf02e",
+        "items": [
+          {
+            "uid": "a",
+            "ref": "U1",
+            "anchor": [
+              120,
+              75
+            ],
+            "pins": [
+              [
+                "1",
+                "IN",
+                false,
+                70,
+                90,
+                "a-1",
+                "VCC"
+              ],
+              [
+                "2",
+                "NC",
+                true,
+                70,
+                60,
+                "a-2",
+                ""
+              ]
+            ]
+          },
+          {
+            "uid": "b",
+            "ref": "U2",
+            "anchor": [
+              295,
+              75
+            ],
+            "pins": [
+              [
+                "1",
+                "IN",
+                false,
+                245,
+                90,
+                "b-1",
+                "vcc"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
