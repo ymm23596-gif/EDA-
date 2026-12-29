@@ -113,6 +113,8 @@ INTEGRATION = (
     "case-151-preview-reopen",
     "case-152-annotation-clearance",
     "case-153-atlas-cli",
+    "case-154-pad-hole-review",
+    "case-155-land-review",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 
