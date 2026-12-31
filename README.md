@@ -86,6 +86,10 @@
 
 [案例 156 · 双面钻孔投影与口径边界](tests/case-156-via-stencil/run.py)　[案例 157 · 同号长槽和封装内过孔](tests/case-157-through-aperture/run.py)
 
+[同网铜箔接触与差分复核](docs/同网铜箔复核.md)　核对真实线宽、镀孔、实放焊盘与覆铜，分列中心线端点、同网接触、换层跨度和线段总长差。可交叉核对编辑器逐段读数。
+
+[案例 158 · 钻孔与跨层接触](tests/case-158-route-contact/run.py)　[案例 159 · 线长未变的断线与纯铜面网络](tests/case-159-trace-review/run.py)
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)

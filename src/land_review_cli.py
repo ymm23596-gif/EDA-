@@ -25,7 +25,7 @@ SOURCES = {
 
 def _snapshot(base, kind, descriptor):
     _shape(descriptor, ("file", "sha256"))
-    path = _path(base, descriptor["file"], SOURCES[kind])
+    path = _path(base, descriptor["file"], SOURCES.get(kind, ".json"))
     require(
         path.is_file() and 0 < path.stat().st_size <= 256 * 1024 * 1024,
         f"{kind} 缺失或过大",
@@ -45,6 +45,12 @@ def prepare(manifest):
         "请输入小型 JSON 清单",
     )
     config = loads(src.read_text("utf-8-sig"))
+    parts, lib, _ = materialize(src.parent, config)
+    return config, parts, lib
+
+
+def materialize(folder, config):
+    """从一份已读取的清单绑定全部输入，返回同次读取的 PCB 文档供后续复核。"""
     _shape(config, ("schema", "pcb", "version", "unit", "source", "counts"))
     require(
         config["schema"] == "land-review/1" and config["unit"] == "mil",
@@ -57,7 +63,7 @@ def prepare(manifest):
         all(type(n) is int and n >= 0 for n in config["counts"].values()),
         "数量不是非负整数",
     )
-    payload = {k: _snapshot(src.parent, k, config["source"][k]) for k in SOURCES}
+    payload = {k: _snapshot(folder, k, config["source"][k]) for k in SOURCES}
     data = payload["placed"]
     if isinstance(data, dict):
         _shape(data, ("rows",), ("extra",))
@@ -90,7 +96,7 @@ def prepare(manifest):
         },
         "目标清单数量不符",
     )
-    return config, parts, dict(lib)
+    return parts, dict(lib), payload["document"]
 
 
 def _key(results):

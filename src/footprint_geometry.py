@@ -183,6 +183,15 @@ def construct(placed, sources, *, step=1.0, uncertainty=0.15):
                     raw.get("hole") and p["hole"] and raw.get("plated") == p["plated"],
                     "多层焊盘孔属性待核",
                 )
+                hole = raw["hole"]
+                if hole.get("holeType") == "ROUND" or p["hole"][0] == "ROUND":
+                    require(
+                        hole["holeType"] == p["hole"][0] == "ROUND"
+                        and len(p["hole"]) == 2,
+                        "通孔形状不一致",
+                    )
+                    for key in ("width", "height"):
+                        _equal(hole[key], p["hole"][1], "圆孔直径", 0.0001)
             else:
                 require(
                     raw.get("hole") is None
