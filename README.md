@@ -90,6 +90,8 @@
 
 [案例 158 · 钻孔与跨层接触](tests/case-158-route-contact/run.py)　[案例 159 · 线长未变的断线与纯铜面网络](tests/case-159-trace-review/run.py)
 
+[案例 160 · 逐段投影相邻参考面](tests/case-160-reference-paths/run.py)　区分端点附近的避让、双面参考空缺和额外地线覆盖，可追到每段的坐标与邻近通孔。
+
 ## v0.20.0 · 全流程复核
 
 [全体系导航](docs/报告/v0.20.0/全体系导航.html) · [升级说明与验证记录](docs/报告/v0.20.0/README.md) · [项目限值复核](docs/报告/v0.20.0/项目限值复核.html) · [逐行对照示例](docs/报告/v0.20.0/工作台逐行对照.html)

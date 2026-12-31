@@ -86,7 +86,7 @@ def generate(manifest, output=None):
     _shape(
         cfg,
         ("schema", "version", "pcb", "unit", "targets", "pairs", "screen_mil", *inputs),
-        ("reference", "poured_scale", "lines"),
+        ("reference", "poured_scale", "lines", "reference_layers"),
     )
     require(
         cfg["schema"] == "trace-review/1" and cfg["unit"] == "mil", "清单版本或单位无效"
@@ -114,8 +114,9 @@ def generate(manifest, output=None):
     scale = cfg.get("poured_scale")
     if scale is not None:
         require(number(scale, "覆铜换算系数") > 0, "无效覆铜比例")
+    layout = construct(parts, lib, step=0.5)
     result = analyze(
-        construct(parts, lib, step=0.5),
+        layout,
         text,
         stack,
         lengths,
@@ -133,6 +134,15 @@ def generate(manifest, output=None):
         board_sources={k: v["sha256"] for k, v in bound["source"].items()},
     )
     result["summary"] = summarize(result)
+    if "reference_layers" in cfg:
+        from reference_paths import measure
+
+        scan = measure(layout, text, result, cfg["reference_layers"])
+        result["projection"] = scan
+        result["summary"]["projection"] = {
+            k: scan[k]
+            for k in ("line_nets", "outside", "without_anchor", "nets_without_anchor")
+        }
     if dst:
         data = json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2).encode(
             "utf8"
