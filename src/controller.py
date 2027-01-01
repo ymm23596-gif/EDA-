@@ -122,6 +122,7 @@ INTEGRATION = (
     "case-160-reference-paths",
     "case-161-host-agent",
     "case-162-desktop-engine",
+    "case-163-studio-workbench",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 

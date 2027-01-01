@@ -38,6 +38,7 @@ await guard();
 const original=await read();
 // 重接线只针对已核对位号的独立样板副本，保留元件对象、NC、图框及板图关联。
 const existing=new Map();
+const recovered=[];
 let base;
 if(a.rewire){
  const rows=parse(original),old=new Set(rows.filter(([h])=>h.type==="WIRE").map(([h])=>h.id));
@@ -46,6 +47,27 @@ if(a.rewire){
   existing.set(b.value,b.parentId);
  }
  verify(old.size && existing.size===a.parts.length && a.parts.every(p=>existing.has(p.ref)),"样板与声明不一致");
+ // 仅在独立重绘副本上修复已损坏的安装方式。至少两个完整同料同封装实例一致。
+ const attributes=new Map([...existing.values()].map(id=>[id,new Map()]));
+ for(const [h,b] of rows)if(h.type==="ATTR"&&attributes.has(b.parentId)){
+  const m=attributes.get(b.parentId);
+  if(m.has(b.key))m.set(b.key,null);else m.set(b.key,b);
+ }
+ const mount="Mounting Type", identity=["Supplier Part","Manufacturer Part","Supplier Footprint","Name"];
+ const clean=v=>typeof v==="string"&&v.trim()&&!v.includes("\uFFFD");
+ for(const [ref,id] of existing){
+  const meta=attributes.get(id),field=meta.get(mount);
+  if(!field||!String(field.value).includes("\uFFFD"))continue;
+  const peers=[...existing].filter(([r,i])=>i!==id &&
+   identity.every(k=>clean(meta.get(k)?.value)&&meta.get(k).value===attributes.get(i).get(k)?.value) &&
+   clean(attributes.get(i).get(mount)?.value));
+  const values=new Set(peers.map(([,i])=>attributes.get(i).get(mount).value));
+  verify(peers.length>=2 && values.size===1,"安装方式缺少同料依据 "+ref);
+  verify(clean(meta.get("Unique ID")?.value),"缺少关联标识");
+  recovered.push({ref,key:mount,peers:peers.map(([r])=>r),value:[...values][0],
+    uid:meta.get("Unique ID").value,name:meta.get("Name").value});
+ }
+ for(const r of recovered)attributes.get(existing.get(r.ref)).get(mount).value=r.value;
  base=rows.filter(([h,b])=>h.type!=="WIRE" && !(h.type==="LINE" && old.has(b.lineGroup)) &&
   !(h.type==="ATTR" && old.has(b.parentId)));
 }else base=parse(a.blank);
@@ -178,7 +200,11 @@ const visible=displayed(source);
 const labelsRead=visible.map(([,b])=>b.value).sort();
 verify(JSON.stringify(labelsRead)===JSON.stringify(labelsAt.map(l=>l.net).sort()),"可见标签与计划不符");
 
-if(a.rewire)return {placed,style:plan.style,wires:Object.keys(wires).length,nc:nc.length,labels:visible.length};
+if(a.rewire){
+ for(const r of recovered)verify(parse(source).some(([h,b])=>h.type==="ATTR"&&
+  b.parentId===existing.get(r.ref)&&b.key===r.key&&b.value===r.value),"属性恢复读回失败");
+ return {placed,style:plan.style,wires:Object.keys(wires).length,nc:nc.length,labels:visible.length,recovered};
+}
 return {ids,wires,nc,placed,style:plan.style,source};
 } catch(err){
  if(changed){

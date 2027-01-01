@@ -8,13 +8,19 @@ import sys
 import tempfile
 from pathlib import Path
 
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import controller
 import schematic_style
 from eda_agent import CHIPS, ROOT, STYLES, pretty
 from review_copy import inventory, plain, workspace
 
 SCRIPT = ROOT / "src/stm32/schematic.js"
+RESTORE = SCRIPT.with_name("restore_mount.js")
 DOCS = {
+    "PCB_Document": {"save": 0},
+    "PCB_PrimitiveComponent": {"getAll": 0, "modify": 2},
     "SCH_PrimitiveComponent": {
         "get": 1,
         "getAll": 0,
@@ -72,6 +78,7 @@ def prepare(chip, style=None, rules=None):
                 data,
                 wiring,
                 SCRIPT.read_text(encoding="utf8"),
+                RESTORE.read_text(encoding="utf8"),
             ]
         ).encode()
     ).hexdigest()
@@ -82,7 +89,9 @@ def preview(chip, style=None, rules=None):
     board, _, data, plan, token = prepare(chip, style, rules)
     return {
         "target": board.stem,
-        "operation": "重画两页接线并重开核对" if plan else "只读检查副本",
+        "operation": "重画两页接线，交叉核对并恢复损坏的安装方式，重开检查"
+        if plan
+        else "只读检查副本",
         "style": plan["style"] if plan else None,
         "warning": plan and plan["warning"],
         "components": len(data["parts"]),
@@ -177,8 +186,28 @@ return items.map(c=>c.getState_Designator()).filter(Boolean);""",
             "重绘结果回读失败",
         )
         result.append(
-            {"page": idx + 1, **{k: row[k] for k in ("wires", "labels", "nc")}}
+            {
+                "page": idx + 1,
+                **{k: row[k] for k in ("wires", "labels", "nc", "recovered")},
+            }
         )
+    changes = [item for row in result for item in row["recovered"]]
+    if changes:
+        progress("核对 PCB 副本相同位号的安装方式，保持布线与布局")
+        uid = tree["boards"][0]["uuid"]
+        ensure(
+            ca.bound(ca.active()[key], target)
+            and ca.invoke(key, ca.OPEN, id=tree["id"], uuid=uid) is True,
+            "活动 PCB 或副本变化",
+        )
+        count = ca.invoke(
+            key,
+            RESTORE.read_text(encoding="utf8"),
+            id=tree["id"],
+            uuid=uid,
+            recoveries=changes,
+        )
+        ensure(count == len(changes), "安装方式核对数量不符")
     return result
 
 
@@ -186,6 +215,7 @@ def execute(chip, approval, style=None, rules=None, progress=print):
     source, inputs, data, plan, digest = prepare(chip, style, rules)
     ensure(approval == digest, "操作或样板已变化，请重新预览")
     from desktop_engine import dependencies
+
     dependencies()
     import client_audit as ca
 
@@ -220,6 +250,7 @@ def execute(chip, approval, style=None, rules=None, progress=print):
         summary = {
             "project": target.relative_to(ROOT).as_posix(),
             "operation": style or "检查",
+            "actual_style": plan and plan["style"],
             "rewired": pages,
             "approval": digest,
             "bridge": bridge["bridge_version"],
@@ -250,4 +281,7 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError,ValueError,RuntimeError,ImportError,TypeError,KeyError) as error:
+        sys.exit("未取得通过记录，请检查独立副本及本地环境。"+str(error)[:240])

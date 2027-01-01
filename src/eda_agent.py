@@ -6,6 +6,10 @@ import json
 import shutil
 import subprocess
 import sys
+from pathlib import Path
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import component_index
 import eda_mcp
@@ -24,8 +28,8 @@ SAMPLE = {
     },
 }
 HOST = """请在 EDA 智绘大师仓库根目录使用你当前的模型。先读 AGENTS.md、skills/eda-master/SKILL.md。
-执行 python -B -X utf8 src/eda_agent.py setup --mcp --eda。若仓库内有 runtime/python.exe，优先用它代替 python。
-仅在本机导入 .local/eda-mcp.local.json，不能自动导入时直接用 CLI，不打印配置或索要密钥。
+执行 python -B -X utf8 src/eda_agent.py setup --mcp --eda。若仓库内有 .local/desktop/runtime/python.exe，优先用它代替 python。
+仅在本机导入检查结果中 mcp.config 指向的文件，不能自动导入时直接用 CLI，不打印配置或索要密钥。
 执行 python -B -X utf8 src/eda_agent.py catalog，按任务选择组成编号并查看对应规范。
 将结构化提案通过标准输入送到 src/eda_agent.py review。需要桌面审核时加 --desktop。
 本轮使用当前宿主，不发起额外模型请求。先确认需求和方案，任何绘制都要锁定目标副本并回读。
@@ -64,7 +68,7 @@ def setup(mcp=False, eda=False):
                 eda_mcp.create_config()
             out["mcp"] = {
                 **eda_mcp.check_stdio(),
-                "config": ".local/eda-mcp.local.json",
+                "config": path.relative_to(ROOT).as_posix(),
             }
         except (
             OSError,

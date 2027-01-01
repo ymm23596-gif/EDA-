@@ -27,7 +27,11 @@ CATALOG = {
 
 
 def client_file(root):
-    return workspace(root) / "eda-mcp.local.json"
+    local=workspace(root)
+    # 独立桌面运行时有自己的配置，不覆盖已有宿主的解释器或令牌。
+    if Path(sys.executable).parent == local / "desktop/runtime":
+        return local / "eda-mcp.desktop.json"
+    return local / "eda-mcp.local.json"
 
 
 def interpreter():
@@ -335,9 +339,9 @@ if __name__ == "__main__":
         try:
             create_config()
         except FileExistsError:
-            raise SystemExit("已有 .local/eda-mcp.local.json，未覆盖")
+            raise SystemExit(f"已有 .local/{client_file(ROOT).name}，未覆盖")
         print(
-            "本机配置已写入 .local/eda-mcp.local.json，仅导入受信任的本地宿主，禁止上传或粘贴到对话。"
+            f"本机配置已写入 .local/{client_file(ROOT).name}，仅导入受信任的本地宿主，禁止上传或粘贴到对话。"
         )
     elif not authorized():
         raise SystemExit("请使用本机 MCP 配置启动，令牌无效")
