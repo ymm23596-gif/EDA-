@@ -128,6 +128,7 @@ def _query(client, *args):
     # 出错时不回显参数、客户端私有输出或内联工程内容。
     try:
         proc = subprocess.run([client, *args], capture_output=True, timeout=30,
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                               encoding="utf-8-sig", errors="strict", check=True)
     except subprocess.TimeoutExpired as exc:
         raise ValueError(f"EDA CLI {args[0]} 超时，请核对客户端状态和会话归属") from exc

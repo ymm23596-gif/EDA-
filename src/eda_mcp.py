@@ -5,6 +5,7 @@ import json
 import os
 import secrets
 import sys
+from pathlib import Path
 
 import controller
 from model_bench import challenge, grade
@@ -29,12 +30,18 @@ def client_file(root):
     return workspace(root) / "eda-mcp.local.json"
 
 
+def interpreter():
+    # 双击启动时是 pythonw，stdio 服务需要与它同一环境的控制台解释器。
+    exe = Path(sys.executable)
+    return str(exe.with_name("python.exe") if exe.name.lower()=="pythonw.exe" else exe)
+
+
 def create_config(root=ROOT):
     path = client_file(root)
     config = {
         "mcpServers": {
             "eda-master": {
-                "command": sys.executable,
+                "command": interpreter(),
                 "args": ["-B", "-X", "utf8", str(root / "src/eda_mcp.py")],
                 "env": {KEY: secrets.token_hex(32)},
             }
@@ -233,7 +240,7 @@ def check_stdio(root=ROOT):
     args = ["-B", "-X", "utf8", str(root / "src/eda_mcp.py")]
     token = row["env"][KEY]
     if (
-        Path(row["command"]).resolve() != Path(sys.executable).resolve()
+        Path(row["command"]).resolve() != Path(interpreter()).resolve()
         or row["args"] != args
         or not re.fullmatch("[0-9a-f]{64}", token)
     ):
@@ -264,11 +271,12 @@ def check_stdio(root=ROOT):
     }
     env[KEY] = token
     proc = subprocess.run(
-        [sys.executable, *args],
+        [interpreter(), *args],
         input=wire.encode(),
         env=env,
         capture_output=True,
         timeout=15,
+        creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),
         check=False,
         cwd=root,
     )

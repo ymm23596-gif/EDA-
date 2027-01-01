@@ -87,7 +87,7 @@ def bound(row, path):
 
 
 @contextmanager
-def isolated(path):
+def isolated(path, *, offline=False):
     path = path.resolve(strict=True)
     if (
         path.suffix.lower() not in (".eprj2", ".eprj3")
@@ -100,7 +100,8 @@ def isolated(path):
         raise ValueError("现有会话使用相对路径，无法排除工程已打开")
     if any(bound(r, path) for r in before.values()):
         raise ValueError("此副本已有活动会话")
-    new = cli("open", "--path", str(path), "--headless", "true")
+    mode = ("--mode", "offline") if offline else ()
+    new = cli("open", "--path", str(path), "--headless", "true", *mode)
     key = new["sessionId"] if isinstance(new, dict) else new
 
     def owned():

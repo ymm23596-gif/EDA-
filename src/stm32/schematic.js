@@ -36,7 +36,19 @@ async function guard(){
 }
 await guard();
 const original=await read();
-const base=parse(a.blank);
+// 重接线只针对已核对位号的独立样板副本，保留元件对象、NC、图框及板图关联。
+const existing=new Map();
+let base;
+if(a.rewire){
+ const rows=parse(original),old=new Set(rows.filter(([h])=>h.type==="WIRE").map(([h])=>h.id));
+ for(const [h,b] of rows)if(h.type==="ATTR"&&b.key==="Designator"&&b.value){
+  verify(!existing.has(b.value),"位号重复");
+  existing.set(b.value,b.parentId);
+ }
+ verify(old.size && existing.size===a.parts.length && a.parts.every(p=>existing.has(p.ref)),"样板与声明不一致");
+ base=rows.filter(([h,b])=>h.type!=="WIRE" && !(h.type==="LINE" && old.has(b.lineGroup)) &&
+  !(h.type==="ATTR" && old.has(b.parentId)));
+}else base=parse(a.blank);
 base[0]=parse(original)[0];
 let changed=false;
 try {
@@ -71,18 +83,20 @@ function connect(p,q,net){
 }
 const today=new Date().toISOString().slice(0,10);
 let title={Date:today,Type:"DEV",Rev:"A01",Size:"A4",Id:(a.pageIndex+1)+"/2",Title:a.pageIndex?"POWER + CONTROL":"MCU + GPIO",File:a.model,Sheet:(a.pageIndex+1)+"/2",Comp:"EDA 智绘大师",Comment1:"绘制  Codex",Comment2:"审阅  待复核",Comment3:"物料  "+a.model+"-A01",Comment4:"更新  "+today,...a.title};
-for(let [h,b] of base)if(h.type==="ATTR"&&b.key in title)b.value=title[b.key];
+if(!a.rewire)for(let [h,b] of base)if(h.type==="ATTR"&&b.key in title)b.value=title[b.key];
 changed=true;
 await save(fmt(base));
 const ids={},wires={},nc=[],placed=[];
 for(const item of a.parts){
  await guard();
- let c=await sc.create(a.lib[item.code],item.x,item.y,undefined,0,false,true,true);
+ let c=a.rewire?await sc.get(existing.get(item.ref)):await sc.create(a.lib[item.code],item.x,item.y,undefined,0,false,true,true);
  verify(c,"库放置 "+item.ref);
  const id=c.getState_PrimitiveId();
- await sc.modify(id,{designator:item.ref,name:item.title});
+ if(!a.rewire)await sc.modify(id,{designator:item.ref,name:item.title});
  c=await sc.get(id);
- verify(c.getState_Designator()===item.ref&&c.getState_X()===item.x&&c.getState_Y()===item.y,"放置读回 "+item.ref);
+ verify(c.getState_Designator()===item.ref&&(a.rewire?id===existing.get(item.ref):
+  c.getState_X()===item.x&&c.getState_Y()===item.y),"放置读回 "+item.ref);
+ if(a.rewire){item.x=c.getState_X();item.y=c.getState_Y()}
  ids[id]=item.ref;
  const pins=await sc.getAllPinsByPrimitiveId(id);
  verify(pins.length===Object.keys(item.nets).length,"脚数 "+item.ref);
@@ -91,9 +105,10 @@ for(const item of a.parts){
   pinsAt.push([[p.x,p.y],net]);
   if(net===null){nc.push([id,p.primitiveId]);continue}
   const dx=[1,0,-1,0][p.rotation/90],dy=[0,1,0,-1][p.rotation/90];
-  let len=a.pageIndex===0?53:34;
-  if(item.ref==='U2')len=22;
-  if(item.ref==='J1')len=32;
+  // 本样板按 5 单位吸附，标签端也必须落在同一网格。
+  let len=a.pageIndex===0?55:35;
+  if(item.ref==='U2')len=20;
+  if(item.ref==='J1')len=30;
   const spec=plan.pins[item.ref][p.pinNumber];
   if(spec.mode!=="标签")len=15;
   verify(Number.isFinite(dx)&&Number.isFinite(dy),"引脚方向无效");
@@ -163,6 +178,7 @@ const visible=displayed(source);
 const labelsRead=visible.map(([,b])=>b.value).sort();
 verify(JSON.stringify(labelsRead)===JSON.stringify(labelsAt.map(l=>l.net).sort()),"可见标签与计划不符");
 
+if(a.rewire)return {placed,style:plan.style,wires:Object.keys(wires).length,nc:nc.length,labels:visible.length};
 return {ids,wires,nc,placed,style:plan.style,source};
 } catch(err){
  if(changed){
