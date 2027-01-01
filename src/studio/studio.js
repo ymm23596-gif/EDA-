@@ -237,6 +237,28 @@ function exchangeDisplay(job){
   panel.scrollTop=0;
   if(window.matchMedia("(max-width:885px)").matches)panel.scrollIntoView({block:"start"});
 }
+async function espExample(view){
+  const modes={board:"PCB 布线",mcu:"主控与排针",power:"供电与启动"};
+  if(!Object.hasOwn(modes,view))return;
+  await task("查看 ESP32 评审样板","exchangeResult",async()=>{
+    const src=await request("artwork",{chip:"ESP32",view});
+    const target=$("exchangeResult");
+    target.innerHTML='<div class="panelTitle wrap"><h2>ESP32-WROOM-32E</h2>'+badge("A01 · 评审样板")+'</div>'+
+      '<p>65 × 40 mm · 四层 · USB-C 仅供电 · 外接 3.3 V 串口下载</p>'+
+      '<div class="row footActions wrap">'+Object.entries(modes).map(([v,title])=>
+        '<button class="'+(view===v?'primary':'link')+'" data-esp="'+v+'">'+title+'</button>').join("")+'</div>'+
+      '<div class="espArt"><img id="espImage" alt="'+modes[view]+'"></div>'+
+      '<p class="mini">点图切换原始尺寸。图纸来自仓库样板，与当前任务分开。</p>'+
+      note("A01 存档时重开复检，ERC、DRC、飞线均为 0。实板功能、射频和温升待验证。")+
+      '<div class="row footActions wrap"><button data-act="espDraft">用此需求起草</button>'+
+      (exchangeCurrent?'<button class="link" data-act="exchangeReload">返回原任务</button>':'')+'</div>';
+    const img=$("espImage");
+    img.src=src;
+    img.onclick=()=>img.classList.toggle("actual");
+    target.scrollTop=0;
+    if(window.matchMedia("(max-width:885px)").matches)target.scrollIntoView({block:"start"});
+  });
+}
 async function exchangeOpen(id){
   await task("核对本机文件任务","exchangeResult",async()=>{
     exchangeCurrent=null;
@@ -649,6 +671,7 @@ const commands={
   exchangeFromTask:()=>exchangeDraft(),exchangeDraft:()=>exchangeDraft(),exchangeCreate,exchangeRefresh,
   exchangeReload:()=>exchangeOpen(exchangeCurrent.id),exchangeCopy:()=>copyText(exchangeCurrent.instruction),
   exchangeReuse:()=>exchangeDraft(exchangeCurrent),
+  espDraft:()=>exchangeDraft({module:"M01",task:"新建独立 ESP32-WROOM-32E 开发板，保留原有工程。USB-C 仅供电，3.3 V 稳压，外接 3.3 V 串口下载，EN、BOOT、用户灯、GPIO 双排针。约 65 × 40 mm，四层绿油白字，贴片加插件排针，原理图混合画法。请核对设计约束并在完成后回传关闭重开后的 ERC、DRC、飞线和未验证项。"}),
   send:sendModel,previewModel,boardPreview:previewBoard,boardRun:runBoard,
   pipeline,pick:async()=>{let r=await request("pick");if(r){$("script").value=r;invalidate("pipeline")}},
   expand,plus:()=>zoom(1.3),minus:()=>zoom(.77),fit,
@@ -684,6 +707,7 @@ async function click(e){
   if(a.calc)useCalc(a.calc);
   if(a.history)showReport(recent[Number(a.history)]);
   if(a.exchangeId)await exchangeOpen(a.exchangeId);
+  if(a.esp)await espExample(a.esp);
   if(a.chip)selectChip(a.chip);
   if(a.view){view=a.view;await loadArt()}
   if(a.tab)tab(a.tab);

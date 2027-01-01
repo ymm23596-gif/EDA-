@@ -175,6 +175,15 @@ def gui():
             '!busy&&exchangeCurrent?.status==="evidence"&&$("exchangeResult").innerText.includes("仅测试文件交接")'
         )
         capture("exchange")
+        for view in ("board", "mcu", "power"):
+            query(f'document.querySelector("[data-esp={view}]").click();true')
+            until('!busy&&$("espImage")?.naturalWidth>500')
+            assert query('exchangeCurrent.id') == job_id
+        query('$("espImage").click();true')
+        assert query('$("espImage").classList.contains("actual")')
+        capture("esp32")
+        query('document.querySelector("[data-act=exchangeReload]").click();true')
+        until('!busy&&$("exchangeResult").innerText.includes("仅测试文件交接")')
         query('go("task");true')
         query(
             '$("brief").value="保留本地草稿";syncBrief("brief");$("reply").value="{";accept();true'

@@ -8,7 +8,22 @@
   "collaboration_mode": "A 标准工程执行",
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
-  "stage": "修复重开叠层漂移并核验双板 ERC、DRC、飞线与 517 个端点",
+  "stage": "ESP32 免 API Key 文件协作实画与异目录重开复检完成，限设计评审",
+  "esp32_review": {
+    "mode": "file_exchange",
+    "board": "ESP32-32E-DevKit",
+    "revision": "A01",
+    "design_commit": "2f4ee2c",
+    "entry": "projects/ESP32/ESP32-32E-DevKit/ESP32-32E-DevKit.eprj3",
+    "requirements": "projects/ESP32/README.md",
+    "evidence": "projects/ESP32/verification.json",
+    "erc": 0,
+    "drc": 0,
+    "ratlines": 0,
+    "manufacturing_released": false,
+    "simulation_verified": false,
+    "hardware_verified": false
+  },
   "active_module": null,
   "active_special_packs": [
     "S7"

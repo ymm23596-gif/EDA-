@@ -16,6 +16,7 @@ EXTRA = {
     164: "M01 M04 M09 M14 CLI MCP",
     165: "M01 M04 M05 M09 M14 G04 CLI MCP",
     166: "M01 M04 M09 CLI",
+    167: "M03 M04 M05 M06 M07 M08 M09 CLI",
     163: "CLI MCP " + " ".join(f"G{i:02}" for i in range(1,27)) + " T01 T04 T07 " + " ".join(f"T{i}" for i in range(10,21)),
     162: "M01 M04 M09 M14 CLI MCP",
     161: "M01 M04 CLI MCP",

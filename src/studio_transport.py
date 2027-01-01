@@ -13,16 +13,21 @@ from eda_agent import ROOT, CHIPS
 from review_copy import plain, workspace
 
 ASSETS = {"board": "pcb", "native": "native", "mcu": "0", "power": "1"}
+ESP_ART = {"board":"PCB", "mcu":"MCU-GPIO", "power":"POWER-CONTROL"}
 LIMIT = 4 * 1024 * 1024
 
 
 def artwork(chip, view, root=ROOT):
-    if chip not in CHIPS or view not in ASSETS:
+    if chip == "ESP32" and view in ESP_ART:
+        family, image = "ESP32", ESP_ART[view]
+    elif chip in CHIPS and view in ASSETS:
+        family, image = "STM32", f"{chip}-{ASSETS[view]}"
+    else:
         raise ValueError("仅可预览公开样板")
-    folder = root / "projects/STM32"
+    folder = root / "projects" / family
     plain(folder.parent)
     plain(folder)
-    path = folder / f"{chip}-{ASSETS[view]}.png"
+    path = folder / f"{image}.png"
     info = plain(path)
     if info.st_nlink != 1 or info.st_size > 4 * 1024 * 1024 or not path.is_file():
         raise ValueError("样板预览文件不可用")
