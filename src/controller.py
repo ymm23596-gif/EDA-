@@ -115,6 +115,12 @@ INTEGRATION = (
     "case-153-atlas-cli",
     "case-154-pad-hole-review",
     "case-155-land-review",
+    "case-156-via-stencil",
+    "case-157-through-aperture",
+    "case-158-route-contact",
+    "case-159-trace-review",
+    "case-160-reference-paths",
+    "case-161-host-agent",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 

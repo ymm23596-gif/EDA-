@@ -146,16 +146,22 @@ def endpoint(provider, model, base=None):
     return spec.url
 
 
-def credential(provider, base=None):
+def credential(provider, base=None, *, session=None):
     spec = PROVIDERS[provider]
     key = os.environ.get(spec.key, "") if spec.key else ""
+    if session is not None:
+        # 桌面输入只授权这一地址的一次调用，不改动进程环境。
+        target, key = session
+        if (not spec.key or target != endpoint(provider, "check", base)
+                or not isinstance(key, str) or not key):
+            raise ModelError("key_scope", "请在选定平台和地址后重新填写本次密钥")
     if not key and spec.key and provider != "custom":
         raise ModelError(
             "missing_key", "请在本机配置环境变量 " + spec.key + "，勿把密钥发到对话中"
         )
     if key and not re.fullmatch(r"[!-~]{1,4096}", key):
         raise ModelError("invalid_key", "密钥含空格、换行或无效字符")
-    if key and provider == "custom":
+    if key and provider == "custom" and session is None:
         bound = os.getenv("EDA_CUSTOM_BASE")
         if not bound or endpoint(provider, "check", bound) != endpoint(
             provider, "check", base
@@ -273,10 +279,10 @@ def parse_reply(protocol, data):
     return text, identifier(reported) if reported else None
 
 
-def send(provider, model, prompt, base=None, *, timeout=90):
+def send(provider, model, prompt, base=None, *, timeout=90, session=None):
     spec = PROVIDERS[provider]
     url = urlsplit(endpoint(provider, model, base))
-    key = credential(provider, base)
+    key = credential(provider, base, session=session)
     headers, body = payload(spec, model, prompt, key)
     connection = (
         http.client.HTTPSConnection
