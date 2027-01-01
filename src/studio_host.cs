@@ -35,6 +35,32 @@ internal sealed class StudioHost : Form
     private static extern bool SetProcessDpiAwarenessContext(IntPtr mode);
     [DllImport("user32.dll")]
     private static extern bool SetProcessDPIAware();
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr window, int key, ref int value, int size);
+    [DllImport("user32.dll")]
+    private static extern bool DestroyIcon(IntPtr icon);
+
+    private static Icon Logo()
+    {
+        using (var bitmap = new Bitmap(64, 64))
+        using (var g = Graphics.FromImage(bitmap))
+        using (var backdrop = new SolidBrush(Color.FromArgb(16, 22, 31)))
+        using (var pen = new Pen(Color.FromArgb(88, 227, 192), 3.2f))
+        {
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            g.ScaleTransform(1.6f, 1.6f);
+            g.FillEllipse(backdrop, 0, 0, 40, 40);
+            pen.LineJoin = System.Drawing.Drawing2D.LineJoin.Round;
+            pen.StartCap = pen.EndCap = System.Drawing.Drawing2D.LineCap.Round;
+            g.DrawLines(pen, new Point[]{new Point(32,11),new Point(20,4),new Point(6,12),
+                new Point(6,28),new Point(20,36),new Point(34,28),new Point(34,22),new Point(20,22),new Point(15,25)});
+            g.DrawLines(pen, new Point[]{new Point(30,15),new Point(19,15),new Point(12,19),
+                new Point(12,25),new Point(20,30),new Point(27,26)});
+            IntPtr icon = bitmap.GetHicon();
+            try { return (Icon)Icon.FromHandle(icon).Clone(); }
+            finally { DestroyIcon(icon); }
+        }
+    }
 
     [STAThread]
     private static int Main(string[] args)
@@ -61,6 +87,7 @@ internal sealed class StudioHost : Form
         source = Path.GetFullPath(Path.Combine(Environment.CurrentDirectory, "src", "studio"));
         local = Directory.GetParent(AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar)).FullName;
         Text = "EDA 智绘大师 · 设计工作台";
+        Icon = Logo();
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.None;
         Rectangle area = Screen.FromPoint(Cursor.Position).WorkingArea;
@@ -216,13 +243,23 @@ internal sealed class StudioHost : Form
             while (inbox.Count != 0 && !stopping)
             {
                 string wire = inbox.Dequeue();
-                if (wire.Contains("\"busy\"") || (qa && wire.Contains("\"qa\"")))
+                if (wire.StartsWith("{\"type\":\"busy\"", StringComparison.Ordinal) ||
+                    wire.StartsWith("{\"type\":\"chrome\"", StringComparison.Ordinal) ||
+                    (qa && wire.StartsWith("{\"type\":\"qa\"", StringComparison.Ordinal)))
                 {
                     var packet = json.DeserializeObject(wire) as Dictionary<string, object>;
                     object command, value;
                     if (packet != null && packet.TryGetValue("type", out command))
                     {
                         if (qa && (command as string) == "qa") { await Inspect(packet); continue; }
+                        if ((command as string) == "chrome" && packet.TryGetValue("light", out value) && value is bool)
+                        {
+                            int dark = (bool)value ? 0 : 1;
+                            try { DwmSetWindowAttribute(Handle, 20, ref dark, 4); }
+                            catch (DllNotFoundException) { }
+                            catch (EntryPointNotFoundException) { }
+                            continue;
+                        }
                         if ((command as string) == "busy" && packet.TryGetValue("value", out value) && value is bool)
                             busy = (bool)value;
                     }

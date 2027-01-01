@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDA 智绘大师</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<aside>
+  <button class="brand" data-go="home" aria-label="返回工作台">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 11 20 4 6 12v16l14 8 14-8v-6H20l-5 3m15-10H19l-7 4v6l8 5 7-4"/>
+      <g stroke="none" fill="currentColor"><circle cx="32" cy="11" r="2.65"/><circle cx="30" cy="15" r="2.3"/><circle cx="15" cy="25" r="2.45"/></g>
+    </svg><strong>EDA 智绘大师</strong>
+  </button>
+  <nav>
+    <div class="group">设计空间</div>
+    <button data-go="home" data-icon="home">工作台</button>
+    <button data-go="task" data-icon="spark">AI 设计任务</button>
+    <button data-go="board" data-icon="pcb">工程操作</button>
+    <button data-go="tools" data-icon="grid">工具与规范<small id="count"></small></button>
+    <div class="group">管理</div>
+    <button data-go="models" data-icon="box">模型接入</button>
+    <button data-go="history" data-icon="history">运行记录</button>
+    <button data-go="connect" data-icon="plug">连接诊断</button>
+  </nav>
+  <div id="sideBottom">
+    <button class="helper" data-act="help" data-icon="book">使用指南 <i data-i="arrow-up"></i></button>
+    <div class="local"><span class="iconTile small" data-i="desktop"></span><div>本地工作区<small id="ver"></small></div><b class="dot"></b></div>
+  </div>
+</aside>
+<div class="shell">
+<header>
+  <button class="icon" data-act="sidebar" data-icon="sidebar" title="切换侧栏" aria-label="切换侧栏"></button>
+  <b class="sep"></b><div id="crumb">工作台</div>
+  <span class="fill"></span>
+  <button class="search" data-act="search" data-icon="search">搜索工具、模块与操作<kbd>Ctrl K</kbd></button>
+  <button id="theme" class="icon" data-act="theme" title="切换明暗主题" aria-label="切换明暗主题"></button>
+  <button class="icon" data-act="help" title="使用指南" data-icon="help" aria-label="使用指南"></button>
+</header>
+<div id="activity" hidden></div>
+<main>
+  <section id="home" hidden>
+    <div class="hero">
+      <canvas id="art" aria-hidden="true"></canvas>
+      <div class="intro">
+        <div class="kicker"><b></b> EDA DESIGN STUDIO</div>
+        <h1>开始一个新设计</h1>
+        <p>从需求到原理图、PCB 设计与工程校验。</p>
+        <div class="row">
+          <button class="primary big" data-go="task" data-icon="plus">创建设计任务</button>
+          <button class="ghost big" data-go="board" data-icon="pcb">浏览样板</button>
+        </div>
+      </div>
+    </div>
+    <div class="sectionBar"><h2>常用工具</h2><button data-go="tools" class="link">全部工具<i data-i="next"></i></button></div>
+    <div class="quick" id="cards"></div>
+    <div class="home-bottom">
+      <div>
+        <div class="sectionBar"><h2>最近检查</h2><button class="link" data-go="history">全部记录<i data-i="next"></i></button></div>
+        <div class="panel flush" id="recent"></div>
+      </div>
+      <div>
+        <div class="sectionBar"><h2>工作环境</h2><button class="link" data-go="connect">诊断<i data-i="next"></i></button></div>
+        <div class="panel flush" id="health"></div>
+      </div>
+    </div>
+  </section>
+  <section id="task" hidden>
+    <div class="heading"><div><h1>AI 设计任务</h1><p>将设计目标交给现有助手，或通过自己的模型接口发送。</p></div><button data-act="examples" data-icon="book">任务示例</button></div>
+    <div class="split"><div class="stack">
+      <article class="panel">
+        <div class="panelTitle"><h2>设计需求</h2><span class="fill"></span><select id="module" aria-label="当前模块"></select></div>
+        <textarea id="brief" rows="6" maxlength="12000" placeholder="例如，设计一块 USB-C 供电的 STM32 开发板，带 SWD、串口和状态指示灯。请先列出要确认的需求。"></textarea>
+        <div class="row mini"><span>仅填写可分享的需求，勿粘贴密钥</span><span class="fill"></span><span id="length">0 / 12000</span></div>
+        <div class="row footActions wrap"><button class="primary" data-act="host" data-icon="copy">复制接入说明</button><button data-act="prompt">复制提问</button><button data-go="models">模型直连<i data-i="forward"></i></button></div>
+      </article>
+      <article class="panel">
+        <div class="panelTitle"><h2>助手回复</h2><span class="fill"></span><button class="link" data-act="format">格式化</button><button class="link" data-act="clearReply">清空</button></div>
+        <textarea id="reply" spellcheck="false" class="code" rows="5" maxlength="500000" placeholder="在这里粘贴助手返回的 JSON 提案"></textarea>
+        <div class="row footActions wrap"><button class="primary" data-act="review" data-icon="check">本地核对</button><button data-act="sample">试跑网表核对</button></div>
+      </article>
+    </div><article id="taskResult" class="panel result"></article></div>
+  </section>
+  <section id="models" hidden>
+    <div class="heading"><div><h1>模型接入</h1><p>直连本机 Ollama 或外部平台。每次发送前均会展示目标与正文。</p></div><button data-go="task" data-icon="back">返回任务</button></div>
+    <div class="split"><article class="panel stack">
+      <div class="panelTitle"><h2>单次请求</h2><span class="fill"></span><span class="badge" id="providerKind"></span></div>
+      <label>服务平台<select id="provider"></select></label>
+      <label>模型 ID<input id="modelId" autocomplete="off" placeholder="填写平台提供的模型 ID 或本机模型名"></label>
+      <label id="baseWrap">兼容接口地址<input id="base" placeholder="https://…/v1" autocomplete="off"></label>
+      <label id="keyWrap">API Key<input id="secret" type="password" autocomplete="off" spellcheck="false" placeholder="仅本次使用"><small id="envHint"></small></label>
+      <div class="note" id="modelNote"></div>
+      <label>本次任务 <textarea rows="4" id="modelBrief" maxlength="12000" placeholder="与「设计任务」同步，填写脱敏需求"></textarea></label>
+      <div class="row wrap"><button class="primary" data-icon="eye" data-act="previewModel">预览请求</button><button data-act="send" data-icon="send" id="send" disabled>核对并发送</button></div>
+    </article><article id="modelResult" class="panel result"></article></div>
+  </section>
+  <section id="board" hidden>
+    <div class="heading"><div><h1>工程操作</h1><p>在专用副本上执行，保留原工程。</p></div>
+      <div class="switch"><button data-tab="ref" class="active">公开样板</button><button data-tab="m14">M14 流水线</button></div>
+    </div>
+    <div id="ref" class="boardLayout">
+      <div class="panel flush studio">
+        <div class="viewHead"><div id="layouts" class="switch"></div><button class="icon" data-act="expand" data-icon="expand" title="放大查看" aria-label="放大查看"></button></div>
+        <div class="viewport"><img id="boardArt" alt="样板图纸" draggable="false" hidden><span id="imageNote">加载样板图…</span></div>
+        <div class="viewFoot"><span>参考图 · 非实时画布</span><span class="fill"></span><button data-act="minus" class="icon" data-icon="minus" title="缩小"></button><button class="link" data-act="fit" id="zoom">100%</button><button data-act="plus" class="icon" data-icon="plus" title="放大"></button><button class="icon" data-act="fit" data-icon="fit" title="适应窗口"></button></div>
+      </div>
+      <div class="stack">
+        <article class="panel stack">
+          <h2>样板设置</h2>
+          <div class="choices" id="chips"></div>
+          <label>原理图画法<select id="style"></select><small id="explain"></small></label>
+          <label id="rulesWrap" hidden>自定义规则<textarea class="code" id="rules" rows="4">{"description":"以标签为主","base":"标签画法"}</textarea></label>
+          <div class="row"><button class="primary" data-act="boardPreview" data-icon="eye">查看计划</button><button id="boardRun" data-act="boardRun" disabled>确认并运行</button></div>
+        </article>
+        <article id="boardResult" class="panel result"></article>
+      </div>
+    </div>
+    <div id="m14" class="split" hidden>
+      <article class="panel stack">
+        <h2>工程声明与会话</h2>
+        <div class="note">需已通过 M04、M05。声明和工程副本保存在 .local 独立子目录，导出清单留空。</div>
+        <label>声明文件<span class="row"><input id="script" placeholder="build-板名-authoring.py"><button data-act="pick" data-icon="folder">选择</button></span></label>
+        <label>PCB 的 CLI 会话 ID<input id="pcb"></label>
+        <label>原理图的 CLI 会话 ID<input id="sch"></label>
+        <button class="primary" id="advance" data-act="pipeline">检查前置条件</button>
+      </article>
+      <article class="panel result" id="pipelineResult"></article>
+    </div>
+  </section>
+  <section id="tools" hidden>
+    <div class="heading"><div><h1>工具与规范</h1><p>按需查阅规范、试算样例，或把模块带入设计任务。</p></div></div>
+    <div class="row wrap" id="groups"></div>
+    <div class="library"><article class="panel flush"><div class="listTop"><input type="search" id="filter" placeholder="搜索名称或编号，如 G04"></div><div id="list"></div></article><article class="panel" id="spec"></article></div>
+  </section>
+  <section id="calc" hidden>
+    <div class="heading"><div><h1 id="calcTitle"></h1><p id="calcDesc"></p></div><button data-go="home" data-icon="back">工作台</button></div>
+    <div class="row wrap" id="calcTabs"></div>
+    <div class="split"><article class="panel stack" id="calcForm"></article><article id="calcResult" class="panel result"></article></div>
+  </section>
+  <section id="history" hidden>
+    <div class="heading"><div><h1>运行记录</h1><p>历史检查只代表记录生成时的样板副本，当前工程需重新检查。</p></div><button data-act="refresh" data-icon="refresh">刷新</button></div>
+    <div class="panel flush" id="historyItems"></div>
+    <div class="sectionBar"><h2>本次会话</h2></div><article class="panel flush" id="log"></article>
+  </section>
+  <section id="connect" hidden>
+    <div class="heading"><div><h1>连接诊断</h1><p>分别验证本机助手接口和嘉立创 EDA 专业版桥接。</p></div></div>
+    <div class="split">
+     <div class="stack"><article class="panel stack">
+       <span class="iconTile" data-i="plug"></span><h2>本地 MCP 接口</h2>
+       <p>生成本机配置并检查握手及只读工具。已有配置保留，令牌只在本机使用。</p>
+       <button data-act="mcp" class="primary">初始化并验证 MCP</button></article>
+       <article class="panel stack"><span class="iconTile blue" data-i="pcb"></span><h2>嘉立创 EDA 专业版</h2>
+       <p>检查 CLI、客户端版本和会话状态。没有可用的结果通道时，请先启动专业版。</p>
+       <button data-act="eda">检测 EDA 连接</button></article>
+     </div>
+     <article class="panel result" id="connectResult"></article>
+    </div>
+  </section>
+</main>
+</div>
+<dialog id="modal"></dialog>
+<div id="toast" hidden role="status"></div>
+<script src="board.js"></script>
+<script src="studio.js"></script>
+</body></html>

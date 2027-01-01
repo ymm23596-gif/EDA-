@@ -816,6 +816,10 @@ def main(incoming=None):
     for name in ("TMP", "TEMP", "TMPDIR"):
         os.environ[name] = str(path / "tmp")
     engine.dependencies()
+    from studio_transport import launch
+
+    if launch(incoming):
+        return 0
     root = tk.Tk()
     Studio(root, incoming)
     root.mainloop()
