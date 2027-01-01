@@ -2,7 +2,9 @@
 
 ## 本地桌面客户端 + AI Agent + 开源工具集
 
-Windows 在完整仓库内双击 [Start-EDA.cmd](Start-EDA.cmd) 启动，需要 Python 3.11+ 和 Tk。已经本机构建的用户可直接打开 `EDA-Studio.exe`。不需要域名或自建服务器。第一次可点「试跑网表核对」，用合成输入离线体验。
+**已有本地安装**可双击 `EDA-Studio.exe`。**从源码首次运行**请先安装带 Tk 的 64 位 Python 3.11+。Windows x64 上双击 [Setup-Studio.cmd](Setup-Studio.cmd)，首次从微软 NuGet 下载并校验 WebView2 SDK，在项目内构建新版窗口。之后双击 [Start-EDA.cmd](Start-EDA.cmd) 即可离线打开。未准备新版组件时保留经典窗口。无需域名或自建服务器。
+
+在新版首页点「网表比对 → 开始比对」，查看示例中 R1 第 2 脚的网名差异。也可点「浏览样板」放大查看两块 STM32 的 PCB 和原理图。按 `Ctrl + K` 搜索工具、模块或操作。这些步骤无需模型密钥，也不会改动工程。
 
 | 使用方式 | 从哪里开始 | 模型调用 |
 | --- | --- | --- |
