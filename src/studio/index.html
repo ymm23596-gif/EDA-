@@ -19,6 +19,7 @@
     <div class="group">设计空间</div>
     <button data-go="home" data-icon="home">工作台</button>
     <button data-go="task" data-icon="spark">AI 设计任务</button>
+    <button data-go="exchange" data-icon="folder">文件协作</button>
     <button data-go="board" data-icon="pcb">工程操作</button>
     <button data-go="tools" data-icon="grid">工具与规范<small id="count"></small></button>
     <div class="group">管理</div>
@@ -75,7 +76,7 @@
         <div class="panelTitle"><h2>设计需求</h2><span class="fill"></span><select id="module" aria-label="当前模块"></select></div>
         <textarea id="brief" rows="6" maxlength="12000" placeholder="例如，设计一块 USB-C 供电的 STM32 开发板，带 SWD、串口和状态指示灯。请先列出要确认的需求。"></textarea>
         <div class="row mini"><span>仅填写可分享的需求，勿粘贴密钥</span><span class="fill"></span><span id="length">0 / 12000</span></div>
-        <div class="row footActions wrap"><button class="primary" data-act="host" data-icon="copy">复制接入说明</button><button data-act="prompt">复制提问</button><button data-go="models">模型直连<i data-i="forward"></i></button></div>
+        <div class="row footActions wrap"><button class="primary" data-act="exchangeFromTask" data-icon="folder">文件协作</button><button data-act="host" data-icon="copy">复制接入说明</button><button data-act="prompt">复制提问</button><button data-go="models">模型直连<i data-i="forward"></i></button></div>
       </article>
       <article class="panel">
         <div class="panelTitle"><h2>助手回复</h2><span class="fill"></span><button class="link" data-act="format">格式化</button><button class="link" data-act="clearReply">清空</button></div>
@@ -83,6 +84,38 @@
         <div class="row footActions wrap"><button class="primary" data-act="review" data-icon="check">本地核对</button><button data-act="sample">试跑网表核对</button></div>
       </article>
     </div><article id="taskResult" class="panel result"></article></div>
+  </section>
+  <section id="exchange" hidden>
+    <div class="heading">
+      <div><h1>文件协作</h1><p>让已有 AI 助手在本地文件夹接收任务、写回结果。助手需要读写本仓库的权限。</p></div>
+      <span class="badge good"><i class="dot"></i>免 API Key</span>
+    </div>
+    <div class="split exchangeLayout">
+      <div class="stack">
+        <article class="panel">
+          <div class="panelTitle"><h2>新建文件任务</h2><span class="fill"></span><select id="exchangeModule" aria-label="文件任务模块"></select></div>
+          <textarea id="exchangeBrief" rows="5" maxlength="12000" placeholder="例如，设计一块 ESP32 开发板，要求独立工程、USB-C 供电和 GPIO 排针。请先列出需要确认的参数。"></textarea>
+          <p class="mini">请先移除密钥与私密信息。工作台只在本机写文件，助手的平台与额度由你选择。</p>
+          <div class="row footActions wrap">
+            <button class="primary" data-act="exchangeCreate" data-icon="plus">生成任务文件</button>
+            <button class="link" data-act="exchangeDraft">从设计任务带入</button>
+          </div>
+        </article>
+        <article class="panel flush">
+          <div class="panelTitle"><h2>本机任务</h2><span id="exchangeCount" class="badge"></span><span class="fill"></span><button class="link" data-act="exchangeRefresh" data-icon="refresh">刷新列表</button></div>
+          <div id="exchangeList"></div>
+        </article>
+      </div>
+      <article id="exchangeResult" class="panel result" aria-live="polite">
+        <div class="panelTitle"><span class="iconTile" data-i="file"></span><h2>如何通过文件协作</h2></div>
+        <ol class="exchangeSteps">
+          <li><b>生成任务文件</b><p>选好模块，写明需求。每次生成的任务都保存在独立目录。</p></li>
+          <li><b>把指令交给本机助手</b><p>复制任务指令给已打开本仓库的 AI 助手，让它读取 request.json 并写回 response.json。</p></li>
+          <li><b>读取并核对回复</b><p>助手完成后，在左侧选中任务或点击「读取回复」。工作台核对任务编号和指纹，再展示结果。</p></li>
+        </ol>
+        <div class="note">读入回复不会启动绘图、运行返回的命令或把内容发送给其它模型。</div>
+      </article>
+    </div>
   </section>
   <section id="models" hidden>
     <div class="heading"><div><h1>模型接入</h1><p>直连本机 Ollama 或外部平台。每次发送前均会展示目标与正文。</p></div><button data-go="task" data-icon="back">返回任务</button></div>

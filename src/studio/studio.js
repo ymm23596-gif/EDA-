@@ -53,7 +53,7 @@ function table(headers,rows){
   const fmt=v=>typeof v==="number"?+v.toPrecision(7):typeof v==="object"?JSON.stringify(v):v;
   return '<div class="tableScroll"><table><thead><tr>'+headers.map(s=>'<th>'+esc(s)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(fmt(v))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 }
-const names={home:"工作台",task:"AI 设计任务",models:"模型接入",tools:"工具与规范",history:"运行记录",board:"工程操作",connect:"连接诊断",calc:"常用工具"};
+const names={home:"工作台",task:"AI 设计任务",exchange:"文件协作",models:"模型接入",tools:"工具与规范",history:"运行记录",board:"工程操作",connect:"连接诊断",calc:"常用工具"};
 const calculators={
  pins:["网表比对","检查引脚和网络差异","pins",""],
  impedance:["阻抗估算","微带线与带状线","wave","blue"],
@@ -140,6 +140,7 @@ function go(to){
   if(to==="board"&&!$("boardArt").src)loadArt();
   if(to==="tools"&&!currentCode)filterTools();
   if(to==="models")$("modelBrief").value=$("brief").value;
+  if(to==="exchange")exchangeRefresh();
 }
 function theme(light){
   document.documentElement.classList.toggle("light",light);
@@ -177,6 +178,7 @@ function showReport(r){
 }
 function help(){
   openDialog("使用指南",'<div class="stack">'+
+    '<h3>文件协作 · 免 API Key</h3><p>生成本机任务文件，把指令交给有本地文件权限的 AI 助手。等助手写回回复，在「文件协作」选择对应任务读取。无需把密钥或工程粘贴进对话。</p>'+
     '<h3>已有 AI 助手</h3><p>在「AI 设计任务」写下需求，复制接入说明，交给能打开本仓库的本机助手。使用当前会话及其额度。</p>'+
     '<h3>普通聊天窗口</h3><p>选择模块，复制提问。检查脱敏内容后交给助手，将 JSON 回复粘贴回来，点击「本地核对」。</p>'+
     '<h3>直连模型</h3><p>在「模型接入」填写模型 ID，预览请求后单次发送。外部服务可能收费。密钥不会写到运行记录。</p>'+
@@ -184,9 +186,97 @@ function help(){
     note("Ctrl + K 搜索工具与操作，Esc 退出弹窗或放大预览。")+'</div>');
 }
 
+// Keep file tasks separate from the model form. No response text can dispatch a command.
+let exchangeCurrent=null, exchangeVersion=0;
+async function exchangeRefresh(){
+  const version=++exchangeVersion;
+  try{
+    const rows=await request("exchange_list");
+    if(version!==exchangeVersion)return;
+    text("exchangeCount",rows.length);
+    $("exchangeList").innerHTML=rows.map(r=>
+      '<button data-exchange-id="'+esc(r.id)+'" aria-current="'+(exchangeCurrent?.id===r.id)+'">'+
+      '<span class="codeTag">'+esc(r.module)+'</span><span>'+esc(r.task)+'</span>'+
+      badge(r.status==="received"?"有回复":"待回复")+
+      '<small>'+esc(r.created)+'　·　'+esc(r.id)+'</small></button>'
+    ).join("")||empty("folder","暂无本机任务","已生成的文件任务可在此处重新打开。");
+  }catch(e){
+    if(version!==exchangeVersion)return;
+    text("exchangeCount","—");
+    $("exchangeList").innerHTML=note(e.message,"warn");
+  }
+}
+function exchangeDisplay(job){
+  const labels={pending:"待回复",proposal:"已核对提案",evidence:"已收到记录"};
+  if(!Object.hasOwn(labels,job.status))throw Error("无法识别文件任务状态");
+  const waiting=job.status==="pending";
+  let html='<div class="panelTitle wrap"><h2>任务详情</h2>'+badge(job.module)+
+    '<span class="fill"></span>'+badge(labels[job.status])+'</div>'+
+    '<div class="exchangeRequest"><p>'+esc(job.task)+'</p><code>'+esc(job.path)+'</code></div>'+
+    '<div class="row wrap">'+
+    (waiting?'<button class="primary" data-act="exchangeCopy">'+icon("copy")+'复制助手指令</button>':"")+
+    '<button data-act="exchangeReload">'+icon("refresh")+(waiting?"读取回复":"重新核对")+'</button>'+
+    '<button class="link" data-act="exchangeReuse">复用需求</button></div>';
+  if(waiting){
+    html+=note("把指令交给已打开本仓库的 AI 助手。等它写好 response.json 后，点击「读取回复」。")+
+      raw(job.instruction,"预览助手指令");
+  }else if(job.status==="proposal"){
+    html+='<div class="exchangeResponse">'+summarize(job.review,true)+'</div>';
+  }else{
+    const r=job.evidence;
+    html+='<div class="exchangeResponse"><div class="panelTitle wrap"><h2>'+esc(r.board)+'</h2>'+badge(r.stage)+'</div>'+
+      '<p>'+esc(r.summary)+'</p>'+note("任务编号与指纹匹配。以下为助手提交的记录，工作台未据此执行工程或判定验收。");
+    if(r.checks.length)html+=table(["检查项","结果","依据"],r.checks.map(c=>[c.item,c.result,c.source]));
+    if(r.risks.length)html+='<h3>待确认与风险</h3>'+r.risks.map(s=>note(s,"warn")).join("");
+    html+=raw(r,"查看助手记录")+'</div>';
+  }
+  html+=raw({id:job.id,created:job.created,request_sha256:job.request_sha256},"核对任务编号与指纹");
+  exchangeCurrent=job;
+  const panel=$("exchangeResult");
+  panel.innerHTML=html;
+  panel.scrollTop=0;
+  if(window.matchMedia("(max-width:885px)").matches)panel.scrollIntoView({block:"start"});
+}
+async function exchangeOpen(id){
+  await task("核对本机文件任务","exchangeResult",async()=>{
+    exchangeCurrent=null;
+    const result=await request("exchange_load",{id});
+    if(result.id!==id)throw Error("回复与所选任务不匹配");
+    exchangeDisplay(result);
+  });
+  await exchangeRefresh();
+}
+async function exchangeCreate(){
+  const args={module:val("exchangeModule"),task:val("exchangeBrief")};
+  if(!args.task)throw Error("请先填写本次文件任务的需求");
+  if($("secret").value&&args.task.includes($("secret").value))throw Error("请移除需求中的密钥");
+  if(!await confirmBox("确认生成本机任务",entry("当前模块",args.module)+
+    '<pre>'+esc(args.task)+'</pre>'+note("需求会以明文保存在 .local/exchange 下的新目录。请确认已去除敏感信息。生成任务不会自动调用模型。"),"生成文件"))return;
+  await task("生成本机任务文件","exchangeResult",async()=>{
+    exchangeCurrent=null;
+    exchangeDisplay(await request("exchange_create",args));
+  });
+  await exchangeRefresh();
+}
+async function exchangeDraft(source){
+  const draft=source||{task:val("brief"),module:val("module")};
+  if(!draft.task){
+    if(page==="exchange"){go("task");$("brief").focus()}
+    else{go("exchange");$("exchangeBrief").focus()}
+    return;
+  }
+  if(val("exchangeBrief")&&(val("exchangeBrief")!==draft.task||val("exchangeModule")!==draft.module)&&
+    !await confirmBox("替换文件任务草稿","<p>只替换当前输入的需求和模块，保留所有已生成的任务。</p>","替换草稿"))return;
+  if(!app.modules.includes(draft.module))throw Error("当前版本找不到此任务模块");
+  $("exchangeModule").value=draft.module;
+  $("exchangeBrief").value=draft.task;
+  if(page!=="exchange")go("exchange");
+  $("exchangeBrief").focus();
+}
+
 // All model strings go through esc/textContent. A proposal is only reviewed here.
 let modelTicket=null,boardTicket=null,pipelineTicket=null;
-function summarize({display_tables=[],...result}){
+function summarize({display_tables=[],...result},readOnly=false){
   const r=result.proposal||result, data=r.local_result;
   let html='<div class="panelTitle"><h2>核对结果</h2>'+badge("未写入工程")+'</div>';
   if(result.platform)html+=entry("模型",result.platform+" / "+result.model);
@@ -218,7 +308,9 @@ function summarize({display_tables=[],...result}){
     }
   }else if(r.tool==="redraw"){
     const a=r.model_supplied_arguments;
-    html+=entry("样板","STM32F103"+a.chip)+entry("画法",a.style)+'<div class="row footActions"><button class="primary" data-chip-proposal="'+esc(a.chip)+'" data-style-proposal="'+esc(a.style)+'">查看重绘提案 '+icon("forward")+'</button></div>';
+    html+=entry("样板","STM32F103"+a.chip)+entry("画法",a.style);
+    html+=readOnly?note("此处仅供查阅。请在「工程操作」确认样板及画法。"):
+      '<div class="row footActions"><button class="primary" data-chip-proposal="'+esc(a.chip)+'" data-style-proposal="'+esc(a.style)+'">查看重绘提案 '+icon("forward")+'</button></div>';
   }else if(data)html+=raw(data,"展开本地计算结果");
   return html+raw(result);
 }
@@ -554,6 +646,9 @@ const commands={
   format:()=>{const v=val("reply");JSON.parse(v);$("reply").value=indentJSON(v)},
   clearReply:async()=>{if(val("reply")&&await confirmBox("清空助手回复","<p>将清空当前回复草稿。</p>","清空")){$("reply").value="";$("reply").oninput()}},
   review:accept,sample:reviewSample,examples,
+  exchangeFromTask:()=>exchangeDraft(),exchangeDraft:()=>exchangeDraft(),exchangeCreate,exchangeRefresh,
+  exchangeReload:()=>exchangeOpen(exchangeCurrent.id),exchangeCopy:()=>copyText(exchangeCurrent.instruction),
+  exchangeReuse:()=>exchangeDraft(exchangeCurrent),
   send:sendModel,previewModel,boardPreview:previewBoard,boardRun:runBoard,
   pipeline,pick:async()=>{let r=await request("pick");if(r){$("script").value=r;invalidate("pipeline")}},
   expand,plus:()=>zoom(1.3),minus:()=>zoom(.77),fit,
@@ -588,6 +683,7 @@ async function click(e){
   if(a.act&&Object.hasOwn(commands,a.act))await commands[a.act](b);
   if(a.calc)useCalc(a.calc);
   if(a.history)showReport(recent[Number(a.history)]);
+  if(a.exchangeId)await exchangeOpen(a.exchangeId);
   if(a.chip)selectChip(a.chip);
   if(a.view){view=a.view;await loadArt()}
   if(a.tab)tab(a.tab);
@@ -635,6 +731,8 @@ async function start(){
   $("calcTabs").innerHTML=Object.entries(calculators).map(([k,[title]])=>'<button class="pill" data-calc="'+k+'">'+title+'</button>').join("");
   $("module").innerHTML=app.modules.map(v=>opt(v,v+" · "+(app.catalog.find(r=>r.code===v)?.name||""))).join("");
   $("module").value="M01";
+  $("exchangeModule").innerHTML=$("module").innerHTML;
+  $("exchangeModule").value="M01";
   $("provider").innerHTML=app.providers.map(p=>opt(p.id,p.name)).join("");$("provider").value="ollama";
   $("groups").innerHTML=["全部",...new Set(app.catalog.map(r=>r.category))].map(c=>'<button class="pill" data-cat="'+esc(c)+'">'+esc(c)+' '+app.catalog.filter(r=>c==="全部"||r.category===c).length+'</button>').join("");
   $("chips").innerHTML=app.chips.map(k=>'<button data-chip="'+esc(k)+'"><small>STM32F103</small><strong>'+esc(k)+'</strong></button>').join("");

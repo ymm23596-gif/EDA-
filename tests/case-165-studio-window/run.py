@@ -148,6 +148,35 @@ def gui():
         query('go("task");true')
         capture("task")
         query(
+            'go("exchange");$("exchangeBrief").value="ESP32 本地协作演示";exchangeCreate();true'
+        )
+        until('modal.open&&!!$("yes")')
+        query('$("yes").click();true')
+        until('!busy&&exchangeCurrent?.status==="pending"')
+        import file_exchange as fx
+
+        job_id = query("exchangeCurrent.id")
+        fx.respond(
+            job_id,
+            {
+                "evidence": {
+                    "board": "ESP32",
+                    "stage": "M01",
+                    "summary": "仅测试文件交接",
+                    "checks": [
+                        {"item": "任务", "result": "已接收", "source": "request.json"}
+                    ],
+                    "risks": ["尚未绘制"],
+                }
+            },
+        )
+        query('document.querySelector("[data-act=exchangeReload]").click();true')
+        until(
+            '!busy&&exchangeCurrent?.status==="evidence"&&$("exchangeResult").innerText.includes("仅测试文件交接")'
+        )
+        capture("exchange")
+        query('go("task");true')
+        query(
             '$("brief").value="保留本地草稿";syncBrief("brief");$("reply").value="{";accept();true'
         )
         until('!busy&&$("taskResult").innerText.includes("操作未完成")')
@@ -202,6 +231,8 @@ if __name__ == "__main__":
     basic()
     if "--gui" in sys.argv:
         with (
+            TemporaryDirectory(dir=root / ".local") as tmp_exchange,
+            patch("file_exchange.ROOT", Path(tmp_exchange)),
             patch("desktop_engine.request", side_effect=AssertionError("禁止联网")),
             patch("eda_native.execute", side_effect=AssertionError("禁止实际工程操作")),
         ):

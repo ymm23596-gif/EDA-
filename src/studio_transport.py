@@ -130,6 +130,24 @@ def with_tables(result):
     return dict(result, display_tables=display)
 
 
+def exchange(name, args):
+    """文件协作只允许本机创建、列举和回读。回复内容不得作为新操作分发。"""
+    import file_exchange as fx
+
+    if name == "exchange_list" and not args:
+        return fx.list_tasks()
+    if not all(isinstance(v, str) for v in args.values()):
+        raise ValueError("文件任务参数需为文本")
+    if name == "exchange_create" and set(args) == {"module", "task"}:
+        return fx.create(args["module"], args["task"])
+    if name == "exchange_load" and set(args) == {"id"}:
+        result = fx.load(args["id"])
+        if result.get("review") is not None:
+            result["review"] = with_tables(result["review"])
+        return result
+    raise ValueError("文件任务参数无效")
+
+
 def handle(actions, raw, send):
     request = envelope(raw)
     name, args, key = request["action"], request["args"], request["id"]
@@ -137,7 +155,7 @@ def handle(actions, raw, send):
     def progress(text):
         send({"type": "progress", "id": key, "message": str(text)[:520]})
 
-    protected = name in ("board_run", "pipeline", "model_send", "setup")
+    protected = name in ("board_run", "pipeline", "model_send", "setup", "exchange_create")
     if protected:
         send({"type": "busy", "value": True})
     try:
@@ -147,6 +165,8 @@ def handle(actions, raw, send):
             result = pick()
         elif name == "appearance":
             result = appearance(args)
+        elif name in ("exchange_list", "exchange_load", "exchange_create"):
+            result = exchange(name, args)
         else:
             result = actions.call(name, args, progress)
         if name in ("init", "appearance"):

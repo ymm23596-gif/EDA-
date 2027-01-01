@@ -196,6 +196,33 @@ dialog .stack button{white-space:normal;text-align:left;justify-content:start;li
 dialog .hits{max-height:51vh;overflow:auto;margin-top:12px}
 #toast{display:flex;align-items:center;background:var(--layer);border:1px solid var(--line2);border-radius:10px;position:fixed;bottom:26px;left:50%;transform:translateX(-50%);padding:12px 20px;z-index:8;box-shadow:0 10px 35px #0003;max-width:75vw;overflow-wrap:anywhere}
 #toast.fail{color:var(--danger)}
+.exchangeLayout{grid-template-columns:minmax(335px,.83fr) minmax(0,1.17fr)}
+.exchangeLayout .flush .panelTitle{padding:15px 18px;margin:0}
+#exchangeList{max-height:340px;overflow:auto}
+#exchangeList .empty{min-height:106px;padding:15px 18px;gap:6px}
+#exchangeList .empty .iconTile{display:none}
+#exchangeList button{width:100%;border-radius:0;border:0;border-top:1px solid var(--line);background:none;padding:14px 17px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;text-align:left}
+#exchangeList button:hover:not(:disabled){background:var(--layer)}
+#exchangeList button[aria-current=true]{background:var(--tint);box-shadow:inset 3px 0 var(--accent)}
+#exchangeList button span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+#exchangeList small{grid-column:2 / -1;overflow:hidden;text-overflow:ellipsis}
+.exchangeSteps{counter-reset:step;list-style:none;padding:0;margin:20px 0 0}
+.exchangeSteps li{counter-increment:step;position:relative;padding:0 0 20px 41px}
+.exchangeSteps li::before{content:counter(step);background:var(--tint);color:var(--accent);font-weight:650;position:absolute;left:0;top:0;display:grid;place-content:center;width:28px;height:28px;border-radius:50%}
+.exchangeSteps p{margin-top:4px;font-size:13px}
+#exchangeResult table{white-space:normal;overflow-wrap:anywhere}
+#exchangeResult td{vertical-align:top;min-width:72px}
+#exchangeResult .exchangeRequest{border-radius:8px;padding:13px 15px;margin:14px 0;background:var(--field);border:1px solid var(--line)}
+#exchangeResult .exchangeRequest p{white-space:pre-wrap;max-height:145px;overflow:auto;line-height:1.6}
+#exchangeResult .exchangeRequest code{display:block;color:var(--muted);margin-top:9px;font-size:12px;user-select:all}
+#exchangeResult .exchangeResponse{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+#exchangeResult .exchangeResponse p{margin:8px 0;white-space:pre-line}
+#exchangeResult .badge{max-width:100%}
+.exchangeLayout .footActions .link{font-size:12px}
+@media(max-height:740px){
+ aside nav{gap:3px}
+ aside nav button{padding-block:7px}
+}
 @media(max-width:1190px){
  :root{--rail:185px;--pad:22px;--gap:15px}
  aside button{padding-inline:10px;gap:10px}

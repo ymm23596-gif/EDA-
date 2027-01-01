@@ -125,6 +125,7 @@ INTEGRATION = (
     "case-163-studio-workbench",
     "case-164-studio-actions",
     "case-165-studio-window",
+    "case-166-file-exchange",
 )
 MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
 
