@@ -1,0 +1,96 @@
+{
+  "board": "ESP32-32E-DevKit",
+  "revision": "A01",
+  "source": "嘉立创 EDA 专业版 4.1.148 官方 CLI · 本地离线工程与脱敏异目录副本各重开复检",
+  "use": "仅设计评审",
+  "snapshot_date": "2027-01-02",
+  "file_exchange": true,
+  "additional_model_api_calls": 0,
+  "checks": {
+    "parts": 25,
+    "connected": 115,
+    "nets": 34,
+    "pads": 134,
+    "nc": 8,
+    "native_erc": 0,
+    "native_drc": 0,
+    "ratlines": 0,
+    "reopen_differences": 0,
+    "outline_mm": [
+      65,
+      40
+    ],
+    "holes_mm": [
+      3.2,
+      3.2,
+      3.2,
+      3.2
+    ],
+    "mask": "green",
+    "thickness_including_mask_mm": 1.5997,
+    "copper_layers": [
+      1,
+      15,
+      16,
+      2
+    ],
+    "planes": [
+      [
+        15,
+        "GND",
+        true
+      ],
+      [
+        16,
+        "3V3",
+        true
+      ]
+    ],
+    "segments": 608,
+    "vias": 72,
+    "widths_mil": {
+      "8": 397,
+      "10": 127,
+      "15": 58,
+      "18": 26
+    },
+    "silk_labels": 41,
+    "per_net_vias": {
+      "3V3": 8,
+      "EN": 4,
+      "GND": 13,
+      "IO0": 3,
+      "IO12": 1,
+      "IO13": 2,
+      "IO14": 1,
+      "IO15": 1,
+      "IO16": 1,
+      "IO17": 1,
+      "IO18": 3,
+      "IO19": 1,
+      "IO2": 1,
+      "IO21": 1,
+      "IO22": 2,
+      "IO23": 2,
+      "IO25": 1,
+      "IO26": 5,
+      "IO27": 2,
+      "IO32": 2,
+      "IO33": 3,
+      "IO34": 3,
+      "IO35": 2,
+      "IO36": 1,
+      "IO39": 3,
+      "IO4": 2,
+      "IO5": 1,
+      "RXD0": 1,
+      "TXD0": 1
+    }
+  },
+  "unverified": [
+    "PCB 泪滴与板厂 DFM",
+    "器件替代及装配工艺",
+    "Wi-Fi 发射时电源压降、温升和射频性能",
+    "仿真、烧录、样机及功能测试"
+  ]
+}
