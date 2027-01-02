@@ -9,6 +9,22 @@
   "rigor_level": "L2",
   "rigor_scope": "首个硬件工程，用户已确认",
   "stage": "ESP32 免 API Key 文件协作 A01 ECO-01 走线整理与异目录重开复检完成，限设计评审",
+  "documentation": {
+    "readme": "README.md",
+    "index": "docs/案例索引.md",
+    "acceptance": "docs/验收表.md",
+    "desktop": "docs/桌面工作台.md",
+    "sync_check": "src/sync_docs.py",
+    "public_designs": ["ESP32-32E-DevKit", "STM32F103C8T6", "STM32F103ZET6"],
+    "taishan4m": "ECO-10 复刻暂停，未完成整板验证，仅公开复核摘要和工具",
+    "tested_snapshot": {
+      "commit": "63fba2e",
+      "components": 100,
+      "isolated_cases_passed": 167,
+      "isolated_cases_total": 167,
+      "includes_optional_gui": false
+    }
+  },
   "esp32_review": {
     "mode": "file_exchange",
     "board": "ESP32-32E-DevKit",
@@ -544,7 +560,7 @@
     "elapsed_ms": null,
     "manual_interventions": null
   },
-  "updated_at": "2026-12-17T20:13:16+08:00",
+  "updated_at": "2027-01-02T12:20:57+08:00",
   "hardware_case": {
     "status": "修复重开叠层漂移并核验双板 ERC、DRC、飞线与 517 个端点",
     "route": "A",
@@ -803,6 +819,10 @@
   },
   "competition": {
     "video_url": null,
+    "video_status": "正式操作演示待参赛者本人录制发布",
+    "promo": "docs/宣传片/EDA-Promo.mp4",
+    "demo_script": "docs/视频脚本.md",
+    "scope": "hardware_runs 和 planned_cases 保留早期参赛记录。当前软件案例见案例索引，工程复核范围见验收表。",
     "public_http_status": 200,
     "hardware_runs": 0,
     "planned_cases": 105

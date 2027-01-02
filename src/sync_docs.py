@@ -60,6 +60,58 @@ def update_block(content, counts):
 
 
 def case_index(root, data, counts):
+    # 沿用原有的中文案例标题，未提供标题的早期脚本另取短名称。
+    titles = re.findall(
+        r"\[案例 \d+ · ([^\]]+)\]\(\.\./tests/(case-[^/]+)/run.py\)",
+        (root / "docs/版本沿革.md").read_text("utf8"),
+    )
+    by_name = {name: title for title, name in titles}
+    short = {
+        10: "模拟板外壳与开孔",
+        36: "主控与模块调度",
+        37: "发布与元件手册",
+        38: "状态和交接保护",
+        39: "离线器件目录",
+        40: "装配定位与改版对照",
+        52: "原理图画法与 NC",
+        53: "模型接口与平台隔离",
+        54: "助手接入与工具调用",
+        55: "多模型同题比较",
+        56: "模型工作台与 MCP",
+        57: "执行中切换委托",
+        58: "完工校验和仿真选择",
+        59: "ECO 影响范围",
+        60: "复核记录与异常恢复",
+        61: "多工况与故障演练",
+        62: "跨模块规则一致性",
+        63: "主控与提示词核对",
+        64: "测试点与导出核验",
+        79: "跨模块工程复核",
+        80: "工程改版差异",
+        92: "多板合单与备料",
+        93: "引脚反查与测点覆盖",
+        94: "批次读数统计与漂移",
+        95: "工作台与离线报告",
+        96: "信号计算",
+        97: "空间与安装尺寸",
+        98: "工厂与物料",
+        99: "独立工具换算",
+        100: "工作台目录与示例",
+        101: "工作台基础工具增强",
+        102: "信号误差与整帧峰值",
+        103: "空间边距与针序",
+        104: "备料工时与缺陷优先级",
+        105: "标识、网格与报文",
+        106: "工作台组合复核",
+        107: "电平、压降、储能与按键",
+        108: "突发、分区、干涉与选排",
+        109: "阻值、时钟、分流与时差",
+        110: "全体系清单与工作台示例",
+        111: "电气裕量与偏差",
+        112: "规划约束与精确选排",
+        113: "换算误差与时延",
+        114: "工作台版本对照",
+    }
     lines = [
         "# 功能与测试案例索引",
         "",
@@ -67,7 +119,7 @@ def case_index(root, data, counts):
         "",
         "[首页](../README.md) · [验收表](验收表.md) · [工程命令](工程命令参考.md) · [离线联查导航](报告/Taishan4M/全体系导航.html)",
         "",
-        "先查功能编号，再按编号搜索下方案例。每个案例只计一次，可以同时验证多个功能。"
+        "点击功能行中的案例号可跳到对应材料，再点下表的编号打开脚本。每个案例只计一次，可以同时验证多个功能。"
         "留存输出用于对照，安装情况、GUI 实操与实物结果需另行验证。",
         "",
         "在仓库根目录运行以下示例。第一条仅列计划，第二条在隔离目录运行所选检查。",
@@ -82,13 +134,15 @@ def case_index(root, data, counts):
         "| 编号 | 类别 | 名称与程序 | 直接及关联案例 |",
         "| --- | --- | --- | --- |",
     ]
-    for p in data["parts"]:
+    for p in sorted(data["parts"], key=lambda p: p["code"] != "M00"):
         code, label = p["code"], p["name"].replace("|", "／")
         spec = f"modules/{code}.md"
         if code == "M00":
             spec = "AGENTS.md"
         key = f"[{code}](../{spec})" if (root / spec).is_file() else code
-        ids = "、".join(name.split("-")[1] for name in p["cases"])
+        ids = "、".join(
+            f"[{n}](#case-{n})" for n in (s.split("-")[1] for s in p["cases"])
+        )
         lines.append(
             f"| {key} | {p['category']} | [{label}](../{p['source']}) | {ids} |"
         )
@@ -118,9 +172,10 @@ def case_index(root, data, counts):
             or label in {"输入说明", "输入"}
             or any(c in label for c in "[]|")
         ):
-            label = slug
+            label = by_name.get(name, slug)
+        label = short.get(int(num), label)
         lines.append(
-            f"| [{num}]({d}/run.py) | [{label}]({d}/输入说明.md) | [预期]({d}/预期结果.md) | [输出]({d}/实际输出/结果.json) |"
+            f'| <a name="case-{num}"></a>[{num}]({d}/run.py) | [{label}]({d}/输入说明.md) | [预期]({d}/预期结果.md) | [输出]({d}/实际输出/结果.json) |'
         )
     return "\n".join(lines) + "\n"
 
