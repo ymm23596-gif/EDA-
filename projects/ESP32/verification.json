@@ -46,13 +46,14 @@
         true
       ]
     ],
-    "segments": 608,
+    "segments": 397,
+    "routing_style_issues": 0,
     "vias": 72,
     "widths_mil": {
-      "8": 397,
-      "10": 127,
-      "15": 58,
-      "18": 26
+      "10": 87,
+      "8": 248,
+      "15": 43,
+      "18": 19
     },
     "silk_labels": 41,
     "per_net_vias": {
@@ -92,5 +93,31 @@
     "器件替代及装配工艺",
     "Wi-Fi 发射时电源压降、温升和射频性能",
     "仿真、烧录、样机及功能测试"
-  ]
+  ],
+  "eco_01": {
+    "baseline": "2f4ee2c",
+    "before": {
+      "segments": 608,
+      "total_straight_length_mm": 1139.077,
+      "en_sw1_segments": 30,
+      "en_longest_horizontal_mm": 13.1
+    },
+    "after": {
+      "segments": 397,
+      "total_straight_length_mm": 1131.727,
+      "en_sw1_segments": 4,
+      "en_longest_horizontal_mm": 28.6
+    },
+    "via_delta_mm": {
+      "IO25": [
+        0.15,
+        0
+      ],
+      "IO32": [
+        0,
+        -0.2
+      ]
+    },
+    "inspection": "官方 CLI 两次独立打开，逐层复查铜线方向、转角和连续台阶。长度为全部 LINE 中心线总长，不含过孔长度。"
+  }
 }
