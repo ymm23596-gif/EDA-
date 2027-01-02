@@ -283,3 +283,9 @@ dialog .hits{max-height:51vh;overflow:auto;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Local progress counts are reported by the active file task. */
 #exchangeStep progress{display:block;width:100%;height:12px;margin:8px 0;accent-color:#15977b}
+.designBuild{margin:14px 0;min-width:0}
+.designBuild .row{gap:10px;margin:10px 0}
+.designBuild input[type=file]{max-width:210px}
+.designBuild figure{margin:12px 0}
+.designBuild img{max-width:100%;height:auto;border-radius:8px}
+#designResult{overflow-wrap:anywhere;min-width:0}

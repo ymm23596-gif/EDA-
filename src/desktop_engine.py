@@ -63,7 +63,8 @@ def request(job, secret):
     return {
         "platform": provider,
         "model": reported or model,
-        "proposal": eda_agent.review(text),
+        "proposal": eda_agent.bind_design(eda_agent.review(text),
+            prompt.partition("\n用户问题\n")[2].partition("\n另有 redraw 提案")[0]),
     }
 
 

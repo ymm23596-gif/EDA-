@@ -112,6 +112,24 @@
           <div id="exchangeList"></div>
         </article>
       </div>
+      <article class="panel designBuild">
+        <div class="panelTitle"><h2>一句话生成评审板</h2><span class="fill"></span><span class="mini">本机运行 · 无需密钥</span></div>
+        <textarea rows="2" id="designText" maxlength="512" aria-label="一句话设计" placeholder="做一块 STM32F103C8T6 开发板，LED 每 500ms 闪烁，优化布线 3 轮"></textarea>
+        <div class="row wrap">
+          <button class="link" data-act="designLed">闪灯开发板</button><button class="link" data-act="designArt">金字塔艺板</button>
+          <button class="link" data-act="designMotor">电机手册卡</button>
+          <label>照片转丝印 <input type="file" id="designImage" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+        <div class="row wrap">
+          <select id="designMode" aria-label="生成模式"><option value="local">本机生成工程包</option><option value="native">专业版导入、检查和截图</option></select>
+          <input id="designJob" placeholder="修改时填任务编号" aria-label="已有任务编号" maxlength="16">
+          <button class="primary" data-act="designBuild">预览方案</button>
+          <button class="link" data-act="designSwap">换型提案</button>
+          <button class="link" data-act="designUndo">撤回上次修改</button>
+        </div>
+        <p class="mini">新建时留空编号。修改可输入“改成 200ms”，换型可输入“把 U1 换成 STM32F103ZET6”。专业版在新副本内运行。不会下单或烧录。</p>
+        <div id="designResult" aria-live="polite"></div>
+      </article>
       <article id="exchangeResult" class="panel result" aria-live="polite">
         <div class="panelTitle"><span class="iconTile" data-i="file"></span><h2>如何通过文件协作</h2></div>
         <ol class="exchangeSteps">

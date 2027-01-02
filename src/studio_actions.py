@@ -29,6 +29,10 @@ FIELDS = {
     "model_send": "ticket secret",
     "board_preview": "chip style rules",
     "board_run": "ticket",
+    "design_preview": "text job mode image",
+    "design_run": "ticket",
+    "design_undo": "job version",
+    "design_swap": "job text",
     "pipeline": "script pcb sch ticket",
 }
 
@@ -165,7 +169,7 @@ class Actions:
         if not isinstance(action, str) or action not in FIELDS:
             raise ValueError("未开放的桌面操作")
         # 即使新预览失败，也不允许复用此前预览的目标。
-        if action in ("model_preview", "board_preview"):
+        if action in ("model_preview", "board_preview", "design_preview"):
             self._pending.pop(action.split("_")[0], None)
         agent.mt.obj(args, FIELDS[action].split())
         for k, v in args.items():
@@ -175,6 +179,43 @@ class Actions:
                 continue
             if k == "rules" or not isinstance(v, str) or "\0" in v or len(v) > 500000:
                 raise ValueError("请检查本次操作的参数类型和长度")
+        if action.startswith("design_"):
+            import onepass
+            import base64
+
+            if action == "design_swap":
+                return onepass.proposal(args["job"], args["text"])
+            if action == "design_undo":
+                return onepass.undo(args["job"], args["version"])
+            if action == "design_preview":
+                if args["mode"] not in ("native", "local"):
+                    raise ValueError("未知模式")
+                photo = None
+                if args["image"]:
+                    data = base64.b64decode(args["image"], validate=True)
+                    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+                        raise ValueError("图片无效")
+                    photo = data
+                params = dict(
+                    text=args["text"],
+                    job=args["job"],
+                    native=args["mode"] == "native",
+                    photo=photo,
+                )
+                offer = onepass.plan(**params)
+                return self._offer(
+                    "design", dict(**params, approval=offer["approval"]), offer
+                )
+            result = onepass.build(
+                **self._consume("design", args["ticket"]), progress=progress
+            )
+            root = Path(result["path"])
+            result["images"] = {
+                name: base64.b64encode((root / name).read_bytes()).decode()
+                for name in ("sch1.png", "sch2.png", "pcb.png", "proof.png")
+                if (root / name).is_file()
+            }
+            return result
         if action == "init":
             return {
                 "catalog": agent.catalog(),

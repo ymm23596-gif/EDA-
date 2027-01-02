@@ -161,6 +161,11 @@ def gui():
         assert "圆角半径 2 mm" in fx.load(job_id)["task"]
         fx.progress(job_id, 1, 4, "M04", "图页读回")
         until('$("exchangeStep")?.innerText.includes("25%")')
+        query('designExample("金字塔艺板");designBuild();true')
+        until('modal.open&&!!$("yes")')
+        query('$("yes").click();true')
+        until('!busy&&!!lastDesign&&!!$("designResult").querySelector("img")')
+        assert "Design.epro2" in query("lastDesign.files")
         fx.respond(
             job_id,
             {

@@ -68,7 +68,7 @@ def build():
             )
         packages = out / "Lib/site-packages"
         packages.mkdir()
-        for dep in ("numpy", "shapely"):
+        for dep in ("numpy", "shapely", "PIL"):
             for directory in [
                 Path(sys.prefix) / "Lib/site-packages",
                 ROOT / ".local/m06-deps",
@@ -78,7 +78,7 @@ def build():
                 for part in [
                     directory / dep,
                     directory / (dep + ".libs"),
-                    *directory.glob(dep + "-*.dist-info"),
+                    *directory.glob(("pillow" if dep=="PIL" else dep) + "-*.dist-info"),
                 ]:
                     if part.is_dir():
                         shutil.copytree(

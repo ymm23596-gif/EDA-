@@ -195,6 +195,7 @@ def _check(payload, task):
         if not isinstance(proposal, dict):
             raise ValueError("提案应为 JSON 对象")
         review = agent.review(agent.pretty(proposal))
+        agent.bind_design(review,task)
         if review["tool"] == "redraw":
             chip = review["model_supplied_arguments"]["chip"]
             if chip not in task.upper() or "ESP32" in task.upper():

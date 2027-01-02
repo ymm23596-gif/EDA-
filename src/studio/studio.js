@@ -323,6 +323,39 @@ function outlineRequest(){
   }
   return "\n"+s;
 }
+let lastDesign=null;
+function designExample(value){
+  $("designText").value=value;$("designImage").value="";$("designJob").value="";
+}
+async function designPhoto(){
+  const f=$("designImage").files[0];
+  if(!f)return "";
+  if(f.size>16000000 || !["image/png","image/jpeg","image/webp"].includes(f.type))throw Error("请选择 16 MB 以内的 PNG、JPEG 或 WebP");
+  const bmp=await createImageBitmap(f);
+  const c=document.createElement("canvas"),s=Math.min(1,300/bmp.width,300/bmp.height);
+  c.width=Math.max(1,Math.round(bmp.width*s));c.height=Math.max(1,Math.round(bmp.height*s));
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);bmp.close();
+  return c.toDataURL("image/png").split(",")[1];
+}
+async function designBuild(){
+  await task("生成评审方案","designResult",async()=>{
+    const image=await designPhoto(),txt=val("designText")||(image?"照片艺板":"");
+    if(!txt || (val("secret")&&txt.includes(val("secret"))))throw Error("请填写需求并移除密钥");
+    const o=await request("design_preview",{job:val("designJob"),text:txt,mode:val("designMode"),image});
+    const spec=o.spec;
+    const body=entry("模式",o.native?"专业版独立副本":"本机评审草案")+
+      (o.mcu?entry("板型",o.mcu+" · "+o.size_mm.join(" × ")+" mm")+entry("稳压器",o.regulator)+
+      entry("试跑",spec.logic==="button"?"按下亮灯":"每 "+spec.ms+" ms 翻转")+entry("数量",spec.quantity)+note(o.note):
+      note(spec.outline||spec.card.package))+raw(o.changed,"查看全部参数变化")+note(o.scope);
+    $("designResult").innerHTML=body;
+    if(!await confirmBox("核对本次生成范围",body,"生成新版本"))return;
+    const r=await request("design_run",{ticket:o.ticket});
+    lastDesign=r;$("designJob").value=r.job;$("designImage").value="";
+    $("designResult").innerHTML=entry("任务编号",r.job)+entry("版本目录",r.path)+
+      raw(r.changed,"参数变化")+raw(r.files,"产物变化")+raw(r.native||spec.card||spec,"复核与任务参数")+
+      Object.entries(r.images).map(([n,v])=>'<figure><img alt="'+esc(n)+'" src="data:image/png;base64,'+v+'"><figcaption>'+esc(n)+'</figcaption></figure>').join("");
+  });
+}
 async function exchangeCreate(){
   const args={module:val("exchangeModule"),task:val("exchangeBrief")};
   if(!args.task)throw Error("请先填写本次文件任务的需求");
@@ -386,6 +419,9 @@ function summarize({display_tables=[],...result},readOnly=false){
       html+='<p>'+esc(row.title)+'</p>'+table(row.columns,row.rows);
       if(row.total>row.rows.length)html+=note("共 "+row.total+" 行，请展开原始数据查看全部结果。");
     }
+  }else if(r.tool==="design"){
+    html+=entry("待核对需求",r.model_supplied_arguments.text)+raw(r.local_result,"查看参数与范围");
+    if(!readOnly)html+='<button class="primary" data-design-proposal="'+esc(r.model_supplied_arguments.text)+'">带入评审板草稿</button>';
   }else if(r.tool==="redraw"){
     const a=r.model_supplied_arguments;
     html+=entry("样板","STM32F103"+a.chip)+entry("画法",a.style);
@@ -726,6 +762,18 @@ const commands={
   format:()=>{const v=val("reply");JSON.parse(v);$("reply").value=indentJSON(v)},
   clearReply:async()=>{if(val("reply")&&await confirmBox("清空助手回复","<p>将清空当前回复草稿。</p>","清空")){$("reply").value="";$("reply").oninput()}},
   review:accept,sample:reviewSample,examples,
+  designLed:()=>designExample("做一块 STM32F103C8T6 开发板，LED 每 500ms 闪烁，优化布线 3 轮"),
+  designArt:()=>designExample("画一个埃及金字塔艺板"),designMotor:()=>designExample("电机驱动 1A"),
+  designBuild,
+  designSwap:()=>task("核对换型","designResult",async()=>{
+    const r=await request("design_swap",{job:val("designJob"),text:val("designText")});
+    $("designResult").innerHTML=entry(r.ref,r.old+" → "+r.new)+note(r.mode)+raw(r,"引脚和复核内容");
+  }),
+  designUndo:()=>task("撤回版本","designResult",async()=>{
+    if(!lastDesign||lastDesign.job!==val("designJob"))throw Error("只能撤回本窗口刚完成的修改");
+    lastDesign=await request("design_undo",{job:lastDesign.job,version:lastDesign.version});
+    $("designResult").innerHTML=entry("已恢复",lastDesign.path);
+  }),
   exchangeFromTask:()=>exchangeDraft(),exchangeDraft:()=>exchangeDraft(),exchangeCreate,exchangeRefresh,
   exchangeReload:()=>exchangeOpen(exchangeCurrent.id),exchangeCopy:()=>copyText(exchangeCurrent.instruction),
   exchangeReuse:()=>exchangeDraft(exchangeCurrent),
@@ -769,6 +817,7 @@ async function click(e){
   if(a.chip)selectChip(a.chip);
   if(a.view){view=a.view;await loadArt()}
   if(a.tab)tab(a.tab);
+    if(a.designProposal){go("exchange");designExample(a.designProposal);$("designText").focus()}
   if(a.chipProposal){
     selectChip(a.chipProposal);$("style").value=a.styleProposal;styleChanged();
     go("board");tab("ref");await previewBoard();

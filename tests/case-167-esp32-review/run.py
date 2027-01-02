@@ -89,17 +89,30 @@ for net, layer, expected_fault in (("EN", 1, False), ("IO0", 1, True), ("EN", 2,
 from board_review import power, connectors, review
 
 parts = {"U9": ("MT3608", ""), "U8": ("DW01A", ""), "R2": ("", "0R")}
-example = {"U9": {"1":"X","4":"IN"}, "L8":{"1":"X","2":"OUT"},
-           "D6":{"1":"X","2":"OUT"}, "U8":{"2":"P","6":"G"}, "R2":{"1":"G","2":"P"}}
+example = {
+    "U9": {"1": "X", "4": "IN"},
+    "L8": {"1": "X", "2": "OUT"},
+    "D6": {"1": "X", "2": "OUT"},
+    "U8": {"2": "P", "6": "G"},
+    "R2": {"1": "G", "2": "P"},
+}
 assert len(power(parts, example)) == 3
 example["L8"]["2"] = "IN"
 example["R2"]["2"] = "Q"
 assert not power(parts, example)
-rect = ["R",0,100,200,100,0,0]
-plug = {"layerId":1, "angle":90, "x":10, "y":50}
+rect = ["R", 0, 100, 200, 100, 0, 0]
+plug = {"layerId": 1, "angle": 90, "x": 10, "y": 50}
+
+
 def direction():
-    return connectors({("COMPONENT","a"):plug}, {"a":{"Designator":"J1","Footprint":"c"}},
-                      {"c":"USB-C-SMD_CQ-USB-TYPE-C"}, rect)["J1"]
+    return connectors(
+        {("COMPONENT", "a"): plug},
+        {"a": {"Designator": "J1", "Footprint": "c"}},
+        {"c": "USB-C-SMD_CQ-USB-TYPE-C"},
+        rect,
+    )["J1"]
+
+
 assert "疑似" in direction()
 plug["angle"] = 270
 assert "疑似" not in direction()
@@ -114,5 +127,54 @@ if samples.exists():
     assert battery["pad_records"] == 93 and len(battery["power_review"]) == 4
     assert mcu["via_sizes_mm"]["0.45/0.20"] == 13 and len(mcu["pages"]) == 8
     assert mcu["off_axis_raw"]["at_least_0.01_mm"] == 438
-    assert all("疑似" in mcu["connectors"][r] for r in ["J2","J4"])
+    assert all("疑似" in mcu["connectors"][r] for r in ["J2", "J4"])
+import tempfile
+from unittest.mock import patch
+import onepass as op
+import manual_blocks as blocks
+
+reject(blocks.require_capacity, 1000, 500)
+reject(blocks.require_capacity, True, 500)
+reject(op.parse, "开发板 XYZ12345")
+reject(op.parse, "ESP32 1A")
+reject(op.parse, "ESP32 删除旧工程")
+assert op.parse("电机驱动 1A")["card"]["sense_ohm"] == 0.2
+assert op.parse("快充取电")["card"]["pins"][16] == "VBUS_EN_SNK"
+assert op.parse("蓝牙开发板")["chip"] == "ESP32"
+with (
+    tempfile.TemporaryDirectory(dir=root / ".local") as tmp,
+    patch("onepass.base", return_value=Path(tmp)),
+):
+
+    def create(text, job=""):
+        offer = op.plan(text, job)
+        return op.build(text, offer["approval"], job, progress=lambda _: None)
+
+    reject(op.build, "ESP32", "invalid")
+    art = create("金字塔艺板")
+    assert not art["release"] and "bom.csv" not in art["files"]
+    png = (Path(art["path"]) / "proof.png").read_bytes()
+    token = op.plan("照片艺板", photo=png)["approval"]
+    photo = op.build("照片艺板", token, "", False, png, lambda _: None)
+    assert op.read(Path(photo["path"]) / "review.json")["strokes"] > 100
+    for name in ("C8T6", "ZET6", "ESP32"):
+        first = create(name + " 开发板，闪灯，优化布线 3轮")
+        d = Path(first["path"])
+        assert op.read(d / "order-review.json")["submitted"] is False
+        assert len(op.read(d / "review.json")["routing"]) == 4
+        assert "{{" not in (d / "try.html").read_text("utf8")
+        job = first["job"]
+        reject(op.proposal, job, "把U1换成BAD000")
+        if name == "C8T6":
+            assert op.proposal(job, "把U1换成STM32F103ZET6")["pin_count"] == 144
+        before = op.plan("改成 200ms", job)
+        second = create("改成按键点亮", job)
+        assert (Path(second["path"]) / "Design.epro2").read_bytes() == (
+            d / "Design.epro2"
+        ).read_bytes()
+        reject(op.build, "改成 200ms", before["approval"], job)
+        reject(op.undo, job, first["version"])
+        assert op.undo(job, second["version"])["version"] == first["version"]
+        (d / "logic.json").write_bytes(b"{}")
+        reject(op.current, job)
 print(json.dumps({"passed": True, "online_calls": 0, "eda_writes": 0}))

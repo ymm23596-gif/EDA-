@@ -102,7 +102,10 @@ def prompt(module, task):
         + """
 另有 redraw 提案，仅在用户明确指定公开 STM32 样板和画法时可选，参数只能为 chip 和 style。
 chip 只可选 C8T6 或 ZET6，style 只可选 标签画法、传统画法、标签画法+传统画法 或 随便。
-只在新副本重绘原理图，保留原 PCB。提案不等于执行，禁止附带路径、代码或授权字段。"""
+只在新副本重绘原理图，保留原 PCB。提案不等于执行，禁止附带路径、代码或授权字段。
+新建开发板或艺板还可返回 tool="design"，arguments 仅含 text 一句规范需求，questions 必须为空。
+可用 STM32F103C8T6、STM32F103ZET6、ESP32 的按键或闪灯模板，或金字塔、行星艺板。
+示例为“ESP32 开发板，LED 每 300ms 闪烁”。保留需求中的电流和数量，不能丢弃未支持的要求，缺项则提问。"""
     )
 
 
@@ -110,6 +113,17 @@ def review(text):
     if len(text) > 500000:
         raise ValueError("输入超过 50 万字符")
     data = mt.decode(text)
+    if isinstance(data,dict) and data.get("tool")=="design":
+        from onepass import plan
+        mt.obj(data,("summary","questions","tool","arguments"))
+        args=data["arguments"]
+        mt.obj(args,("text",))
+        if not isinstance(args["text"],str) or data["questions"]!=[]:
+            raise ValueError("设计提案有待确认项")
+        proposal=plan(args["text"])
+        proposal.pop("approval")
+        result=mt.answer(pretty(dict(data,tool="none",arguments={})))
+        return dict(result,tool="design",model_supplied_arguments=args,local_result=proposal)
     if isinstance(data, dict) and data.get("tool") == "redraw":
         mt.obj(data, ("summary", "questions", "tool", "arguments"))
         a = data["arguments"]
@@ -132,6 +146,14 @@ def review(text):
             },
         )
     return mt.answer(text)
+
+
+def bind_design(review,task):
+    if review.get("tool")=="design":
+        from onepass import parse
+        if parse(task)!=review["local_result"]["spec"]:
+            raise ValueError("提案改变了原需求中的参数或范围，停止交接")
+    return review
 
 
 def main():

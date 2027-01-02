@@ -160,7 +160,7 @@ def handle(actions, raw, send):
     def progress(text):
         send({"type": "progress", "id": key, "message": str(text)[:520]})
 
-    protected = name in ("board_run", "pipeline", "model_send", "setup", "exchange_create")
+    protected = name in ("board_run", "pipeline", "model_send", "setup", "exchange_create","design_run","design_undo")
     if protected:
         send({"type": "busy", "value": True})
     try:

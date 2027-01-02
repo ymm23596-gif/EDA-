@@ -51,6 +51,12 @@ def copy_inputs(root, target):
                     copy(base / name)
     for name in ("projects", "exports", ".local", ".eda-master/local"):
         (target / name).mkdir(parents=True, exist_ok=True)
+    # Only the four tracked declaration files, never local design folders.
+    for name in ("STM32/parts.json","STM32/C8T6.json","STM32/ZET6.json","ESP32/stock.csv"):
+        declaration=root/"projects"/name
+        if declaration.is_file():
+            plain(declaration.parent)
+            copy(declaration)
 
 
 def run_case(folder, env, timeout, cwd=ROOT):
