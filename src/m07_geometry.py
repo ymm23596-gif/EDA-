@@ -9,6 +9,7 @@ from shapely import LineString, Point, STRtree, union_all
 from m02 import number, text_value
 from m05 import positive
 from m06_geometry import polygon, xy
+from routing_style import defects
 
 MIL = 0.0254
 EPS = 1e-7
@@ -152,11 +153,17 @@ class Geometry:
             pads[k] = p
             root(k)
             self.add(n, k[0], Point(k[1:]), positive(p["width"], "盘宽"), "pad", {k})
+        straight, curves, via_nodes = [], [], set()
         for t in net["tracks"]:
             layer = t["layer"]
             a, b = [node(layer, t[key]) for key in ("a", "b")]
             path, length, radius, dirs = segment(t)
             w = t["width"]
+            row = [layer, *a[1:], *b[1:], w]
+            if radius is None:
+                straight.append(row)
+            else:
+                curves.append([*row, float(t["angle"])])
             neck = t.get("neck")
             if neck:
                 ref = neck["ref"]
@@ -246,6 +253,7 @@ class Geometry:
                 k = node(i, v["xy"])
                 self.add(n, i, center, d, "via", {k})
                 if k in pads or k in rays:
+                    via_nodes.add(k)
                     touched.append(k)
             if len(touched) < 2:
                 issues.append(f"{n} 悬空过孔")
@@ -281,6 +289,8 @@ class Geometry:
                     len(neighbours) == 2 and (dot >= -EPS or (fast(spec) and dot > -1 + EPS))
                 ):
                     issues.append(f"{n} 直角、锐角或高速转角不相切")
+        for issue in defects(n, straight, curves, terminals=set(pads) | via_nodes):
+            issues.append(f"{n} L{issue['layer']} ({issue['x']},{issue['y']}) {issue['problem']}")
         return connected, total
 
     def spacing(self, routes):

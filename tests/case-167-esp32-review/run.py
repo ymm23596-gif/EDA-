@@ -10,6 +10,7 @@ from esp32.audit import expected, verify_endpoints
 from esp32.stack import verify, TARGET
 from esp32.layout import layout
 from esp32.frame import fit_sheet
+from routing_style import defects, inspect_routes
 import studio_transport as rpc
 
 
@@ -60,4 +61,29 @@ assert all(
 )
 reject(rpc.artwork, "ESP32", "../pcb")
 reject(rpc.artwork, "ESP32", "native")
+
+
+def walk(*points):
+    return [(1, *a, *b, 0.2) for a, b in zip(points, points[1:])]
+
+
+# 打散线段、翻转端点、把直段拆成两条，都不能掩盖台阶。
+steps = walk((0, 0), (4, 0), (7, 3), (10, 3), (15, 3), (18, 6), (22, 6))
+steps[2] = (1, 10, 3, 7, 3, 0.2)
+shuffled = steps[2:] + steps[:2]
+assert [e["problem"] for e in defects("EN", shuffled)] == ["连续台阶"]
+assert not defects("EN", steps, terminals={(1, 7, 3)})
+assert not defects("EN", steps + walk((10, 3), (10, 7)))
+assert not defects("EN", walk((0, 0), (4, 4), (11, 4), (13, 6), (13, 8)))
+assert defects("EN", walk((0, 0), (8, 1)))
+assert defects("EN", walk((0, 0), (2, 0), (2, 2)), terminals={(1, 2, 0)})
+legs = walk((0, 0), (2, 0)) + walk((3, 1), (3, 3))
+assert not defects("EN", legs, [(1, 2, 0, 3, 1, 0.2, 90)])
+assert not defects("EN", legs, [(1, 3, 1, 2, 0, 0.2, -90)])
+assert defects("EN", legs, [(1, 2, 0, 3, 1, 0.2, -90)])
+
+# 共线合并后，铜线中间的同层同网焊盘仍是实际端子。异网和异层不能分断路径。
+for net, layer, expected_fault in (("EN", 1, False), ("IO0", 1, True), ("EN", 2, True)):
+    contacts = {"U1": [["1", net, 12.5, 3, 0, [], layer]]}
+    assert bool(inspect_routes({"EN": {"lines": steps}}, contacts)) == expected_fault
 print(json.dumps({"passed": True, "online_calls": 0, "eda_writes": 0}))

@@ -4,6 +4,7 @@ from collections import Counter
 import json
 from native_checks import board_delta, pcb_readback, ratlines, records, require
 from m18_facts import net_map
+from routing_style import inspect_routes
 from .layout import layout
 from .stack import MIL, verify
 from .design import circuit
@@ -99,6 +100,8 @@ def check(before, after, sch, sheets, pads, uuid):
         ),
         "走线层、遗留避让区或线宽",
     )
+    style = inspect_routes(v["routes"], pads)
+    require(not style, f"走线风格异常 {style[:3]}")
     plan = silk(pads, vias)
 
     def printed(b):
@@ -155,6 +158,7 @@ def check(before, after, sch, sheets, pads, uuid):
         copper_layers=[1, 15, 16, 2],
         planes=v["planes"],
         segments=len(lines),
+        routing_style_issues=len(style),
         vias=len(vias),
         widths_mil=dict(Counter(q["width"] for q in lines)),
         silk_labels=len(plan["labels"]),
