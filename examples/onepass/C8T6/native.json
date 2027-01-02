@@ -1,0 +1,13 @@
+{
+  "erc": [],
+  "drc": [],
+  "ratlines": 0,
+  "net_match": true,
+  "release": false,
+  "clear": true,
+  "images": [
+    "sch1.png",
+    "sch2.png",
+    "pcb.png"
+  ]
+}

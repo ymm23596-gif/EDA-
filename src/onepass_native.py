@@ -33,6 +33,7 @@ def check(folder, art, progress=print):
         for cls, method, count in [
             ("SYS_FileManager", "importProjectByProjectFile", 4),
             ("DMT_EditorControl", "getCurrentRenderedAreaImage", 1),
+            ("PCB_Document", "zoomToBoardOutline", 0),
         ]:
             doc = ca.cli("doc", "api", "--class-name", cls, "--method-name", method)
             if not doc["returns"] or not sum(
@@ -109,6 +110,7 @@ def check(folder, art, progress=print):
                 if pcb:
                     code = (
                         code[: code.index("const r=")]
+                        + "await eda.pcb_Document.zoomToBoardOutline();\n"
                         + code[code.index("await new Promise") :]
                     )
                 from PIL import Image, ImageChops
@@ -145,6 +147,8 @@ def check(folder, art, progress=print):
                 temp.rename(path)
                 captures.append(path.name)
                 progress("画布已保存 " + path.name)
+                if hasattr(progress, "capture"):
+                    progress.capture(path)
             if art:
                 result = {
                     "art_only": True,

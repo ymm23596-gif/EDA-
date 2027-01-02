@@ -4,6 +4,30 @@ from math import cos, sin, pi, sqrt
 from pathlib import Path
 
 
+def vectors(lines):
+    """An agent can supply only numeric silk segments, never arbitrary EDA objects."""
+    if not isinstance(lines, list) or not 1 <= len(lines) <= 400:
+        raise ValueError("请提供 1 至 400 段艺板线稿")
+    for line in lines:
+        if (
+            not isinstance(line, list)
+            or len(line) != 5
+            or any(type(n) not in (int, float) for n in line)
+        ):
+            raise ValueError("线稿必须为五个数值")
+        x, y, u, v, w = line
+        if not (
+            2 <= x <= 78
+            and 2 <= u <= 78
+            and 2 <= y <= 48
+            and 2 <= v <= 48
+            and 0.16 <= w <= 1.5
+            and (x - u) ** 2 + (y - v) ** 2 >= 0.01
+        ):
+            raise ValueError("线稿坐标、宽度或长度不合规")
+    return lines
+
+
 def scene(kind, photo=None):
     paths = []
 

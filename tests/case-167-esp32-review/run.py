@@ -137,6 +137,33 @@ reject(blocks.require_capacity, 1000, 500)
 reject(blocks.require_capacity, True, 500)
 reject(op.parse, "开发板 XYZ12345")
 reject(op.parse, "ESP32 1A")
+reject(op.parse, "艺板线稿[[0,2,30,30,1]]")
+reject(op.parse, "艺板线稿[[10,10,30,30,3]]")
+import eda_agent
+
+vector = eda_agent.review(
+    json.dumps(
+        dict(
+            summary="线稿",
+            questions=[],
+            tool="design",
+            arguments=dict(text="艺板线稿[[10,10,30,30,0.4]]"),
+        )
+    )
+)
+assert eda_agent.bind_design(vector, "雪山艺板")["tool"] == "design"
+reject(eda_agent.bind_design, vector, "ESP32开发板")
+reply = eda_agent.review(
+    json.dumps(
+        dict(
+            summary="开发板",
+            questions=[],
+            tool="design",
+            arguments=dict(text="ESP32 100mA"),
+        )
+    )
+)
+reject(eda_agent.bind_design, reply, "ESP32 1A")
 reject(op.parse, "ESP32 删除旧工程")
 assert op.parse("电机驱动 1A")["card"]["sense_ohm"] == 0.2
 assert op.parse("快充取电")["card"]["pins"][16] == "VBUS_EN_SNK"

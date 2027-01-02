@@ -1,0 +1,25 @@
+{
+  "release": false,
+  "paid": false,
+  "submitted": false,
+  "quantity": 1,
+  "design_sha256": "ed28ccd0f0785ba9989f26365ea9714ab172e7277aa5ecfb431b5de6642a2eb0",
+  "pcb_mm": [
+    65.0,
+    45.0
+  ],
+  "copper_layers": 4,
+  "native_clear": true,
+  "style_flags": {
+    "非水平、垂直或 45°": 72,
+    "直角、锐角或折返": 15,
+    "连续台阶": 19
+  },
+  "next": [
+    "M08 核对叠层、板厂工艺与装配",
+    "M09 复核检查记录与布线候选",
+    "S10 核对供电负载、热与保护",
+    "M11 选择同版本制造文件并确认物料库存、MOQ、包装和报价",
+    "用户最终确认打样、数量、地址与付款，不自动提交"
+  ]
+}

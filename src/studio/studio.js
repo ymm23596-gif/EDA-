@@ -89,6 +89,10 @@ function request(action,args={}){
   });
 }
 function receive({data:m}){
+  if(m.type==="design_image"&&pending.has(m.id)){
+    const img=document.createElement("img");img.alt=m.label;
+    img.src="data:image/png;base64,"+m.png;$("designResult").append(img);return;
+  }
   if(m.type==="progress"){text("activity",m.message);record(m.message);return}
   if(m.type==="error"&&!m.id){
     for(const item of pending.values())item.reject(Error(m.error));

@@ -1,0 +1,37 @@
+{
+  "led": "PB0",
+  "button": "PA0",
+  "columns": [
+    "ms",
+    "pressed",
+    "LED"
+  ],
+  "states": [
+    [
+      0,
+      false,
+      false
+    ],
+    [
+      499,
+      true,
+      false
+    ],
+    [
+      500,
+      true,
+      true
+    ],
+    [
+      1000,
+      false,
+      false
+    ],
+    [
+      2500,
+      false,
+      true
+    ]
+  ],
+  "scope": "主机逻辑模型，未编译和烧录。ESP32 的 IO0 兼作启动脚，复位时松开按键。"
+}

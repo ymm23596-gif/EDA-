@@ -160,6 +160,13 @@ def handle(actions, raw, send):
     def progress(text):
         send({"type": "progress", "id": key, "message": str(text)[:520]})
 
+    if name=="design_run":
+        def capture(path):
+            if path.name in ("sch1.png","sch2.png","pcb.png") and path.stat().st_size<2000000:
+                send({"type":"design_image","id":key,"label":path.name,
+                      "png":base64.b64encode(path.read_bytes()).decode("ascii")})
+        progress.capture=capture
+
     protected = name in ("board_run", "pipeline", "model_send", "setup", "exchange_create","design_run","design_undo")
     if protected:
         send({"type": "busy", "value": True})

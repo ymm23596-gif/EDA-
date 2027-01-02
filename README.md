@@ -1,5 +1,7 @@
 # EDA 智绘大师
 
+**[一句话生成评审板与艺板](docs/一句话评审板.md)** · 在工作台「文件协作」输入“做一块 STM32F103C8T6 开发板，LED 每 500ms 闪烁，优化布线 3 轮”。可查看原理图与 PCB、试跑灯和按键逻辑、整理 BOM 与采购草单、提出换型并撤回修改。当前支持三种板型和指示灯区域局部优化。[查看实操板图](examples/onepass/C8T6/pcb.png) · [金字塔艺板](examples/onepass/Giza.png)。示例仅供评审。
+
 **[WorkBuddy 实操复核与四份示例](examples/workbuddy-20270102/README.md)** · STM32H7 半成品和 18650 升压板展示如何复核分框、接口、布线和供电路径。仅供复盘，请勿据此打样或上电。已有单板工程可执行 `python -B -X utf8 src/board_review.py "工程.epro2"`。新任务的板框、进度与布线权限见[工作台说明](docs/桌面工作台.md)。
 
 **本地桌面客户端 + AI Agent + 开源工具集**

@@ -105,6 +105,8 @@ chip 只可选 C8T6 或 ZET6，style 只可选 标签画法、传统画法、标
 只在新副本重绘原理图，保留原 PCB。提案不等于执行，禁止附带路径、代码或授权字段。
 新建开发板或艺板还可返回 tool="design"，arguments 仅含 text 一句规范需求，questions 必须为空。
 可用 STM32F103C8T6、STM32F103ZET6、ESP32 的按键或闪灯模板，或金字塔、行星艺板。
+用户明确要其它主题的艺板时，可创作原创线稿。text 为“艺板线稿”后接 JSON 数组，每段 [x1,y1,x2,y2,宽度]。
+左上为原点，单位 mm，x 在 2 至 78，y 在 2 至 48，宽 0.16 至 1.5，最多 400 段，仅装饰丝印。
 示例为“ESP32 开发板，LED 每 300ms 闪烁”。保留需求中的电流和数量，不能丢弃未支持的要求，缺项则提问。"""
     )
 
@@ -113,17 +115,20 @@ def review(text):
     if len(text) > 500000:
         raise ValueError("输入超过 50 万字符")
     data = mt.decode(text)
-    if isinstance(data,dict) and data.get("tool")=="design":
+    if isinstance(data, dict) and data.get("tool") == "design":
         from onepass import plan
-        mt.obj(data,("summary","questions","tool","arguments"))
-        args=data["arguments"]
-        mt.obj(args,("text",))
-        if not isinstance(args["text"],str) or data["questions"]!=[]:
+
+        mt.obj(data, ("summary", "questions", "tool", "arguments"))
+        args = data["arguments"]
+        mt.obj(args, ("text",))
+        if not isinstance(args["text"], str) or data["questions"] != []:
             raise ValueError("设计提案有待确认项")
-        proposal=plan(args["text"])
+        proposal = plan(args["text"])
         proposal.pop("approval")
-        result=mt.answer(pretty(dict(data,tool="none",arguments={})))
-        return dict(result,tool="design",model_supplied_arguments=args,local_result=proposal)
+        result = mt.answer(pretty(dict(data, tool="none", arguments={})))
+        return dict(
+            result, tool="design", model_supplied_arguments=args, local_result=proposal
+        )
     if isinstance(data, dict) and data.get("tool") == "redraw":
         mt.obj(data, ("summary", "questions", "tool", "arguments"))
         a = data["arguments"]
@@ -148,10 +153,17 @@ def review(text):
     return mt.answer(text)
 
 
-def bind_design(review,task):
-    if review.get("tool")=="design":
+def bind_design(review, task):
+    if review.get("tool") == "design":
         from onepass import parse
-        if parse(task)!=review["local_result"]["spec"]:
+
+        if review["local_result"]["spec"].get("theme") == "vector":
+            if "艺板" not in task or any(
+                word in task for word in ("供电", "烧录", "下单", "电路", "接线")
+            ):
+                raise ValueError("仅限明确的装饰艺板任务")
+            return review
+        if parse(task) != review["local_result"]["spec"]:
             raise ValueError("提案改变了原需求中的参数或范围，停止交接")
     return review
 

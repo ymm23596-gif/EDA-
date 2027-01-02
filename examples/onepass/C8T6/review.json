@@ -1,0 +1,161 @@
+{
+  "release": false,
+  "components": 35,
+  "layers": [
+    1,
+    2,
+    15,
+    16
+  ],
+  "pages": [
+    {
+      "anchors": 30,
+      "frames": 6,
+      "inside": 30
+    },
+    {
+      "anchors": 5,
+      "frames": 3,
+      "inside": 5
+    }
+  ],
+  "schematic_pcb_ref_delta": [],
+  "named_nets": 47,
+  "pad_records": 166,
+  "pins_checked": 163,
+  "power_review": [],
+  "connectors": {
+    "J1": "人工核对",
+    "J2": "人工核对",
+    "J3": "人工核对",
+    "J4": "人工核对",
+    "J5": "人工核对"
+  },
+  "rectangle_mm": [
+    65.0,
+    45.0
+  ],
+  "pours": [
+    [
+      15,
+      "GND"
+    ],
+    [
+      16,
+      "3V3"
+    ]
+  ],
+  "explicit_teardrops": 0,
+  "via_sizes_mm": {
+    "0.64/0.30": 86
+  },
+  "lines": 863,
+  "pad_centres_included": false,
+  "off_axis_raw": {
+    "under_0.01_mm": 72
+  },
+  "within_2mm_of_64plus_pad_part": null,
+  "route_flags": {
+    "非水平、垂直或 45°": 72,
+    "直角、锐角或折返": 15,
+    "连续台阶": 19
+  },
+  "samples_mil": [
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 1502.1,
+      "y": 393.7,
+      "problem": "非水平、垂直或 45°"
+    },
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 1535.433,
+      "y": 496.065,
+      "problem": "非水平、垂直或 45°"
+    },
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 504.5,
+      "y": 1220.5,
+      "problem": "非水平、垂直或 45°"
+    },
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 2229.5,
+      "y": 128,
+      "problem": "非水平、垂直或 45°"
+    },
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 2037.5,
+      "y": 629.9,
+      "problem": "非水平、垂直或 45°"
+    },
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 2129.1,
+      "y": 1338.6,
+      "problem": "非水平、垂直或 45°"
+    },
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 2057.0855,
+      "y": 649.608,
+      "problem": "非水平、垂直或 45°"
+    },
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 755.907,
+      "y": 767.718,
+      "problem": "直角、锐角或折返"
+    },
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 1501.9685,
+      "y": 393.703,
+      "problem": "直角、锐角或折返"
+    },
+    {
+      "net": "3V3",
+      "layer": 1,
+      "x": 1535.433,
+      "y": 496.065,
+      "problem": "直角、锐角或折返"
+    }
+  ],
+  "limits": "仅抽查已知封装、有限电源模式和显式图元。分框只查锚点，需看图。不能替代 ERC、DRC、手册、装配及上电验证。",
+  "routing": [
+    {
+      "segments": 5,
+      "mm": 5.5876,
+      "method": "seed"
+    },
+    {
+      "method": "45° LED_A",
+      "segments": 3,
+      "mm": 5.5862,
+      "improved": true
+    },
+    {
+      "method": "45° LED_A",
+      "segments": 3,
+      "mm": 5.583,
+      "improved": true
+    },
+    {
+      "method": "45° LED_A",
+      "segments": 3,
+      "mm": 5.582,
+      "improved": true
+    }
+  ]
+}

@@ -70,6 +70,16 @@ def current(job):
 
 def parse(text, prior=None, photo=False):
     s = text.strip().upper()
+    if s.startswith("艺板线稿") and len(s) <= 16000 and not photo and not prior:
+        from artwork_board import vectors
+
+        lines = vectors(json.loads(s[4:]))
+        return dict(
+            kind="art",
+            theme="vector",
+            strokes=lines,
+            outline=f"80 × 50 mm，{len(lines)} 段模型线稿，仅顶层丝印",
+        )
     if not 0 < len(s) <= 512 or re.search(
         r"烧录|支付|下单|覆盖|删除|上传|执行脚本|[<>{};$]", s
     ):
@@ -547,7 +557,7 @@ def build(text, approval, job="", native=False, photo=None, progress=print):
         if art:
             from artwork_board import scene, proof
 
-            paths = scene(spec["theme"], photo)
+            paths = spec.get("strokes") or scene(spec["theme"], photo)
             proof(paths, folder / "proof.png")
             check = circuit_pack.generate(
                 folder / "Design.epro2", None, {}, artwork=paths
