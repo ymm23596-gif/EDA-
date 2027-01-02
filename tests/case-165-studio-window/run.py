@@ -103,7 +103,7 @@ def gui():
         raise AssertionError("窗口没有返回测试结果")
 
     def until(expr):
-        for _ in range(28):
+        for _ in range(48):
             if query(expr):
                 return
             time.sleep(0.15)
@@ -148,7 +148,9 @@ def gui():
         query('go("task");true')
         capture("task")
         query(
-            'go("exchange");$("exchangeBrief").value="ESP32 本地协作演示";exchangeCreate();true'
+            'go("exchange");$("exchangeBrief").value="ESP32 本地协作演示";'
+            '$("boardShape").value="矩形";$("boardCorner").value="指定半径";cornerOptions();'
+            '$("cornerRadius").value="2";exchangeCreate();true'
         )
         until('modal.open&&!!$("yes")')
         query('$("yes").click();true')
@@ -156,6 +158,9 @@ def gui():
         import file_exchange as fx
 
         job_id = query("exchangeCurrent.id")
+        assert "圆角半径 2 mm" in fx.load(job_id)["task"]
+        fx.progress(job_id, 1, 4, "M04", "图页读回")
+        until('$("exchangeStep")?.innerText.includes("25%")')
         fx.respond(
             job_id,
             {

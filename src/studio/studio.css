@@ -281,3 +281,5 @@ dialog .hits{max-height:51vh;overflow:auto;margin-top:12px}
  .library{grid-template-columns:1fr}.library>article{height:auto}#list{max-height:210px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Local progress counts are reported by the active file task. */
+#exchangeStep progress{display:block;width:100%;height:12px;margin:8px 0;accent-color:#15977b}

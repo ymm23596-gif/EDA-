@@ -67,6 +67,13 @@ with (
         "utf8"
     )
     assert "ESP32 文件协作自测" in cli("prompt", first)
+    assert json.loads(cli("progress",first,"1","4","M04","图页已核对"))["percent"]==25
+    assert fx.load(first)["progress"]["done"]==1
+    reject(fx.progress,first,0,4,"M04","倒退")
+    reject(fx.progress,first,1,2,"M04","替换计划")
+    reject(fx.progress,first,5,4,"M04","虚报")
+    reject(fx.progress,first,True,4,"M04","类型")
+    assert fx.progress(first,1,4,"M04","受阻，等待确认")["percent"]==25
     for invalid in (
         {"proposal": fx.agent.DEMO},
         {"proposal": dict(fx.agent.SAMPLE, tool="shell")},
@@ -82,6 +89,7 @@ with (
     assert reply["evidence"] == evidence and reply["status"] == "evidence"
     reject(fx.respond, first, {"proposal": fx.agent.SAMPLE})
     assert json.loads(cli("load", first)) == reply
+    reject(fx.progress,first,2,4,"M04","已终结")
 
     second = fx.create("M04", "请复核逐脚连接")
     out = Path(tmp) / second["path"] / fx.RESPONSE

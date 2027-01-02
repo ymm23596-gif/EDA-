@@ -1,4 +1,10 @@
-// Only run on the PCB imported from its linked ERC-clean schematic.
+// 仅供用户主动要求整板自动布线的单次任务。普通模式与全自动委托均默认禁用。
+const consent = a.routingApproval;
+if (consent?.explicit !== true || consent.scope !== "whole-board" ||
+    typeof consent.user_ref !== "string" || !consent.user_ref.trim() ||
+    !a.uuid || consent.pcb_uuid !== a.uuid ||
+    (await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== a.uuid)
+  throw Error("默认禁止自动布线。需要本次用户明确请求及对应 PCB 的确认记录。");
 if((await eda.pcb_PrimitivePolyline.getAll(undefined,11)).length!==1)throw Error("outline");
 if((await eda.pcb_Layer.getStackup()).layers.filter(x=>x.kind==='copper').map(x=>x.layerId).join()!=='1,15,16,2')throw Error('stack');
 const job=await pd.startAutoRouting({layers:[1,2],optimization:2,existingPrimitiveMode:'keep',engineConfig:{

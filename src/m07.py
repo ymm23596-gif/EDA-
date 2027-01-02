@@ -181,6 +181,16 @@ def assess(upstream, record, snap=None):
         from s5 import routing as flex_routing
         flex_routing(s["S5"], record)
     manual = []
+    if kind == "project" and any(r.get("automatic") is True for r in routes.values()):
+        consent = record.get("routingApproval")
+        if not (
+            isinstance(consent, dict)
+            and consent.get("explicit") is True
+            and consent.get("scope") == "whole-board"
+            and consent.get("pcb_uuid") == s["pcb_uuid"]
+            and text_value(consent.get("user_ref"))
+        ):
+            issues.append("自动布线缺少本次用户明确请求或与 PCB 不符，不能以全自动模式代替")
     for n, route in routes.items():
         spec = nets[n]
         if type(route.get("automatic")) is not bool:

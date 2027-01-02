@@ -128,7 +128,7 @@ INTEGRATION = (
     "case-166-file-exchange",
     "case-167-esp32-review",
 )
-MASTER_SHA256 = "142972d9e573d0536a79c645bc8c4a3e974244788c0062d0a352ed959070f32f"
+MASTER_SHA256 = "358a106dff0a18293b065dc3c3ba1fedff3db746d933c440c308558e5b10d7ad"
 
 
 def _unique(items):

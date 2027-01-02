@@ -95,7 +95,12 @@
         <article class="panel">
           <div class="panelTitle"><h2>新建文件任务</h2><span class="fill"></span><select id="exchangeModule" aria-label="文件任务模块"></select></div>
           <textarea id="exchangeBrief" rows="5" maxlength="12000" placeholder="例如，设计一块 ESP32 开发板，要求独立工程、USB-C 供电和 GPIO 排针。请先列出需要确认的参数。"></textarea>
-          <p class="mini">请先移除密钥与私密信息。工作台只在本机写文件，助手的平台与额度由你选择。</p>
+          <div class="row wrap">
+            <label>板框形状 <select id="boardShape"><option value="">新板先问 / 旧板保留</option><option>矩形</option><option>圆形</option><option>三角形</option><option>多边形</option><option>自定义轮廓</option><option>随便</option></select></label>
+            <label id="cornerChoice" hidden>圆角 <select id="boardCorner"><option>请先询问</option><option>不需要</option><option>指定半径</option><option>随便</option></select></label>
+            <label id="radiusChoice" hidden>半径 mm <input id="cornerRadius" type="number" min="0" step="any"></label>
+          </div>
+          <p class="mini">“随便”仅委托这一题，最终成品可能不理想。默认禁用自动布线。请移除密钥与私密信息。</p>
           <div class="row footActions wrap">
             <button class="primary" data-act="exchangeCreate" data-icon="plus">生成任务文件</button>
             <button class="link" data-act="exchangeDraft">从设计任务带入</button>

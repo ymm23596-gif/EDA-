@@ -206,6 +206,40 @@ async function exchangeRefresh(){
     $("exchangeList").innerHTML=note(e.message,"warn");
   }
 }
+let pollTimer;
+function paintStep(p){
+  const box=$("exchangeStep");
+  if(!box)return;
+  if(!p){box.textContent="等待助手上报计划进度";return}
+  const age=Date.now()-Date.parse(p.at);
+  box.innerHTML='<strong>'+esc(p.stage)+' · '+p.percent+'% （'+p.done+' / '+p.total+'）</strong>'+
+      '<progress max="100" value="'+p.percent+'" aria-label="任务计划进度"></progress>'+
+      '<div>'+esc(p.detail)+'</div><span class="mini">助手上报 · '+esc(new Date(p.at).toLocaleTimeString())+
+      (age>180000?' · 超过 3 分钟未更新':'')+' · 进度不代表工程验收</span>';
+}
+function watchStep(id){
+  clearTimeout(pollTimer);
+  const box=$("exchangeStep");
+  if(!box)return;
+  const valid=()=>box.isConnected && exchangeCurrent?.id===id;
+  async function poll(){
+    if(!valid())return;
+    if(!busy && page==="exchange" && !document.hidden){
+      try{
+        const result=await request("exchange_load",{id});
+        if(!valid())return;
+        if(busy||result.id!==id){pollTimer=setTimeout(poll,4000);return}
+        if(result.status!=="pending"){
+          box.textContent="已收到回复，请点击「读取回复」核对。";
+          return;
+        }
+        paintStep(result.progress);
+      }catch(e){if(valid())box.textContent="进度暂不可读，请检查任务文件。"}
+    }
+    if(valid())pollTimer=setTimeout(poll,4000);
+  }
+  pollTimer=setTimeout(poll,4000);
+}
 function exchangeDisplay(job){
   const labels={pending:"待回复",proposal:"已核对提案",evidence:"已收到记录"};
   if(!Object.hasOwn(labels,job.status))throw Error("无法识别文件任务状态");
@@ -219,7 +253,7 @@ function exchangeDisplay(job){
     '<button class="link" data-act="exchangeReuse">复用需求</button></div>';
   if(waiting){
     html+=note("把指令交给已打开本仓库的 AI 助手。等它写好 response.json 后，点击「读取回复」。")+
-      raw(job.instruction,"预览助手指令");
+      '<div id="exchangeStep" class="exchangeRequest"></div>'+raw(job.instruction,"预览助手指令");
   }else if(job.status==="proposal"){
     html+='<div class="exchangeResponse">'+summarize(job.review,true)+'</div>';
   }else{
@@ -234,6 +268,7 @@ function exchangeDisplay(job){
   exchangeCurrent=job;
   const panel=$("exchangeResult");
   panel.innerHTML=html;
+  if(waiting){paintStep(job.progress);watchStep(job.id)}
   panel.scrollTop=0;
   if(window.matchMedia("(max-width:885px)").matches)panel.scrollIntoView({block:"start"});
 }
@@ -268,9 +303,31 @@ async function exchangeOpen(id){
   });
   await exchangeRefresh();
 }
+function cornerOptions(){
+  const needs=["矩形","多边形","三角形"].includes(val("boardShape"));
+  $("cornerChoice").hidden=!needs;
+  $("radiusChoice").hidden=!needs||val("boardCorner")!=="指定半径";
+}
+$("boardShape").onchange=$("boardCorner").onchange=cornerOptions;
+function outlineRequest(){
+  const shape=val("boardShape");
+  if(!shape)return "";
+  let s="板框形状："+shape;
+  if(["矩形","多边形","三角形"].includes(shape)){
+    const mode=val("boardCorner");
+    if(mode==="指定半径"){
+      const radius=Number(val("cornerRadius"));
+      if(!Number.isFinite(radius)||radius<=0)throw Error("圆角半径应大于 0 mm");
+      s+="，圆角半径 "+radius+" mm";
+    }else s+="，圆角："+mode;
+  }
+  return "\n"+s;
+}
 async function exchangeCreate(){
   const args={module:val("exchangeModule"),task:val("exchangeBrief")};
   if(!args.task)throw Error("请先填写本次文件任务的需求");
+  args.task+=outlineRequest();
+  if(args.task.length>12000)throw Error("需求和板框设置总计不能超过 12000 字符");
   if($("secret").value&&args.task.includes($("secret").value))throw Error("请移除需求中的密钥");
   if(!await confirmBox("确认生成本机任务",entry("当前模块",args.module)+
     '<pre>'+esc(args.task)+'</pre>'+note("需求会以明文保存在 .local/exchange 下的新目录。请确认已去除敏感信息。生成任务不会自动调用模型。"),"生成文件"))return;
@@ -292,6 +349,7 @@ async function exchangeDraft(source){
   if(!app.modules.includes(draft.module))throw Error("当前版本找不到此任务模块");
   $("exchangeModule").value=draft.module;
   $("exchangeBrief").value=draft.task;
+  $("boardShape").value="";$("boardCorner").selectedIndex=0;$("cornerRadius").value="";cornerOptions();
   if(page!=="exchange")go("exchange");
   $("exchangeBrief").focus();
 }
