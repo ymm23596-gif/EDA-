@@ -17,7 +17,7 @@ GUIDE = {
     "M04": "逐颗核对去耦，重复引用同一位号不能抵作多颗电容。",
     "M05": "核对原理图指纹、ERC 告警类型和数量，再交接 PCB。",
     "M06": "比对前置规则与交接记录，单列可追踪的布局风险。",
-    "M07": "布局缺陷或缺失未处理时阻止布线，保留风险说明。",
+    "M07": "先核对布局，再检查水平、垂直、45° 直线与相切圆弧，排查连续台阶。重铺后保存重开，复核走线、过孔、DRC 和飞线。",
     "M08": "核实 PCB 标识和布局指纹，防止过期记录进入收尾。",
     "M09": "逐条核对分级清单。L1 保留 21 项，L2 与 L3 各检查 51 项。",
     "M10": "核查检查记录、历史轮次和 ERC 错误数，再判断外壳设计条件。",
@@ -118,6 +118,7 @@ def build(root):
     template = (root / "src/component_page.html").read_text("utf8")
     return (
         template.replace("@buttons@", "".join(controls))
+        .replace("@parts@", str(len(full["parts"])))
         .replace("@count@", str(full["case_count"]))
         .replace("@cards@", "\n".join(cards))
     )
