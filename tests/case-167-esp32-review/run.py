@@ -86,4 +86,33 @@ assert defects("EN", legs, [(1, 2, 0, 3, 1, 0.2, -90)])
 for net, layer, expected_fault in (("EN", 1, False), ("IO0", 1, True), ("EN", 2, True)):
     contacts = {"U1": [["1", net, 12.5, 3, 0, [], layer]]}
     assert bool(inspect_routes({"EN": {"lines": steps}}, contacts)) == expected_fault
+from board_review import power, connectors, review
+
+parts = {"U9": ("MT3608", ""), "U8": ("DW01A", ""), "R2": ("", "0R")}
+example = {"U9": {"1":"X","4":"IN"}, "L8":{"1":"X","2":"OUT"},
+           "D6":{"1":"X","2":"OUT"}, "U8":{"2":"P","6":"G"}, "R2":{"1":"G","2":"P"}}
+assert len(power(parts, example)) == 3
+example["L8"]["2"] = "IN"
+example["R2"]["2"] = "Q"
+assert not power(parts, example)
+rect = ["R",0,100,200,100,0,0]
+plug = {"layerId":1, "angle":90, "x":10, "y":50}
+def direction():
+    return connectors({("COMPONENT","a"):plug}, {"a":{"Designator":"J1","Footprint":"c"}},
+                      {"c":"USB-C-SMD_CQ-USB-TYPE-C"}, rect)["J1"]
+assert "疑似" in direction()
+plug["angle"] = 270
+assert "疑似" not in direction()
+plug["layerId"] = 2
+assert direction() == "人工核对"
+reject(review, "unsupported.eprj3")
+samples = root / "examples/workbuddy-20270102"
+if samples.exists():
+    battery = review(samples / "18650-review-only.epro2")
+    mcu = review(samples / "STM32H7-unfinished.epro2")
+    assert not battery["release"] and not mcu["release"]
+    assert battery["pad_records"] == 93 and len(battery["power_review"]) == 4
+    assert mcu["via_sizes_mm"]["0.45/0.20"] == 13 and len(mcu["pages"]) == 8
+    assert mcu["off_axis_raw"]["at_least_0.01_mm"] == 438
+    assert all("疑似" in mcu["connectors"][r] for r in ["J2","J4"])
 print(json.dumps({"passed": True, "online_calls": 0, "eda_writes": 0}))
